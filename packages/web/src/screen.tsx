@@ -8,7 +8,7 @@ import { LANGUAGE_NAMES } from './languages.ts';
 import { startNavigation } from './input/navigation.ts';
 import { useMotion } from './motion/motion.tsx';
 import { qrPath } from './qr.ts';
-import { Art, Cushion } from './shared/art/art.tsx';
+import { Backdrop, Cushion } from './shared/art/art.tsx';
 import { lobbySvg } from './shared/art/lobby.ts';
 import { Game, ManagePlayers, OtherScreens, ViewOnly } from './screen-game.tsx';
 import { Games } from './screen-games.tsx';
@@ -76,7 +76,7 @@ function Screen() {
   if (view.phase !== 'lobby') {
     return (
       <main class="screen stage">
-        <Art class="backdrop" svg={game.backdrop()} />
+        <Backdrop svg={game.backdrop()} />
         {!online && <p role="status">{text.reconnecting}</p>}
         <Game view={view} text={text} game={game} send={send} />
         <ViewOnly view={view} text={text} />
@@ -89,7 +89,7 @@ function Screen() {
 
   return (
     <main class="screen lobby">
-      <Art class="backdrop" svg={lobbySvg()} />
+      <Backdrop svg={lobbySvg()} />
       <h1>{text.appName}</h1>
       {!online && <p role="status">{text.reconnecting}</p>}
 
@@ -179,7 +179,7 @@ function Screen() {
             >
               {view.roundChoices.map((rounds) => (
                 <option key={rounds} value={rounds}>
-                  {rounds}
+                  {game.lengthName?.(rounds, view.language) ?? rounds}
                 </option>
               ))}
             </select>

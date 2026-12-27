@@ -106,3 +106,46 @@ export function makeChoices(options: {
     ...card,
   }));
 }
+
+/** Who picked a card. */
+export function pickedBy(picks: Record<PlayerId, string>, cardId: string): PlayerId[] {
+  return Object.keys(picks).filter((id) => picks[id] === cardId);
+}
+
+/** The cards that fooled someone, fewest first, and the true one last. */
+export function revealOrderOf(cards: readonly Choice[], picks: Record<PlayerId, string>): string[] {
+  const fooled = cards
+    .filter((card) => card.kind !== 'truth' && pickedBy(picks, card.id).length > 0)
+    .sort((a, b) => pickedBy(picks, a.id).length - pickedBy(picks, b.id).length);
+  return [...fooled, ...cards.filter((card) => card.kind === 'truth')].map((card) => card.id);
+}
+
+/** Adds one question's laughs to the authors of the answers that got them. */
+export function addLaughs(
+  totals: Record<PlayerId, number>,
+  laughs: Record<PlayerId, string>,
+  cards: readonly Choice[],
+): Record<PlayerId, number> {
+  const next = { ...totals };
+  for (const cardId of Object.values(laughs)) {
+    for (const author of cards.find((card) => card.id === cardId)?.authors ?? []) {
+      next[author] = (next[author] ?? 0) + 1;
+    }
+  }
+  return next;
+}
+
+/** A record without the entries of players who are no longer there. */
+export function onlyPlayers<Value>(
+  record: Record<PlayerId, Value>,
+  present: ReadonlySet<PlayerId>,
+): Record<PlayerId, Value> {
+  return Object.fromEntries(Object.entries(record).filter(([id]) => present.has(id)));
+}
+
+/** A lie that nobody is left to have written leaves the table. */
+export function cardsOfPlayers(cards: readonly Choice[], present: ReadonlySet<PlayerId>): Choice[] {
+  return cards
+    .map((card) => ({ ...card, authors: card.authors.filter((id) => present.has(id)) }))
+    .filter((card) => card.kind !== 'lie' || card.authors.length > 0);
+}

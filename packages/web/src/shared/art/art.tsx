@@ -1,8 +1,8 @@
 /** The drawings as page elements. They are decoration, so screen readers skip them. */
-import { useId } from 'preact/hooks';
-import { cushionSvg, type Mood } from './cushion.ts';
+import { useEffect, useId, useRef } from 'preact/hooks';
+import { castSvg, type Expression } from './cast.ts';
 
-export function Art({ svg, class: name, mood }: { svg: string; class: string; mood?: Mood }) {
+export function Art({ svg, class: name, mood }: { svg: string; class: string; mood?: Expression }) {
   // Our own drawings from this folder, never anything a player typed.
   return (
     <span
@@ -14,15 +14,43 @@ export function Art({ svg, class: name, mood }: { svg: string; class: string; mo
   );
 }
 
+/** Large enough for a TV, and the shape every backdrop is drawn in. */
+const BACKDROP = { width: 1920, height: 1200 };
+
+/**
+ * The scenery behind a page, turned into one flat picture by the processor. A tablet's graphics
+ * chip then only shows it, instead of drawing every shape again whenever the page changes.
+ */
+export function Backdrop({ svg }: { svg: string }) {
+  const canvas = useRef<HTMLCanvasElement>(null);
+  useEffect(() => {
+    const image = new Image();
+    let current = true;
+    image.onload = () => {
+      const context = canvas.current?.getContext('2d', { willReadFrequently: true });
+      if (current) context?.drawImage(image, 0, 0, BACKDROP.width, BACKDROP.height);
+    };
+    const sized = svg.replace(
+      '<svg ',
+      `<svg width="${BACKDROP.width}" height="${BACKDROP.height}" `,
+    );
+    image.src = `data:image/svg+xml;charset=utf-8,${encodeURIComponent(sized)}`;
+    return () => {
+      current = false;
+    };
+  }, [svg]);
+  return <canvas ref={canvas} class="backdrop" aria-hidden="true" {...BACKDROP} />;
+}
+
 export function Cushion({
   seat,
   mood = 'idle',
   class: name = '',
 }: {
   seat: number;
-  mood?: Mood;
+  mood?: Expression;
   class?: string;
 }) {
   const id = `cushion${useId()}`;
-  return <Art class={`cushion ${name}`} mood={mood} svg={cushionSvg(seat, mood, id)} />;
+  return <Art class={`cushion ${name}`} mood={mood} svg={castSvg(seat, mood, id, 'close')} />;
 }

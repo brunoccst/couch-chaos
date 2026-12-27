@@ -84,7 +84,7 @@ describe('effects', () => {
   it('marks a new prompt, finished players and the vote', () => {
     expect(effectsFor(view(), playing({ stage: 'prompt' }))).toEqual(['fanfare', 'card-slap']);
     expect(effectsFor(playing(), playing({ done: ['a'] }))).toEqual(['player-done']);
-    expect(effectsFor(playing(), playing({ stage: 'vote' }))).toEqual(['card-deal']);
+    expect(effectsFor(playing(), playing({ stage: 'vote' }))).toEqual(['card-deal', 'skid']);
     const vote = playing({ stage: 'vote' });
     expect(effectsFor(vote, playing({ stage: 'vote', done: ['a'] }))).toEqual(['ballot-drop']);
   });
@@ -94,15 +94,17 @@ describe('effects', () => {
       playing({ stage: 'results', reveal: { step, totalSteps: 2 }, cards });
     const hidden = results(0, [card('a', null), card('b', null)]);
     const first = results(1, [card('a', 0), card('b', null)]);
-    expect(effectsFor(hidden, first)).toEqual(['card-turn', 'sad-trombone']);
+    expect(effectsFor(hidden, first)).toEqual(['card-turn', 'whistle', 'slam', 'spring', 'birds']);
     expect(effectsFor(first, results(2, [card('a', 0), card('b', 2, true)]))).toEqual([
       'card-turn',
       'vote-land',
+      'stretch',
       'win-sting',
     ]);
     expect(effectsFor(hidden, results(2, [card('a', 1, true), card('b', 1, true)]))).toEqual([
       'card-turn',
       'vote-land',
+      'stretch',
       'tie-sting',
     ]);
   });

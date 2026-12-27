@@ -61,8 +61,23 @@
     "drum-roll": {
       "file": "drum-roll.mp3"
     },
-    "sad-trombone": {
-      "file": "sad-trombone.mp3"
+    "whistle": {
+      "file": "whistle.mp3"
+    },
+    "slam": {
+      "file": "slam.mp3"
+    },
+    "spring": {
+      "file": "spring.mp3"
+    },
+    "birds": {
+      "file": "birds.mp3"
+    },
+    "stretch": {
+      "file": "stretch.mp3"
+    },
+    "skid": {
+      "file": "skid.mp3"
     },
     "fanfare": {
       "file": "fanfare.mp3"

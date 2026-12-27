@@ -562,3 +562,56 @@ test('stays up for a long evening', async () => {
     adb('shell', 'dumpsys', 'meminfo', APP).toString().split('\n').slice(0, 25).join('\n'),
   );
 });
+
+/** The most the host ever has to hold and save: a full drawing from each of eight players. */
+test('eight full drawings reach the host, and the game stays quick', async () => {
+  adb('shell', 'am', 'force-stop', APP);
+  open();
+  await expect.poll(appAnswers, { timeout: 60_000 }).toBe(true);
+
+  const screen = await sharedScreen();
+  const press = (page: Page, name: string) =>
+    page.getByRole('button', { name, exact: true }).click({ timeout: 30_000 });
+  const choose = async (game: string) => {
+    await screen.getByText(/^Games: /).click();
+    await screen.getByRole('radio', { name: game }).click();
+  };
+  await choose('That’s Not a Horse');
+  await expect(screen.getByLabel('Drawings each')).toBeVisible({ timeout: 30_000 });
+
+  const phones: Page[] = [];
+  for (let number = 1; number <= 8; number += 1) {
+    phones.push(await phone());
+    await join(phones.at(-1)!, `P${number}`);
+  }
+  await press(screen, 'Start');
+  await press(screen, 'Skip');
+
+  for (const page of phones) {
+    const pad = page.getByRole('img', { name: 'Drawing pad' });
+    await pad.click({ timeout: 30_000 });
+    // Fills the phone's own copy, which it sends to the host in parts after a reload.
+    await expect
+      .poll(() => page.evaluate(() => localStorage.getItem('couch-chaos.drawing')))
+      .toContain('\n.');
+    await page.evaluate(() => {
+      const key = 'couch-chaos.drawing';
+      localStorage.setItem(key, localStorage.getItem(key)! + 'gAgA'.repeat(5900));
+    });
+    await page.reload();
+    await expect(pad).toBeVisible({ timeout: 30_000 });
+  }
+  const before = Date.now();
+  for (const page of phones) await press(page, 'Done');
+  await expect(screen.getByRole('img', { name: /^A drawing by / })).toBeVisible({
+    timeout: 60_000,
+  });
+  console.log(
+    `::notice title=Eight full drawings::${Date.now() - before} ms for eight phones to press Done and the first drawing to show`,
+  );
+
+  // Back to how the other tests expect the app.
+  await press(screen, 'End game');
+  await press(screen, 'Press again to end the game');
+  await choose('Bad Answers Only');
+});
