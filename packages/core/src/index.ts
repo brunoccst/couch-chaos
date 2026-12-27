@@ -1,2 +1,3 @@
-export const MIN_PLAYERS = 3;
-export const MAX_PLAYERS = 8;
+export * from './language.ts';
+export * from './names.ts';
+export * from './lobby.ts';
