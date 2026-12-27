@@ -853,3 +853,9 @@ textarea {
     animation: none !important;
   }
 }
+
+.screens,
+.view-only {
+  grid-column: 1 / -1;
+  text-align: center;
+}

@@ -1,0 +1,277 @@
+// Runs against the app installed on an emulator. Phones are browsers on this computer.
+import { execFileSync } from 'node:child_process';
+import { mkdtempSync, writeFileSync } from 'node:fs';
+import { tmpdir } from 'node:os';
+import { join as path } from 'node:path';
+import { expect, test, chromium, type Browser, type Page } from '@playwright/test';
+
+const APP = 'party.couchchaos.host';
+/** The app's own port on the emulator. */
+const APP_PORT = 8321;
+/** Reaches the app from the emulator itself, so it counts as the host device. */
+const HOST_URL = 'http://127.0.0.1:18321';
+/** Reaches the app over the emulator's network, like a phone on the Wi-Fi. */
+const PHONE_URL = 'http://127.0.0.1:15000';
+
+const adb = (...args: string[]) => execFileSync('adb', args, { maxBuffer: 32 * 1024 * 1024 });
+const sleep = (ms: number) => new Promise((resolve) => setTimeout(resolve, ms));
+
+let browser: Browser;
+
+const appAnswers = async () => {
+  try {
+    return (await fetch(`${PHONE_URL}/`, { signal: AbortSignal.timeout(2000) })).ok;
+  } catch {
+    return false;
+  }
+};
+
+/** What Android has on screen, as XML. Empty if Android could not tell just now. */
+const onScreen = () => {
+  try {
+    adb('shell', 'uiautomator', 'dump', '/sdcard/ui.xml');
+    return adb('shell', 'cat', '/sdcard/ui.xml').toString();
+  } catch {
+    return '';
+  }
+};
+
+/** Waits for a text to show on, or to leave, the device's screen. */
+const shows = (text: string) => expect.poll(onScreen, { timeout: 30_000 }).toContain(text);
+const hides = (text: string) => expect.poll(onScreen, { timeout: 30_000 }).not.toContain(text);
+
+const open = () => adb('shell', 'am', 'start', '-W', '-n', `${APP}/.MainActivity`);
+const back = () => adb('shell', 'input', 'keyevent', 'BACK');
+
+/** Taps the dialog button with this text. */
+const tap = (label: string) => {
+  const node = [...onScreen().matchAll(/<node [^>]*>/g)]
+    .map((match) => match[0])
+    .find((tag) => tag.toLowerCase().includes(`text="${label.toLowerCase()}"`));
+  const [, left, top, right, bottom] = node?.match(/bounds="\[(\d+),(\d+)\]\[(\d+),(\d+)\]"/) ?? [];
+  if (!left) throw new Error(`No "${label}" on screen`);
+  const middle = (a?: string, b?: string) => String((Number(a) + Number(b)) / 2);
+  adb('shell', 'input', 'tap', middle(left, right), middle(top, bottom));
+};
+
+/** A browser with its own storage, like a real phone. */
+async function phone(): Promise<Page> {
+  const context = await browser.newContext({
+    locale: 'en-GB',
+    viewport: { width: 375, height: 740 },
+  });
+  const page = await context.newPage();
+  await page.goto(`${PHONE_URL}/`);
+  return page;
+}
+
+async function join(page: Page, name: string): Promise<void> {
+  await page.getByRole('textbox').fill(name);
+  await page.getByRole('button', { name: 'Join', exact: true }).click();
+  // Wait for the game's answer. An emulator can take a while.
+  await expect(page.getByText('You’re in!').or(page.getByRole('alert'))).toBeVisible({
+    timeout: 30_000,
+  });
+}
+
+async function sharedScreen(url = HOST_URL): Promise<Page> {
+  const page = await (await browser.newContext()).newPage();
+  await page.goto(`${url}/screen.html`);
+  return page;
+}
+
+const players = (screen: Page) => screen.getByTestId('players').getByRole('listitem');
+
+test.beforeAll(async () => {
+  browser = await chromium.launch();
+  adb('forward', 'tcp:18321', `tcp:${APP_PORT}`);
+  adb('emu', 'redir', 'add', `tcp:15000:${APP_PORT}`);
+  // A slow emulator reports its own launcher as not responding, on top of the app.
+  adb('shell', 'settings', 'put', 'global', 'hide_error_dialogs', '1');
+});
+
+test.afterAll(async () => {
+  await browser.close();
+});
+
+test.beforeEach(async () => {
+  adb('shell', 'am', 'force-stop', APP);
+  adb('logcat', '-c');
+  open();
+  await expect.poll(appAnswers, { timeout: 60_000 }).toBe(true);
+});
+
+// Playwright requires the braces, even when nothing is taken from them.
+// eslint-disable-next-line no-empty-pattern
+test.afterEach(async ({}, info) => {
+  await Promise.all(browser.contexts().map((context) => context.close()));
+  await info.attach('tablet', {
+    body: adb('exec-out', 'screencap', '-p'),
+    contentType: 'image/png',
+  });
+  const log = adb('logcat', '-d').toString();
+  await info.attach('logcat', { body: log, contentType: 'text/plain' });
+  if (info.status !== info.expectedStatus) {
+    const lines = log
+      .split('\n')
+      .filter((line) =>
+        /couchchaos|CouchChaos|AndroidRuntime|lowmemorykiller|lmkd|ANR in/.test(line),
+      );
+    // A notice shows on the run's summary, where the log itself may be out of reach.
+    console.log(`::notice title=Log of "${info.title}"::${lines.slice(-40).join('%0A')}`);
+  }
+});
+
+test('phones join, keep their seats after a reload, and cannot control the game', async () => {
+  const screen = await sharedScreen();
+  await expect(screen.getByTestId('join-url')).toContainText(`:${APP_PORT}`);
+  const ana = await phone();
+  const ben = await phone();
+  await join(ana, 'Ana');
+  await join(ben, 'Ben');
+  await expect(players(screen)).toHaveText(['Ana', 'Ben']);
+
+  await ana.reload();
+  await expect(ana.getByText('You’re in!')).toBeVisible();
+  await screen.reload();
+  await expect(players(screen)).toHaveText(['Ana', 'Ben']);
+
+  // The same screen from another device only watches.
+  const watching = await sharedScreen(PHONE_URL);
+  await expect(players(watching)).toHaveText(['Ana', 'Ben']);
+  await expect(watching.getByRole('combobox')).toHaveCount(0);
+  await screen.getByLabel('Language').selectOption('de');
+  await expect(watching.getByText('Zum Mitspielen scannen')).toBeVisible();
+});
+
+test('eight phones fill the game, names are unique and a lost phone is noticed', async () => {
+  const screen = await sharedScreen();
+  const phones: Page[] = [];
+  for (let number = 1; number <= 8; number += 1) {
+    phones.push(await phone());
+    await join(phones.at(-1)!, `P${number}`);
+  }
+  await expect(players(screen)).toHaveCount(8);
+
+  const ninth = await phone();
+  await join(ninth, 'Late');
+  await expect(ninth.getByRole('alert')).toHaveText('The game is full.');
+
+  await phones[0]!.context().close();
+  await expect(players(screen).first()).toHaveText('P1 (away)', { timeout: 20_000 });
+});
+
+test('the tablet shows the shared screen with the players', async () => {
+  const ana = await phone();
+  await join(ana, 'Ana');
+  // Android can read the text that its own WebView draws.
+  await shows('Scan to join');
+  await shows('Ana');
+});
+
+test('a full round, with the host’s own prompt file', async () => {
+  // Put a file where an import leaves it, then start the app afresh.
+  const file = path(mkdtempSync(path(tmpdir(), 'prompts-')), 'prompts.json');
+  writeFileSync(file, JSON.stringify([{ id: 'mine', en: 'A prompt of our own' }]));
+  adb('push', file, '/data/local/tmp/prompts.json');
+  adb('shell', 'run-as', APP, 'mkdir', '-p', 'files');
+  adb('shell', 'run-as', APP, 'cp', '/data/local/tmp/prompts.json', 'files/prompts.json');
+  adb('shell', 'am', 'force-stop', APP);
+  open();
+  await expect.poll(appAnswers, { timeout: 60_000 }).toBe(true);
+
+  try {
+    const screen = await sharedScreen();
+    const phones: Page[] = [];
+    for (const name of ['Ana', 'Ben', 'Cleo']) {
+      phones.push(await phone());
+      await join(phones.at(-1)!, name);
+    }
+    const [ana, ben, cleo] = phones as [Page, Page, Page];
+    const press = (page: Page, name: string) =>
+      page.getByRole('button', { name, exact: true }).click({ timeout: 30_000 });
+    const answer = async (page: Page, text: string) => {
+      await page.getByLabel('Your answer').fill(text);
+      await press(page, 'Send');
+    };
+
+    await press(screen, 'Start');
+    for (const page of phones) await press(page, 'Got it');
+    await press(screen, 'Skip');
+    await expect(screen.getByTestId('prompt')).toContainText('A prompt of our own');
+    await answer(ana, 'apple');
+    await answer(ben, 'banana');
+    await answer(cleo, 'cherry');
+    await press(ana, 'banana');
+    await press(ben, 'cherry');
+    await press(cleo, 'banana');
+    await press(screen, 'Skip');
+    await expect(ben.getByText('You got 200 points.')).toBeVisible({ timeout: 30_000 });
+    // The tablet's own screen follows the same game.
+    await shows('banana');
+  } finally {
+    adb('shell', 'run-as', APP, 'rm', 'files/prompts.json');
+  }
+});
+
+test('the game goes on while the app is in the background', async () => {
+  const ana = await phone();
+  await join(ana, 'Ana');
+  await expect(ana.getByText('You’re in!')).toBeVisible();
+
+  adb('shell', 'input', 'keyevent', 'HOME');
+  await sleep(45_000);
+  await ana.reload();
+  await expect(ana.getByText('You’re in!')).toBeVisible();
+  await join(await phone(), 'Ben');
+
+  open();
+  await expect(players(await sharedScreen())).toHaveText(['Ana', 'Ben']);
+});
+
+test('closing asks first when players have joined', async () => {
+  const ana = await phone();
+  await join(ana, 'Ana');
+  await expect(ana.getByText('You’re in!')).toBeVisible();
+
+  back();
+  await shows('Close Couch Chaos?');
+  tap('Keep open');
+  // The dialog takes a moment to leave, and would swallow the next "back".
+  await hides('Close Couch Chaos?');
+  expect(await appAnswers()).toBe(true);
+
+  back();
+  await shows('Close Couch Chaos?');
+  tap('Close');
+  await expect.poll(appAnswers).toBe(false);
+});
+
+test('closing an empty game does not ask', async () => {
+  // Give the shared screen a moment to appear before going back.
+  await sleep(3000);
+  back();
+  await expect.poll(appAnswers).toBe(false);
+});
+
+test('stays up for a long evening', async () => {
+  const minutes = Number(process.env.SOAK_MINUTES ?? 0);
+  test.skip(minutes === 0, 'Only when SOAK_MINUTES is set');
+  test.setTimeout((minutes + 5) * 60_000);
+
+  const screen = await sharedScreen();
+  const phones: Page[] = [];
+  for (let number = 1; number <= 8; number += 1) {
+    phones.push(await phone());
+    await join(phones.at(-1)!, `P${number}`);
+  }
+  const names = phones.map((_, index) => `P${index + 1}`);
+  for (let minute = 1; minute <= minutes; minute += 1) {
+    await sleep(60_000);
+    await phones[minute % phones.length]!.reload();
+    await expect(players(screen)).toHaveText(names);
+  }
+  console.log(
+    adb('shell', 'dumpsys', 'meminfo', APP).toString().split('\n').slice(0, 25).join('\n'),
+  );
+});

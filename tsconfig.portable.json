@@ -10,7 +10,8 @@
     "packages/games/*/src",
     "packages/protocol/src",
     "packages/host-runtime/src",
-    "packages/i18n/src"
+    "packages/i18n/src",
+    "packages/android-host/src"
   ],
   "exclude": ["**/*.test.ts"]
 }

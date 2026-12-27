@@ -15,6 +15,11 @@ export const en = {
   closeWarning: 'Everyone will be disconnected.',
   close: 'Close',
   keepOpen: 'Keep open',
+  importPrompts: 'Import prompts',
+  promptsImported: 'Your own prompts are in use: {count}.',
+  promptsRejected: 'That file could not be used.',
+  builtInPrompts: 'Use the built-in prompts',
+  ok: 'OK',
 
   // Phones
   yourName: 'Your name',
@@ -81,6 +86,11 @@ export const en = {
   introVote: 'Vote for your favourite. You can’t pick your own.',
   introScore: 'Each vote is worth 100 points. Most points after the last round wins.',
 
+  // Second shared screen
+  viewOnly: 'View only. To control the game from here, allow screen {code} on the host device.',
+  otherScreen: 'Screen {code}',
+  allowControl: 'Allow control',
+  stopControl: 'Stop control',
   soundOn: 'Turn sound on',
   mute: 'Mute',
   music: 'Music',

@@ -7,6 +7,7 @@ export const PORTABLE_FILES = [
   'packages/games/**/*.ts',
   'packages/protocol/**/*.ts',
   'packages/host-runtime/**/*.ts',
+  'packages/android-host/**/*.ts',
   'packages/i18n/**/*.ts',
 ];
 

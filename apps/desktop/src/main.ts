@@ -69,7 +69,11 @@ if (!app.requestSingleInstanceLock()) {
 } else {
   void app.whenReady().then(async () => {
     try {
-      openWindow(await startGame(join(__dirname, 'web')));
+      const server = await startGame(join(__dirname, 'web'), app.getPath('userData'));
+      openWindow(server);
+      if (server.promptProblem) {
+        void dialog.showMessageBox({ type: 'warning', message: server.promptProblem });
+      }
     } catch (error) {
       dialog.showErrorBox('Couch Chaos', String(error));
       app.quit();

@@ -17,7 +17,8 @@ export const MAX_MESSAGE_LENGTH = 4096;
 /** A phone or shared screen asks the host for something. The host decides. */
 export type ClientMessage =
   /** A shared screen announces itself and asks for its view. */
-  | { type: 'watch' }
+  /** `key` is kept by that screen, so that the host's permission survives a reload. */
+  | { type: 'watch'; key?: string }
   /** `id` is chosen by the sender, so that sending a command twice cannot count twice. */
   | { type: 'join'; id: string; name: string }
   | { type: 'claim'; id: string; name: string }
@@ -29,6 +30,8 @@ export type ClientMessage =
   /** `turn` is the stage the sender saw, so that one press skips one stage. */
   | { type: 'skip'; id: string; turn: number }
   | { type: 'remove-player'; id: string; playerId: PlayerId }
+  /** Only the host device itself may give another screen the controls. */
+  | { type: 'allow-screen'; id: string; code: string; allowed: boolean }
   /** A player has read the introduction. */
   | { type: 'ready'; id: string }
   /** A command of the running game, which the game checks itself. */
@@ -89,6 +92,10 @@ export interface ScreenView extends SessionView {
   addresses: string[];
   selectedAddress: string | null;
   canControl: boolean;
+  /** How the host device names this screen. Null on the host device itself. */
+  screenCode: string | null;
+  /** The other shared screens. Only filled on the host device. */
+  otherScreens: { code: string; allowed: boolean }[];
 }
 
 export type HostMessage =
@@ -118,9 +125,22 @@ export function parseClientMessage(raw: string): ClientMessage | null {
   }
   if (typeof data !== 'object' || data === null) return null;
 
-  const { type, id, name, token, language, address, rounds, turn, playerId, command } =
-    data as Record<string, unknown>;
-  if (type === 'watch') return { type };
+  const {
+    type,
+    id,
+    name,
+    token,
+    language,
+    address,
+    rounds,
+    turn,
+    playerId,
+    command,
+    key,
+    code,
+    allowed,
+  } = data as Record<string, unknown>;
+  if (type === 'watch') return isText(key, MAX_ID_LENGTH) ? { type, key } : { type };
   if (!isText(id, MAX_ID_LENGTH)) return null;
 
   switch (type) {
@@ -142,6 +162,10 @@ export function parseClientMessage(raw: string): ClientMessage | null {
     case 'to-lobby':
     case 'ready':
       return { type, id };
+    case 'allow-screen':
+      return isText(code, MAX_ID_LENGTH) && typeof allowed === 'boolean'
+        ? { type, id, code, allowed }
+        : null;
     case 'skip':
       return typeof turn === 'number' ? { type, id, turn } : null;
     case 'remove-player':

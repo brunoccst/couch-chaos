@@ -91,6 +91,42 @@ export interface PlayerGame {
   result: { votes: number; points: number; winner: boolean } | null;
 }
 
+export const MAX_PROMPT_LENGTH = 200;
+
+/**
+ * Reads a prompt file that a person may have edited. Each entry needs text in at least one
+ * language; the others fall back to it. Throws an Error that says what to fix.
+ */
+export function parsePrompts(json: string): Prompt[] {
+  let data: unknown;
+  try {
+    // Some Windows editors put an invisible mark at the start of a file.
+    data = JSON.parse(json.replace(/^\uFEFF/, ''));
+  } catch (error) {
+    throw new Error(`The file is not valid JSON. ${(error as Error).message}`, { cause: error });
+  }
+  if (!Array.isArray(data) || data.length === 0) {
+    throw new Error('The file must hold a list of at least one prompt.');
+  }
+  const ids = new Set<string>();
+  return data.map((entry: unknown, i) => {
+    const fields = (typeof entry === 'object' && entry !== null ? entry : {}) as Record<
+      string,
+      unknown
+    >;
+    const text = (language: Language) => {
+      const value = fields[language];
+      return typeof value === 'string' ? cleanText(value, MAX_PROMPT_LENGTH) : null;
+    };
+    const any = text('en') ?? text('de') ?? text('pt-BR');
+    if (any === null) throw new Error(`Prompt ${i + 1} has no text.`);
+    let id = typeof fields.id === 'string' && fields.id !== '' ? fields.id : `prompt-${i + 1}`;
+    while (ids.has(id)) id += '+';
+    ids.add(id);
+    return { id, en: text('en') ?? any, de: text('de') ?? any, 'pt-BR': text('pt-BR') ?? any };
+  });
+}
+
 export function createBadAnswers(
   prompts: readonly Prompt[],
 ): GameModule<State, Command, ScreenGame, PlayerGame> {

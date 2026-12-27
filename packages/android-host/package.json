@@ -1,0 +1,11 @@
+{
+  "name": "@couch-chaos/android-host",
+  "private": true,
+  "type": "module",
+  "exports": "./src/index.ts",
+  "dependencies": {
+    "@couch-chaos/host-runtime": "*",
+    "@couch-chaos/i18n": "*",
+    "@couch-chaos/protocol": "*"
+  }
+}

@@ -16,6 +16,11 @@ export const de: Messages = {
   closeWarning: 'Alle werden getrennt.',
   close: 'Schließen',
   keepOpen: 'Offen lassen',
+  importPrompts: 'Prompts importieren',
+  promptsImported: 'Deine eigenen Prompts sind aktiv: {count}.',
+  promptsRejected: 'Diese Datei konnte nicht verwendet werden.',
+  builtInPrompts: 'Mitgelieferte Prompts verwenden',
+  ok: 'OK',
 
   yourName: 'Dein Name',
   join: 'Mitspielen',
@@ -81,6 +86,12 @@ export const de: Messages = {
   introVote: 'Stimm für deinen Favoriten. Die eigene Antwort zählt nicht.',
   introScore: 'Jede Stimme bringt 100 Punkte. Wer nach der letzten Runde die meisten hat, gewinnt.',
 
+  // Second shared screen
+  viewOnly:
+    'Nur zum Zuschauen. Um von hier zu steuern, erlaube Bildschirm {code} am Gastgeber-Gerät.',
+  otherScreen: 'Bildschirm {code}',
+  allowControl: 'Steuern erlauben',
+  stopControl: 'Steuern beenden',
   soundOn: 'Ton an',
   mute: 'Stumm',
   music: 'Musik',

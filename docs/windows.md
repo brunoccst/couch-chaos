@@ -40,6 +40,16 @@ If Windows created a blocking rule, remove it too, because blocking wins:
 Get-NetFirewallRule -DisplayName 'Couch Chaos*' | Where-Object Action -eq Block | Remove-NetFirewallRule
 ```
 
+## Change the prompts
+
+The first start writes the 50 prompts to a file you can edit. Close the game, then open it:
+
+```powershell
+notepad "$env:APPDATA\Couch Chaos\prompts.json"
+```
+
+Each prompt has an `id` and its text in `en`, `de` and `pt-BR`. If you give only one language, the others show that text. Delete the file to get the built-in prompts back.
+
 ## Phones cannot connect
 
 - Phones must be on the same Wi-Fi as the computer, not on mobile data.

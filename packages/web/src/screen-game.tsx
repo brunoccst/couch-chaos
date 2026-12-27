@@ -55,6 +55,42 @@ export function HowToPlay({ text }: { text: Messages }) {
   );
 }
 
+/** Tells a second screen how to get the controls. */
+export function ViewOnly({ view, text }: { view: ScreenView; text: Messages }) {
+  if (view.canControl || view.screenCode === null) return null;
+  return <p class="small view-only">{fill(text.viewOnly, { code: view.screenCode })}</p>;
+}
+
+/** On the host device: gives or takes the controls of other shared screens. */
+export function OtherScreens({
+  view,
+  text,
+  send,
+}: {
+  view: ScreenView;
+  text: Messages;
+  send: Send;
+}) {
+  if (view.otherScreens.length === 0) return null;
+  return (
+    <ul class="manage screens">
+      {view.otherScreens.map(({ code, allowed }) => (
+        <li key={code}>
+          {fill(text.otherScreen, { code })}{' '}
+          <button
+            type="button"
+            onClick={() =>
+              send({ type: 'allow-screen', id: newCommandId(), code, allowed: !allowed })
+            }
+          >
+            {allowed ? text.stopControl : text.allowControl}
+          </button>
+        </li>
+      ))}
+    </ul>
+  );
+}
+
 /** Lets the host remove a player, also in the middle of a game. */
 export function ManagePlayers({
   view,
@@ -277,6 +313,7 @@ export function Game({ view, text, send }: { view: ScreenView; text: Messages; s
             </p>
             {view.pause && <HowToPlay text={text} />}
             <ManagePlayers view={view} text={text} send={send} />
+            <OtherScreens view={view} text={text} send={send} />
           </>
         )}
         {/* Anyone joining mid-game needs the address. */}

@@ -16,6 +16,11 @@ export const ptBR: Messages = {
   closeWarning: 'Todos serão desconectados.',
   close: 'Fechar',
   keepOpen: 'Manter aberto',
+  importPrompts: 'Importar temas',
+  promptsImported: 'Seus temas estão em uso: {count}.',
+  promptsRejected: 'Não foi possível usar esse arquivo.',
+  builtInPrompts: 'Usar os temas do jogo',
+  ok: 'OK',
 
   yourName: 'Seu nome',
   join: 'Entrar',
@@ -81,6 +86,12 @@ export const ptBR: Messages = {
   introVote: 'Vote na sua favorita. Na sua não vale.',
   introScore: 'Cada voto vale 100 pontos. Vence quem tiver mais no fim da última rodada.',
 
+  // Second shared screen
+  viewOnly:
+    'Somente para assistir. Para controlar daqui, libere a tela {code} no aparelho anfitrião.',
+  otherScreen: 'Tela {code}',
+  allowControl: 'Permitir controle',
+  stopControl: 'Tirar controle',
   soundOn: 'Ligar o som',
   mute: 'Silenciar',
   music: 'Música',
