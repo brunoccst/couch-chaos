@@ -94,7 +94,7 @@ class HostService : Service() {
                 PendingIntent.FLAG_IMMUTABLE,
             )
         return Notification.Builder(this, CHANNEL)
-            .setSmallIcon(R.drawable.icon)
+            .setSmallIcon(R.drawable.notification)
             .setContentTitle("Couch Chaos is hosting a game")
             .setContentIntent(open)
             .setOngoing(true)
