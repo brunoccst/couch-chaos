@@ -60,6 +60,7 @@ export async function renderFiles(cues = buildCues()): Promise<RenderedFile[]> {
       bpm: score?.bpm ?? 60 / music.BEAT,
       barSeconds: score?.barSeconds ?? music.BAR,
       introStepSeconds: score?.introStepSeconds ?? music.INTRO_STEP,
+      ...(score?.sectionSeconds ? { sectionSeconds: score.sectionSeconds } : {}),
       cues: list,
     };
     files.push({

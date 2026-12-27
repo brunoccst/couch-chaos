@@ -136,7 +136,9 @@ export class SoundPlayer {
 
     const loop = this.cues[id]?.loop;
     const start = this.context.currentTime + 0.05;
-    const offset = loop ? loop.start : Math.min(this.musicOffset, buffer.duration);
+    const offset = loop
+      ? loop.start + (this.musicOffset % (loop.end - loop.start))
+      : Math.min(this.musicOffset, buffer.duration);
     const gain = this.context.createGain();
     gain.gain.setValueAtTime(0, start);
     gain.gain.linearRampToValueAtTime(1, start + FADE_SECONDS);

@@ -3,6 +3,7 @@ import type { Language } from '@couch-chaos/core';
 
 const en = {
   length: 'Drawings each',
+  masterpieces: 'Masterpieces',
   auto: 'Automatic',
   roundOf: 'Drawing round {round} of {rounds}',
   drawNow: 'Draw what your phone says.',
@@ -46,6 +47,7 @@ export type GameTexts = typeof en;
 
 const de: GameTexts = {
   length: 'Bilder pro Person',
+  masterpieces: 'Meisterwerke',
   auto: 'Automatisch',
   roundOf: 'Zeichenrunde {round} von {rounds}',
   drawNow: 'Zeichne, was auf deinem Handy steht.',
@@ -88,6 +90,7 @@ const de: GameTexts = {
 
 const ptBR: GameTexts = {
   length: 'Desenhos por pessoa',
+  masterpieces: 'Obras-primas',
   auto: 'Automático',
   roundOf: 'Rodada de desenho {round} de {rounds}',
   drawNow: 'Desenhe o que aparece no celular.',
