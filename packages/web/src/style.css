@@ -1158,6 +1158,11 @@ textarea {
   align-self: center;
 }
 
+/* Alone on the screen, before the titles join it. */
+.showing > .picture:only-child {
+  width: min(22em, 80vw);
+}
+
 .screen .showing .cards {
   grid-template-columns: repeat(2, minmax(0, 1fr));
   width: auto;
