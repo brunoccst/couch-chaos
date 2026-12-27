@@ -6,8 +6,16 @@ import { useEffect, useRef, useState } from 'preact/hooks';
 import { connect, newCommandId, type Connection } from './connection.ts';
 import { LANGUAGE_NAMES } from './languages.ts';
 import { qrPath } from './qr.ts';
-import { Game, HowToPlay, ManagePlayers } from './screen-game.tsx';
+import { Game, HowToPlay, ManagePlayers, OtherScreens, ViewOnly } from './screen-game.tsx';
+import { load, save } from './storage.ts';
 import './style.css';
+
+/** Lets the host recognise this screen again after a reload. */
+function screenKey(): string {
+  const key = load('screen-key') ?? newCommandId();
+  save('screen-key', key);
+  return key;
+}
 
 function Screen() {
   const [view, setView] = useState<ScreenView | null>(null);
@@ -20,7 +28,7 @@ function Screen() {
     const current = connect({
       open() {
         setOnline(true);
-        current.send({ type: 'watch' });
+        current.send({ type: 'watch', key: screenKey() });
       },
       message(message) {
         if (message.type === 'screen-view') setView(message.view);
@@ -50,6 +58,7 @@ function Screen() {
       <main class="screen stage">
         {!online && <p role="status">{text.reconnecting}</p>}
         <Game view={view} text={text} send={send} />
+        <ViewOnly view={view} text={text} />
       </main>
     );
   }
@@ -126,6 +135,9 @@ function Screen() {
           ))}
         </ul>
       </section>
+
+      <ViewOnly view={view} text={text} />
+      <OtherScreens view={view} text={text} send={send} />
 
       {view.canControl && (
         <section class="start">

@@ -5,7 +5,7 @@ import type { ClientMessage, PlayerGame, PlayerView } from '@couch-chaos/protoco
 import { useEffect, useRef, useState } from 'preact/hooks';
 import { Countdown } from './clock.tsx';
 import { newCommandId } from './connection.ts';
-import { introText } from './screen-game.tsx';
+import { HowToPlay, introText } from './screen-game.tsx';
 import { load, save } from './storage.ts';
 
 type Send = (message: ClientMessage) => void;
@@ -74,7 +74,14 @@ function AnswerForm({ game, text, online, send }: Props & { game: PlayerGame }) 
 
 function Round(props: Props & { game: PlayerGame }) {
   const { game, view, language, text, online, send } = props;
-  if (game.waiting) return <p>{text.nextRound}</p>;
+  if (game.waiting) {
+    return (
+      <>
+        <p>{text.nextRound}</p>
+        <HowToPlay text={text} />
+      </>
+    );
+  }
   const clock = <Countdown clock={view.clock} paused={view.pause !== null} />;
   const prompt = <h2 data-testid="prompt">{game.prompt[language]}</h2>;
 

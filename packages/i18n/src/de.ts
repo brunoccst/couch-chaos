@@ -80,4 +80,11 @@ export const de: Messages = {
   introAnonymous: 'Alle Antworten erscheinen ohne Namen.',
   introVote: 'Stimm für deinen Favoriten. Die eigene Antwort zählt nicht.',
   introScore: 'Jede Stimme bringt 100 Punkte. Wer nach der letzten Runde die meisten hat, gewinnt.',
+
+  // Second shared screen
+  viewOnly:
+    'Nur zum Zuschauen. Um von hier zu steuern, erlaube Bildschirm {code} am Gastgeber-Gerät.',
+  otherScreen: 'Bildschirm {code}',
+  allowControl: 'Steuern erlauben',
+  stopControl: 'Steuern beenden',
 };

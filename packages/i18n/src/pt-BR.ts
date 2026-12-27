@@ -80,4 +80,11 @@ export const ptBR: Messages = {
   introAnonymous: 'As respostas de todos aparecem sem nomes.',
   introVote: 'Vote na sua favorita. Na sua não vale.',
   introScore: 'Cada voto vale 100 pontos. Vence quem tiver mais no fim da última rodada.',
+
+  // Second shared screen
+  viewOnly:
+    'Somente para assistir. Para controlar daqui, libere a tela {code} no aparelho anfitrião.',
+  otherScreen: 'Tela {code}',
+  allowControl: 'Permitir controle',
+  stopControl: 'Tirar controle',
 };
