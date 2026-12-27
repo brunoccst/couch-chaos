@@ -103,9 +103,13 @@ test.afterEach(async ({}, info) => {
   const log = adb('logcat', '-d').toString();
   await info.attach('logcat', { body: log, contentType: 'text/plain' });
   if (info.status !== info.expectedStatus) {
-    const lines = log.split('\n').filter((line) => /CouchChaos|AndroidRuntime|chromium/.test(line));
+    const lines = log
+      .split('\n')
+      .filter((line) =>
+        /couchchaos|CouchChaos|AndroidRuntime|lowmemorykiller|lmkd|ANR in/.test(line),
+      );
     // A notice shows on the run's summary, where the log itself may be out of reach.
-    console.log(`::notice title=Log of "${info.title}"::${lines.slice(-30).join('%0A')}`);
+    console.log(`::notice title=Log of "${info.title}"::${lines.slice(-40).join('%0A')}`);
   }
 });
 

@@ -2,20 +2,7 @@
 
 The tablet hosts the game and shows the shared screen. A small Kotlin app serves the same pages as the desktop app and runs the same game code, in Google's JavaScript engine or, where the tablet's WebView is too old for that, in QuickJS.
 
-## Install on a tablet
-
-Use Android 10 or later, and update **Android System WebView** in the Play Store first.
-
-1. On the tablet, open the [releases page](https://github.com/brunoccst/couch-chaos/releases) and download `couch-chaos.apk` from the newest Android build.
-2. Open the downloaded file. When Android asks, allow installs from your browser, then tap **Install**.
-
-Each build is signed with a new test key, so uninstall the old app before you install a newer one.
-
-## Host a game
-
-1. Connect the tablet to the Wi-Fi that the phones use. A guest network often blocks devices from reaching each other.
-2. Open **Couch Chaos**. Players scan the QR code.
-3. To stop, use the back button or gesture. The app asks first if players have joined.
+To install it and host a game, see [docs/android.md](../../docs/android.md).
 
 ## Build
 
