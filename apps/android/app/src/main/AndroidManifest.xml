@@ -14,6 +14,7 @@
         android:allowBackup="false"
         android:icon="@drawable/icon"
         android:label="Couch Chaos"
+        android:largeHeap="true"
         android:networkSecurityConfig="@xml/network_security"
         android:theme="@android:style/Theme.Material.NoActionBar">
         <!-- The pages are our own, so WebView sends nothing about them to anyone. -->
