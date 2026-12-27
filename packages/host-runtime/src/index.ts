@@ -14,6 +14,8 @@ import starterPrompts from '../../../content/prompts.json' with { type: 'json' }
 export type ConnectionId = string;
 
 /** What a platform shell provides to the shared host logic. */
+export { parsePrompts, type Prompt } from '@couch-chaos/bad-answers';
+
 export interface HostPorts {
   send(connection: ConnectionId, message: HostMessage): void;
   close(connection: ConnectionId): void;
@@ -50,6 +52,9 @@ interface Connection {
   /** A shared screen's own secret, which outlives its connections. */
   screenKey?: string;
 }
+
+/** The prompts that come with the game, to start an editable copy from. */
+export const STARTER_PROMPTS: readonly Prompt[] = starterPrompts;
 
 export interface HostOptions {
   prompts?: readonly Prompt[];

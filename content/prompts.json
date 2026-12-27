@@ -70,5 +70,233 @@
     "en": "The least helpful weather forecast ever.",
     "de": "Die nutzloseste Wettervorhersage aller Zeiten.",
     "pt-BR": "A previsão do tempo mais inútil de todos os tempos."
+  },
+  {
+    "id": "pirate-complaint",
+    "en": "A pirate's complaint to the manager.",
+    "de": "Die Beschwerde eines Piraten beim Filialleiter.",
+    "pt-BR": "A reclamação de um pirata ao gerente."
+  },
+  {
+    "id": "fortune-cookie",
+    "en": "A fortune cookie that ruins the whole evening.",
+    "de": "Ein Glückskeks, der den ganzen Abend ruiniert.",
+    "pt-BR": "Um biscoito da sorte que estraga a noite inteira."
+  },
+  {
+    "id": "satnav-gives-up",
+    "en": "What the satnav says when it gives up.",
+    "de": "Was das Navi sagt, wenn es aufgibt.",
+    "pt-BR": "O que o GPS diz quando desiste."
+  },
+  {
+    "id": "first-date-fact",
+    "en": "A fun fact that ends a first date.",
+    "de": "Ein kurioser Fakt, der jedes erste Date beendet.",
+    "pt-BR": "Uma curiosidade que acaba com um primeiro encontro."
+  },
+  {
+    "id": "superpower-useless",
+    "en": "The most useless superpower, and its catchphrase.",
+    "de": "Die nutzloseste Superkraft samt Schlachtruf.",
+    "pt-BR": "O superpoder mais inútil, com bordão e tudo."
+  },
+  {
+    "id": "flight-captain",
+    "en": "An announcement you never want to hear from your pilot.",
+    "de": "Eine Durchsage, die man vom Piloten nie hören will.",
+    "pt-BR": "Um aviso que você nunca quer ouvir do piloto."
+  },
+  {
+    "id": "haunted-house-ad",
+    "en": "Sell a haunted house without lying. Much.",
+    "de": "Verkaufe ein Spukhaus, ohne zu lügen. Jedenfalls kaum.",
+    "pt-BR": "Venda uma casa mal-assombrada sem mentir. Muito."
+  },
+  {
+    "id": "dog-diary",
+    "en": "The most dramatic entry in a dog's diary.",
+    "de": "Der dramatischste Eintrag im Tagebuch eines Hundes.",
+    "pt-BR": "A página mais dramática do diário de um cachorro."
+  },
+  {
+    "id": "boss-email",
+    "en": "A terrible subject line for an email to your boss.",
+    "de": "Ein schrecklicher Betreff für eine E-Mail an den Chef.",
+    "pt-BR": "Um péssimo assunto de e-mail para mandar ao chefe."
+  },
+  {
+    "id": "time-traveller",
+    "en": "A time traveller's warning about next Tuesday.",
+    "de": "Die Warnung eines Zeitreisenden vor nächstem Dienstag.",
+    "pt-BR": "O alerta de um viajante do tempo sobre a próxima terça."
+  },
+  {
+    "id": "ikea-last-step",
+    "en": "The last step in the worst instruction manual.",
+    "de": "Der letzte Schritt der schlechtesten Bauanleitung.",
+    "pt-BR": "O último passo do pior manual de instruções."
+  },
+  {
+    "id": "penguin-news",
+    "en": "The top story on penguin television.",
+    "de": "Die Topmeldung im Pinguinfernsehen.",
+    "pt-BR": "A manchete do telejornal dos pinguins."
+  },
+  {
+    "id": "villain-hobby",
+    "en": "What a supervillain does on a day off.",
+    "de": "Was ein Superschurke an seinem freien Tag macht.",
+    "pt-BR": "O que um supervilão faz no dia de folga."
+  },
+  {
+    "id": "perfume-name",
+    "en": "The name of a perfume that smells like Monday.",
+    "de": "Der Name eines Parfüms, das nach Montag riecht.",
+    "pt-BR": "O nome de um perfume com cheiro de segunda-feira."
+  },
+  {
+    "id": "grandma-rap",
+    "en": "The opening line of your grandma's rap song.",
+    "de": "Die erste Zeile vom Rapsong deiner Oma.",
+    "pt-BR": "O primeiro verso do rap da sua avó."
+  },
+  {
+    "id": "fridge-note",
+    "en": "A note on the office fridge that goes too far.",
+    "de": "Ein Zettel am Bürokühlschrank, der zu weit geht.",
+    "pt-BR": "Um bilhete na geladeira do escritório que passa dos limites."
+  },
+  {
+    "id": "vampire-dentist",
+    "en": "Why the vampire was thrown out of the blood drive.",
+    "de": "Warum der Vampir von der Blutspende flog.",
+    "pt-BR": "Por que o vampiro foi expulso da doação de sangue."
+  },
+  {
+    "id": "new-sport",
+    "en": "Invent an Olympic sport for very lazy people.",
+    "de": "Erfinde eine olympische Sportart für sehr faule Leute.",
+    "pt-BR": "Invente um esporte olímpico para gente muito preguiçosa."
+  },
+  {
+    "id": "wizard-mistake",
+    "en": "The spell a wizard should never cast after lunch.",
+    "de": "Der Zauber, den man nach dem Mittagessen lassen sollte.",
+    "pt-BR": "O feitiço que um mago nunca deve lançar depois do almoço."
+  },
+  {
+    "id": "neighbour-excuse",
+    "en": "Explain the goat to your neighbours.",
+    "de": "Erkläre deinen Nachbarn die Ziege.",
+    "pt-BR": "Explique a cabra para os seus vizinhos."
+  },
+  {
+    "id": "app-nobody",
+    "en": "An app that should never have been made.",
+    "de": "Eine App, die nie hätte programmiert werden dürfen.",
+    "pt-BR": "Um aplicativo que nunca deveria ter sido criado."
+  },
+  {
+    "id": "statue-plaque",
+    "en": "What is written under your statue in 200 years.",
+    "de": "Was in 200 Jahren unter deiner Statue steht.",
+    "pt-BR": "O que vai estar escrito na sua estátua daqui a 200 anos."
+  },
+  {
+    "id": "cruise-slogan",
+    "en": "A slogan for a cruise that only goes in circles.",
+    "de": "Ein Werbespruch für eine Kreuzfahrt, die nur im Kreis fährt.",
+    "pt-BR": "Um slogan para um cruzeiro que só anda em círculos."
+  },
+  {
+    "id": "toaster-wisdom",
+    "en": "Life advice from a toaster.",
+    "de": "Ein Lebensratschlag von einem Toaster.",
+    "pt-BR": "Um conselho de vida dado por uma torradeira."
+  },
+  {
+    "id": "zoo-sign",
+    "en": "A sign at the zoo that raises questions.",
+    "de": "Ein Schild im Zoo, das Fragen aufwirft.",
+    "pt-BR": "Uma placa no zoológico que deixa todo mundo com dúvidas."
+  },
+  {
+    "id": "magician-wrong",
+    "en": "What the magician says when the rabbit stays gone.",
+    "de": "Was der Zauberer sagt, wenn der Hase nicht wieder auftaucht.",
+    "pt-BR": "O que o mágico diz quando o coelho não volta."
+  },
+  {
+    "id": "ice-cream-flavour",
+    "en": "An ice cream flavour that got someone fired.",
+    "de": "Eine Eissorte, für die jemand gefeuert wurde.",
+    "pt-BR": "Um sabor de sorvete que causou uma demissão."
+  },
+  {
+    "id": "yoga-pose",
+    "en": "Name a yoga position you invented by falling over.",
+    "de": "Benenne eine Yogafigur, die beim Umfallen entstand.",
+    "pt-BR": "Dê nome a uma posição de ioga que você inventou caindo."
+  },
+  {
+    "id": "moon-hotel",
+    "en": "A one-star review of the first hotel on the moon.",
+    "de": "Eine Ein-Stern-Bewertung für das erste Mondhotel.",
+    "pt-BR": "Uma avaliação de uma estrela do primeiro hotel na Lua."
+  },
+  {
+    "id": "birthday-song",
+    "en": "A new and worse line for the birthday song.",
+    "de": "Eine neue, schlechtere Zeile fürs Geburtstagslied.",
+    "pt-BR": "Um verso novo e pior para o parabéns."
+  },
+  {
+    "id": "knight-quest",
+    "en": "The least heroic quest a king has ever given.",
+    "de": "Der unheldenhafteste Auftrag, den ein König je vergab.",
+    "pt-BR": "A missão menos heroica que um rei já deu."
+  },
+  {
+    "id": "librarian-shout",
+    "en": "The only thing that makes a librarian shout.",
+    "de": "Das Einzige, was eine Bibliothekarin schreien lässt.",
+    "pt-BR": "A única coisa que faz a bibliotecária gritar."
+  },
+  {
+    "id": "bad-password-hint",
+    "en": "A password hint that helps absolutely everyone.",
+    "de": "Ein Passwort-Hinweis, der wirklich allen hilft.",
+    "pt-BR": "Uma dica de senha que ajuda absolutamente todo mundo."
+  },
+  {
+    "id": "snail-race",
+    "en": "The sports commentary at the final of a snail race.",
+    "de": "Der Sportkommentar beim Finale eines Schneckenrennens.",
+    "pt-BR": "A narração da final de uma corrida de lesmas."
+  },
+  {
+    "id": "cooking-show",
+    "en": "What the TV chef says as the kitchen catches fire.",
+    "de": "Was der Fernsehkoch sagt, während die Küche brennt.",
+    "pt-BR": "O que o chef da TV diz enquanto a cozinha pega fogo."
+  },
+  {
+    "id": "couch-found",
+    "en": "The worst thing to find between the sofa cushions.",
+    "de": "Das Schlimmste, was man in der Sofaritze finden kann.",
+    "pt-BR": "A pior coisa para encontrar entre as almofadas do sofá."
+  },
+  {
+    "id": "robot-breakup",
+    "en": "How a robot breaks up with you.",
+    "de": "So macht ein Roboter mit dir Schluss.",
+    "pt-BR": "Como um robô termina o namoro com você."
+  },
+  {
+    "id": "party-exit",
+    "en": "Your excuse for leaving a party after four minutes.",
+    "de": "Deine Ausrede, um nach vier Minuten die Party zu verlassen.",
+    "pt-BR": "Sua desculpa para ir embora de uma festa depois de quatro minutos."
   }
 ]
