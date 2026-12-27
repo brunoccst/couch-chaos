@@ -9,8 +9,10 @@ export { expect };
 
 const builtIn = fileURLToPath(new URL('../../apps/desktop/dist/packages', import.meta.url));
 
-const published = fileURLToPath(new URL('../../dist-packages', import.meta.url));
-const laterGames = fileURLToPath(new URL('../../dist-later-packages', import.meta.url));
+/** Where the games that the app does not carry are built: unreleased ones, then published ones. */
+const extraGames = ['../../dist-later-packages', '../../dist-packages'].map((folder) =>
+  fileURLToPath(new URL(folder, import.meta.url)),
+);
 
 /** A game with the built pages. Fails the test if any page asks for something outside it. */
 export const test = base.extend<{
@@ -27,9 +29,8 @@ export const test = base.extend<{
     if (laterGame !== null) {
       folder = mkdtempSync(path(tmpdir(), 'couch-chaos-later-'));
       cpSync(builtIn, folder, { recursive: true });
-      const later = path(laterGames, laterGame);
-      const source = existsSync(later) ? later : path(published, laterGame);
-      cpSync(source, path(folder, laterGame), { recursive: true });
+      const from = extraGames.find((built) => existsSync(path(built, laterGame)))!;
+      cpSync(path(from, laterGame), path(folder, laterGame), { recursive: true });
     }
     const game = await openGame({ builtIn: folder }, [0]);
     game.host.setAddresses(['192.168.1.20', '10.0.0.5']);

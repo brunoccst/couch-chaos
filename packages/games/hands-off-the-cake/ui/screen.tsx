@@ -1,6 +1,14 @@
 /** One round on the shared screen. */
 import { fill, MESSAGES } from '@couch-chaos/i18n';
-import { Countdown, playerNames, Standings, type ScreenProps } from '@couch-chaos/web/kit';
+import {
+  cardsClass,
+  Countdown,
+  DoneList,
+  Play,
+  playerNames,
+  Standings,
+  type ScreenProps,
+} from '@couch-chaos/web/kit';
 import type { ScreenGame, TreatResult } from '../src/index.ts';
 import { TEXTS, type GameTexts } from '../src/texts.ts';
 import { treatSvg } from './art/treats.ts';
@@ -37,27 +45,58 @@ export function Stage({ view }: ScreenProps) {
   const text = TEXTS[view.language];
   const names = new Map(game.table.map((treat) => [treat.id, treat[view.language]]));
   const prompt = { announce: text.announceNow, talk: text.talkNow, grab: text.grabNow };
+  const announced = (game.stage === 'talk' || game.stage === 'grab') && (
+    <ul class="announced" data-testid="announced">
+      {view.players
+        .filter((player) => game.participants.includes(player.id))
+        .map((player) => {
+          const treat = names.get(game.announced[player.id] ?? '');
+          return (
+            <li key={player.id}>
+              {treat === undefined
+                ? fill(text.saidNothing, { name: player.name })
+                : fill(text.wants, { name: player.name, treat })}
+            </li>
+          );
+        })}
+    </ul>
+  );
   return (
-    <>
-      <p>
-        {fill(text.roundOf, { round: String(game.round), rounds: String(game.rounds) })}
-        {game.double && ` · ${text.double}`}
-      </p>
-      {game.stage !== 'reveal' && (
-        <div class="status">
-          <h2 data-testid="stage">{prompt[game.stage]}</h2>
-          <Countdown clock={view.clock} paused={view.pause !== null} />
-          {game.stage !== 'talk' && (
-            <p data-testid="done">
+    <Play
+      wide
+      label={
+        <>
+          {fill(text.roundOf, { round: String(game.round), rounds: String(game.rounds) })}
+          {game.double && ` · ${text.double}`}
+        </>
+      }
+      left={
+        game.stage !== 'reveal' && (
+          <>
+            <Countdown clock={view.clock} paused={view.pause !== null} />
+            <p class="instruction" data-testid="stage">
+              {prompt[game.stage]}
+            </p>
+          </>
+        )
+      }
+      right={
+        game.stage === 'reveal' ? null : game.stage === 'announce' || game.stage === 'grab' ? (
+          <>
+            <p class="tally" data-testid="done">
               {fill(MESSAGES[view.language].doneCount, {
                 done: String(game.done.length),
                 total: String(game.participants.length),
               })}
             </p>
-          )}
-        </div>
-      )}
-      <ul class={game.table.length > 4 ? 'cards many' : 'cards'} data-testid="table">
+            {game.stage === 'grab' ? announced : <DoneList view={view} done={game.done} />}
+          </>
+        ) : (
+          announced
+        )
+      }
+    >
+      <ul class={cardsClass(game.table.length)} data-testid="table">
         {game.table.map((treat) => {
           const result = game.results?.find((candidate) => candidate.treat === treat.id);
           return (
@@ -75,27 +114,11 @@ export function Stage({ view }: ScreenProps) {
           );
         })}
       </ul>
-      {(game.stage === 'talk' || game.stage === 'grab') && (
-        <ul class="done" data-testid="announced">
-          {view.players
-            .filter((player) => game.participants.includes(player.id))
-            .map((player) => {
-              const treat = names.get(game.announced[player.id] ?? '');
-              return (
-                <li key={player.id}>
-                  {treat === undefined
-                    ? fill(text.saidNothing, { name: player.name })
-                    : fill(text.wants, { name: player.name, treat })}
-                </li>
-              );
-            })}
-        </ul>
-      )}
       {game.stage === 'reveal' && (
         <div class="scores">
           <Standings view={view} />
         </div>
       )}
-    </>
+    </Play>
   );
 }
