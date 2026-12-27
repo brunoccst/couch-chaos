@@ -11,6 +11,8 @@ import {
 } from '@couch-chaos/protocol';
 import starterPrompts from '../../../content/prompts.json' with { type: 'json' };
 
+export * from './addresses.ts';
+
 export type ConnectionId = string;
 
 /** What a platform shell provides to the shared host logic. */

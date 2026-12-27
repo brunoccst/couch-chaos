@@ -3,9 +3,23 @@ name: Android
 on:
   push:
     branches: [main]
-    paths: ['apps/android/**', '.github/workflows/android.yml']
+    paths:
+      [
+        'apps/android/**',
+        'packages/**',
+        'tests/android/**',
+        'package-lock.json',
+        '.github/workflows/android.yml',
+      ]
   pull_request:
-    paths: ['apps/android/**', '.github/workflows/android.yml']
+    paths:
+      [
+        'apps/android/**',
+        'packages/**',
+        'tests/android/**',
+        'package-lock.json',
+        '.github/workflows/android.yml',
+      ]
 
 permissions:
   contents: read
@@ -22,6 +36,15 @@ jobs:
       - uses: gradle/actions/setup-gradle@v5
         with:
           gradle-version: 9.9.3
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 24
+          cache: npm
+      - name: Build the pages and the game script
+        run: |
+          npm ci
+          npm run build:android
+          npm run check:offline:android
       - name: Build the APK
         env:
           BUILD_NUMBER: ${{ github.run_number }}
@@ -33,11 +56,11 @@ jobs:
               while IFS= read -r line; do echo "::error::$line"; done
             exit 1
           fi
-          cp apps/android/app/build/outputs/apk/debug/app-debug.apk couch-chaos-tablet-check.apk
+          cp apps/android/app/build/outputs/apk/debug/app-debug.apk couch-chaos.apk
       - uses: actions/upload-artifact@v7
         with:
-          name: couch-chaos-tablet-check
-          path: couch-chaos-tablet-check.apk
+          name: couch-chaos
+          path: couch-chaos.apk
 
   emulator:
     needs: build
@@ -51,9 +74,12 @@ jobs:
       - uses: actions/setup-node@v7
         with:
           node-version: 24
+          cache: npm
+      - run: npm ci
+      - run: npx playwright install --with-deps chromium
       - uses: actions/download-artifact@v8
         with:
-          name: couch-chaos-tablet-check
+          name: couch-chaos
       - name: Let the emulator use hardware acceleration
         run: |
           echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' |
@@ -61,17 +87,62 @@ jobs:
           sudo udevadm control --reload-rules
           sudo udevadm trigger --name-match=kvm
       - uses: reactivecircus/android-emulator-runner@v2
+        env:
+          API_LEVEL: ${{ matrix.api-level }}
+          SOAK_MINUTES: 0
         with:
           api-level: ${{ matrix.api-level }}
           target: google_apis
           arch: x86_64
           profile: pixel_c
-          script: node apps/android/emulator-check.mjs couch-chaos-tablet-check.apk ${{ matrix.api-level }}
+          script: |
+            adb install couch-chaos.apk
+            npx playwright test --project=android --reporter=list,github
       - uses: actions/upload-artifact@v7
         if: always()
         with:
           name: emulator-api-${{ matrix.api-level }}
-          path: emulator-results
+          path: test-results
+
+  soak:
+    needs: build
+    # Half an hour with phones connected, only for what is already merged.
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 24
+          cache: npm
+      - run: npm ci
+      - run: npx playwright install --with-deps chromium
+      - uses: actions/download-artifact@v8
+        with:
+          name: couch-chaos
+      - name: Let the emulator use hardware acceleration
+        run: |
+          echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' |
+            sudo tee /etc/udev/rules.d/99-kvm4all.rules
+          sudo udevadm control --reload-rules
+          sudo udevadm trigger --name-match=kvm
+      - uses: reactivecircus/android-emulator-runner@v2
+        env:
+          API_LEVEL: 34
+          SOAK_MINUTES: 30
+        with:
+          api-level: 34
+          target: google_apis
+          arch: x86_64
+          profile: pixel_c
+          script: |
+            adb install couch-chaos.apk
+            npx playwright test --project=android --reporter=list,github
+      - uses: actions/upload-artifact@v7
+        if: always()
+        with:
+          name: soak-api-34
+          path: test-results
 
   publish:
     needs: emulator
@@ -82,12 +153,12 @@ jobs:
     steps:
       - uses: actions/download-artifact@v8
         with:
-          name: couch-chaos-tablet-check
+          name: couch-chaos
       - name: Publish a pre-release with a direct download link
         env:
           GH_TOKEN: ${{ github.token }}
         run: >
-          gh release create "tablet-check-${{ github.run_number }}" couch-chaos-tablet-check.apk
+          gh release create "android-${{ github.run_number }}" couch-chaos.apk
           --repo "$GITHUB_REPOSITORY" --target "$GITHUB_SHA" --prerelease
-          --title "Tablet check ${{ github.run_number }}"
-          --notes "Test app for the Android tablet. Not the game yet."
+          --title "Android test build ${{ github.run_number }}"
+          --notes "The lobby, hosted on an Android tablet. No game yet."
