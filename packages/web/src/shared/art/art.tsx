@@ -2,9 +2,16 @@
 import { useId } from 'preact/hooks';
 import { cushionSvg, type Mood } from './cushion.ts';
 
-export function Art({ svg, class: name }: { svg: string; class: string }) {
+export function Art({ svg, class: name, mood }: { svg: string; class: string; mood?: Mood }) {
   // Our own drawings from this folder, never anything a player typed.
-  return <span class={name} aria-hidden="true" dangerouslySetInnerHTML={{ __html: svg }} />;
+  return (
+    <span
+      class={name}
+      data-mood={mood}
+      aria-hidden="true"
+      dangerouslySetInnerHTML={{ __html: svg }}
+    />
+  );
 }
 
 export function Cushion({
@@ -17,5 +24,5 @@ export function Cushion({
   class?: string;
 }) {
   const id = `cushion${useId()}`;
-  return <Art class={`cushion ${name}`} svg={cushionSvg(seat, mood, id)} />;
+  return <Art class={`cushion ${name}`} mood={mood} svg={cushionSvg(seat, mood, id)} />;
 }

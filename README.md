@@ -8,10 +8,12 @@ The first game is **Bad Answers Only**: get a prompt, write a funny answer, then
 
 ## Status
 
-In early development. There is a lobby that phones can join, and no game yet.
+In development. The lobby and Bad Answers Only can be played, and have not yet been tried in a real game night.
 
 - [Hosting on Windows](docs/windows.md)
 - [Hosting on Android](docs/android.md)
+- [Hosting on macOS](docs/macos.md)
+- [Hosting on Linux and Steam Deck](docs/linux.md)
 
 ## Development
 

@@ -65,6 +65,10 @@ async function phone(): Promise<Page> {
 async function join(page: Page, name: string): Promise<void> {
   await page.getByRole('textbox').fill(name);
   await page.getByRole('button', { name: 'Join', exact: true }).click();
+  // Wait for the game's answer. An emulator can take a while.
+  await expect(page.getByText('You’re in!').or(page.getByRole('alert'))).toBeVisible({
+    timeout: 30_000,
+  });
 }
 
 async function sharedScreen(url = HOST_URL): Promise<Page> {
