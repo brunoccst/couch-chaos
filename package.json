@@ -24,7 +24,9 @@
     "package": "npm run build && npm run package -w @couch-chaos/desktop",
     "test:desktop": "playwright test --project=desktop",
     "render-audio": "node tools/render-audio/cli.ts",
-    "preview-look": "node tools/preview-look/cli.ts"
+    "preview-look": "node tools/preview-look/cli.ts",
+    "build:android": "npm run build -w @couch-chaos/web && npm run build -w @couch-chaos/android",
+    "check:offline:android": "node tools/check-offline/cli.ts apps/android/dist"
   },
   "devDependencies": {
     "@eslint/js": "^10.0.1",

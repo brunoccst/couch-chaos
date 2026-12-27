@@ -7,17 +7,23 @@ android {
     compileSdk = 37
 
     defaultConfig {
-        // The ".check" suffix keeps this test app apart from the real host app.
-        applicationId = "party.couchchaos.host.check"
+        applicationId = "party.couchchaos.host"
         minSdk = 29
         targetSdk = 36
         versionCode = providers.environmentVariable("BUILD_NUMBER").orNull?.toInt() ?: 1
-        versionName = "check-$versionCode"
+        versionName = "0.1.$versionCode"
     }
 
     compileOptions {
         sourceCompatibility = JavaVersion.VERSION_17
         targetCompatibility = JavaVersion.VERSION_17
+    }
+
+    // The pages and the game script, built by `npm run build:android`.
+    sourceSets {
+        getByName("main") {
+            assets.srcDir("../dist/assets")
+        }
     }
 
     packaging {

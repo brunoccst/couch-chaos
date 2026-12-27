@@ -15,6 +15,8 @@ import {
   type ScreenView,
 } from '@couch-chaos/protocol';
 
+export * from './addresses.ts';
+
 export type ConnectionId = string;
 
 /** What a platform shell provides to the shared host logic. */

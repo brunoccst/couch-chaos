@@ -9,6 +9,7 @@
     "packages/**/*.test.ts",
     "packages/web/vite.config.ts",
     "apps/desktop/**/*.ts",
+    "apps/android/*.ts",
     "tools/**/*.ts",
     "tests/**/*.ts",
     "vitest.config.ts",
