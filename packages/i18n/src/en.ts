@@ -15,6 +15,11 @@ export const en = {
   closeWarning: 'Everyone will be disconnected.',
   close: 'Close',
   keepOpen: 'Keep open',
+  importPrompts: 'Import prompts',
+  promptsImported: 'Your own prompts are in use: {count}.',
+  promptsRejected: 'That file could not be used.',
+  builtInPrompts: 'Use the built-in prompts',
+  ok: 'OK',
 
   // Phones
   yourName: 'Your name',

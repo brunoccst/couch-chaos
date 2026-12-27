@@ -23,6 +23,14 @@ The app asks for no permissions while you use it.
 2. Players scan the QR code with their phones and enter their names.
 3. To stop, use the back button or gesture. The app asks first if players have joined. Swiping the app away from the recent apps also ends the game.
 
+## Change the prompts
+
+1. On the tablet, download [prompts.json](https://github.com/brunoccst/couch-chaos/blob/main/content/prompts.json) with the download button on that page.
+2. Edit it in a text editor. Each prompt has an `id` and its text in `en`, `de` and `pt-BR`. If you give only one language, the others show that text.
+3. In the lobby, tap **Import prompts** and pick your file.
+
+The app keeps your prompts until you choose **Use the built-in prompts** in the message after an import.
+
 ## If the game stops while the tablet does something else
 
 Some makers close background apps to save battery. On a Samsung tablet, open **Settings > Apps > Couch Chaos > Battery** and choose **Unrestricted**. Keeping the game in front and the tablet plugged in also helps.

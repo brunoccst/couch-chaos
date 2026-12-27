@@ -66,4 +66,15 @@ describe('Android bridge', () => {
     expect(started.wakeAt).toBeGreaterThan(1000);
     expect(call({ type: 'disconnect', id: 'nobody' }).wakeAt).toBeUndefined();
   });
+
+  it('takes a prompt file, and says what is wrong with a bad one', () => {
+    const call = start();
+    const mine = JSON.stringify([{ id: 'mine', en: 'My prompt' }]);
+    expect(call({ type: 'prompts', json: mine }).prompts).toEqual({ count: 1 });
+    expect(call({ type: 'prompts', json: 'nonsense' }).prompts).toMatchObject({
+      error: expect.stringContaining('not valid JSON'),
+    });
+    expect(call({ type: 'prompts', json: null }).prompts).toEqual({ count: 50 });
+    expect(call({ type: 'disconnect', id: 'nobody' }).prompts).toBeUndefined();
+  });
 });
