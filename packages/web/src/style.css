@@ -1,0 +1,215 @@
+/* Plain layout until the visual direction is agreed. System fonts only. */
+:root {
+  color-scheme: dark;
+  font-family: system-ui, sans-serif;
+  background: #15171c;
+  color: #f2f2f2;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+}
+
+input,
+button,
+select {
+  font: inherit;
+  min-height: 3rem;
+  padding: 0.5rem 0.75rem;
+  border-radius: 0.5rem;
+}
+
+:focus-visible {
+  outline: 0.2rem solid #ffd166;
+  outline-offset: 0.15rem;
+}
+
+.name {
+  overflow-wrap: anywhere;
+}
+
+.phone {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+  max-width: 24rem;
+  margin: 0 auto;
+  padding: 1rem;
+  text-align: center;
+  font-size: 1.125rem;
+}
+
+.phone form {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+
+.phone .name {
+  font-size: 2rem;
+  font-weight: bold;
+}
+
+.screen {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  align-content: start;
+  gap: 1rem 3rem;
+  min-height: 100vh;
+  /* Keeps content inside the visible area of a TV. */
+  padding: 3vh 4vw;
+  font-size: clamp(1.125rem, 1.6vw, 2.5rem);
+}
+
+.screen h1,
+.screen > [role='status'] {
+  grid-column: 1 / -1;
+  margin: 0;
+}
+
+.join {
+  text-align: center;
+}
+
+.screen h2,
+.screen p {
+  margin: 0 0 2vh;
+}
+
+.qr {
+  width: min(100%, 42vh);
+}
+
+.address {
+  font-size: 1.5em;
+  font-weight: bold;
+  overflow-wrap: anywhere;
+}
+
+.screen label {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 1rem;
+}
+
+.players ul {
+  padding: 0;
+  list-style: none;
+  font-size: 1.5em;
+}
+
+.away {
+  opacity: 0.5;
+}
+
+textarea {
+  font: inherit;
+  width: 100%;
+  padding: 0.5rem 0.75rem;
+  border-radius: 0.5rem;
+}
+
+.start,
+details {
+  grid-column: 1 / -1;
+  text-align: center;
+}
+
+.controls {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 1rem;
+}
+
+.screen.stage {
+  grid-template-columns: minmax(0, 1fr);
+  justify-items: center;
+  text-align: center;
+}
+
+.prompt {
+  font-size: 2em;
+  font-weight: bold;
+  max-width: 30ch;
+  overflow-wrap: anywhere;
+}
+
+.countdown {
+  font-size: 2.5rem;
+  font-weight: bold;
+  margin: 0;
+}
+
+.banner {
+  padding: 0.5rem 1rem;
+  border-radius: 0.5rem;
+  background: #ffd166;
+  color: #15171c;
+}
+
+.cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(18rem, 1fr));
+  gap: 1rem;
+  width: 100%;
+  padding: 0;
+  list-style: none;
+}
+
+.cards li {
+  padding: 1rem;
+  border: 0.15rem solid #555b66;
+  border-radius: 0.75rem;
+}
+
+.cards li.winner {
+  border-color: #ffd166;
+}
+
+.answer {
+  overflow-wrap: anywhere;
+}
+
+.done {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1rem;
+  padding: 0;
+  list-style: none;
+}
+
+.standings,
+.how-to {
+  display: inline-block;
+  text-align: left;
+}
+
+.standings {
+  font-size: 1.5em;
+}
+
+.choices,
+.manage {
+  padding: 0;
+  list-style: none;
+}
+
+.choices li,
+.manage li {
+  margin-bottom: 0.5rem;
+}
+
+.choices button {
+  width: 100%;
+  overflow-wrap: anywhere;
+}
+
+.small {
+  opacity: 0.7;
+}

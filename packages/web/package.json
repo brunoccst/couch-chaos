@@ -1,0 +1,16 @@
+{
+  "name": "@couch-chaos/web",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "vite build"
+  },
+  "dependencies": {
+    "@couch-chaos/bad-answers": "*",
+    "@couch-chaos/core": "*",
+    "@couch-chaos/i18n": "*",
+    "@couch-chaos/protocol": "*",
+    "preact": "^11.3.0",
+    "qrcode-generator": "^2.0.4"
+  }
+}

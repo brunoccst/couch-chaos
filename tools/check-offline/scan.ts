@@ -34,6 +34,9 @@ const ABSOLUTE_URL = /\b(?:https?|wss?|ftp):(?:\/\/|\\\/\\\/)[a-z0-9[][^\s"'`<>(
 const PROTOCOL_RELATIVE_URL =
   /(?:["'`]|=|url\(\s*|@import\s+)(\/\/[a-z0-9-]+(?:\.[a-z0-9-]+)+[^\s"'`<>()\\{}]*)/gi;
 
+/** The app's own device. The path, port or query may follow. */
+const LOOPBACK = /^(?:https?|wss?):\/\/(?:localhost|127\.0\.0\.1)(?:[:/?#]|$)/i;
+
 export interface Finding {
   file: string;
   line: number;
@@ -50,7 +53,7 @@ export function findExternalUrls(text: string): { line: number; url: string }[] 
     const absolute = [...content.matchAll(ABSOLUTE_URL)].map((match) => match[0]);
     const relative = [...content.matchAll(PROTOCOL_RELATIVE_URL)].map((match) => match[1]!);
     return [...absolute, ...relative]
-      .filter((url) => !ALLOWED_URLS.has(url))
+      .filter((url) => !ALLOWED_URLS.has(url) && !LOOPBACK.test(url))
       .map((url) => ({ line: index + 1, url }));
   });
 }

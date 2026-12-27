@@ -29,7 +29,8 @@ function luminance(hex: string): number {
   return 0.2126 * r! + 0.7152 * g! + 0.0722 * b!;
 }
 
-describe('the look', () => {
+// Rendering takes several seconds on a busy Windows runner.
+describe('the look', { timeout: 30_000 }, () => {
   const seats = Array.from({ length: SEATS }, (_, seat) => seat);
 
   it('tells all eight cushions apart without colour', () => {

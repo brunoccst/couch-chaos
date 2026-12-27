@@ -1,5 +1,5 @@
 import { createBadAnswers, type Prompt } from '@couch-chaos/bad-answers';
-import { Session, type Player, type PlayerId } from '@couch-chaos/core';
+import { Session, type Language, type Player, type PlayerId } from '@couch-chaos/core';
 import {
   parseClientMessage,
   type ClientMessage,
@@ -39,6 +39,8 @@ export interface Host {
   wake(): void;
   /** Local network addresses of the host device, most likely first. */
   setAddresses(addresses: readonly string[]): void;
+  /** For the shell's own dialogs, such as confirming before closing. */
+  status(): { playerCount: number; language: Language };
 }
 
 interface Connection {
@@ -313,6 +315,8 @@ export function createHost(ports: HostPorts, options: HostOptions = {}): Host {
       if (session.wake()) updateAll();
       else scheduleWake();
     },
+
+    status: () => ({ playerCount: session.players.length, language: session.language }),
 
     setAddresses(next) {
       const unchanged =
