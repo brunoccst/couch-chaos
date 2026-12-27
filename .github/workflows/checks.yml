@@ -90,12 +90,25 @@ jobs:
       - run: npx playwright install --with-deps chromium
       - run: sudo apt-get install -y libfuse2t64
       - run: npm run package
+      - name: Allow virtual controllers
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y python3-evdev "linux-modules-extra-$(uname -r)"
+          sudo modprobe -a uinput joydev
+          echo 'SUBSYSTEM=="input", MODE="0666"' | sudo tee /etc/udev/rules.d/99-virtual-pad.rules
+          sudo udevadm control --reload
+          sudo chmod 666 /dev/uinput
       - name: Test the unpacked tar.gz
         run: |
           mkdir "$RUNNER_TEMP/unpacked"
           tar -xzf apps/desktop/release/CouchChaos-*-linux-x64.tar.gz -C "$RUNNER_TEMP/unpacked"
           app=$(find "$RUNNER_TEMP/unpacked" -type f -name couch-chaos)
-          COUCH_CHAOS_EXECUTABLE="$app" xvfb-run -a npm run test:desktop
+          export COUCH_CHAOS_EXECUTABLE="$app"
+          xvfb-run -a npm run test:desktop
+          # The controller Steam Input presents on a Steam Deck, then a real Xbox 360 pad.
+          for pad in 28de:11ff 045e:028e; do
+            VIRTUAL_PAD=$pad xvfb-run -a npm run test:desktop -- gamepad
+          done
       - name: Start the AppImage as a player would
         run: |
           # SteamOS lets apps sandbox themselves; this Ubuntu image needs to be told to.
