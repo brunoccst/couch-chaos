@@ -1,6 +1,7 @@
 /** Couch Court: two players argue a silly case out loud, with evidence the others invent. */
 import {
   cleanText,
+  seeded,
   shuffle,
   type Effect,
   type GameContext,
@@ -182,15 +183,16 @@ export function createCourt(content: Content): GameModule<State, Command, Screen
 
   /** Deals the jurors' objects to the lawyers, three each, filled up with spares. */
   function prepare(state: State, context: GameContext): GameStep<State> {
+    const random = seeded(context.random);
     const given = shuffle(
       state.jurors.flatMap((id) => {
         const text = state.submitted[id] ?? state.drafts[id];
         return text === undefined ? [] : [{ text, author: id as PlayerId | null }];
       }),
-      context.random,
+      random,
     ).slice(0, EVIDENCE_EACH * 2);
     const taken = new Set(given.map((object) => object.text.toLowerCase()));
-    const spares = shuffle(content.objects, context.random)
+    const spares = shuffle(content.objects, random)
       .map((object) => object[state.language])
       .filter((text) => !taken.has(text.toLowerCase()))
       .slice(0, EVIDENCE_EACH * 2 - given.length)

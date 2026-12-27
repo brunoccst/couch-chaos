@@ -2,6 +2,7 @@
 import {
   cleanText,
   comparable,
+  seeded,
   shuffle,
   type Effect,
   type GameContext,
@@ -168,10 +169,10 @@ export function createAttic(content: Content): GameModule<State, Command, Screen
     }
     const words = content.words.map((word) => word[next.language]);
     const fresh = words.filter((word) => !next.usedWords.includes(word));
-    const wordChoices = shuffle(fresh.length >= WORD_CHOICES ? fresh : words, context.random).slice(
-      0,
-      WORD_CHOICES,
-    );
+    const wordChoices = shuffle(
+      fresh.length >= WORD_CHOICES ? fresh : words,
+      seeded(context.random),
+    ).slice(0, WORD_CHOICES);
     return { state: { ...next, stage: 'haunt', wordChoices }, effects: [timer(HAUNT_MS)] };
   }
 

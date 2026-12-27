@@ -1,5 +1,6 @@
 /** I Saw Everything: watch a parade, then work out what you saw, with a witness who may lie. */
 import {
+  seeded,
   shuffle,
   type Effect,
   type GameContext,
@@ -130,27 +131,27 @@ export interface PlayerGame {
 export function createParade(content: Content): GameModule<State, Command, ScreenGame, PlayerGame> {
   const timer = (durationMs: number): Effect => ({ type: 'timer', durationMs });
 
-  function march(context: GameContext): Walker[] {
+  function march(random: () => number): Walker[] {
     const some = (kind: Kind) =>
       shuffle(
         content[kind].map((item) => item.id),
-        context.random,
+        random,
       );
     const others = some('figures')
       .filter((id) => id !== GOOSE)
       .slice(0, WALKERS - 1);
-    const figures = shuffle([GOOSE, ...others], context.random);
+    const figures = shuffle([GOOSE, ...others], random);
     const hats = some('hats');
     const objects = some('objects');
     return figures.map((figure, i) => ({ figure, hat: hats[i]!, object: objects[i]! }));
   }
 
   /** Three questions of different sorts, about different walkers. */
-  function ask(parade: Walker[], context: GameContext): Question[] {
-    const asks = shuffle(Object.keys(ASKS) as Ask[], context.random).slice(0, QUESTIONS);
+  function ask(parade: Walker[], random: () => number): Question[] {
+    const asks = shuffle(Object.keys(ASKS) as Ask[], random).slice(0, QUESTIONS);
     const places = shuffle(
       parade.map((_, i) => i),
-      context.random,
+      random,
     );
     return asks.map((sort) => {
       // Somebody has to march behind the one asked about.
@@ -164,7 +165,7 @@ export function createParade(content: Content): GameModule<State, Command, Scree
       // Wrong answers that were in the parade are harder to rule out.
       const seen = shuffle(
         parade.map((other) => other[field[kind]]),
-        context.random,
+        random,
       );
       const wrong = seen
         .filter((id) => id !== truth && !(sort === 'behind' && id === one.figure))
@@ -173,14 +174,15 @@ export function createParade(content: Content): GameModule<State, Command, Scree
         ask: sort,
         about,
         truth,
-        answers: shuffle([truth, ...wrong], context.random),
+        answers: shuffle([truth, ...wrong], random),
         walker,
       };
     });
   }
 
   function newRound(state: State, context: GameContext, round: number): GameStep<State> {
-    const parade = march(context);
+    const random = seeded(context.random);
+    const parade = march(random);
     return {
       state: {
         ...state,
@@ -189,7 +191,7 @@ export function createParade(content: Content): GameModule<State, Command, Scree
         question: 0,
         participants: context.players.map((player) => player.id),
         parade,
-        questions: ask(parade, context),
+        questions: ask(parade, random),
         witness: null,
         claim: null,
         picks: {},

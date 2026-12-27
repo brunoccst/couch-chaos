@@ -78,10 +78,12 @@ export function Stage({ view }: ScreenProps) {
       )}
       {result && (
         <>
-          <Art
-            class="intro-art"
-            svg={walkerSvg(result.walker.figure, result.walker.hat, result.walker.object)}
-          />
+          <div style={{ width: '10rem', margin: '0 auto' }}>
+            <Art
+              class="intro-art"
+              svg={walkerSvg(result.walker.figure, result.walker.hat, result.walker.object)}
+            />
+          </div>
           <p data-testid="right">
             {right.length > 0
               ? fill(text.rightOnes, { names: playerNames(view, right) })

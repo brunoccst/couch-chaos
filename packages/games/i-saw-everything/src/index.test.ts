@@ -22,6 +22,7 @@ const content = parseContent(JSON.stringify(json));
 
 function setUp(names: string[]) {
   let secrets = 0;
+  let used = 0;
   let now = 1000;
   let due: number | null = null;
   let command = 0;
@@ -29,7 +30,11 @@ function setUp(names: string[]) {
   const host: Host = createHost(
     {
       port: 8321,
-      newSecret: () => `secret-${(secrets += 1)}`,
+      // A real host hands out only 64 for each event.
+      newSecret: () => {
+        if ((used += 1) > 64) throw new Error('too many random numbers for one event');
+        return `secret-${(secrets += 1)}`;
+      },
       send: (id, message) => inbox.get(id)!.push(message),
       close: () => {},
       now: () => now,
@@ -42,7 +47,7 @@ function setUp(names: string[]) {
     host.connect(id, { local });
   };
   const send = (from: string, message: Without<Exclude<ClientMessage, { type: 'watch' }>>) =>
-    host.receive(from, JSON.stringify({ ...message, id: `c${(command += 1)}` }));
+    host.receive(from, ((used = 0), JSON.stringify({ ...message, id: `c${(command += 1)}` })));
   const last = <T extends HostMessage['type']>(id: string, type: T) =>
     inbox
       .get(id)!
@@ -66,6 +71,7 @@ function setUp(names: string[]) {
     expect(due, 'a timer is running').not.toBeNull();
     now = due!;
     due = null;
+    used = 0;
     host.wake();
   };
   const idOf = (name: string) => screen().players.find((player) => player.name === name)!.id;
