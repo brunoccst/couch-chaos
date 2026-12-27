@@ -22,3 +22,13 @@ npm run check
 `npm run check` runs the type checks, linting and tests. `npm run format` fixes formatting.
 
 `node tools/check-offline/cli.ts <build folder>` fails if a build references an external URL.
+
+## Music and sound effects
+
+All sound is our own, composed as code in `tools/render-audio`. After changing it, render the files again and commit them:
+
+```powershell
+npm run render-audio
+```
+
+Every audio, art and font file under `packages/web/src` is listed with its source and licence in `packages/web/src/assets.json`.
