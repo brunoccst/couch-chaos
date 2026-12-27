@@ -1,6 +1,6 @@
 import { existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
-import { parsePrompts, STARTER_PROMPTS, type Prompt } from '@couch-chaos/host-runtime';
+import { parsePrompts, STARTER_PROMPTS, type Prompt } from '@couch-chaos/bad-answers';
 
 export const PROMPTS_FILE = 'prompts.json';
 

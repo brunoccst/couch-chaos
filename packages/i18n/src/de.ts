@@ -53,38 +53,18 @@ export const de: Messages = {
   managePlayers: 'Spieler',
   paused: 'Pausiert',
   tooFew: 'Warte auf mindestens {min} Spieler.',
-  roundOf: 'Runde {round} von {rounds}',
-  answerNow: 'Schreib deine Antwort auf dem Handy.',
   doneCount: '{done} von {total} fertig',
-  voteNow: 'Stimm auf dem Handy für deinen Favoriten.',
-  noAnswers: 'Diesmal hat niemand geantwortet.',
-  votes: 'Stimmen: {votes}',
-  points: '+{points}',
-  winner: 'Gewonnen',
   finalScores: 'Endstand',
   playAgain: 'Nochmal spielen',
   backToLobby: 'Zurück zur Lobby',
 
   // Game, phones
   gotIt: 'Alles klar',
-  waitingForOthers: 'Warte auf die anderen…',
-  yourAnswer: 'Deine Antwort',
-  send: 'Senden',
-  sent: 'Abgeschickt!',
-  pickFavourite: 'Wähl deinen Favoriten',
-  yours: 'deine',
-  voted: 'Stimme gezählt.',
   nextRound: 'Du spielst ab der nächsten Runde mit.',
-  youGot: 'Du hast {points} Punkte bekommen.',
   yourScore: 'Dein Punktestand: {score}',
   yourPlace: 'Du bist auf Platz {rank} gelandet.',
   removed: 'Der Gastgeber hat dich aus dem Spiel entfernt.',
   joinAgain: 'Wieder beitreten',
-
-  introWrite: 'Du bekommst eine Aufgabe. Schreib die schlechteste hilfreiche Antwort.',
-  introAnonymous: 'Alle Antworten erscheinen ohne Namen.',
-  introVote: 'Stimm für deinen Favoriten. Die eigene Antwort zählt nicht.',
-  introScore: 'Jede Stimme bringt 100 Punkte. Wer nach der letzten Runde die meisten hat, gewinnt.',
 
   // Second shared screen
   viewOnly:

@@ -2,7 +2,8 @@ import { randomBytes } from 'node:crypto';
 import { readdirSync, readFileSync } from 'node:fs';
 import { createServer, type IncomingMessage, type Server } from 'node:http';
 import { extname, join, relative, sep } from 'node:path';
-import { createHost, type Host, type Prompt } from '@couch-chaos/host-runtime';
+import { createBadAnswers, STARTER_PROMPTS, type Prompt } from '@couch-chaos/bad-answers';
+import { createHost, type Host } from '@couch-chaos/host-runtime';
 import { MAX_MESSAGE_LENGTH } from '@couch-chaos/protocol';
 import { WebSocket, WebSocketServer } from 'ws';
 
@@ -126,7 +127,7 @@ export async function startServer(options: ServerOptions): Promise<GameServer> {
       },
       close: (id) => sockets.get(id)?.close(),
     },
-    { ...(options.prompts && { prompts: options.prompts }) },
+    { game: createBadAnswers(options.prompts ?? STARTER_PROMPTS) },
   );
 
   const webSockets = new WebSocketServer({

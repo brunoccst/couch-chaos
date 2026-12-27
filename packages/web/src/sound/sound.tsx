@@ -3,8 +3,8 @@ import type { Messages } from '@couch-chaos/i18n';
 import type { ScreenView } from '@couch-chaos/protocol';
 import { useEffect, useRef, useState } from 'preact/hooks';
 import type { Motion } from '../motion/motion.tsx';
-import manifest from '../shared/audio/cues.json';
-import { COUNTDOWN_SECONDS, effectsFor, musicFor, SNARE_MS, type SoundLog } from './cues.ts';
+import type { GameSound } from '../game-ui.ts';
+import { COUNTDOWN_SECONDS, effectsFor, musicFor, SHARED_CUES, type SoundLog } from './cues.ts';
 import { SoundPlayer, type Volumes } from './player.ts';
 
 declare global {
@@ -35,7 +35,7 @@ export interface Sound {
   change(next: Partial<Volumes>): void;
 }
 
-export function useSound(view: ScreenView | null): Sound {
+export function useSound(view: ScreenView | null, game: GameSound): Sound {
   const player = useRef<SoundPlayer | null>(null);
   const previous = useRef<ScreenView | null>(null);
   const [blocked, setBlocked] = useState(false);
@@ -44,7 +44,9 @@ export function useSound(view: ScreenView | null): Sound {
   useEffect(() => {
     let current: SoundPlayer;
     try {
-      current = new SoundPlayer((running) => setBlocked(!running));
+      current = new SoundPlayer({ ...SHARED_CUES, ...game.cues }, game.layers, (running) =>
+        setBlocked(!running),
+      );
     } catch {
       return; // No audio on this device.
     }
@@ -72,23 +74,22 @@ export function useSound(view: ScreenView | null): Sound {
     const intro = view.intro;
     const offset =
       intro && view.clock
-        ? intro.step * manifest.introStepSeconds +
-          (view.clock.totalMs - view.clock.remainingMs) / 1000
+        ? intro.step * game.introStepSeconds + (view.clock.totalMs - view.clock.remainingMs) / 1000
         : 0;
-    current.setMusic(musicFor(view), offset);
-    const effects = effectsFor(previous.current, view);
+    current.setMusic(musicFor(view, game), offset);
+    const effects = effectsFor(previous.current, view, game);
     for (const effect of effects) current.effect(effect);
-    // Points tick while the number counts up.
-    if (effects.includes('vote-land')) {
-      for (const delay of [150, 300, 450, 600]) {
-        window.setTimeout(() => current.effect('point-tick'), delay);
+    for (const effect of effects) {
+      const echo = game.echoes[effect];
+      for (const delay of echo?.delaysMs ?? []) {
+        window.setTimeout(() => current.effect(echo!.cue), delay);
       }
     }
     previous.current = view;
 
     // The snare and the countdown depend on time passing, not on a new view.
-    const stage = view.game?.stage;
-    if (!view.clock || view.pause || (stage !== 'answer' && stage !== 'vote')) {
+    const timed = game.timed(view);
+    if (!view.clock || view.pause || !timed) {
       current.setSnare(false);
       return;
     }
@@ -96,7 +97,7 @@ export function useSound(view: ScreenView | null): Sound {
     let last = Math.ceil(view.clock.remainingMs / 1000);
     const tick = () => {
       const left = endsAt - performance.now();
-      current.setSnare(stage === 'answer' && left <= SNARE_MS);
+      current.setSnare(timed.layerFromMs !== null && left <= timed.layerFromMs);
       const second = Math.ceil(left / 1000);
       if (second < last && second > 0 && second <= COUNTDOWN_SECONDS) current.effect('countdown');
       last = second;
@@ -104,7 +105,7 @@ export function useSound(view: ScreenView | null): Sound {
     tick();
     const timer = window.setInterval(tick, 100);
     return () => window.clearInterval(timer);
-  }, [view]);
+  }, [view, game]);
 
   return {
     volumes,

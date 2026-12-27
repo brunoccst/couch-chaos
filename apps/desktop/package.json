@@ -13,6 +13,7 @@
     "package": "electron-builder --publish never"
   },
   "devDependencies": {
+    "@couch-chaos/bad-answers": "*",
     "@couch-chaos/core": "*",
     "@couch-chaos/host-runtime": "*",
     "@couch-chaos/i18n": "*",

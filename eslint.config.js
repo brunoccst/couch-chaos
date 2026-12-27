@@ -4,7 +4,7 @@ import tseslint from 'typescript-eslint';
 /** Packages that every host runs, so they must not depend on a platform. */
 export const PORTABLE_FILES = [
   'packages/core/**/*.ts',
-  'packages/games/**/*.ts',
+  'packages/games/*/src/**/*.ts',
   'packages/protocol/**/*.ts',
   'packages/host-runtime/**/*.ts',
   'packages/android-host/**/*.ts',

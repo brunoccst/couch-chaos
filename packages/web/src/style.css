@@ -859,3 +859,8 @@ textarea {
   grid-column: 1 / -1;
   text-align: center;
 }
+
+/* A game draws into this element, which the layout should not notice. */
+.game-slot {
+  display: contents;
+}

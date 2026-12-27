@@ -1,7 +1,7 @@
 import { mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
-import { STARTER_PROMPTS } from '@couch-chaos/host-runtime';
+import { STARTER_PROMPTS } from '@couch-chaos/bad-answers';
 import { afterEach, beforeEach, describe, expect, it } from 'vitest';
 import { loadPrompts, PROMPTS_FILE } from './prompts.ts';
 

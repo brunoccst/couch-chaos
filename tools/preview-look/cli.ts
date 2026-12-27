@@ -2,7 +2,7 @@
 import { mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
 
-import { ballotBoxSvg, stageSvg } from '../../packages/web/src/games/bad-answers/art/stage.ts';
+import { ballotBoxSvg, stageSvg } from '../../packages/games/bad-answers/ui/art/stage.ts';
 import {
   cushionName,
   cushionSvg,
@@ -19,9 +19,13 @@ const base64 = (path: string): string => readFileSync(join(source, path)).toStri
 const font = (family: string, file: string, weight: number): string =>
   `@font-face{font-family:'${family}';font-weight:${weight};src:url(data:font/woff2;base64,${base64(`shared/fonts/${file}`)}) format('woff2')}`;
 
-const manifest = JSON.parse(readFileSync(join(source, 'shared/audio/cues.json'), 'utf8')) as {
-  cues: Record<string, { file: string; loop?: { start: number; end: number } }>;
-};
+type Cues = Record<string, { file: string; loop?: { start: number; end: number } }>;
+/** The cue lists of the pages and of the game, with paths from the pages' folder. */
+const cues = ['shared/audio', '../../games/bad-answers/ui/audio'].flatMap((folder) =>
+  Object.entries(
+    (JSON.parse(readFileSync(join(source, folder, 'cues.json'), 'utf8')) as { cues: Cues }).cues,
+  ).map(([id, cue]) => [id, { ...cue, file: `${folder}/${cue.file}` }] as const),
+);
 
 const LABELS: Record<string, string> = {
   lobby: 'Lobby theme (loop)',
@@ -31,7 +35,7 @@ const LABELS: Record<string, string> = {
   vote: 'Voting (loop)',
   final: 'Final scoreboard (loop)',
 };
-const audio = Object.entries(manifest.cues).map(([id, cue]) => ({
+const audio = cues.map(([id, cue]) => ({
   id,
   label: LABELS[id] ?? id.replaceAll('-', ' '),
   loop: cue.loop ?? null,
