@@ -165,7 +165,7 @@ function Stage({ view, game, text }: { view: ScreenView; game: ScreenGame; text:
         {game.prompt[view.language]}
       </h2>
       {acting && (
-        <>
+        <div class="status">
           <Countdown clock={view.clock} paused={view.pause !== null} />
           <p>{game.stage === 'answer' ? text.answerNow : text.voteNow}</p>
           <p data-testid="done">
@@ -185,7 +185,7 @@ function Stage({ view, game, text }: { view: ScreenView; game: ScreenGame; text:
                 </li>
               ))}
           </ul>
-        </>
+        </div>
       )}
       {(game.stage === 'vote' || game.stage === 'results') && (
         <Cards view={view} game={game} text={text} />
@@ -249,37 +249,39 @@ export function Game({ view, text, send }: { view: ScreenView; text: Messages; s
       )}
       {view.game && <Stage view={view} game={view.game} text={text} />}
 
-      {view.canControl && (
-        <>
-          <p class="controls">
-            <button
-              type="button"
-              disabled={view.pause !== null}
-              onClick={() => send({ type: 'skip', id: newCommandId(), turn: view.turn })}
-            >
-              {text.skip}
-            </button>
-            {view.pause === 'host' ? (
-              <button type="button" onClick={control('resume')}>
-                {text.resume}
+      <div class="toolbar">
+        {view.canControl && (
+          <>
+            <p class="controls">
+              <button
+                type="button"
+                disabled={view.pause !== null}
+                onClick={() => send({ type: 'skip', id: newCommandId(), turn: view.turn })}
+              >
+                {text.skip}
               </button>
-            ) : (
-              <button type="button" onClick={control('pause')}>
-                {text.pauseGame}
-              </button>
-            )}
-            <ConfirmButton
-              label={text.endGame}
-              confirm={text.confirmEndGame}
-              action={control('to-lobby')}
-            />
-          </p>
-          {view.pause && <HowToPlay text={text} />}
-          <ManagePlayers view={view} text={text} send={send} />
-        </>
-      )}
-      {/* Anyone joining mid-game needs the address. */}
-      {view.joinUrl && <p class="small">{view.joinUrl}</p>}
+              {view.pause === 'host' ? (
+                <button type="button" onClick={control('resume')}>
+                  {text.resume}
+                </button>
+              ) : (
+                <button type="button" onClick={control('pause')}>
+                  {text.pauseGame}
+                </button>
+              )}
+              <ConfirmButton
+                label={text.endGame}
+                confirm={text.confirmEndGame}
+                action={control('to-lobby')}
+              />
+            </p>
+            {view.pause && <HowToPlay text={text} />}
+            <ManagePlayers view={view} text={text} send={send} />
+          </>
+        )}
+        {/* Anyone joining mid-game needs the address. */}
+        {view.joinUrl && <p class="small">{view.joinUrl}</p>}
+      </div>
     </>
   );
 }

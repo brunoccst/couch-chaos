@@ -102,7 +102,8 @@ input[type='range'] {
   accent-color: var(--mustard);
 }
 
-:focus-visible {
+:focus-visible,
+:root[data-nav] :focus {
   outline: 0.25rem solid var(--mustard);
   outline-offset: 0.2rem;
 }
@@ -320,6 +321,9 @@ textarea {
 
 /* Text on the stage sits on paper or on a dark strip, so it stays readable. */
 .screen.stage > p,
+.toolbar > details,
+.toolbar > .small,
+.toolbar > .how-to,
 .screen.stage > h2,
 .intro-page > p,
 .intro-page > h2,
@@ -448,6 +452,193 @@ textarea {
 
 .small {
   font-size: 0.85em;
+}
+
+/* One screen without scrolling, from 1280x800 up to a TV: everything scales with it. */
+.screen {
+  font-size: clamp(0.9rem, min(1.3vw, 2.1vh), 2.6rem);
+  row-gap: 0.8em;
+}
+
+.screen input,
+.screen button,
+.screen select {
+  min-height: 2.6em;
+  padding: 0.3em 0.8em;
+}
+
+.screen input[type='range'],
+.screen input[type='checkbox'] {
+  min-height: 0;
+  padding: 0;
+}
+
+.screen h1 {
+  font-size: 1.8em;
+  line-height: 1.1;
+}
+
+.screen h2 {
+  margin-bottom: 0.4em;
+}
+
+.screen p,
+.screen ul,
+.screen ol {
+  margin-block: 0;
+}
+
+.screen .qr {
+  width: min(100%, 30vh);
+}
+
+.screen .players .cushion {
+  width: 4.4em;
+  height: 4.4em;
+}
+
+.screen .players ul {
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 0.5em;
+}
+
+.screen .players .name {
+  font-size: 1em;
+}
+
+.screen .start {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-items: center;
+  gap: 0.5em 1.5em;
+  padding-block: 0.8em;
+}
+
+.screen .start > label {
+  flex-basis: 100%;
+}
+
+/* A wide Start button on its own row, straight below the rounds. */
+.screen .start > button {
+  flex: 0 0 16em;
+  margin-inline: calc(50% - 8em);
+}
+
+.screen .start details {
+  grid-column: auto;
+}
+
+.screen .start p {
+  margin: 0;
+}
+
+.screen.lobby .language,
+.screen.lobby .sound {
+  grid-column: auto;
+  align-self: center;
+}
+
+.screen.lobby .sound {
+  justify-self: end;
+}
+
+.screen.lobby .language {
+  justify-self: start;
+}
+
+.screen.stage {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.7em;
+  padding-block: 2vh;
+}
+
+.screen.stage > .prompt {
+  padding: 0.6em 1em;
+  font-size: 1.7em;
+}
+
+.screen .status {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-items: center;
+  gap: 0.6em 1.2em;
+}
+
+.screen .status > p {
+  padding: 0.2em 0.9em;
+  border-radius: 0.8em;
+  background: #2f2545e6;
+}
+
+.screen .countdown {
+  font-size: 2em;
+}
+
+.screen .ballot {
+  width: 3.5em;
+  height: 3.5em;
+}
+
+.screen .done {
+  width: 100%;
+  gap: 0.5em;
+}
+
+.screen .done li {
+  flex-direction: row;
+  gap: 0.3em;
+  padding: 0.1em 0.6em;
+}
+
+.screen .cushion.small-cushion {
+  width: 2.2em;
+  height: 2.2em;
+}
+
+.screen .cushion.tiny {
+  width: 1.8em;
+  height: 1.8em;
+}
+
+.screen .cards {
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 0.7em;
+}
+
+.screen .cards li {
+  padding: 0.6em;
+}
+
+.screen.stage .standings {
+  columns: 2;
+  column-gap: 3em;
+  font-size: 1.15em;
+}
+
+.screen.stage .standings.ranking {
+  columns: 1;
+  font-size: 1.5em;
+}
+
+.screen.stage .intro-art {
+  width: min(24em, 44vh);
+}
+
+.screen .toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-items: center;
+  gap: 0.5em 1.5em;
+}
+
+/* The settings line up under the game. */
+.screen.stage .sound {
+  margin-top: auto;
 }
 
 /* Animation. Only position, scale, rotation and opacity change. */

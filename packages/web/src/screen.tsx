@@ -5,6 +5,7 @@ import { render } from 'preact';
 import { useEffect, useRef, useState } from 'preact/hooks';
 import { connect, newCommandId, type Connection } from './connection.ts';
 import { LANGUAGE_NAMES } from './languages.ts';
+import { startNavigation } from './input/navigation.ts';
 import { useMotion } from './motion/motion.tsx';
 import { qrPath } from './qr.ts';
 import { stageSvg } from './games/bad-answers/art/stage.ts';
@@ -39,6 +40,8 @@ function Screen() {
     connection.current = current;
     return () => current.stop();
   }, []);
+
+  useEffect(startNavigation, []);
 
   useEffect(() => {
     document.documentElement.lang = language;
