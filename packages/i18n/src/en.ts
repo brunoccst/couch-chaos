@@ -85,6 +85,7 @@ export const en = {
   mute: 'Mute',
   music: 'Music',
   effects: 'Effects',
+  calm: 'Calm animations',
 };
 
 export type Messages = typeof en;

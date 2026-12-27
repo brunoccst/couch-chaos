@@ -2,6 +2,7 @@
 import type { Messages } from '@couch-chaos/i18n';
 import type { ScreenView } from '@couch-chaos/protocol';
 import { useEffect, useRef, useState } from 'preact/hooks';
+import type { Motion } from '../motion/motion.tsx';
 import manifest from '../shared/audio/cues.json';
 import { COUNTDOWN_SECONDS, effectsFor, musicFor, SNARE_MS, type SoundLog } from './cues.ts';
 import { SoundPlayer, type Volumes } from './player.ts';
@@ -75,7 +76,14 @@ export function useSound(view: ScreenView | null): Sound {
           (view.clock.totalMs - view.clock.remainingMs) / 1000
         : 0;
     current.setMusic(musicFor(view), offset);
-    for (const effect of effectsFor(previous.current, view)) current.effect(effect);
+    const effects = effectsFor(previous.current, view);
+    for (const effect of effects) current.effect(effect);
+    // Points tick while the number counts up.
+    if (effects.includes('vote-land')) {
+      for (const delay of [150, 300, 450, 600]) {
+        window.setTimeout(() => current.effect('point-tick'), delay);
+      }
+    }
     previous.current = view;
 
     // The snare and the countdown depend on time passing, not on a new view.
@@ -113,7 +121,15 @@ export function useSound(view: ScreenView | null): Sound {
   };
 }
 
-export function SoundControls({ sound, text }: { sound: Sound; text: Messages }) {
+export function SoundControls({
+  sound,
+  motion,
+  text,
+}: {
+  sound: Sound;
+  motion: Motion;
+  text: Messages;
+}) {
   const { volumes, blocked, change } = sound;
   const slider = (key: 'music' | 'effects', label: string) => (
     <label>
@@ -140,6 +156,14 @@ export function SoundControls({ sound, text }: { sound: Sound; text: Messages })
       )}
       {slider('music', text.music)}
       {slider('effects', text.effects)}
+      <label>
+        <input
+          type="checkbox"
+          checked={motion.calm}
+          onChange={(event) => motion.setCalm(event.currentTarget.checked)}
+        />
+        {text.calm}
+      </label>
     </div>
   );
 }
