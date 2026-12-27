@@ -32,3 +32,12 @@ npm run render-audio
 ```
 
 Every audio, art and font file under `packages/web/src` is listed with its source and licence in `packages/web/src/assets.json`.
+
+## Look
+
+The cut-paper art lives in `packages/web/src` as code that draws SVG. To see it and hear all the audio on one page, build the preview and open it in a browser:
+
+```powershell
+npm run preview-look
+start out\preview.html
+```
