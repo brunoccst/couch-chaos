@@ -2,7 +2,7 @@ import { randomBytes } from 'node:crypto';
 import { readdirSync, readFileSync } from 'node:fs';
 import { createServer, type IncomingMessage, type Server } from 'node:http';
 import { extname, join, relative, sep } from 'node:path';
-import { createHost, type Host } from '@couch-chaos/host-runtime';
+import { createHost, type Host, type Prompt } from '@couch-chaos/host-runtime';
 import { MAX_MESSAGE_LENGTH } from '@couch-chaos/protocol';
 import { WebSocket, WebSocketServer } from 'ws';
 
@@ -31,6 +31,8 @@ export interface ServerOptions {
   /** Tried in order. 0 lets the system pick a free port. */
   ports: readonly number[];
   heartbeatMs?: number;
+  /** Instead of the prompts that come with the game. */
+  prompts?: readonly Prompt[];
 }
 
 /** All files are read at start, so a request can never reach outside the folder. */
@@ -109,20 +111,23 @@ export async function startServer(options: ServerOptions): Promise<GameServer> {
   const alive = new WeakSet<WebSocket>();
 
   let wakeTimer: NodeJS.Timeout | undefined;
-  const host: Host = createHost({
-    port: address.port,
-    now: () => performance.now(),
-    wakeAt(time) {
-      clearTimeout(wakeTimer);
-      if (time !== null) wakeTimer = setTimeout(() => host.wake(), time - performance.now());
+  const host: Host = createHost(
+    {
+      port: address.port,
+      now: () => performance.now(),
+      wakeAt(time) {
+        clearTimeout(wakeTimer);
+        if (time !== null) wakeTimer = setTimeout(() => host.wake(), time - performance.now());
+      },
+      newSecret: () => randomBytes(16).toString('hex'),
+      send(id, message) {
+        const socket = sockets.get(id);
+        if (socket?.readyState === WebSocket.OPEN) socket.send(JSON.stringify(message));
+      },
+      close: (id) => sockets.get(id)?.close(),
     },
-    newSecret: () => randomBytes(16).toString('hex'),
-    send(id, message) {
-      const socket = sockets.get(id);
-      if (socket?.readyState === WebSocket.OPEN) socket.send(JSON.stringify(message));
-    },
-    close: (id) => sockets.get(id)?.close(),
-  });
+    { ...(options.prompts && { prompts: options.prompts }) },
+  );
 
   const webSockets = new WebSocketServer({
     server,

@@ -11,9 +11,17 @@ import { qrPath } from './qr.ts';
 import { stageSvg } from './games/bad-answers/art/stage.ts';
 import { Art, Cushion } from './shared/art/art.tsx';
 import { lobbySvg } from './shared/art/lobby.ts';
-import { Game, HowToPlay, ManagePlayers } from './screen-game.tsx';
+import { Game, HowToPlay, ManagePlayers, OtherScreens, ViewOnly } from './screen-game.tsx';
 import { SoundControls, useSound } from './sound/sound.tsx';
+import { load, save } from './storage.ts';
 import './style.css';
+
+/** Lets the host recognise this screen again after a reload. */
+function screenKey(): string {
+  const key = load('screen-key') ?? newCommandId();
+  save('screen-key', key);
+  return key;
+}
 
 function Screen() {
   const [view, setView] = useState<ScreenView | null>(null);
@@ -30,7 +38,7 @@ function Screen() {
     const current = connect({
       open() {
         setOnline(true);
-        current.send({ type: 'watch' });
+        current.send({ type: 'watch', key: screenKey() });
       },
       message(message) {
         if (message.type === 'screen-view') setView(message.view);
@@ -63,6 +71,7 @@ function Screen() {
         <Art class="backdrop" svg={stageSvg()} />
         {!online && <p role="status">{text.reconnecting}</p>}
         <Game view={view} text={text} send={send} />
+        <ViewOnly view={view} text={text} />
         <SoundControls sound={sound} motion={motion} text={text} />
       </main>
     );
@@ -142,6 +151,9 @@ function Screen() {
           ))}
         </ul>
       </section>
+
+      <ViewOnly view={view} text={text} />
+      <OtherScreens view={view} text={text} send={send} />
 
       {view.canControl && (
         <section class="start">

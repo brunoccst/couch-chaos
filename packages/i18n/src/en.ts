@@ -81,6 +81,11 @@ export const en = {
   introVote: 'Vote for your favourite. You can’t pick your own.',
   introScore: 'Each vote is worth 100 points. Most points after the last round wins.',
 
+  // Second shared screen
+  viewOnly: 'View only. To control the game from here, allow screen {code} on the host device.',
+  otherScreen: 'Screen {code}',
+  allowControl: 'Allow control',
+  stopControl: 'Stop control',
   soundOn: 'Turn sound on',
   mute: 'Mute',
   music: 'Music',

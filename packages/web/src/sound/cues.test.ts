@@ -19,6 +19,8 @@ const view = (over: Partial<ScreenView> = {}): ScreenView => ({
   addresses: [],
   selectedAddress: null,
   canControl: true,
+  screenCode: null,
+  otherScreens: [],
   ...over,
 });
 

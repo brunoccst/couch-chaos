@@ -449,3 +449,95 @@ describe('the end', () => {
     expect(screen()).toMatchObject({ phase: 'lobby', game: null, clock: null });
   });
 });
+
+describe('a second shared screen', () => {
+  const tv = () => last('tv', 'screen-view')!.view;
+
+  function watch(id: string): void {
+    open(id);
+    host.receive(id, JSON.stringify({ type: 'watch', key: 'tv-key' }));
+  }
+
+  it('only watches until the host screen allows it, also after a reload', () => {
+    join('Ana', 'Ben', 'Cleo');
+    watch('tv');
+    expect(tv()).toMatchObject({ canControl: false, addresses: [], otherScreens: [] });
+    send('tv', { type: 'start' });
+    expect(last('tv', 'error')).toMatchObject({ code: 'not-allowed' });
+
+    const code = tv().screenCode!;
+    expect(screen().otherScreens).toEqual([{ code, allowed: false }]);
+    send('screen', { type: 'allow-screen', code, allowed: true });
+    expect(tv().canControl).toBe(true);
+    send('tv', { type: 'start' });
+    expect(screen().phase).toBe('intro');
+
+    host.disconnect('tv');
+    expect(screen().otherScreens).toEqual([]);
+    watch('tv');
+    expect(tv()).toMatchObject({ canControl: true, screenCode: code });
+
+    send('screen', { type: 'allow-screen', code, allowed: false });
+    send('tv', { type: 'skip', turn: tv().turn });
+    expect(screen().phase).toBe('intro');
+  });
+
+  it('cannot allow itself, and neither can a phone', () => {
+    join('Ana');
+    watch('tv');
+    const code = tv().screenCode!;
+    send('tv', { type: 'allow-screen', code, allowed: true });
+    send('Ana', { type: 'allow-screen', code, allowed: true });
+    expect(tv().canControl).toBe(false);
+    send('screen', { type: 'allow-screen', code, allowed: true });
+    send('tv', { type: 'allow-screen', code, allowed: false });
+    expect(tv().canControl).toBe(true);
+  });
+});
+
+describe('losing the connection at any moment', () => {
+  const stages = ['lobby', 'intro', 'prompt', 'answer', 'vote', 'results', 'final'] as const;
+
+  function reach(stage: (typeof stages)[number]): void {
+    send('screen', { type: 'set-rounds', rounds: 3 });
+    join('Ana', 'Ben', 'Cleo', 'Dan');
+    if (stage === 'lobby') return;
+    send('screen', { type: 'start' });
+    if (stage === 'intro') return;
+    skip();
+    if (stage === 'prompt') return;
+    pass();
+    if (stage === 'answer') return;
+    for (const name of ['Ana', 'Ben', 'Cleo', 'Dan']) answer(name);
+    if (stage === 'vote') return;
+    skip();
+    if (stage === 'results') return;
+    while (screen().phase === 'playing') pass();
+  }
+
+  it.each(stages)('gives a phone its seat back during %s', (stage) => {
+    reach(stage);
+    const before = phone('Dan');
+    const token = last('Dan', 'seated')!.token;
+    host.disconnect('Dan');
+    open('Dan');
+    send('Dan', { type: 'rejoin', token });
+    expect(phone('Dan')).toMatchObject({
+      phase: before.phase,
+      name: 'Dan',
+      seat: before.seat,
+      score: before.score,
+      pause: null,
+    });
+    expect(phone('Dan').game).toEqual(before.game);
+  });
+
+  it.each(stages)('lets a phone that lost its token claim its seat during %s', (stage) => {
+    reach(stage);
+    const before = phone('Dan');
+    host.disconnect('Dan');
+    open('new');
+    send('new', { type: 'claim', name: 'dan' });
+    expect(last('new', 'player-view')!.view.playerId).toBe(before.playerId);
+  });
+});

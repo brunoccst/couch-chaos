@@ -14,6 +14,8 @@ import starterPrompts from '../../../content/prompts.json' with { type: 'json' }
 export type ConnectionId = string;
 
 /** What a platform shell provides to the shared host logic. */
+export { parsePrompts, type Prompt } from '@couch-chaos/bad-answers';
+
 export interface HostPorts {
   send(connection: ConnectionId, message: HostMessage): void;
   close(connection: ConnectionId): void;
@@ -47,7 +49,12 @@ interface Connection {
   local: boolean;
   role: 'unknown' | 'screen' | 'player';
   playerId?: PlayerId;
+  /** A shared screen's own secret, which outlives its connections. */
+  screenKey?: string;
 }
+
+/** The prompts that come with the game, to start an editable copy from. */
+export const STARTER_PROMPTS: readonly Prompt[] = starterPrompts;
 
 export interface HostOptions {
   prompts?: readonly Prompt[];
@@ -71,6 +78,10 @@ export function createHost(ports: HostPorts, options: HostOptions = {}): Host {
     newSecret: () => ports.newSecret(),
     random: () => toFraction(ports.newSecret()),
   });
+  /** Screens on other devices that the host has given the controls. */
+  const allowedScreens = new Set<string>();
+  /** The short number by which the host tells other screens apart. */
+  const screenCodes = new Map<string, string>();
   let addresses: string[] = [];
   let selected: string | null = null;
   let wakingAt: number | null = null;
@@ -94,7 +105,32 @@ export function createHost(ports: HostPorts, options: HostOptions = {}): Host {
     };
   }
 
-  function screenView(local: boolean): ScreenView {
+  function canControl(connection: Connection): boolean {
+    if (connection.role !== 'screen') return false;
+    return connection.local || allowedScreens.has(connection.screenKey ?? '');
+  }
+
+  function codeFor(key: string): string {
+    let code = screenCodes.get(key);
+    while (code === undefined) {
+      const next = String(1000 + Math.floor(toFraction(ports.newSecret()) * 9000));
+      if (![...screenCodes.values()].includes(next)) code = next;
+    }
+    screenCodes.set(key, code);
+    return code;
+  }
+
+  function otherScreens(): ScreenView['otherScreens'] {
+    const keys = new Set<string>();
+    for (const { role, local, screenKey } of connections.values()) {
+      if (role === 'screen' && !local && screenKey !== undefined) keys.add(screenKey);
+    }
+    return [...keys].map((key) => ({ code: codeFor(key), allowed: allowedScreens.has(key) }));
+  }
+
+  function screenView(connection: Connection): ScreenView {
+    const controls = canControl(connection);
+    const { local, screenKey } = connection;
     return {
       ...sessionView(),
       language: session.language,
@@ -109,9 +145,11 @@ export function createHost(ports: HostPorts, options: HostOptions = {}): Host {
       canStart: session.canStart(),
       game: session.screenGame(),
       joinUrl: selected === null ? null : `http://${selected}:${ports.port}/`,
-      addresses: local ? [...addresses] : [],
+      addresses: controls ? [...addresses] : [],
       selectedAddress: selected,
-      canControl: local,
+      canControl: controls,
+      screenCode: local || screenKey === undefined ? null : codeFor(screenKey),
+      otherScreens: local ? otherScreens() : [],
     };
   }
 
@@ -131,7 +169,7 @@ export function createHost(ports: HostPorts, options: HostOptions = {}): Host {
 
   function update(id: ConnectionId, connection: Connection): void {
     if (connection.role === 'screen') {
-      ports.send(id, { type: 'screen-view', view: screenView(connection.local) });
+      ports.send(id, { type: 'screen-view', view: screenView(connection) });
       return;
     }
     const player = session.players.find((candidate) => candidate.id === connection.playerId);
@@ -246,7 +284,17 @@ export function createHost(ports: HostPorts, options: HostOptions = {}): Host {
         return session.toLobby();
       case 'remove-player':
         return removePlayer(message.playerId);
+      case 'allow-screen':
+        return allowScreen(message.code, message.allowed);
     }
+  }
+
+  function allowScreen(code: string, allowed: boolean): boolean {
+    const key = [...screenCodes].find(([, candidate]) => candidate === code)?.[0];
+    if (key === undefined) return false;
+    if (allowed) allowedScreens.add(key);
+    else allowedScreens.delete(key);
+    return true;
   }
 
   function removePlayer(playerId: PlayerId): boolean {
@@ -273,7 +321,9 @@ export function createHost(ports: HostPorts, options: HostOptions = {}): Host {
         case 'watch':
           if (connection.role === 'player') return;
           connection.role = 'screen';
-          update(id, connection);
+          if (message.key !== undefined) connection.screenKey = message.key;
+          // The host screen lists the others, so everyone's view may change.
+          updateAll();
           return;
         case 'join':
         case 'claim':
@@ -290,7 +340,7 @@ export function createHost(ports: HostPorts, options: HostOptions = {}): Host {
           if (session.command(connection.playerId, message.command)) updateAll();
           return;
         default:
-          if (!connection.local || connection.role !== 'screen') {
+          if (!canControl(connection) || (message.type === 'allow-screen' && !connection.local)) {
             refuse(id, message.id, 'not-allowed');
           } else if (control(message)) {
             updateAll();
@@ -304,6 +354,7 @@ export function createHost(ports: HostPorts, options: HostOptions = {}): Host {
       const connection = connections.get(id);
       if (!connection) return;
       connections.delete(id);
+      if (connection.role === 'screen') updateAll();
       if (connection.playerId === undefined) return;
       session.setConnected(connection.playerId, false);
       updateAll();
