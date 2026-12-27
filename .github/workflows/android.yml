@@ -112,7 +112,8 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        api-level: [29, 31, 34, 35]
+        api-level: [29]
+        attempt: [1, 2, 3, 4]
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v7
@@ -143,6 +144,7 @@ jobs:
           sudo udevadm control --reload-rules
           sudo udevadm trigger --name-match=kvm
       - uses: reactivecircus/android-emulator-runner@v2
+        timeout-minutes: 13
         env:
           API_LEVEL: ${{ matrix.api-level }}
           SOAK_MINUTES: 0
@@ -153,11 +155,12 @@ jobs:
           profile: pixel_c
           script: |
             adb install couch-chaos.apk
+            (sleep 600; ps -eo pid,ppid,etime,args | grep -E "adb|playwright|emulator|qemu" | cut -c1-200; timeout 30 adb logcat -d | grep -E "CouchChaos|AndroidRuntime|ANR in|lowmemory" | tail -80) &
             npx playwright test --project=android --reporter=list,github
       - uses: actions/upload-artifact@v7
         if: always()
         with:
-          name: emulator-api-${{ matrix.api-level }}
+          name: emulator-api-${{ matrix.api-level }}-${{ matrix.attempt }}
           path: test-results
 
   soak:
