@@ -19,3 +19,4 @@ await build({
   legalComments: 'none',
 });
 cpSync(here('../../dist-packages'), here('dist/packages'), { recursive: true });
+cpSync(here('../update-key.pem'), here('dist/update-key.pem'));

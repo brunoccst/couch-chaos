@@ -77,4 +77,17 @@ export const de: Messages = {
   music: 'Musik',
   effects: 'Effekte',
   calm: 'Ruhige Animationen',
+
+  // Games and updates
+  games: 'Spiele',
+  getGame: '{name} herunterladen ({size} MB)',
+  removeGame: '{name} entfernen',
+  needsNewApp: '{name}: zuerst die App aktualisieren',
+  checkUpdates: 'Nach Updates suchen',
+  autoUpdates: 'Automatisch nach Updates suchen',
+  checking: 'Wird gesucht…',
+  downloading: 'Wird heruntergeladen…',
+  upToDate: 'Alles ist auf dem neuesten Stand.',
+  updateFailed: 'Das hat nicht geklappt. Ist das Gerät online?',
+  emptyLobbyOnly: 'Herunterladen geht, solange niemand beigetreten ist.',
 };

@@ -21,6 +21,8 @@ export interface Manifest {
   shell: number;
   /** For the shared content, the CONTENT_API it offers. For a game, the one it needs. */
   content: number;
+  /** A game's name in each language. */
+  names?: Record<string, string>;
 }
 
 /** Ids name folders and addresses, so they are kept plain. */
@@ -37,10 +39,15 @@ export function parseManifest(json: string): Manifest | null {
     return null;
   }
   if (typeof data !== 'object' || data === null) return null;
-  const { id, version, shell, content } = data as Record<string, unknown>;
+  const { id, version, shell, content, names } = data as Record<string, unknown>;
   if (typeof id !== 'string' || !ID.test(id)) return null;
   if (!isNumber(version) || !isNumber(shell) || !isNumber(content)) return null;
-  return { id, version, shell, content };
+  const manifest: Manifest = { id, version, shell, content };
+  if (typeof names === 'object' && names !== null) {
+    const texts = Object.entries(names).filter(([, name]) => typeof name === 'string');
+    manifest.names = Object.fromEntries(texts) as Record<string, string>;
+  }
+  return manifest;
 }
 
 export interface Candidate<Where> {
@@ -82,4 +89,57 @@ export function select<Where>(
 /** Where the pages ask for a game's files. The version keeps an old copy from being reused. */
 export function gamePath({ id, version }: Manifest): string {
   return `/games/${id}/${version}/`;
+}
+
+/*
+ * Publishing. Each release of the updates holds one file per package and `updates.json`, the
+ * signed list of them. A package file is gzipped JSON: {"files": {"web/index.html": base64}}.
+ */
+
+export const LIST_FILE = 'updates.json';
+
+export interface Listed extends Manifest {
+  /** Of the package file. */
+  size: number;
+  sha256: string;
+}
+
+export interface UpdateList {
+  /** When the list's sources were committed, in seconds. An older list is refused. */
+  issued: number;
+  packages: Listed[];
+}
+
+/** `list` is the JSON text of an UpdateList, and `signature` is over exactly that text. */
+export interface SignedList {
+  list: string;
+  /** RSA with SHA-256, in base64. */
+  signature: string;
+}
+
+export const packName = ({ id, version }: Manifest): string => `${id}-${version}.pack`;
+
+export function parseList(json: string): UpdateList | null {
+  let data: unknown;
+  try {
+    data = JSON.parse(json);
+  } catch {
+    return null;
+  }
+  const { issued, packages } = (data ?? {}) as Record<string, unknown>;
+  if (!isNumber(issued) || !Array.isArray(packages)) return null;
+  const listed: Listed[] = [];
+  for (const entry of packages) {
+    const manifest = parseManifest(JSON.stringify(entry));
+    const { size, sha256 } = (entry ?? {}) as Record<string, unknown>;
+    if (!manifest || !isNumber(size)) return null;
+    if (typeof sha256 !== 'string' || !/^[0-9a-f]{64}$/.test(sha256)) return null;
+    listed.push({ ...manifest, size, sha256 });
+  }
+  return { issued, packages: listed };
+}
+
+/** A file inside a package stays inside the package. */
+export function isSafeName(name: string): boolean {
+  return name.split('/').every((part) => /^[\w.-]+$/.test(part) && part !== '.' && part !== '..');
 }

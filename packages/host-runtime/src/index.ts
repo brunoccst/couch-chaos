@@ -11,6 +11,8 @@ import {
   type ControlMessage,
   type ErrorCode,
   type HostMessage,
+  type Library,
+  type LibraryRequest,
   type PlayerView,
   type ScreenView,
 } from '@couch-chaos/protocol';
@@ -34,6 +36,8 @@ export interface HostPorts {
   wakeAt(time: number | null): void;
   /** The HTTP port that phones connect to. */
   port: number;
+  /** Passes a screen's request about updates and games to the app, if it can handle it. */
+  library?(request: LibraryRequest): void;
 }
 
 export interface Host {
@@ -57,6 +61,9 @@ export interface Host {
   restore(snapshot: string): void;
   /** For the shell's own dialogs, such as confirming before closing. */
   status(): { playerCount: number; language: Language };
+  settings(): Required<LobbySettings>;
+  /** What the app knows about updates, for the screens that may control the game. */
+  setLibrary(library: Library): void;
 }
 
 interface Connection {
@@ -75,13 +82,30 @@ interface Saved {
   screenCodes: [string, string][];
   addresses: string[];
   selected: string | null;
+  game: string;
+  library: Library | null;
+}
+
+/** A game that can be chosen in the lobby. */
+export interface HostedGame {
+  module: GameModule<unknown, unknown, unknown, unknown>;
+  /** Where the pages find the game's screens. */
+  path?: string;
+  names?: Record<string, string>;
+  removable?: boolean;
+}
+
+/** What is chosen in the lobby, which outlives a reload of the host. */
+export interface LobbySettings {
+  game?: string;
+  language?: Language;
+  rounds?: number;
 }
 
 export interface HostOptions {
-  /** The rules of the game that is hosted. */
-  game: GameModule<unknown, unknown, unknown, unknown>;
-  /** Where the pages find the game's screens. */
-  gamePath?: string;
+  /** At least one. The first is chosen unless `settings` names another. */
+  games: readonly HostedGame[];
+  settings?: LobbySettings;
 }
 
 /** FNV-1a. The host's only source of randomness is its unguessable strings. */
@@ -95,14 +119,19 @@ function toFraction(secret: string): number {
 
 export function createHost(ports: HostPorts, options: HostOptions): Host {
   const connections = new Map<ConnectionId, Connection>();
-  const gamePath = options.gamePath ?? '';
+  const games = new Map(options.games.map((game) => [game.module.id, game]));
+  const wanted = options.settings?.game;
+  let chosen = (wanted !== undefined && games.get(wanted)) || options.games[0]!;
+  let library: Library | null = null;
   /** Which seat each join or claim command got, in case its answer was lost. */
   const seatByCommand = new Map<string, PlayerId>();
-  const session = new Session(options.game, {
+  const session = new Session(chosen.module, {
     now: () => ports.now(),
     newSecret: () => ports.newSecret(),
     random: () => toFraction(ports.newSecret()),
   });
+  if (options.settings?.language) session.setLanguage(options.settings.language);
+  if (options.settings?.rounds !== undefined) session.setRounds(options.settings.rounds);
   /** Screens on other devices that the host has given the controls. */
   const allowedScreens = new Set<string>();
   /** The short number by which the host tells other screens apart. */
@@ -166,9 +195,16 @@ export function createHost(ports: HostPorts, options: HostOptions): Host {
         connected,
       })),
       rounds: session.rounds,
+      games: [...games.values()].map(({ module, names = {}, removable = false }) => ({
+        id: module.id,
+        names,
+        removable,
+      })),
+      selectedGame: chosen.module.id,
+      library: controls ? library : null,
       standings: session.standings(),
       canStart: session.canStart(),
-      gamePath,
+      gamePath: chosen.path ?? '',
       game: session.screenGame(),
       joinUrl: selected === null ? null : `http://${selected}:${ports.port}/`,
       addresses: controls ? [...addresses] : [],
@@ -189,7 +225,7 @@ export function createHost(ports: HostPorts, options: HostOptions): Host {
       playerCount: session.players.length,
       score: standing.score,
       rank: session.phase === 'final' ? standing.rank : null,
-      gamePath,
+      gamePath: chosen.path ?? '',
       game: session.playerGame(player.id),
     };
   }
@@ -297,6 +333,18 @@ export function createHost(ports: HostPorts, options: HostOptions): Host {
         if (!addresses.includes(message.address)) return false;
         selected = message.address;
         return true;
+      case 'select-game': {
+        const game = games.get(message.game);
+        if (!game || !session.useGame(game.module)) return false;
+        chosen = game;
+        return true;
+      }
+      case 'library':
+        // Nothing is downloaded or removed while anyone has joined.
+        if (session.players.length === 0 || message.request.do === 'set-auto') {
+          ports.library?.(message.request);
+        }
+        return false;
       case 'start':
         return session.start();
       case 'play-again':
@@ -403,12 +451,17 @@ export function createHost(ports: HostPorts, options: HostOptions): Host {
         screenCodes: [...screenCodes],
         addresses,
         selected,
+        game: chosen.module.id,
+        library,
       };
       return JSON.stringify(saved);
     },
 
     restore(snapshot) {
       const saved = JSON.parse(snapshot) as Saved;
+      chosen = games.get(saved.game) ?? chosen;
+      session.useGame(chosen.module);
+      library = saved.library;
       session.restore(saved.session as Parameters<typeof session.restore>[0]);
       for (const [id, connection] of saved.connections) connections.set(id, connection);
       for (const [command, player] of saved.seatByCommand) seatByCommand.set(command, player);
@@ -420,6 +473,17 @@ export function createHost(ports: HostPorts, options: HostOptions): Host {
     },
 
     status: () => ({ playerCount: session.players.length, language: session.language }),
+
+    settings: () => ({
+      game: chosen.module.id,
+      language: session.language,
+      rounds: session.rounds,
+    }),
+
+    setLibrary(next) {
+      library = next;
+      updateAll();
+    },
 
     setAddresses(next) {
       const unchanged =

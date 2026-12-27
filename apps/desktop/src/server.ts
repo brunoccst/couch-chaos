@@ -1,10 +1,10 @@
 import { randomBytes } from 'node:crypto';
-import { readdirSync, readFileSync } from 'node:fs';
 import { createServer, type IncomingMessage, type Server } from 'node:http';
-import { extname, join, relative, sep } from 'node:path';
+import { extname } from 'node:path';
 import { MAX_MESSAGE_LENGTH } from '@couch-chaos/protocol';
 import { WebSocket, WebSocketServer } from 'ws';
 
+const DEFAULT_TYPE = 'application/octet-stream';
 const CONTENT_TYPES: Record<string, string> = {
   '.css': 'text/css; charset=utf-8',
   '.html': 'text/html; charset=utf-8',
@@ -46,36 +46,12 @@ export interface GameServer<Host extends ServedHost = ServedHost> {
 }
 
 export interface ServerOptions<Host extends ServedHost = ServedHost> {
-  /** Folder with the built pages. */
-  webRoot: string;
-  /** More folders, each served under its address prefix, such as a game's files. */
-  mounts?: Record<string, string>;
+  /** Everything that is served, by address. It holds `/`. */
+  pages: ReadonlyMap<string, Buffer>;
   /** Tried in order. 0 lets the system pick a free port. */
   ports: readonly number[];
   heartbeatMs?: number;
   createHost: HostFactory<Host>;
-}
-
-/** All files are read at start, so a request can never reach outside the folder. */
-function readPages(
-  webRoot: string,
-  mounts: Record<string, string>,
-): Map<string, { type: string; body: Buffer }> {
-  const pages = new Map<string, { type: string; body: Buffer }>();
-  for (const [prefix, folder] of [['/', webRoot], ...Object.entries(mounts)] as const) {
-    for (const entry of readdirSync(folder, { recursive: true, withFileTypes: true })) {
-      if (!entry.isFile()) continue;
-      const file = join(entry.parentPath, entry.name);
-      pages.set(`${prefix}${relative(folder, file).split(sep).join('/')}`, {
-        type: CONTENT_TYPES[extname(entry.name)] ?? 'application/octet-stream',
-        body: readFileSync(file),
-      });
-    }
-  }
-  const index = pages.get('/index.html');
-  if (!index) throw new Error(`No index.html in ${webRoot}`);
-  pages.set('/', index);
-  return pages;
 }
 
 function isFromThisDevice(request: IncomingMessage): boolean {
@@ -108,22 +84,24 @@ function listen(server: Server, port: number): Promise<boolean> {
 export async function startServer<Host extends ServedHost>(
   options: ServerOptions<Host>,
 ): Promise<GameServer<Host>> {
-  const pages = readPages(options.webRoot, options.mounts ?? {});
+  // All files are in memory, so a request can never reach anything else.
+  const pages = options.pages;
 
   const server = createServer((request, response) => {
     const path = (request.url ?? '/').split('?')[0]!;
     const page = pages.get(path);
+    const type = CONTENT_TYPES[path === '/' ? '.html' : extname(path)] ?? DEFAULT_TYPE;
     if (!page || (request.method !== 'GET' && request.method !== 'HEAD')) {
       response.writeHead(404).end();
       return;
     }
     response.writeHead(200, {
-      'Content-Type': page.type,
-      'Content-Length': page.body.length,
+      'Content-Type': type,
+      'Content-Length': page.length,
       'Cache-Control': 'no-cache',
       'X-Content-Type-Options': 'nosniff',
     });
-    response.end(request.method === 'HEAD' ? undefined : page.body);
+    response.end(request.method === 'HEAD' ? undefined : page);
   });
 
   let listening = false;

@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { gamePath, parseManifest, select, type Candidate } from './index.ts';
+import { gamePath, isSafeName, parseList, parseManifest, select, type Candidate } from './index.ts';
 
 const of = (id: string, version: number, over = {}): Candidate<string> => ({
   manifest: { id, version, shell: 1, content: 1, ...over },
@@ -42,5 +42,31 @@ describe('a manifest', () => {
     }
     expect(parseManifest('{')).toBeNull();
     expect(gamePath(good)).toBe('/games/bad-answers/4/');
+  });
+});
+
+describe('a list of updates', () => {
+  const entry = {
+    id: 'content',
+    version: 2,
+    shell: 1,
+    content: 1,
+    size: 3,
+    sha256: 'a'.repeat(64),
+  };
+
+  it('is read, or refused', () => {
+    const list = { issued: 5, packages: [entry] };
+    expect(parseList(JSON.stringify(list))).toEqual(list);
+    for (const bad of [{}, { issued: 5, packages: [{ ...entry, sha256: 'x' }] }]) {
+      expect(parseList(JSON.stringify(bad))).toBeNull();
+    }
+  });
+
+  it('cannot name files outside a package', () => {
+    expect(isSafeName('web/assets/a-B_1.mp3')).toBe(true);
+    for (const bad of ['../x', 'a/../b', '/etc/passwd', 'a\\b', '', 'a//b']) {
+      expect(isSafeName(bad), bad).toBe(false);
+    }
   });
 });

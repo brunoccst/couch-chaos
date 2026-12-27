@@ -3,6 +3,7 @@ package party.couchchaos.host
 import android.content.Context
 import android.util.Log
 import java.io.File
+import java.security.PublicKey
 import org.json.JSONObject
 
 /*
@@ -12,12 +13,16 @@ import org.json.JSONObject
  */
 
 /** What this app offers the packages: how it loads and calls them. */
-private const val SHELL_API = 1
+const val SHELL_API = 1
 
-private const val CONTENT_ID = "content"
-private const val PACKAGES = "packages"
+const val CONTENT_ID = "content"
+const val PACKAGES = "packages"
 
-private val PLAIN_ID = Regex("[a-z0-9]+(-[a-z0-9]+)*")
+/** The names inside a downloaded version's folder. */
+const val PACK_FILE = "package.pack"
+const val SIGNED_FILE = "list.json"
+
+val PLAIN_ID = Regex("[a-z0-9]+(-[a-z0-9]+)*")
 
 /** One version of one package, either from inside the app or downloaded since. */
 class Pack private constructor(
@@ -26,58 +31,61 @@ class Pack private constructor(
     private val shell: Int,
     private val content: Int,
     val builtIn: Boolean,
-    /** The names of all files, such as `web/index.html`. */
-    val files: List<String>,
-    private val open: (String) -> ByteArray,
+    /** A game's name in each language. */
+    val names: JSONObject,
+    private val load: () -> Map<String, ByteArray>,
 ) {
     /** Where the pages ask for a game's files. The version keeps an old copy from being reused. */
     val path get() = "/games/$id/$version/"
 
-    fun read(name: String): ByteArray = open(name)
+    /** All files by name, such as `web/index.html`. Throws if they are not what was published. */
+    val files: Map<String, ByteArray> by lazy { load() }
 
-    fun text(name: String): String = read(name).decodeToString()
+    fun text(name: String): String = checkNotNull(files[name]) { "$id has no $name" }.decodeToString()
 
     companion object {
-        private fun of(builtIn: Boolean, files: () -> List<String>, open: (String) -> ByteArray): Pack? =
+        private fun builtIn(context: Context, id: String): Pack? =
             runCatching {
-                val manifest = JSONObject(open("manifest.json").decodeToString())
-                val id = manifest.getString("id")
-                require(PLAIN_ID.matches(id))
+                val root = "$PACKAGES/$id"
+                fun list(folder: String): List<String> {
+                    val children = context.assets.list("$root$folder").orEmpty()
+                    if (children.isEmpty()) return listOf(folder.removePrefix("/"))
+                    return children.flatMap { list("$folder/$it") }
+                }
+                val manifest = JSONObject(context.assets.open("$root/manifest.json").use { it.readBytes() }.decodeToString())
                 Pack(
-                    id,
+                    manifest.getString("id"),
                     manifest.getLong("version"),
                     manifest.getInt("shell"),
                     manifest.getInt("content"),
-                    builtIn,
-                    files(),
-                    open,
-                )
+                    true,
+                    manifest.optJSONObject("names") ?: JSONObject(),
+                ) { list("").associateWith { name -> context.assets.open("$root/$name").use { it.readBytes() } } }
             }.getOrNull()
 
-        private fun asset(context: Context, id: String): Pack? {
-            val root = "$PACKAGES/$id"
-            fun list(folder: String): List<String> {
-                val children = context.assets.list("$root$folder").orEmpty()
-                if (children.isEmpty()) return listOf(folder.removePrefix("/"))
-                return children.flatMap { list("$folder/$it") }
-            }
-            return of(true, { list("") }) { name -> context.assets.open("$root/$name").use { it.readBytes() } }
-        }
-
-        private fun folder(root: File): Pack? =
-            of(
-                false,
-                { root.walkTopDown().filter { it.isFile }.map { it.relativeTo(root).invariantSeparatorsPath }.toList() },
-            ) { name -> File(root, name).readBytes() }
+        /** A download is listed only if the list beside it is signed and names it. */
+        private fun downloaded(folder: File, publicKey: PublicKey): Pack? =
+            runCatching {
+                val list = checkNotNull(verifyList(File(folder, SIGNED_FILE).readText(), publicKey))
+                val entry =
+                    list.packages.first {
+                        it.id == folder.parentFile?.name && it.version.toString() == folder.name
+                    }
+                val pack = File(folder, PACK_FILE)
+                check(pack.isFile)
+                Pack(entry.id, entry.version, entry.shell, entry.content, false, entry.names) {
+                    unpack(pack.readBytes(), entry)
+                }
+            }.getOrNull()
 
         /** Downloads first, so that among equal versions a download is chosen. */
-        fun findAll(context: Context): List<Pack> {
-            val downloaded =
+        fun findAll(context: Context, publicKey: PublicKey): List<Pack> {
+            val later =
                 File(context.filesDir, PACKAGES).listFiles().orEmpty()
                     .flatMap { it.listFiles().orEmpty().toList() }
-                    .mapNotNull(::folder)
-            val builtIn = context.assets.list(PACKAGES).orEmpty().mapNotNull { asset(context, it) }
-            return downloaded + builtIn
+                    .mapNotNull { downloaded(it, publicKey) }
+            val own = context.assets.list(PACKAGES).orEmpty().mapNotNull { builtIn(context, it) }
+            return later + own
         }
 
         /** The newest shared content this app can load, and the newest games that fit it. */
