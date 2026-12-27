@@ -91,7 +91,8 @@ const players = (screen: Page) => screen.getByTestId('players').getByRole('listi
 test.beforeAll(async () => {
   browser = await chromium.launch();
   // Needed to end the engine's process. This restarts adb, so it comes before the forwarding.
-  adb('root');
+  // adb sometimes refuses the first time on a freshly started emulator.
+  await expect(() => adb('root')).toPass({ timeout: 60_000 });
   adb('wait-for-device');
   adb('forward', 'tcp:18321', `tcp:${APP_PORT}`);
   adb('emu', 'redir', 'add', `tcp:15000:${APP_PORT}`);
@@ -217,8 +218,8 @@ test('a full round, with the host’s own prompt file', async () => {
     await press(ana, 'banana');
     await press(ben, 'cherry');
     await press(cleo, 'banana');
-    await press(screen, 'Skip');
-    await expect(ben.getByText('You got 200 points.')).toBeVisible({ timeout: 30_000 });
+    // Everyone voted, so the results follow by themselves. "Skip" now could overtake a vote.
+    await expect(ben.getByText('You got 200 points.')).toBeVisible({ timeout: 60_000 });
     // The tablet's own screen follows the same game.
     // Paused, so that the next round does not start while Android reads the screen.
     await press(screen, 'Pause');
@@ -256,8 +257,8 @@ test('the game goes on when Android ends the engine’s process', async () => {
     await press(ana, 'banana');
     await press(ben, 'cherry');
     await press(cleo, 'banana');
-    await press(screen, 'Skip');
-    await expect(ben.getByText('You got 200 points.')).toBeVisible({ timeout: 30_000 });
+    // Everyone voted, so the results follow by themselves. "Skip" now could overtake a vote.
+    await expect(ben.getByText('You got 200 points.')).toBeVisible({ timeout: 60_000 });
   };
 
   await press(screen, 'Start');
