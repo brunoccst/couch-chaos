@@ -3,8 +3,9 @@ import { fill, MESSAGES } from '@couch-chaos/i18n';
 import {
   AnswerCards,
   Countdown,
-  Cushion,
+  DoneList,
   LANGUAGE_NAMES,
+  Play,
   playerNames,
   Standings,
   type ScreenProps,
@@ -34,17 +35,59 @@ export function Stage({ view }: ScreenProps) {
     );
   }
 
+  const prompt = game.text !== null && (
+    <h2 class="prompt" lang={game.language} data-testid="prompt">
+      {game.text}
+    </h2>
+  );
+  const answers = game.cards.length > 0 && (
+    <AnswerCards view={view} cards={game.cards} lang={game.language} texts={text} />
+  );
+  const choosing = game.stage === 'choose';
+
   return (
-    <>
-      <p>
-        {fill(text.questionOf, {
-          question: String(game.question),
-          questions: String(game.questions),
-        })}
-        {' · '}
-        {fill(text.worth, { truth: String(game.points.truth), fool: String(game.points.fool) })}
-      </p>
-      {game.stage === 'choose' && (
+    <Play
+      label={
+        <>
+          {fill(text.questionOf, {
+            question: String(game.question),
+            questions: String(game.questions),
+          })}
+          {' · '}
+          {fill(text.worth, { truth: String(game.points.truth), fool: String(game.points.fool) })}
+        </>
+      }
+      heading={answers ? prompt : undefined}
+      wide={Boolean(answers)}
+      left={
+        (acting || choosing) && (
+          <>
+            <Countdown clock={view.clock} paused={view.pause !== null} />
+            {acting && (
+              <p class="instruction">
+                {game.stage === 'lie'
+                  ? `${text.lieNow} ${fill(text.writeIn, { language: LANGUAGE_NAMES[game.language] })}`
+                  : text.findNow}
+              </p>
+            )}
+          </>
+        )
+      }
+      right={
+        acting && (
+          <>
+            <p class="tally" data-testid="done">
+              {fill(MESSAGES[view.language].doneCount, {
+                done: String(game.done.length),
+                total: String(game.participants.length),
+              })}
+            </p>
+            <DoneList view={view} done={game.done} />
+          </>
+        )
+      }
+    >
+      {choosing && (
         <>
           <h2 data-testid="choosing">
             {game.chooser
@@ -56,43 +99,9 @@ export function Stage({ view }: ScreenProps) {
               <li key={topic}>{text.topics[topic]}</li>
             ))}
           </ul>
-          <Countdown clock={view.clock} paused={view.pause !== null} />
         </>
       )}
-      {game.text !== null && (
-        <h2 class="prompt" lang={game.language} data-testid="prompt">
-          {game.text}
-        </h2>
-      )}
-      {acting && (
-        <div class="status">
-          <Countdown clock={view.clock} paused={view.pause !== null} />
-          <p>
-            {game.stage === 'lie'
-              ? `${text.lieNow} ${fill(text.writeIn, { language: LANGUAGE_NAMES[game.language] })}`
-              : text.findNow}
-          </p>
-          <p data-testid="done">
-            {fill(MESSAGES[view.language].doneCount, {
-              done: String(game.done.length),
-              total: String(game.participants.length),
-            })}
-          </p>
-          <ul class="done">
-            {view.players
-              .filter((player) => game.done.includes(player.id))
-              .map((player) => (
-                <li key={player.id}>
-                  <Cushion seat={player.seat} mood="done" class="small-cushion" />
-                  {player.name} ✓
-                </li>
-              ))}
-          </ul>
-        </div>
-      )}
-      {game.cards.length > 0 && (
-        <AnswerCards view={view} cards={game.cards} lang={game.language} texts={text} />
-      )}
+      {answers || prompt}
       {game.source !== null && (
         <p data-testid="source">{fill(text.source, { source: game.source })}</p>
       )}
@@ -101,6 +110,6 @@ export function Stage({ view }: ScreenProps) {
           <Standings view={view} />
         </div>
       )}
-    </>
+    </Play>
   );
 }

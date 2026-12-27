@@ -21,7 +21,7 @@
 }
 
 /* The timer is a blob of red paint. */
-.screen[data-game='thats-not-a-horse'] .status > .countdown {
+.screen[data-game='thats-not-a-horse'] .play .countdown {
   display: flex;
   align-items: center;
   justify-content: center;

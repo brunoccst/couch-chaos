@@ -41,7 +41,7 @@
   box-shadow: 0 0 0 0.04em #21162b;
 }
 
-.screen[data-game='suspiciously-true'] .status > .countdown {
+.screen[data-game='suspiciously-true'] .play .countdown {
   border: 0.06em solid #21162b;
   border-radius: 50%;
   aspect-ratio: 1;

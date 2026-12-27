@@ -3,8 +3,9 @@ import { fill, MESSAGES } from '@couch-chaos/i18n';
 import {
   AnswerCards,
   Countdown,
-  Cushion,
+  DoneList,
   LANGUAGE_NAMES,
+  Play,
   playerNames,
   Standings,
   type ScreenProps,
@@ -35,6 +36,14 @@ export function Stage({ view }: ScreenProps) {
     );
   }
 
+  const tally = acting && (
+    <p class="tally" data-testid="done">
+      {fill(MESSAGES[view.language].doneCount, {
+        done: String(game.done.length),
+        total: String(game.participants.length),
+      })}
+    </p>
+  );
   const instruction = {
     draw: text.drawNow,
     title: `${text.titleNow} ${fill(text.writeIn, { language: LANGUAGE_NAMES[game.language] })}`,
@@ -42,50 +51,53 @@ export function Stage({ view }: ScreenProps) {
     reveal: '',
   }[game.stage];
 
+  const picture = game.drawing !== null && (
+    <div class="showing">
+      <Picture
+        class="picture"
+        drawing={game.drawing}
+        label={fill(text.drawingBy, {
+          name: playerNames(view, game.artist ? [game.artist] : []),
+        })}
+      />
+      {game.cards.length > 0 && (
+        <AnswerCards view={view} cards={game.cards} lang={game.language} texts={text} />
+      )}
+    </div>
+  );
+  const clock = <Countdown clock={view.clock} paused={view.pause !== null} />;
+  // Beside the titles to choose from, the drawing and the cards need all the width.
+  const sided = acting && game.cards.length === 0;
+
   return (
-    <>
-      <p>{fill(text.roundOf, { round: String(game.round), rounds: String(game.rounds) })}</p>
-      {acting && (
-        <div class="status">
-          <Countdown clock={view.clock} paused={view.pause !== null} />
-          <p>{instruction}</p>
-          <p data-testid="done">
-            {fill(MESSAGES[view.language].doneCount, {
-              done: String(game.done.length),
-              total: String(game.participants.length),
-            })}
-          </p>
-          <ul class="done">
-            {view.players
-              .filter((player) => game.done.includes(player.id))
-              .map((player) => (
-                <li key={player.id}>
-                  <Cushion seat={player.seat} mood="done" class="small-cushion" />
-                  {player.name} ✓
-                </li>
-              ))}
-          </ul>
-        </div>
-      )}
-      {game.drawing !== null && (
-        <div class="showing">
-          <Picture
-            class="picture"
-            drawing={game.drawing}
-            label={fill(text.drawingBy, {
-              name: playerNames(view, game.artist ? [game.artist] : []),
-            })}
-          />
-          {game.cards.length > 0 && (
-            <AnswerCards view={view} cards={game.cards} lang={game.language} texts={text} />
-          )}
-        </div>
-      )}
+    <Play
+      label={fill(text.roundOf, { round: String(game.round), rounds: String(game.rounds) })}
+      wide={game.cards.length > 0}
+      left={
+        acting && (
+          <>
+            {/* With nothing to show yet, the time takes the middle. */}
+            {picture && clock}
+            <p class="instruction">{instruction}</p>
+            {!sided && tally}
+          </>
+        )
+      }
+      right={
+        sided && (
+          <>
+            {tally}
+            <DoneList view={view} done={game.done} />
+          </>
+        )
+      }
+    >
+      {picture || (acting && clock)}
       {complete && (
         <div class="scores">
           <Standings view={view} />
         </div>
       )}
-    </>
+    </Play>
   );
 }
