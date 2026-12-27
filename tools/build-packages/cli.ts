@@ -1,6 +1,7 @@
 /**
- * Builds the shared content and the games into dist-packages/, one folder each, which the apps
- * carry inside them. Build the web package first.
+ * Builds the shared content and the games, one folder each. dist-packages/ holds what is
+ * published, of which the apps carry some. dist-later-packages/ holds the games that are not
+ * released yet, for the tests. Build the web package first. See games.ts.
  */
 import { execFileSync } from 'node:child_process';
 import { cpSync, existsSync, mkdirSync, readdirSync, rmSync, writeFileSync } from 'node:fs';
@@ -14,10 +15,12 @@ import {
   MANIFEST_FILE,
   SHELL_API,
 } from '../../packages/packs/src/index.ts';
+import { GAMES, type Game } from './games.ts';
 
 const root = join(import.meta.dirname, '../..');
 const out = join(root, 'dist-packages');
 const testOut = join(root, 'dist-test-packages');
+const laterOut = join(root, 'dist-later-packages');
 /**
  * When the sources were committed, in seconds, so that both apps and the published updates give
  * the same sources the same version. BUILD_NUMBER overrides it.
@@ -27,34 +30,8 @@ const version = Number(
     execFileSync('git', ['log', '-1', '--format=%ct'], { cwd: root }).toString().trim(),
 );
 
-interface Game {
-  /** From the repository root: the game's folder, with src/rules.ts and ui/index.tsx. */
-  folder: string;
-  /** From the repository root: the file that holds its editable content. */
-  content: string;
-  names: Record<string, string>;
-}
-
-const GAMES: Record<string, Game> = {
-  'bad-answers': {
-    folder: 'packages/games/bad-answers',
-    content: 'content/prompts.json',
-    names: { en: 'Bad Answers Only', de: 'Nur schlechte Antworten', 'pt-BR': 'Só respostas ruins' },
-  },
-  'suspiciously-true': {
-    folder: 'packages/games/suspiciously-true',
-    content: 'content/suspiciously-true/facts.json',
-    names: { en: 'Suspiciously True', de: 'Verdächtig wahr', 'pt-BR': 'Suspeito, mas verdade' },
-  },
-  'thats-not-a-horse': {
-    folder: 'packages/games/thats-not-a-horse',
-    content: 'content/thats-not-a-horse/prompts.json',
-    names: { en: 'That’s Not a Horse', de: 'Das ist kein Pferd', 'pt-BR': 'Isso não é um cavalo' },
-  },
-};
-
 /** Never published. The tests use it to show that a new game arrives without an installation. */
-const TEST_GAMES: Record<string, Game> = {
+const TEST_GAMES: Record<string, Omit<Game, 'ships'>> = {
   'tap-first': {
     folder: 'tests/games/tap-first',
     content: 'tests/games/tap-first/content.json',
@@ -89,7 +66,11 @@ cpSync(join(root, 'packages/web/dist'), join(content, 'web'), { recursive: true 
 await script('packages/android-host/src/main.ts', join(content, 'host.js'));
 manifest(content, CONTENT_ID);
 
-async function buildGame(into: string, id: string, { folder, content, names }: Game) {
+async function buildGame(
+  into: string,
+  id: string,
+  { folder, content, names }: Omit<Game, 'ships'>,
+) {
   const game = join(into, id);
   await vite({
     configFile: false,
@@ -133,11 +114,14 @@ async function buildGame(into: string, id: string, { folder, content, names }: G
   manifest(game, id, names);
 }
 
-for (const [id, game] of Object.entries(GAMES)) await buildGame(out, id, game);
+rmSync(laterOut, { recursive: true, force: true });
+mkdirSync(laterOut, { recursive: true });
+for (const [id, game] of Object.entries(GAMES)) {
+  await buildGame(game.ships === 'later' ? laterOut : out, id, game);
+}
 
 rmSync(testOut, { recursive: true, force: true });
 for (const [id, game] of Object.entries(TEST_GAMES)) await buildGame(testOut, id, game);
 
-console.log(
-  `dist-packages: version ${version} of ${[CONTENT_ID, ...Object.keys(GAMES)].join(', ')}`,
-);
+const published = Object.keys(GAMES).filter((id) => GAMES[id]!.ships !== 'later');
+console.log(`dist-packages: version ${version} of ${[CONTENT_ID, ...published].join(', ')}`);
