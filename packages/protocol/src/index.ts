@@ -45,7 +45,9 @@ export type ControlMessage = Exclude<
 >;
 
 export type LibraryRequest =
-  { do: 'check' } | { do: 'download' | 'remove'; game: string } | { do: 'set-auto'; on: boolean };
+  | { do: 'check' | 'update-app' }
+  | { do: 'download' | 'remove'; game: string }
+  | { do: 'set-auto'; on: boolean };
 
 /** What the app knows about updates and games that could be downloaded. */
 export interface Library {
@@ -61,6 +63,14 @@ export interface Library {
     /** True if this game only works with a newer app. */
     needsNewApp: boolean;
   }[];
+  /** A newer version of the installed app, if there is one. */
+  app?: {
+    version: string;
+    /** In bytes. */
+    size: number;
+    /** False where the host has to fetch and replace the app by hand. */
+    canInstall: boolean;
+  };
 }
 
 export interface InstalledGame {
@@ -225,7 +235,7 @@ export function parseClientMessage(raw: string): ClientMessage | null {
 function parseLibraryRequest(data: unknown): LibraryRequest | null {
   if (typeof data !== 'object' || data === null) return null;
   const { do: action, game, on } = data as Record<string, unknown>;
-  if (action === 'check') return { do: action };
+  if (action === 'check' || action === 'update-app') return { do: action };
   if (action === 'set-auto') return typeof on === 'boolean' ? { do: action, on } : null;
   if (action !== 'download' && action !== 'remove') return null;
   return isText(game, MAX_ID_LENGTH) ? { do: action, game } : null;

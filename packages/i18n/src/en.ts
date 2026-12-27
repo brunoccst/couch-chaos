@@ -89,6 +89,9 @@ export const en = {
   upToDate: 'Everything is up to date.',
   updateFailed: 'That did not work. Is this device online?',
   emptyLobbyOnly: 'Downloads work while nobody has joined.',
+  appAvailable: 'A new version of the app is available: {version}',
+  updateApp: 'Update the app ({size} MB)',
+  appByHand: 'Download it from the project’s releases on GitHub and replace this copy.',
 };
 
 export type Messages = typeof en;

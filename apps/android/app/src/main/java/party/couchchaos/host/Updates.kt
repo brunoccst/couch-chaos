@@ -35,7 +35,10 @@ private const val SAVED_LIST_FILE = "list.json"
 private const val TEST_SOURCE_FILE = "update-source.json"
 private const val MAX_LIST_BYTES = 256 * 1024
 private const val MAX_PACK_BYTES = 64 * 1024 * 1024
+private const val MAX_APP_BYTES = 256 * 1024 * 1024
 private const val TIMEOUT_MILLIS = 60_000
+private const val APP_LIST_FILE = "app-android.json"
+private const val SAVED_APP_FILE = "app.json"
 private const val DAY_MILLIS = 24 * 60 * 60 * 1000L
 
 private val SAFE_PART = Regex("""[\w.-]+""")
@@ -71,19 +74,36 @@ fun updateSource(context: Context): UpdateSource {
     return UpdateSource(UPDATES_URL, publicKey(pem))
 }
 
+/** What a signed file holds. Throws if the signature is not ours. */
+private fun signedContent(signed: String, publicKey: PublicKey): JSONObject {
+    val file = JSONObject(signed)
+    val text = file.getString("list")
+    val valid =
+        Signature.getInstance("SHA256withRSA").run {
+            initVerify(publicKey)
+            update(text.toByteArray())
+            verify(Base64.decode(file.getString("signature"), Base64.DEFAULT))
+        }
+    check(valid)
+    return JSONObject(text)
+}
+
+/** A new version of this app, as its signed list names it. */
+class AppRelease(val version: Long, val name: String, val size: Long, val sha256: String)
+
+fun verifyAppList(signed: String, publicKey: PublicKey): AppRelease? =
+    runCatching {
+        val list = signedContent(signed, publicKey)
+        val file = list.getJSONObject("files").getJSONObject("android")
+        val name = file.getString("name")
+        require(SAFE_PART.matches(name) && name != "." && name != "..")
+        AppRelease(list.getLong("version"), name, file.getLong("size"), file.getString("sha256"))
+    }.getOrNull()
+
 /** The list inside a signed file, or null if the signature is not ours. */
 fun verifyList(signed: String, publicKey: PublicKey): UpdateList? =
     runCatching {
-        val file = JSONObject(signed)
-        val text = file.getString("list")
-        val valid =
-            Signature.getInstance("SHA256withRSA").run {
-                initVerify(publicKey)
-                update(text.toByteArray())
-                verify(Base64.decode(file.getString("signature"), Base64.DEFAULT))
-            }
-        check(valid)
-        val list = JSONObject(text)
+        val list = signedContent(signed, publicKey)
         val entries = list.getJSONArray("packages")
         val packages =
             (0 until entries.length()).map { index ->
@@ -104,9 +124,11 @@ fun verifyList(signed: String, publicKey: PublicKey): UpdateList? =
     }.getOrNull()
 
 /** The files in a package file, after checking it against its entry in the list. */
+private fun sha256(data: ByteArray): String =
+    MessageDigest.getInstance("SHA-256").digest(data).joinToString("") { "%02x".format(it) }
+
 fun unpack(pack: ByteArray, entry: Listed): Map<String, ByteArray> {
-    val hash = MessageDigest.getInstance("SHA-256").digest(pack).joinToString("") { "%02x".format(it) }
-    check(hash == entry.sha256) { "${entry.id} ${entry.version} is not the file that was published." }
+    check(sha256(pack) == entry.sha256) { "${entry.id} ${entry.version} is not the file that was published." }
     val text = GZIPInputStream(ByteArrayInputStream(pack)).use { it.readBytes() }.decodeToString()
     val files = JSONObject(text).getJSONObject("files")
     return files.keys().asSequence().associateWith { name ->
@@ -116,7 +138,7 @@ fun unpack(pack: ByteArray, entry: Listed): Map<String, ByteArray> {
     }
 }
 
-enum class Outcome { UPDATED, UP_TO_DATE, BUSY, FAILED, NOT_DUE }
+enum class Outcome { UPDATED, UP_TO_DATE, BUSY, FAILED, NOT_DUE, INSTALLING }
 
 private class Busy : IOException()
 
@@ -177,6 +199,11 @@ class Updates(private val context: Context, private val idle: () -> Boolean) {
             val (signed, list) = fetchList(source)
             val missing = wanted(list)
             for (entry in missing) keep(source, signed, entry)
+            // Its own list, and the packages are in place whether or not it can be read.
+            attempt {
+                fetchAppList(source)
+                Outcome.UP_TO_DATE
+            }
             remember("checkedAt", now)
             if (missing.isEmpty()) {
                 Outcome.UP_TO_DATE
@@ -186,6 +213,47 @@ class Updates(private val context: Context, private val idle: () -> Boolean) {
             }
         }
     }
+
+    private val installedBuild: Long
+        get() = context.packageManager.getPackageInfo(context.packageName, 0).longVersionCode
+
+    /** Fetches the list of app versions, and keeps it if it is ours. */
+    private fun fetchAppList(source: UpdateSource): AppRelease {
+        val signed = download(source.url + APP_LIST_FILE, MAX_LIST_BYTES).decodeToString()
+        val release = checkNotNull(verifyAppList(signed, source.publicKey)) { "The list of app versions is not ours." }
+        store.mkdirs()
+        File(store, SAVED_APP_FILE).writeText(signed)
+        return release
+    }
+
+    /** The newer app that the last list offered, if any, as the protocol's Library has it. */
+    fun appUpdate(): JSONObject? {
+        val release =
+            runCatching { File(store, SAVED_APP_FILE).readText() }.getOrNull()
+                ?.let { verifyAppList(it, updateSource(context).publicKey) }
+                ?: return null
+        if (release.version <= installedBuild) return null
+        return JSONObject()
+            .put("version", "0.1.${release.version}")
+            .put("size", release.size)
+            .put("canInstall", true)
+    }
+
+    /** Downloads the newer app and hands the file to `install`. */
+    fun updateApp(install: (File) -> Unit): Outcome =
+        attempt {
+            val source = updateSource(context)
+            val release = fetchAppList(source)
+            if (release.version <= installedBuild) return@attempt Outcome.UP_TO_DATE
+            val data = download(source.url + release.name, MAX_APP_BYTES)
+            check(data.size.toLong() == release.size && sha256(data) == release.sha256) {
+                "${release.name} is not the file that was published."
+            }
+            val file = File(context.cacheDir, "app-update.apk")
+            file.writeBytes(data)
+            install(file)
+            Outcome.INSTALLING
+        }
 
     /** Downloads a game that is not installed, along with anything newer that is. */
     fun install(id: String): Outcome =

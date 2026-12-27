@@ -36,11 +36,19 @@ export const PACK_FILE = 'package.pack';
 export const SIGNED_FILE = 'list.json';
 
 /** The list inside a signed file, or null if the signature is not ours. */
-export function verifyList(signed: string, publicKey: string): UpdateList | null {
+export const verifyList = (signed: string, publicKey: string): UpdateList | null =>
+  verifySigned(signed, publicKey, parseList);
+
+/** What a signed file holds, or null if the signature is not ours. */
+export function verifySigned<T>(
+  signed: string,
+  publicKey: string,
+  parse: (text: string) => T | null,
+): T | null {
   try {
     const { list, signature } = JSON.parse(signed) as SignedList;
     const ok = verify('sha256', Buffer.from(list), publicKey, Buffer.from(signature, 'base64'));
-    return ok ? parseList(list) : null;
+    return ok ? parse(list) : null;
   } catch {
     return null;
   }

@@ -13,7 +13,7 @@ import org.json.JSONObject
  * `changed` is told what to show, and `installed` that other packages are there than before.
  */
 class Librarian(
-    context: Context,
+    private val context: Context,
     private val idle: () -> Boolean,
     private val changed: (JSONObject) -> Unit,
     private val installed: () -> Unit,
@@ -24,8 +24,12 @@ class Librarian(
 
     @Volatile private var state = "idle"
 
-    fun current(): JSONObject =
-        JSONObject().put("auto", updates.auto).put("state", state).put("available", updates.available())
+    fun current(): JSONObject {
+        val library =
+            JSONObject().put("auto", updates.auto).put("state", state).put("available", updates.available())
+        updates.appUpdate()?.let { library.put("app", it) }
+        return library
+    }
 
     /** Looks for updates if that is on and due. */
     fun start() = work("idle") { updates.run() }
@@ -39,6 +43,8 @@ class Librarian(
                     changed(current())
                 }
             "check" -> work("checking") { updates.run(force = true) }
+            "update-app" ->
+                if (idle()) work("downloading") { updates.updateApp { installApp(context, it) } }
             "download" -> work("downloading") { updates.install(request.getString("game")) }
             "remove" ->
                 if (idle()) {
