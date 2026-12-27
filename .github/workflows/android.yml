@@ -234,7 +234,6 @@ jobs:
   publish:
     needs: emulator
     if: github.event_name == 'push' && github.ref == 'refs/heads/main'
-    timeout-minutes: 10
     runs-on: ubuntu-latest
     # Long enough to wait for the Checks workflow of the same commit.
     timeout-minutes: 45
