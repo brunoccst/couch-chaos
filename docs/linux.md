@@ -49,7 +49,7 @@ sudo firewall-cmd --reload
 4. In Steam, choose **Games**, **Add a Non-Steam Game to My Library**, **Browse**, and pick the AppImage. Set the file filter to all files if you do not see it.
 5. Return to Gaming Mode and start it from your library.
 
-Use the touchscreen or a trackpad to choose things. Controller buttons are not supported yet.
+Use the touchscreen, a trackpad or the controller. On a controller, the direction pad or stick moves between buttons, **A** chooses and **B** closes an open panel. This has not been tried on a real Steam Deck yet.
 
 ## Phones cannot connect
 
