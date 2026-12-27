@@ -5,6 +5,7 @@ import {
   appUpdate,
   autoUpdates,
   availableGames,
+  checkApp,
   downloadApp,
   installGame,
   removeGame,
@@ -34,6 +35,7 @@ export function librarian(
   appFolder = join(settings.store, '..', 'app-update'),
 ): Librarian {
   let state: Library['state'] = 'idle';
+  let appCheck: NonNullable<Library['appCheck']> = 'idle';
   let working = false;
 
   const current = (): Library => {
@@ -41,6 +43,7 @@ export function librarian(
     return {
       auto: autoUpdates(settings.store),
       state,
+      appCheck,
       available: availableGames(settings),
       ...(app && { app }),
     };
@@ -50,18 +53,46 @@ export function librarian(
     events.changed(current());
   };
 
-  async function work(during: Library['state'], task: () => Promise<Outcome>): Promise<void> {
+  /** Runs one task at a time. It is over before the screens hear how it ended. */
+  async function alone<T>(task: () => Promise<T>, report: (result: T) => void): Promise<void> {
     if (working) return;
     working = true;
+    let result: T;
     try {
-      show(during);
-      const outcome = await task();
-      if (outcome === 'updated') await events.installed();
-      show(outcome === 'failed' ? 'failed' : outcome === 'up-to-date' ? 'up-to-date' : 'idle');
+      result = await task();
     } finally {
       working = false;
     }
+    // A button that this enables must not be ignored when it is pressed at once.
+    report(result);
   }
+
+  const work = (during: Library['state'], task: () => Promise<Outcome>) =>
+    alone(
+      async () => {
+        show(during);
+        const outcome = await task();
+        if (outcome === 'updated') await events.installed();
+        return outcome;
+      },
+      (outcome) =>
+        show(outcome === 'failed' ? 'failed' : outcome === 'up-to-date' ? 'up-to-date' : 'idle'),
+    );
+
+  /** Its outcome is kept apart, so that it is not mistaken for the games' own. */
+  const lookForApp = () =>
+    alone(
+      () => {
+        appCheck = 'checking';
+        events.changed(current());
+        return checkApp(settings);
+      },
+      (outcome) => {
+        appCheck =
+          outcome === 'failed' ? 'failed' : outcome === 'up-to-date' ? 'up-to-date' : 'idle';
+        events.changed(current());
+      },
+    );
 
   return {
     current,
@@ -74,6 +105,8 @@ export function librarian(
           return;
         case 'check':
           return work('checking', () => update(settings, { force: true }));
+        case 'check-app':
+          return lookForApp();
         case 'update-app':
           if (!settings.idle()) return;
           return work('downloading', async () => {

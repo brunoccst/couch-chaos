@@ -39,18 +39,17 @@ const GAMES: Record<string, Game> = {
   'bad-answers': {
     folder: 'packages/games/bad-answers',
     content: 'content/prompts.json',
-    // A name of its own, the same in every language.
-    names: { en: 'Bad Answers Only', de: 'Bad Answers Only', 'pt-BR': 'Bad Answers Only' },
+    names: { en: 'Bad Answers Only', de: 'Nur schlechte Antworten', 'pt-BR': 'Só respostas ruins' },
   },
   'suspiciously-true': {
     folder: 'packages/games/suspiciously-true',
     content: 'content/suspiciously-true/facts.json',
-    names: { en: 'Suspiciously True', de: 'Suspiciously True', 'pt-BR': 'Suspiciously True' },
+    names: { en: 'Suspiciously True', de: 'Verdächtig wahr', 'pt-BR': 'Suspeito, mas verdade' },
   },
   'thats-not-a-horse': {
     folder: 'packages/games/thats-not-a-horse',
     content: 'content/thats-not-a-horse/prompts.json',
-    names: { en: 'That’s Not a Horse', de: 'That’s Not a Horse', 'pt-BR': 'That’s Not a Horse' },
+    names: { en: 'That’s Not a Horse', de: 'Das ist kein Pferd', 'pt-BR': 'Isso não é um cavalo' },
   },
 };
 

@@ -259,6 +259,13 @@ class Updates(private val context: Context, private val idle: () -> Boolean) {
             .put("canInstall", true)
     }
 
+    /** Asks only whether there is a newer app, and downloads nothing else. */
+    fun checkApp(): Outcome =
+        attempt {
+            fetchAppList(updateSource(context))
+            if (appUpdate() == null) Outcome.UP_TO_DATE else Outcome.UPDATED
+        }
+
     /** Downloads the newer app and hands the file to `install`. */
     fun updateApp(install: (File) -> Unit): Outcome =
         attempt {

@@ -27,7 +27,7 @@ The app asks for no permissions while you use it.
 
 1. On the tablet, download [prompts.json](https://github.com/brunoccst/couch-chaos/blob/main/content/prompts.json) with the download button on that page.
 2. Edit it in a text editor. Each prompt has an `id` and its text in `en`, `de` and `pt-BR`. If you give only one language, the others show that text.
-3. In the lobby, tap **Import prompts** and pick your file.
+3. In the lobby, tap the button beside **Selected game**, then **Import prompts**, and pick your file.
 
 The app keeps your prompts until you choose **Use the built-in prompts** in the message after an import.
 

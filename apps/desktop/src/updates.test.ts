@@ -9,6 +9,7 @@ import { findPackages, loadNewest } from './packages.ts';
 import {
   appUpdate,
   availableGames,
+  checkApp,
   downloadApp,
   installGame,
   removeGame,
@@ -220,6 +221,16 @@ describe('a new version of the app', () => {
     const result = await downloadApp(appSettings(), join(folder, 'app-update'));
     expect(result).toEqual({ file: join(folder, 'app-update', 'CouchChaos.AppImage') });
     expect(readFileSync((result as { file: string }).file, 'utf8')).toBe('app 6');
+  });
+
+  it('can be looked for alone, which downloads nothing else', async () => {
+    offer(6);
+    expect(await checkApp(appSettings())).toBe('updated');
+    expect(appUpdate(appSettings())?.version).toBe('0.1.6');
+    expect(page()).toBe('page 1');
+    expect(await checkApp(appSettings('linux', 6))).toBe('up-to-date');
+    offer(7, newKeys());
+    expect(await checkApp(appSettings())).toBe('failed');
   });
 
   it('is only mentioned where the app cannot replace itself', async () => {

@@ -4,8 +4,9 @@ import { expect, join, test } from './fixtures.ts';
 const press = (page: Page, name: string) => page.getByRole('button', { name, exact: true }).click();
 
 async function choose(screen: Page): Promise<void> {
-  await screen.getByText(/^Games: /).click();
-  await screen.getByRole('radio', { name: 'That’s Not a Horse' }).click();
+  await screen.getByTestId('game').click();
+  await screen.getByRole('button', { name: 'That’s Not a Horse' }).click();
+  await screen.getByRole('button', { name: 'Save' }).click();
   await expect(screen.getByLabel('Drawings each')).toHaveValue('0');
 }
 

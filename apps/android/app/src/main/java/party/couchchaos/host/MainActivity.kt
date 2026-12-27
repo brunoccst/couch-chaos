@@ -74,7 +74,7 @@ class MainActivity : Activity() {
         if (Build.VERSION.SDK_INT >= 33) {
             onBackInvokedDispatcher.registerOnBackInvokedCallback(
                 OnBackInvokedDispatcher.PRIORITY_DEFAULT,
-            ) { confirmClose() }
+            ) { goBack() }
         }
 
         startForegroundService(HostService.intent(this))
@@ -139,7 +139,15 @@ class MainActivity : Activity() {
 
     @Deprecated("Used up to Android 12")
     @SuppressLint("GestureBackNavigation")
-    override fun onBackPressed() = confirmClose()
+    override fun onBackPressed() = goBack()
+
+    /** "Back" closes an open card of the page. With none open it offers to close the app. */
+    private fun goBack() {
+        // Written for the old WebView of Android 10, which does not know `?.`.
+        web.evaluateJavascript("!!window.CouchChaosBack && window.CouchChaosBack()") { handled ->
+            if (handled != "true" && !isDestroyed) confirmClose()
+        }
+    }
 
     private fun show(result: Result<Int>) {
         if (isDestroyed) return

@@ -14,18 +14,20 @@ Downloads are kept in the app's own folder. Uninstalling the app on Android remo
 
 ## In the lobby
 
-**Games** lists the installed games. Published games that are not installed have a **Download** button, and downloaded games can be removed. Bad Answers Only comes with the app and stays. The same section has **Check for updates** and a switch for checking automatically. Downloading works while nobody has joined.
+The button beside **Selected game** names the chosen game. Its card lists the installed games and how each is played. Published games that are not installed have a **Download** button, and downloaded games can be removed. Bad Answers Only comes with the app and stays. The same card has **Check for game updates**. Downloading works while nobody has joined.
+
+**Settings** has **Check for app updates**, which looks only for a newer app, and the switch for checking automatically once a day.
 
 ## The app itself
 
-A newer version of the app is announced at the top of the lobby's shared screen. It is never installed without a tap, and only while nobody has joined.
+A newer version of the app is announced by a dot on the lobby's **Settings** button, and offered inside it. It is never installed without a tap, and only while nobody has joined.
 
 | Host                                  | What happens                                                                                                                                                                                                                        |
 | ------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | Android                               | **Update the app** downloads it and opens Android's installer. The first time, Android asks you to allow Couch Chaos to install apps. Android 12 and later may skip the question after that. The app closes, and you open it again. |
 | Windows, installed version            | **Update the app** downloads the installer, runs it and starts the new version.                                                                                                                                                     |
 | Linux and Steam Deck, AppImage        | **Update the app** replaces the AppImage file and restarts it.                                                                                                                                                                      |
-| Windows portable, Linux tar.gz, macOS | The lobby says that there is a new version. Download it from the releases page and replace your copy.                                                                                                                               |
+| Windows portable, Linux tar.gz, macOS | **Settings** says that there is a new version. Download it from the releases page and replace your copy.                                                                                                                            |
 
 Play Protect may warn about an unknown developer, and Samsung's Auto Blocker stops installs from outside the stores until you turn it off.
 

@@ -78,20 +78,37 @@ export const en = {
   calm: 'Calm animations',
 
   // Games and updates
-  games: 'Games',
+  selectedGame: 'Selected game',
+  chooseGame: 'Choose a game',
   getGame: 'Download {name} ({size} MB)',
   removeGame: 'Remove {name}',
   needsNewApp: '{name}: update the app first',
-  checkUpdates: 'Check for updates',
-  autoUpdates: 'Check for updates automatically',
+  checkUpdates: 'Check for game updates',
+  autoUpdates: 'Check automatically, once a day',
   checking: 'Checking…',
   downloading: 'Downloading…',
   upToDate: 'Everything is up to date.',
   updateFailed: 'That did not work. Is this device online?',
-  emptyLobbyOnly: 'Downloads work while nobody has joined.',
+  emptyLobbyOnly: 'Checking and downloading work while nobody has joined.',
   appAvailable: 'A new version of the app is available: {version}',
   updateApp: 'Update the app ({size} MB)',
   appByHand: 'Download it from the project’s releases on GitHub and replace this copy.',
+
+  // Lobby cards
+  settings: 'Settings',
+  sound: 'Sound',
+  muteAll: 'Mute all sound',
+  animations: 'Animations',
+  appUpdates: 'App updates',
+  checkApp: 'Check for app updates',
+  appUpToDate: 'The app is up to date.',
+  playerSettings: 'Player settings',
+  keep: 'Keep',
+  back: 'Back',
+  cancel: 'Cancel',
+  saveChanges: 'Save',
+  saveQuestion: 'Save your changes?',
+  dontSave: 'Don’t save',
 };
 
 export type Messages = typeof en;

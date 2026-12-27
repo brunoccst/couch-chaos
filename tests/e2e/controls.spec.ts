@@ -44,12 +44,16 @@ test('arrow keys and Enter reach everything needed to play', async ({ screen, op
 
   await screen.keyboard.press('ArrowDown');
   await expect(focused(screen)).toHaveText('Start');
-  // Up reaches the number of rounds above it, and left changes it.
-  await screen.keyboard.press('ArrowUp');
+  // Left reaches the choices, the number of rounds is below the game, and left changes it.
+  await screen.keyboard.press('ArrowLeft');
+  await expect(screen.getByTestId('game')).toBeFocused();
+  await screen.keyboard.press('ArrowDown');
   await expect(screen.getByLabel('Rounds')).toBeFocused();
   await screen.keyboard.press('ArrowLeft');
   await expect(screen.getByLabel('Rounds')).toHaveValue('3');
-  await screen.keyboard.press('ArrowDown');
+  await screen.keyboard.press('ArrowUp');
+  await screen.keyboard.press('ArrowRight');
+  await expect(focused(screen)).toHaveText('Start');
   await screen.keyboard.press('Enter');
   await expect(screen.getByTestId('intro-step')).toBeVisible();
 

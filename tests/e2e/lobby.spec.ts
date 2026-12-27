@@ -1,4 +1,4 @@
-import { expect, join, test } from './fixtures.ts';
+import { expect, join, setLanguage, test } from './fixtures.ts';
 
 test('two phones join, and keep their seats after a reload', async ({ screen, openPhone }) => {
   await expect(screen.getByTestId('join-url')).toContainText('http://192.168.1.20:');
@@ -70,7 +70,7 @@ test('the host changes language and address; phones keep their own language', as
   const phone = await openPhone('pt-BR');
   await expect(phone.getByRole('button', { name: 'Entrar' })).toBeVisible();
 
-  await screen.getByLabel('Language').selectOption('de');
+  await setLanguage(screen, 'de');
   await expect(screen.getByText('Zum Mitspielen scannen')).toBeVisible();
   await expect(phone.getByRole('button', { name: 'Entrar' })).toBeVisible();
 

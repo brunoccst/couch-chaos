@@ -79,3 +79,11 @@ export async function join(phone: Page, name: string): Promise<void> {
   await phone.getByRole('textbox').fill(name);
   await phone.getByRole('button', { name: 'Join', exact: true }).click();
 }
+
+/** Changes the language in the lobby's settings. The buttons are found in any language. */
+export async function setLanguage(screen: Page, language: string): Promise<void> {
+  await screen.locator('.top button').click();
+  await screen.locator('dialog select').selectOption(language);
+  await screen.locator('dialog .save').click();
+  await expect(screen.locator('dialog')).toHaveCount(0);
+}

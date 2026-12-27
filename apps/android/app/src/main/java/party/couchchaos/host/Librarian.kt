@@ -24,9 +24,15 @@ class Librarian(
 
     @Volatile private var state = "idle"
 
+    @Volatile private var appCheck = "idle"
+
     fun current(): JSONObject {
         val library =
-            JSONObject().put("auto", updates.auto).put("state", state).put("available", updates.available())
+            JSONObject()
+                .put("auto", updates.auto)
+                .put("state", state)
+                .put("appCheck", appCheck)
+                .put("available", updates.available())
         updates.appUpdate()?.let { library.put("app", it) }
         return library
     }
@@ -43,6 +49,7 @@ class Librarian(
                     changed(current())
                 }
             "check" -> work("checking") { updates.run(force = true) }
+            "check-app" -> lookForApp()
             "update-app" ->
                 if (idle()) work("downloading") { updates.updateApp { installApp(context, it) } }
             "download" -> work("downloading") { updates.install(request.getString("game")) }
@@ -57,25 +64,54 @@ class Librarian(
         thread.shutdown()
     }
 
-    private fun work(during: String, task: () -> Outcome) {
+    /** Its outcome is kept apart, so that it is not mistaken for the games' own. */
+    private fun lookForApp() =
+        alone {
+            appCheck = "checking"
+            changed(current())
+            val outcome = updates.checkApp()
+            Log.i("CouchChaos", "Looked for a newer app: $outcome")
+            appCheck =
+                when (outcome) {
+                    Outcome.FAILED -> "failed"
+                    Outcome.UP_TO_DATE -> "up-to-date"
+                    else -> "idle"
+                }
+            return@alone { changed(current()) }
+        }
+
+    private fun work(during: String, task: () -> Outcome) =
+        alone {
+            state = during
+            changed(current())
+            val outcome = task()
+            Log.i("CouchChaos", "Looked for updates: $outcome")
+            state =
+                when (outcome) {
+                    Outcome.FAILED -> "failed"
+                    Outcome.UP_TO_DATE -> "up-to-date"
+                    else -> "idle"
+                }
+            return@alone { if (outcome == Outcome.UPDATED) installed() else changed(current()) }
+        }
+
+    /**
+     * Runs one task at a time. It is over before the screens hear how it ended, which `task`
+     * returns, so that a button which this enables is not ignored when it is pressed at once.
+     */
+    private fun alone(task: () -> () -> Unit) {
         if (thread.isShutdown || !working.compareAndSet(false, true)) return
         thread.execute {
             try {
-                state = during
-                changed(current())
-                val outcome = task()
-                Log.i("CouchChaos", "Looked for updates: $outcome")
-                state =
-                    when (outcome) {
-                        Outcome.FAILED -> "failed"
-                        Outcome.UP_TO_DATE -> "up-to-date"
-                        else -> "idle"
+                val report =
+                    try {
+                        task()
+                    } finally {
+                        working.set(false)
                     }
-                if (outcome == Outcome.UPDATED) installed() else changed(current())
+                report()
             } catch (error: Exception) {
                 Log.e("CouchChaos", "The library failed", error)
-            } finally {
-                working.set(false)
             }
         }
     }
