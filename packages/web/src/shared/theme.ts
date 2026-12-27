@@ -25,6 +25,34 @@ export const TEXT_PAIRS: readonly [text: keyof typeof COLOURS, on: keyof typeof 
   ['mustard', 'night'],
 ];
 
+/**
+ * The colours a game may replace, as CSS variables of the same names. Panels hold the question
+ * and the answers, strips hold loose text on the scenery, and accents are buttons.
+ */
+export const GAME_COLOURS = {
+  strip: COLOURS.night,
+  'strip-text': COLOURS.paper,
+  panel: COLOURS.paper,
+  'panel-text': COLOURS.ink,
+  accent: COLOURS.mustard,
+  'accent-text': COLOURS.ink,
+  phone: COLOURS.night,
+  'phone-text': COLOURS.paper,
+} as const;
+
+export type GameColours = Partial<Record<keyof typeof GAME_COLOURS, string>>;
+
+/** Text and background of each pair a game can colour. */
+export const GAME_TEXT_PAIRS: readonly [
+  text: keyof typeof GAME_COLOURS,
+  on: keyof typeof GAME_COLOURS,
+][] = [
+  ['strip-text', 'strip'],
+  ['panel-text', 'panel'],
+  ['accent-text', 'accent'],
+  ['phone-text', 'phone'],
+];
+
 export const FONTS = {
   title: "'Chango', system-ui, sans-serif",
   display: "'Fredoka', system-ui, sans-serif",

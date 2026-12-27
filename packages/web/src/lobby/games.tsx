@@ -4,16 +4,36 @@ import { fill, type Messages } from '@couch-chaos/i18n';
 import type { ClientMessage, LibraryRequest, ScreenView } from '@couch-chaos/protocol';
 import { useState } from 'preact/hooks';
 import { newCommandId } from '../connection.ts';
-import { Cushion } from '../shared/art/art.tsx';
 import { HowToList } from '../shared/how-to.tsx';
 import { useGame } from '../shared/use-game.ts';
 import { Card } from './card.tsx';
+import { GameIcon } from './game-icon.tsx';
 import { gameName, GameName } from './names.tsx';
 
-/** How one game is played, told by that game's own screens once they have loaded. */
-function Steps({ path, language }: { path: string | undefined; language: Language }) {
-  const game = useGame(path, false);
-  return game && <HowToList steps={game.howToPlay(language)} />;
+/**
+ * One game to choose: its icon, name and how it is played, the first and last told by that
+ * game's own screens once they have loaded.
+ */
+function Choice(props: {
+  game: ScreenView['games'][number];
+  language: Language;
+  seat: number;
+  chosen: boolean;
+  pick(): void;
+}) {
+  const ui = useGame(props.game.path, false);
+  return (
+    // A tap anywhere on the card chooses the game. The button is for keys.
+    <div class="choice" onClick={props.pick}>
+      <button type="button" class="pick" aria-pressed={props.chosen}>
+        <GameIcon game={ui} seat={props.seat} />
+        <span>
+          <GameName game={props.game} language={props.language} />
+        </span>
+      </button>
+      {ui && <HowToList steps={ui.howToPlay(props.language)} />}
+    </div>
+  );
 }
 
 export function GamesCard({
@@ -62,16 +82,13 @@ export function GamesCard({
       <ul class="tiles games">
         {view.games.map((game, index) => (
           <li key={game.id} class={game.id === draft ? 'tile chosen' : 'tile'}>
-            {/* A tap anywhere on the card chooses the game. The button is for keys. */}
-            <div class="choice" onClick={() => setPicked(game.id)}>
-              <button type="button" class="pick" aria-pressed={game.id === draft}>
-                <Cushion seat={(index * 2) % 8} />
-                <span>
-                  <GameName game={game} language={view.language} />
-                </span>
-              </button>
-              <Steps path={game.path} language={view.language} />
-            </div>
+            <Choice
+              game={game}
+              language={view.language}
+              seat={(index * 2) % 8}
+              chosen={game.id === draft}
+              pick={() => setPicked(game.id)}
+            />
             {library && game.removable && (
               <button
                 type="button"
@@ -85,6 +102,10 @@ export function GamesCard({
         ))}
         {library?.available.map((game) => (
           <li key={game.id} class="offer">
+            {/* Its own icon arrives with the download. */}
+            <span class="game-icon placeholder" aria-hidden="true">
+              ?
+            </span>
             {game.needsNewApp ? (
               <p>{fill(text.needsNewApp, { name: gameName(game, view.language) })}</p>
             ) : (

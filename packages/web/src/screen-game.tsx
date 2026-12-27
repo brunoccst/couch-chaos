@@ -123,7 +123,7 @@ export function Game({
   if (view.phase === 'final') {
     return (
       <>
-        <h2>{text.finalScores}</h2>
+        <h2>{game.finalTitle?.(view.language) ?? text.finalScores}</h2>
         <Standings view={view} ranking />
         <Confetti />
         {view.canControl && (
