@@ -57,7 +57,11 @@ test('the game goes on silently when the audio cannot be played', async ({
 }) => {
   await context.route('**/*.mp3', (route) => route.fulfill({ status: 200, body: 'not audio' }));
   await screen.reload();
-  await press(screen, 'Turn sound on').catch(() => {});
+  // The button is only there while the browser holds the sound back.
+  await screen
+    .getByRole('button', { name: 'Turn sound on' })
+    .click({ timeout: 2000 })
+    .catch(() => {});
   await threePhones(openPhone);
   await press(screen, 'Start');
   await press(screen, 'Skip');

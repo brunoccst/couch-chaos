@@ -1,5 +1,10 @@
-import { createBadAnswers, type Prompt } from '@couch-chaos/bad-answers';
-import { Session, type Language, type Player, type PlayerId } from '@couch-chaos/core';
+import {
+  Session,
+  type GameModule,
+  type Language,
+  type Player,
+  type PlayerId,
+} from '@couch-chaos/core';
 import {
   parseClientMessage,
   type ClientMessage,
@@ -9,15 +14,12 @@ import {
   type PlayerView,
   type ScreenView,
 } from '@couch-chaos/protocol';
-import starterPrompts from '../../../content/prompts.json' with { type: 'json' };
 
 export * from './addresses.ts';
 
 export type ConnectionId = string;
 
 /** What a platform shell provides to the shared host logic. */
-export { parsePrompts, type Prompt } from '@couch-chaos/bad-answers';
-
 export interface HostPorts {
   send(connection: ConnectionId, message: HostMessage): void;
   close(connection: ConnectionId): void;
@@ -65,9 +67,6 @@ interface Connection {
   screenKey?: string;
 }
 
-/** The prompts that come with the game, to start an editable copy from. */
-export const STARTER_PROMPTS: readonly Prompt[] = starterPrompts;
-
 interface Saved {
   session: ReturnType<Session<unknown, unknown, unknown, unknown>['snapshot']>;
   connections: [ConnectionId, Connection][];
@@ -79,7 +78,10 @@ interface Saved {
 }
 
 export interface HostOptions {
-  prompts?: readonly Prompt[];
+  /** The rules of the game that is hosted. */
+  game: GameModule<unknown, unknown, unknown, unknown>;
+  /** Where the pages find the game's screens. */
+  gamePath?: string;
 }
 
 /** FNV-1a. The host's only source of randomness is its unguessable strings. */
@@ -91,11 +93,12 @@ function toFraction(secret: string): number {
   return (hash >>> 0) / 0x1_0000_0000;
 }
 
-export function createHost(ports: HostPorts, options: HostOptions = {}): Host {
+export function createHost(ports: HostPorts, options: HostOptions): Host {
   const connections = new Map<ConnectionId, Connection>();
+  const gamePath = options.gamePath ?? '';
   /** Which seat each join or claim command got, in case its answer was lost. */
   const seatByCommand = new Map<string, PlayerId>();
-  const session = new Session(createBadAnswers(options.prompts ?? starterPrompts), {
+  const session = new Session(options.game, {
     now: () => ports.now(),
     newSecret: () => ports.newSecret(),
     random: () => toFraction(ports.newSecret()),
@@ -165,6 +168,7 @@ export function createHost(ports: HostPorts, options: HostOptions = {}): Host {
       rounds: session.rounds,
       standings: session.standings(),
       canStart: session.canStart(),
+      gamePath,
       game: session.screenGame(),
       joinUrl: selected === null ? null : `http://${selected}:${ports.port}/`,
       addresses: controls ? [...addresses] : [],
@@ -185,6 +189,7 @@ export function createHost(ports: HostPorts, options: HostOptions = {}): Host {
       playerCount: session.players.length,
       score: standing.score,
       rank: session.phase === 'final' ? standing.rank : null,
+      gamePath,
       game: session.playerGame(player.id),
     };
   }

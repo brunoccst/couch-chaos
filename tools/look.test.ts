@@ -1,7 +1,7 @@
 import { Resvg } from '@resvg/resvg-js';
 import { describe, expect, it } from 'vitest';
 
-import { ballotBoxSvg, stageSvg } from '../packages/web/src/games/bad-answers/art/stage.ts';
+import { ballotBoxSvg, stageSvg } from '../packages/games/bad-answers/ui/art/stage.ts';
 import { cushionSvg, MOODS, SEATS } from '../packages/web/src/shared/art/cushion.ts';
 import { lobbySvg } from '../packages/web/src/shared/art/lobby.ts';
 import { COLOURS, TEXT_PAIRS } from '../packages/web/src/shared/theme.ts';

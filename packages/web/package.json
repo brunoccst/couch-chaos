@@ -2,11 +2,16 @@
   "name": "@couch-chaos/web",
   "private": true,
   "type": "module",
+  "exports": {
+    "./kit": "./src/kit.ts",
+    "./game-ui": "./src/game-ui.ts",
+    "./art/cushion": "./src/shared/art/cushion.ts",
+    "./art/paper": "./src/shared/art/paper.ts"
+  },
   "scripts": {
     "build": "vite build"
   },
   "dependencies": {
-    "@couch-chaos/bad-answers": "*",
     "@couch-chaos/core": "*",
     "@couch-chaos/i18n": "*",
     "@couch-chaos/protocol": "*",

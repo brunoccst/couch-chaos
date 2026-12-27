@@ -13,9 +13,11 @@
     "package": "electron-builder --publish never"
   },
   "devDependencies": {
+    "@couch-chaos/android-host": "*",
+    "@couch-chaos/bad-answers": "*",
     "@couch-chaos/core": "*",
     "@couch-chaos/host-runtime": "*",
-    "@couch-chaos/i18n": "*",
+    "@couch-chaos/packs": "*",
     "@couch-chaos/protocol": "*",
     "ws": "^8.23.4"
   }

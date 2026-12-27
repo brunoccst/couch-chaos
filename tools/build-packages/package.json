@@ -1,0 +1,8 @@
+{
+  "name": "@couch-chaos/build-packages",
+  "private": true,
+  "type": "module",
+  "dependencies": {
+    "@couch-chaos/packs": "*"
+  }
+}

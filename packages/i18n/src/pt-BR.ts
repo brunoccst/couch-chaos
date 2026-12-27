@@ -53,38 +53,18 @@ export const ptBR: Messages = {
   managePlayers: 'Jogadores',
   paused: 'Pausado',
   tooFew: 'Esperando pelo menos {min} jogadores.',
-  roundOf: 'Rodada {round} de {rounds}',
-  answerNow: 'Escreva sua resposta no celular.',
   doneCount: '{done} de {total} prontos',
-  voteNow: 'Vote na sua favorita pelo celular.',
-  noAnswers: 'Ninguém respondeu desta vez.',
-  votes: 'Votos: {votes}',
-  points: '+{points}',
-  winner: 'Venceu',
   finalScores: 'Placar final',
   playAgain: 'Jogar de novo',
   backToLobby: 'Voltar ao lobby',
 
   // Game, phones
   gotIt: 'Entendi',
-  waitingForOthers: 'Esperando os outros…',
-  yourAnswer: 'Sua resposta',
-  send: 'Enviar',
-  sent: 'Enviada!',
-  pickFavourite: 'Escolha sua favorita',
-  yours: 'sua',
-  voted: 'Voto contado.',
   nextRound: 'Você joga a partir da próxima rodada.',
-  youGot: 'Você ganhou {points} pontos.',
   yourScore: 'Seus pontos: {score}',
   yourPlace: 'Você terminou em {rank}º lugar.',
   removed: 'O anfitrião removeu você do jogo.',
   joinAgain: 'Entrar de novo',
-
-  introWrite: 'Você recebe um tema. Escreva a pior resposta prestativa que conseguir.',
-  introAnonymous: 'As respostas de todos aparecem sem nomes.',
-  introVote: 'Vote na sua favorita. Na sua não vale.',
-  introScore: 'Cada voto vale 100 pontos. Vence quem tiver mais no fim da última rodada.',
 
   // Second shared screen
   viewOnly:

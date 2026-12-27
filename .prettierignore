@@ -3,3 +3,4 @@ dist/
 release/
 coverage/
 CLAUDE.md
+dist-packages/

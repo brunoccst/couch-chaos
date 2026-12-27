@@ -1,3 +1,4 @@
+import { createBadAnswers, STARTER_PROMPTS } from '@couch-chaos/bad-answers';
 import type { ClientMessage, HostMessage } from '@couch-chaos/protocol';
 import { beforeEach, describe, expect, it } from 'vitest';
 import { createHost, type Host } from './index.ts';
@@ -10,14 +11,17 @@ beforeEach(() => {
   let counter = 0;
   inbox = new Map();
   closed = [];
-  host = createHost({
-    port: 8321,
-    newSecret: () => `secret-${(counter += 1)}`,
-    send: (id, message) => inbox.get(id)!.push(message),
-    close: (id) => closed.push(id),
-    now: () => 0,
-    wakeAt: () => {},
-  });
+  host = createHost(
+    {
+      port: 8321,
+      newSecret: () => `secret-${(counter += 1)}`,
+      send: (id, message) => inbox.get(id)!.push(message),
+      close: (id) => closed.push(id),
+      now: () => 0,
+      wakeAt: () => {},
+    },
+    { game: createBadAnswers(STARTER_PROMPTS) },
+  );
   host.setAddresses(['192.168.1.20', '172.20.0.1']);
 });
 

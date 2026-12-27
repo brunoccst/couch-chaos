@@ -19,16 +19,22 @@ const ASSET_EXTENSIONS = new Set([
 ]);
 
 const source = join(import.meta.dirname, '../packages/web/src');
-const list = JSON.parse(readFileSync(join(source, 'assets.json'), 'utf8')) as {
+const games = join(import.meta.dirname, '../packages/games');
+
+interface Group {
   source: string;
   licence: string;
   files: string[];
-}[];
+}
 
-describe('audio, art and font files', () => {
-  const present = readdirSync(source, { recursive: true, withFileTypes: true })
+/** The pages and each game keep their own list, with paths from the folder that holds it. */
+const owners = [source, ...readdirSync(games).map((game) => join(games, game, 'ui'))];
+
+describe.each(owners)('audio, art and font files in %s', (owner) => {
+  const list = JSON.parse(readFileSync(join(owner, 'assets.json'), 'utf8')) as Group[];
+  const present = readdirSync(owner, { recursive: true, withFileTypes: true })
     .filter((entry) => entry.isFile() && ASSET_EXTENSIONS.has(extname(entry.name).toLowerCase()))
-    .map((entry) => relative(source, join(entry.parentPath, entry.name)).split(sep).join('/'))
+    .map((entry) => relative(owner, join(entry.parentPath, entry.name)).split(sep).join('/'))
     .sort();
   const listed = list.flatMap((group) => group.files).sort();
 

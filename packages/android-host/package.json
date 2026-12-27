@@ -4,8 +4,12 @@
   "type": "module",
   "exports": "./src/index.ts",
   "dependencies": {
+    "@couch-chaos/core": "*",
     "@couch-chaos/host-runtime": "*",
     "@couch-chaos/i18n": "*",
     "@couch-chaos/protocol": "*"
+  },
+  "devDependencies": {
+    "@couch-chaos/bad-answers": "*"
   }
 }

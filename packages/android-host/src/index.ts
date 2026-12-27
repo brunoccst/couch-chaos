@@ -1,22 +1,33 @@
+import type { ContentResult, GameDefinition, LoadedGame } from '@couch-chaos/core';
 import {
   createHost,
-  parsePrompts,
   rankAddresses,
-  STARTER_PROMPTS,
+  type Host,
   type HostPorts,
   type NetworkAddress,
 } from '@couch-chaos/host-runtime';
 import { MESSAGES } from '@couch-chaos/i18n';
 import { MAX_MESSAGE_LENGTH, type HostMessage } from '@couch-chaos/protocol';
 
-/** What the Android shell tells the game. */
+/** A game package that the shell has loaded the rules script of. */
+export interface ShellGame {
+  id: string;
+  /** Where the shell serves the package's files. */
+  path: string;
+  /** The text of the package's content file. */
+  content: string;
+}
+
+/** What an app tells the game. */
 export type ShellEvent =
   /** `snapshot` carries on the game of an engine that was lost. */
-  | { type: 'start'; port: number; snapshot?: string }
+  | { type: 'start'; port: number; games: ShellGame[]; snapshot?: string }
   | { type: 'connect'; id: string; local: boolean }
   | { type: 'receive'; id: string; raw: string }
   | { type: 'disconnect'; id: string }
   | { type: 'interfaces'; found: NetworkAddress[] }
+  /** Addresses that the shell has put in order itself. */
+  | { type: 'addresses'; addresses: string[] }
   | { type: 'wake' }
   /** A prompt file that the host picked. Null goes back to the built-in prompts. */
   | { type: 'prompts'; json: string | null };
@@ -48,7 +59,7 @@ export interface ShellOutput {
   /** The longest WebSocket message the shell should accept, in bytes. */
   maxFrameSize: number;
   /** How a `prompts` event went: the number of prompts now in use, or why the file failed. */
-  prompts?: { count: number } | { error: string };
+  prompts?: ContentResult;
   /** Texts for the app's own dialogs, in the game's language. */
   texts: {
     closeQuestion: string;
@@ -63,29 +74,21 @@ export interface ShellOutput {
 }
 
 /**
- * The Android side of the shared host logic. The engine can only be called with a script that
- * returns a string, so every call takes JSON and returns JSON.
+ * The side of the shared host logic that the apps load as a script. A JavaScript engine can
+ * only be called with a script that returns a string, so every call takes JSON and returns JSON.
+ * `definitions` are the games whose rules scripts have been loaded.
  */
-export function createBridge(): (input: string) => string {
+export function createBridge(
+  definitions: () => readonly GameDefinition[],
+): (input: string) => string {
   let secrets: string[] = [];
   const actions: ShellAction[] = [];
   let port = 0;
   let now = 0;
   let wakeAt: number | null | undefined;
 
-  // The game reads this list each time it draws a prompt, so it is changed in place.
-  const prompts = [...STARTER_PROMPTS];
-  let imported: ShellOutput['prompts'];
-
-  function usePrompts(json: string | null): void {
-    try {
-      const next = json === null ? STARTER_PROMPTS : parsePrompts(json);
-      prompts.splice(0, prompts.length, ...next);
-      imported = { count: prompts.length };
-    } catch (error) {
-      imported = { error: (error as Error).message };
-    }
-  }
+  let started: { host: Host; game: LoadedGame } | null = null;
+  let imported: ContentResult | undefined;
 
   const ports: HostPorts = {
     get port() {
@@ -107,14 +110,28 @@ export function createBridge(): (input: string) => string {
       actions.push({ id });
     },
   };
-  const host = createHost(ports, { prompts });
+  function start(event: Extract<ShellEvent, { type: 'start' }>): void {
+    port = event.port;
+    // Until the lobby can choose, the first game that loaded is the one hosted.
+    for (const { id, path, content } of event.games) {
+      const definition = definitions().find((candidate) => candidate.id === id);
+      if (!definition) continue;
+      const game = definition.create(content);
+      started = { game, host: createHost(ports, { game: game.module, gamePath: path }) };
+      if (event.snapshot !== undefined) started.host.restore(event.snapshot);
+      return;
+    }
+    throw new Error('No game could be loaded.');
+  }
 
   function apply(event: ShellEvent): void {
+    if (event.type === 'start') {
+      start(event);
+      return;
+    }
+    if (!started) throw new Error('The host has not been started.');
+    const { host, game } = started;
     switch (event.type) {
-      case 'start':
-        port = event.port;
-        if (event.snapshot !== undefined) host.restore(event.snapshot);
-        return;
       case 'connect':
         host.connect(event.id, { local: event.local });
         return;
@@ -128,10 +145,13 @@ export function createBridge(): (input: string) => string {
         host.wake();
         return;
       case 'prompts':
-        usePrompts(event.json);
+        imported = game.useContent(event.json);
         return;
       case 'interfaces':
         host.setAddresses(rankAddresses(event.found));
+        return;
+      case 'addresses':
+        host.setAddresses(event.addresses);
         return;
     }
   }
@@ -143,6 +163,7 @@ export function createBridge(): (input: string) => string {
     wakeAt = undefined;
     imported = undefined;
     apply(event);
+    const { host } = started!;
     const { playerCount, language } = host.status();
     const text = MESSAGES[language];
     const output: ShellOutput = {

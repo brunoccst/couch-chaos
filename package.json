@@ -17,7 +17,7 @@
     "format": "prettier --write .",
     "test": "vitest run",
     "check": "npm run typecheck && npm run lint && npm test",
-    "build": "npm run build -w @couch-chaos/web && npm run build -w @couch-chaos/desktop",
+    "build": "npm run build:packages && npm run build -w @couch-chaos/desktop",
     "check:offline": "node tools/check-offline/cli.ts apps/desktop/dist",
     "test:e2e": "playwright test --project=pages",
     "start": "npm run build && npm run start -w @couch-chaos/desktop",
@@ -26,8 +26,9 @@
     "render-audio": "node tools/render-audio/cli.ts",
     "preview-look": "node tools/preview-look/cli.ts",
     "render-icon": "node tools/render-icon/cli.ts",
-    "build:android": "npm run build -w @couch-chaos/web && npm run build -w @couch-chaos/android",
-    "check:offline:android": "node tools/check-offline/cli.ts apps/android/dist"
+    "build:android": "npm run build:packages && npm run build -w @couch-chaos/android",
+    "check:offline:android": "node tools/check-offline/cli.ts apps/android/dist",
+    "build:packages": "npm run build -w @couch-chaos/web && node tools/build-packages/cli.ts"
   },
   "devDependencies": {
     "@eslint/js": "^10.0.1",

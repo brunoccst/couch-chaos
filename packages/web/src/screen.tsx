@@ -8,11 +8,12 @@ import { LANGUAGE_NAMES } from './languages.ts';
 import { startNavigation } from './input/navigation.ts';
 import { useMotion } from './motion/motion.tsx';
 import { qrPath } from './qr.ts';
-import { stageSvg } from './games/bad-answers/art/stage.ts';
 import { Art, Cushion } from './shared/art/art.tsx';
 import { lobbySvg } from './shared/art/lobby.ts';
-import { Game, HowToPlay, ManagePlayers, OtherScreens, ViewOnly } from './screen-game.tsx';
+import { Game, ManagePlayers, OtherScreens, ViewOnly } from './screen-game.tsx';
+import { HowToList } from './shared/how-to.tsx';
 import { SoundControls, useSound } from './sound/sound.tsx';
+import { useGame } from './shared/use-game.ts';
 import { load, save } from './storage.ts';
 import './style.css';
 
@@ -36,10 +37,9 @@ function Screen() {
   const connection = useRef<Connection | null>(null);
   const language = view?.language ?? pickLanguage(navigator.languages);
   const text = MESSAGES[language];
-  const sound = useSound(view);
-  const motion = useMotion(
-    `${view?.phase} ${view?.game?.stage} ${view?.game?.reveal.step} ${view?.players.length}`,
-  );
+  const game = useGame(view?.gamePath);
+  const sound = useSound(view, game?.sound ?? null);
+  const motion = useMotion(`${view?.phase} ${view && game?.moment(view)} ${view?.players.length}`);
 
   useEffect(() => {
     const current = connect({
@@ -62,7 +62,7 @@ function Screen() {
     document.documentElement.lang = language;
   }, [language]);
 
-  if (!view) {
+  if (!view || !game) {
     return (
       <main class="screen">
         <p role="status">{text.connecting}</p>
@@ -75,9 +75,9 @@ function Screen() {
   if (view.phase !== 'lobby') {
     return (
       <main class="screen stage">
-        <Art class="backdrop" svg={stageSvg()} />
+        <Art class="backdrop" svg={game.backdrop()} />
         {!online && <p role="status">{text.reconnecting}</p>}
-        <Game view={view} text={text} send={send} />
+        <Game view={view} text={text} game={game} send={send} />
         <ViewOnly view={view} text={text} />
         <SoundControls sound={sound} motion={motion} text={text} />
       </main>
@@ -199,7 +199,7 @@ function Screen() {
           <ManagePlayers view={view} text={text} send={send} />
           <details>
             <summary>{text.howToPlay}</summary>
-            <HowToPlay text={text} />
+            <HowToList steps={game.howToPlay(view.language)} />
           </details>
         </section>
       )}

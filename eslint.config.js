@@ -4,15 +4,16 @@ import tseslint from 'typescript-eslint';
 /** Packages that every host runs, so they must not depend on a platform. */
 export const PORTABLE_FILES = [
   'packages/core/**/*.ts',
-  'packages/games/**/*.ts',
+  'packages/games/*/src/**/*.ts',
   'packages/protocol/**/*.ts',
   'packages/host-runtime/**/*.ts',
   'packages/android-host/**/*.ts',
+  'packages/packs/**/*.ts',
   'packages/i18n/**/*.ts',
 ];
 
 export default tseslint.config(
-  { ignores: ['**/dist/**', '**/release/**', 'coverage/**'] },
+  { ignores: ['**/dist/**', 'dist-packages/**', '**/release/**', 'coverage/**'] },
   js.configs.recommended,
   tseslint.configs.recommended,
   {

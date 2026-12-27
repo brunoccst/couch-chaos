@@ -2,7 +2,6 @@ import { randomBytes } from 'node:crypto';
 import { readdirSync, readFileSync } from 'node:fs';
 import { createServer, type IncomingMessage, type Server } from 'node:http';
 import { extname, join, relative, sep } from 'node:path';
-import { createHost, type Host, type Prompt } from '@couch-chaos/host-runtime';
 import { MAX_MESSAGE_LENGTH } from '@couch-chaos/protocol';
 import { WebSocket, WebSocketServer } from 'ws';
 
@@ -19,32 +18,59 @@ const CONTENT_TYPES: Record<string, string> = {
 /** A phone that does not answer within this time counts as disconnected. */
 const HEARTBEAT_MS = 5000;
 
-export interface GameServer {
+/** What the server needs of the game's host. */
+export interface ServedHost {
+  connect(connection: string, options: { local: boolean }): void;
+  receive(connection: string, raw: string): void;
+  disconnect(connection: string): void;
+  /** Local network addresses of the host device, most likely first. */
+  setAddresses(addresses: readonly string[]): void;
+  status(): { playerCount: number };
+  /** Stops its timers. */
+  stop?(): void;
+}
+
+export interface HostServerPorts {
+  send(connection: string, message: string): void;
+  close(connection: string): void;
+  /** The HTTP port that phones connect to. */
+  port: number;
+}
+
+export type HostFactory<Host extends ServedHost = ServedHost> = (ports: HostServerPorts) => Host;
+
+export interface GameServer<Host extends ServedHost = ServedHost> {
   host: Host;
   port: number;
   close(): Promise<void>;
 }
 
-export interface ServerOptions {
+export interface ServerOptions<Host extends ServedHost = ServedHost> {
   /** Folder with the built pages. */
   webRoot: string;
+  /** More folders, each served under its address prefix, such as a game's files. */
+  mounts?: Record<string, string>;
   /** Tried in order. 0 lets the system pick a free port. */
   ports: readonly number[];
   heartbeatMs?: number;
-  /** Instead of the prompts that come with the game. */
-  prompts?: readonly Prompt[];
+  createHost: HostFactory<Host>;
 }
 
 /** All files are read at start, so a request can never reach outside the folder. */
-function readPages(webRoot: string): Map<string, { type: string; body: Buffer }> {
+function readPages(
+  webRoot: string,
+  mounts: Record<string, string>,
+): Map<string, { type: string; body: Buffer }> {
   const pages = new Map<string, { type: string; body: Buffer }>();
-  for (const entry of readdirSync(webRoot, { recursive: true, withFileTypes: true })) {
-    if (!entry.isFile()) continue;
-    const file = join(entry.parentPath, entry.name);
-    pages.set(`/${relative(webRoot, file).split(sep).join('/')}`, {
-      type: CONTENT_TYPES[extname(entry.name)] ?? 'application/octet-stream',
-      body: readFileSync(file),
-    });
+  for (const [prefix, folder] of [['/', webRoot], ...Object.entries(mounts)] as const) {
+    for (const entry of readdirSync(folder, { recursive: true, withFileTypes: true })) {
+      if (!entry.isFile()) continue;
+      const file = join(entry.parentPath, entry.name);
+      pages.set(`${prefix}${relative(folder, file).split(sep).join('/')}`, {
+        type: CONTENT_TYPES[extname(entry.name)] ?? 'application/octet-stream',
+        body: readFileSync(file),
+      });
+    }
   }
   const index = pages.get('/index.html');
   if (!index) throw new Error(`No index.html in ${webRoot}`);
@@ -79,8 +105,10 @@ function listen(server: Server, port: number): Promise<boolean> {
   });
 }
 
-export async function startServer(options: ServerOptions): Promise<GameServer> {
-  const pages = readPages(options.webRoot);
+export async function startServer<Host extends ServedHost>(
+  options: ServerOptions<Host>,
+): Promise<GameServer<Host>> {
+  const pages = readPages(options.webRoot, options.mounts ?? {});
 
   const server = createServer((request, response) => {
     const path = (request.url ?? '/').split('?')[0]!;
@@ -110,24 +138,21 @@ export async function startServer(options: ServerOptions): Promise<GameServer> {
   const sockets = new Map<string, WebSocket>();
   const alive = new WeakSet<WebSocket>();
 
-  let wakeTimer: NodeJS.Timeout | undefined;
-  const host: Host = createHost(
-    {
+  const close = () => new Promise<void>((resolve) => server.close(() => resolve()));
+  let host: Host;
+  try {
+    host = options.createHost({
       port: address.port,
-      now: () => performance.now(),
-      wakeAt(time) {
-        clearTimeout(wakeTimer);
-        if (time !== null) wakeTimer = setTimeout(() => host.wake(), time - performance.now());
-      },
-      newSecret: () => randomBytes(16).toString('hex'),
       send(id, message) {
         const socket = sockets.get(id);
-        if (socket?.readyState === WebSocket.OPEN) socket.send(JSON.stringify(message));
+        if (socket?.readyState === WebSocket.OPEN) socket.send(message);
       },
       close: (id) => sockets.get(id)?.close(),
-    },
-    { ...(options.prompts && { prompts: options.prompts }) },
-  );
+    });
+  } catch (error) {
+    await close();
+    throw error;
+  }
 
   const webSockets = new WebSocketServer({
     server,
@@ -166,11 +191,11 @@ export async function startServer(options: ServerOptions): Promise<GameServer> {
     port: address.port,
     close() {
       clearInterval(heartbeat);
-      clearTimeout(wakeTimer);
+      host.stop?.();
       for (const socket of sockets.values()) socket.terminate();
       webSockets.close();
       server.closeAllConnections();
-      return new Promise((resolve) => server.close(() => resolve()));
+      return close();
     },
   };
 }

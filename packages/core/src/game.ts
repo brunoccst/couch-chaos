@@ -49,3 +49,20 @@ export interface GameModule<State, Command, ScreenGame, PlayerGame> {
   screenView(state: State, context: GameContext): ScreenGame;
   playerView(state: State, playerId: PlayerId, context: GameContext): PlayerGame;
 }
+
+/** How a change to the content a host may edit went. */
+export type ContentResult = { count: number } | { error: string };
+
+/** A game, ready to be hosted. */
+export interface LoadedGame {
+  module: GameModule<unknown, unknown, unknown, unknown>;
+  /** Replaces the content that a host may edit. Null goes back to what came with the game. */
+  useContent(json: string | null): ContentResult;
+}
+
+/** What a game's rules script adds to the global list `couchChaosGames`. */
+export interface GameDefinition {
+  id: string;
+  /** `content` is the text of the content file in the game's package. */
+  create(content: string): LoadedGame;
+}

@@ -398,3 +398,5 @@ export function createBadAnswers(
 function texts({ en, de, 'pt-BR': ptBR }: Prompt): PromptText {
   return { en, de, 'pt-BR': ptBR };
 }
+
+export * from './starter.ts';

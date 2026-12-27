@@ -1,4 +1,3 @@
-import type { PlayerGame, PromptText, ScreenGame } from '@couch-chaos/bad-answers';
 import {
   isLanguage,
   type JoinRefusal,
@@ -8,8 +7,6 @@ import {
   type PlayerId,
   type Standing,
 } from '@couch-chaos/core';
-
-export type { PlayerGame, PromptText, ScreenGame };
 
 /** Longer messages are dropped before they are read. */
 export const MAX_MESSAGE_LENGTH = 4096;
@@ -68,7 +65,10 @@ export interface PlayerView extends SessionView {
   score: number;
   /** Only on the final scoreboard. */
   rank: number | null;
-  game: PlayerGame | null;
+  /** Where the pages load the game's screens from. */
+  gamePath: string;
+  /** Whatever the running game shows this player. Only the game's own screens read it. */
+  game: unknown;
 }
 
 export interface ScreenPlayer {
@@ -85,7 +85,10 @@ export interface ScreenView extends SessionView {
   /** Best first. */
   standings: Standing[];
   canStart: boolean;
-  game: ScreenGame | null;
+  /** Where the pages load the game's screens from. */
+  gamePath: string;
+  /** Whatever the running game shows everyone. */
+  game: unknown;
   /** Null while the host has no local network address. */
   joinUrl: string | null;
   /** Only filled for a screen that may control the game. */
