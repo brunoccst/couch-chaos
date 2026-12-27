@@ -5,6 +5,7 @@ import { render } from 'preact';
 import { useEffect, useRef, useState } from 'preact/hooks';
 import { connect, newCommandId, type Connection } from './connection.ts';
 import { LANGUAGE_NAMES } from './languages.ts';
+import { useMotion } from './motion/motion.tsx';
 import { qrPath } from './qr.ts';
 import { stageSvg } from './games/bad-answers/art/stage.ts';
 import { Art, Cushion } from './shared/art/art.tsx';
@@ -20,6 +21,9 @@ function Screen() {
   const language = view?.language ?? pickLanguage(navigator.languages);
   const text = MESSAGES[language];
   const sound = useSound(view);
+  const motion = useMotion(
+    `${view?.phase} ${view?.game?.stage} ${view?.game?.reveal.step} ${view?.players.length}`,
+  );
 
   useEffect(() => {
     const current = connect({
@@ -56,7 +60,7 @@ function Screen() {
         <Art class="backdrop" svg={stageSvg()} />
         {!online && <p role="status">{text.reconnecting}</p>}
         <Game view={view} text={text} send={send} />
-        <SoundControls sound={sound} text={text} />
+        <SoundControls sound={sound} motion={motion} text={text} />
       </main>
     );
   }
@@ -173,7 +177,7 @@ function Screen() {
         </section>
       )}
 
-      <SoundControls sound={sound} text={text} />
+      <SoundControls sound={sound} motion={motion} text={text} />
 
       {view.canControl && (
         <label class="language">

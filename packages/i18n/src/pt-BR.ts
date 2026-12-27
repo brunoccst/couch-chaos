@@ -85,4 +85,5 @@ export const ptBR: Messages = {
   mute: 'Silenciar',
   music: 'Música',
   effects: 'Efeitos',
+  calm: 'Animações suaves',
 };

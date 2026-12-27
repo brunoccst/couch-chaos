@@ -20,7 +20,7 @@ const card = (x: number, y: number, seed: number, lines = 2): string =>
   Array.from(
     { length: lines },
     (_, i) =>
-      `<rect x="${x + 18}" y="${y + 22 + i * 18}" width="${76 - i * 18}" height="8" rx="4" fill="#2a1e33"/>`,
+      `<rect class="type" x="${x + 18}" y="${y + 22 + i * 18}" width="${76 - i * 18}" height="8" rx="4" fill="#2a1e33"/>`,
   ).join('');
 
 /** A cushion placed inside a bigger drawing. */
@@ -75,7 +75,12 @@ const STEPS: Record<string, () => string> = {
           [345, 135],
           [55, 145],
         ]
-          .map(([x, y], i) => shape(ellipse(x!, y!, 22, 22, 12), '#f2b134', 80 + i, 2))
+          .map(([x, y], i) =>
+            shape(ellipse(x!, y!, 22, 22, 12), '#f2b134', 80 + i, 2).replace(
+              '<path ',
+              '<path class="pop" ',
+            ),
+          )
           .join(''),
     ),
 };

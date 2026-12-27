@@ -85,4 +85,5 @@ export const de: Messages = {
   mute: 'Stumm',
   music: 'Musik',
   effects: 'Effekte',
+  calm: 'Ruhige Animationen',
 };
