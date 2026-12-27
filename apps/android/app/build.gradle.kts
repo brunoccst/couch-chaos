@@ -2,6 +2,9 @@ plugins {
     id("com.android.application")
 }
 
+// The permanent key, if the build was given one. Without it, the SDK's test key signs the app.
+val keystore = providers.environmentVariable("ANDROID_KEYSTORE").orNull?.takeIf { it.isNotEmpty() }
+
 android {
     namespace = "party.couchchaos.host"
     compileSdk = 37
@@ -12,6 +15,23 @@ android {
         targetSdk = 36
         versionCode = providers.environmentVariable("BUILD_NUMBER").orNull?.toInt() ?: 1
         versionName = "0.1.$versionCode"
+    }
+
+    if (keystore != null) {
+        val password = providers.environmentVariable("ANDROID_KEYSTORE_PASSWORD").get()
+        signingConfigs {
+            create("permanent") {
+                storeFile = file(keystore)
+                storePassword = password
+                keyAlias = "couchchaos"
+                keyPassword = password
+            }
+        }
+        buildTypes {
+            getByName("debug") {
+                signingConfig = signingConfigs.getByName("permanent")
+            }
+        }
     }
 
     compileOptions {
