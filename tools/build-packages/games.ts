@@ -58,13 +58,13 @@ export const GAMES: Record<string, Game> = {
     folder: 'packages/games/hands-off-the-cake',
     content: 'content/hands-off-the-cake/treats.json',
     names: { en: 'Hands Off the Cake', de: 'Finger weg vom Kuchen', 'pt-BR': 'Tira a mão do bolo' },
-    ships: 'later',
+    ships: 'download',
   },
   'that-wasnt-me': {
     folder: 'packages/games/that-wasnt-me',
     content: 'content/that-wasnt-me/questions.json',
     names: { en: 'That Wasn’t Me', de: 'Das war ich nicht', 'pt-BR': 'Não fui eu' },
-    ships: 'later',
+    ships: 'download',
   },
 };
 

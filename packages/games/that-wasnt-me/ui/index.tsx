@@ -10,6 +10,7 @@ import { colours } from './colours.ts';
 import { howToPlay, introText } from './how-to.ts';
 import { Round } from './phone.tsx';
 import { Stage } from './screen.tsx';
+import { sound } from './sound.ts';
 import './style.css';
 
 export const thatWasntMeUi: GameUi = {
@@ -34,15 +35,7 @@ export const thatWasntMeUi: GameUi = {
   drawPhone(element, props) {
     render(props && <Round {...props} />, element);
   },
-  sound: {
-    cues: {},
-    introStepSeconds: 0,
-    layers: {},
-    echoes: {},
-    music: () => null,
-    effects: () => [],
-    timed: () => null,
-  },
+  sound,
 };
 
 export default thatWasntMeUi;

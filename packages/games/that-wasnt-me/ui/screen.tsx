@@ -1,9 +1,11 @@
 /** One question on the shared screen. */
 import { fill, MESSAGES } from '@couch-chaos/i18n';
 import {
+  cardsClass,
   Countdown,
-  Cushion,
+  DoneList,
   LANGUAGE_NAMES,
+  Play,
   playerNames,
   Standings,
   type ScreenProps,
@@ -37,44 +39,51 @@ export function Stage({ view }: ScreenProps) {
   const text = TEXTS[view.language];
   const complete = game.stage === 'reveal' && game.reveal.step >= game.reveal.totalSteps;
   return (
-    <>
-      <p>
-        {fill(text.questionOf, {
-          question: String(game.question),
-          questions: String(game.questions),
-        })}
-      </p>
-      <h2 class="prompt" lang={game.language} data-testid="prompt">
-        {game.text}
-      </h2>
-      {game.stage !== 'reveal' && (
-        <div class="status">
-          <Countdown clock={view.clock} paused={view.pause !== null} />
-          <p>
-            {game.stage === 'write'
-              ? `${text.writeNow} ${fill(text.writeIn, { language: LANGUAGE_NAMES[game.language] })}`
-              : `${text.matchNow}${game.fake ? ` ${text.hasFake}` : ''}`}
-          </p>
-          <p data-testid="done">
-            {fill(MESSAGES[view.language].doneCount, {
-              done: String(game.done.length),
-              total: String(game.participants.length),
-            })}
-          </p>
-          <ul class="done">
-            {view.players
-              .filter((player) => game.done.includes(player.id))
-              .map((player) => (
-                <li key={player.id}>
-                  <Cushion seat={player.seat} mood="done" class="small-cushion" />
-                  {player.name} ✓
-                </li>
-              ))}
-          </ul>
-        </div>
-      )}
-      {game.cards.length > 0 && (
-        <ul class={game.cards.length > 8 ? 'cards many' : 'cards'} data-testid="cards">
+    <Play
+      wide
+      label={fill(text.questionOf, {
+        question: String(game.question),
+        questions: String(game.questions),
+      })}
+      heading={
+        game.cards.length > 0 && (
+          <h2 class="prompt" lang={game.language} data-testid="prompt">
+            {game.text}
+          </h2>
+        )
+      }
+      left={
+        game.stage !== 'reveal' && (
+          <>
+            <Countdown clock={view.clock} paused={view.pause !== null} />
+            <p class="instruction">
+              {game.stage === 'write'
+                ? `${text.writeNow} ${fill(text.writeIn, { language: LANGUAGE_NAMES[game.language] })}`
+                : `${text.matchNow}${game.fake ? ` ${text.hasFake}` : ''}`}
+            </p>
+          </>
+        )
+      }
+      right={
+        game.stage !== 'reveal' && (
+          <>
+            <p class="tally" data-testid="done">
+              {fill(MESSAGES[view.language].doneCount, {
+                done: String(game.done.length),
+                total: String(game.participants.length),
+              })}
+            </p>
+            <DoneList view={view} done={game.done} />
+          </>
+        )
+      }
+    >
+      {game.cards.length === 0 ? (
+        <h2 class="prompt" lang={game.language} data-testid="prompt">
+          {game.text}
+        </h2>
+      ) : (
+        <ul class={cardsClass(game.cards.length)} data-testid="cards">
           {game.cards.map((card) => (
             <li key={card.id}>
               <p class="answer caps" lang={game.language}>
@@ -90,6 +99,6 @@ export function Stage({ view }: ScreenProps) {
           <Standings view={view} />
         </div>
       )}
-    </>
+    </Play>
   );
 }

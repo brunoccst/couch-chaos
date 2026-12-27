@@ -53,3 +53,31 @@ test('a full game of three questions', async ({ screen, openPhone }) => {
   }
   await expect(screen.getByRole('heading', { name: 'Final scores' })).toBeVisible();
 });
+
+test('eight players fit one screen', async ({ screen, openPhone }) => {
+  await screen.setViewportSize({ width: 1280, height: 720 });
+  await screen.getByTestId('game').click();
+  await screen.getByRole('button', { name: 'That Wasn’t Me' }).click();
+  await screen.getByRole('button', { name: 'Save' }).click();
+  const phones: Page[] = [];
+  for (const name of ['Ana', 'Ben', 'Cleo', 'Dan', 'Eva', 'Fil', 'Gil', 'Maximiliane Sofi']) {
+    const phone = await openPhone();
+    await join(phone, name);
+    await expect(phone.getByText('You’re in!')).toBeVisible();
+    phones.push(phone);
+  }
+  await press(screen, 'Start');
+  await press(screen, 'Skip');
+  for (const [i, phone] of phones.entries()) {
+    await phone.getByLabel('Your true answer').fill(`a rather long made up answer number ${i}`);
+    await press(phone, 'Send');
+  }
+  await press(screen, 'Skip');
+  await press(screen, 'Skip');
+  await expect(screen.getByTestId('cards')).toContainText('Ana wrote this.');
+  await screen.waitForTimeout(2000);
+  await screen.screenshot({ path: 'test-results/masks-full.png' });
+  expect(await screen.evaluate(() => document.documentElement.scrollHeight <= innerHeight)).toBe(
+    true,
+  );
+});
