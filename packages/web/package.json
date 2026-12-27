@@ -5,6 +5,7 @@
   "exports": {
     "./kit": "./src/kit.ts",
     "./game-ui": "./src/game-ui.ts",
+    "./theme": "./src/shared/theme.ts",
     "./art/cast": "./src/shared/art/cast.ts",
     "./art/ink": "./src/shared/art/ink.ts",
     "./art/paper": "./src/shared/art/paper.ts"

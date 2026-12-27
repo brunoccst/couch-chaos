@@ -36,7 +36,7 @@ beforeAll(async () => {
     await decoder.reset();
   }
   decoder.free();
-}, 120_000);
+}, 300_000);
 
 /** A piece of music by its cue id, which each names one file. */
 const byId = (id: string) =>

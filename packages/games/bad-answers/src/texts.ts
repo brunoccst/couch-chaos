@@ -2,6 +2,7 @@
 import type { Language } from '@couch-chaos/core';
 
 const en = {
+  takeABow: 'Take a bow!',
   roundOf: 'Round {round} of {rounds}',
   answerNow: 'Write your answer on your phone.',
   voteNow: 'Vote for your favourite on your phone.',
@@ -26,6 +27,7 @@ const en = {
 export type GameTexts = typeof en;
 
 const de: GameTexts = {
+  takeABow: 'Verbeugt euch!',
   roundOf: 'Runde {round} von {rounds}',
   answerNow: 'Schreib deine Antwort auf dem Handy.',
   voteNow: 'Stimm auf dem Handy für deinen Favoriten.',
@@ -48,6 +50,7 @@ const de: GameTexts = {
 };
 
 const ptBR: GameTexts = {
+  takeABow: 'Hora dos aplausos!',
   roundOf: 'Rodada {round} de {rounds}',
   answerNow: 'Escreva sua resposta no celular.',
   voteNow: 'Vote na sua favorita pelo celular.',
