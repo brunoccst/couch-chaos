@@ -15,15 +15,19 @@ function Unmasked({ view, result, text }: ScreenProps & { result: Verdict; text:
   const name = (id: string) => playerNames(view, [id]);
   return (
     <p class="result">
-      <strong>
-        {result.author === null ? text.gameWrote : fill(text.wrote, { name: name(result.author) })}
-      </strong>
-      {result.framed !== null && ` ${fill(text.framed, { name: name(result.framed) })}`}{' '}
-      {result.correct.length > 0
-        ? fill(text.foundBy, { names: playerNames(view, result.correct) })
-        : text.nobodyFound}
-      {result.blamed.length > 0 &&
-        ` ${fill(text.blamed, { names: playerNames(view, result.blamed) })}`}
+      <span>
+        <strong>
+          {result.author === null
+            ? text.gameWrote
+            : fill(text.wrote, { name: name(result.author) })}
+        </strong>
+        {result.framed !== null && ` ${fill(text.framed, { name: name(result.framed) })}`}{' '}
+        {result.correct.length > 0
+          ? fill(text.foundBy, { names: playerNames(view, result.correct) })
+          : text.nobodyFound}
+        {result.blamed.length > 0 &&
+          ` ${fill(text.blamed, { names: playerNames(view, result.blamed) })}`}
+      </span>
     </p>
   );
 }

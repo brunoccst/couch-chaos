@@ -10,21 +10,23 @@ function Result({ view, result, text }: ScreenProps & { result: TreatResult; tex
   const squabble = grabbers.length > 1;
   return (
     <p class="result">
-      {winner === null ? (
-        <>
-          {fill(text.squashed, { names: playerNames(view, grabbers) })}
-          {forks.length > 1 && ` ${text.forkClash}`}
-        </>
-      ) : (
-        <>
-          <strong>
-            {fill(text.gets, { name: playerNames(view, [winner]), points: String(points) })}
-          </strong>
-          {squabble && ` ${text.forkWon}`}
-          {result.craved && ` ${text.craved}`}
-          {result.keptWord && ` ${text.keptWord}`}
-        </>
-      )}
+      <span>
+        {winner === null ? (
+          <>
+            {fill(text.squashed, { names: playerNames(view, grabbers) })}
+            {forks.length > 1 && ` ${text.forkClash}`}
+          </>
+        ) : (
+          <>
+            <strong>
+              {fill(text.gets, { name: playerNames(view, [winner]), points: String(points) })}
+            </strong>
+            {squabble && ` ${text.forkWon}`}
+            {result.craved && ` ${text.craved}`}
+            {result.keptWord && ` ${text.keptWord}`}
+          </>
+        )}
+      </span>
     </p>
   );
 }
