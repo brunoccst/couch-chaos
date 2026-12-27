@@ -4,6 +4,9 @@ import type { ClientMessage, ScreenGame, ScreenView } from '@couch-chaos/protoco
 import { useEffect, useState } from 'preact/hooks';
 import { Countdown } from './clock.tsx';
 import { newCommandId } from './connection.ts';
+import { introSvg } from './games/bad-answers/art/intro.ts';
+import { ballotBoxSvg } from './games/bad-answers/art/stage.ts';
+import { Art, Cushion } from './shared/art/art.tsx';
 
 type Send = (message: ClientMessage) => void;
 
@@ -68,6 +71,7 @@ export function ManagePlayers({
       <ul class="manage">
         {view.players.map((player) => (
           <li key={player.id}>
+            <Cushion seat={player.seat} class="tiny" />
             <span class="name">{player.name}</span>{' '}
             <ConfirmButton
               label={text.remove}
@@ -88,6 +92,11 @@ function Standings({ view }: { view: ScreenView }) {
     <ol class="standings" data-testid="standings">
       {view.standings.map((standing) => (
         <li key={standing.id} value={standing.rank}>
+          <Cushion
+            seat={standing.seat}
+            mood={standing.rank === 1 ? 'cheer' : 'idle'}
+            class="tiny"
+          />{' '}
           <span class="name">{standing.name}</span> <strong>{standing.score}</strong>
         </li>
       ))}
@@ -95,7 +104,8 @@ function Standings({ view }: { view: ScreenView }) {
   );
 }
 
-function Cards({ game, text }: { game: ScreenGame; text: Messages }) {
+function Cards({ view, game, text }: { view: ScreenView; game: ScreenGame; text: Messages }) {
+  const seatOf = (id: string) => view.players.find((player) => player.id === id)?.seat;
   if (game.cards.length === 0) return <p>{text.noAnswers}</p>;
   return (
     <ul class="cards" data-testid="cards">
@@ -103,7 +113,14 @@ function Cards({ game, text }: { game: ScreenGame; text: Messages }) {
         <li key={card.id} class={card.result?.winner ? 'winner' : ''}>
           <p class="answer">{card.text}</p>
           {card.result && (
-            <p>
+            <p class="result">
+              {seatOf(card.result.playerId) !== undefined && (
+                <Cushion
+                  seat={seatOf(card.result.playerId)!}
+                  mood={card.result.winner ? 'cheer' : card.result.votes === 0 ? 'sad' : 'idle'}
+                  class="tiny"
+                />
+              )}
               <span class="name">{card.result.author}</span>
               {' · '}
               {fill(text.votes, { votes: String(card.result.votes) })}
@@ -138,16 +155,22 @@ function Stage({ view, game, text }: { view: ScreenView; game: ScreenGame; text:
               total: String(game.participants.length),
             })}
           </p>
+          {game.stage === 'vote' && <Art class="ballot" svg={ballotBoxSvg()} />}
           <ul class="done">
             {view.players
               .filter((player) => game.done.includes(player.id))
               .map((player) => (
-                <li key={player.id}>{player.name} ✓</li>
+                <li key={player.id}>
+                  <Cushion seat={player.seat} mood="done" class="small-cushion" />
+                  {player.name} ✓
+                </li>
               ))}
           </ul>
         </>
       )}
-      {(game.stage === 'vote' || game.stage === 'results') && <Cards game={game} text={text} />}
+      {(game.stage === 'vote' || game.stage === 'results') && (
+        <Cards view={view} game={game} text={text} />
+      )}
       {game.stage === 'results' && complete && <Standings view={view} />}
     </>
   );
@@ -181,12 +204,14 @@ export function Game({ view, text, send }: { view: ScreenView; text: Messages; s
     <>
       {view.pause && (
         <p class="banner" role="status">
+          <Cushion seat={0} mood="asleep" class="small-cushion" />
           {view.pause === 'host' ? text.paused : fill(text.tooFew, { min: String(MIN_PLAYERS) })}
         </p>
       )}
       {view.intro && (
         <>
           <h2>{text.howToPlay}</h2>
+          <Art class="intro-art" svg={introSvg(view.intro.stepId)} />
           <p class="prompt" data-testid="intro-step">
             {introText(text, view.intro.stepId)}
           </p>

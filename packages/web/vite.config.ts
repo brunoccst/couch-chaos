@@ -1,3 +1,4 @@
+import { readFileSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 import preact from '@preact/preset-vite';
 import { defineConfig } from 'vite';
@@ -5,7 +6,22 @@ import { defineConfig } from 'vite';
 const page = (name: string) => fileURLToPath(new URL(name, import.meta.url));
 
 export default defineConfig({
-  plugins: [preact()],
+  plugins: [
+    preact(),
+    {
+      // The font licence asks to travel with the fonts.
+      name: 'font-licences',
+      generateBundle() {
+        for (const font of ['fredoka', 'nunito']) {
+          this.emitFile({
+            type: 'asset',
+            fileName: `assets/LICENSE-${font}.md`,
+            source: readFileSync(page(`src/shared/fonts/LICENSE-${font}.md`), 'utf8'),
+          });
+        }
+      },
+    },
+  ],
   build: {
     outDir: 'dist',
     emptyOutDir: true,
