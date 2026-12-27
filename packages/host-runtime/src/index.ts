@@ -1,19 +1,15 @@
-import {
-  claim,
-  findByToken,
-  join,
-  setConnected,
-  type Language,
-  type Player,
-  type PlayerId,
-} from '@couch-chaos/core';
+import { createBadAnswers, type Prompt } from '@couch-chaos/bad-answers';
+import { Session, type Player, type PlayerId } from '@couch-chaos/core';
 import {
   parseClientMessage,
   type ClientMessage,
+  type ControlMessage,
   type ErrorCode,
   type HostMessage,
+  type PlayerView,
   type ScreenView,
 } from '@couch-chaos/protocol';
+import starterPrompts from '../../../content/prompts.json' with { type: 'json' };
 
 export type ConnectionId = string;
 
@@ -23,6 +19,13 @@ export interface HostPorts {
   close(connection: ConnectionId): void;
   /** An unguessable random string. */
   newSecret(): string;
+  /** Milliseconds. Only differences matter. */
+  now(): number;
+  /**
+   * Call wake() once now() reaches `time`. Each call replaces the one before,
+   * and null means that no call is needed.
+   */
+  wakeAt(time: number | null): void;
   /** The HTTP port that phones connect to. */
   port: number;
 }
@@ -32,6 +35,8 @@ export interface Host {
   connect(connection: ConnectionId, options: { local: boolean }): void;
   receive(connection: ConnectionId, raw: string): void;
   disconnect(connection: ConnectionId): void;
+  /** The time asked for with wakeAt() has come. */
+  wake(): void;
   /** Local network addresses of the host device, most likely first. */
   setAddresses(addresses: readonly string[]): void;
 }
@@ -42,24 +47,83 @@ interface Connection {
   playerId?: PlayerId;
 }
 
-export function createHost(ports: HostPorts): Host {
+export interface HostOptions {
+  prompts?: readonly Prompt[];
+}
+
+/** FNV-1a. The host's only source of randomness is its unguessable strings. */
+function toFraction(secret: string): number {
+  let hash = 0x811c9dc5;
+  for (let i = 0; i < secret.length; i += 1) {
+    hash = Math.imul(hash ^ secret.charCodeAt(i), 0x01000193);
+  }
+  return (hash >>> 0) / 0x1_0000_0000;
+}
+
+export function createHost(ports: HostPorts, options: HostOptions = {}): Host {
   const connections = new Map<ConnectionId, Connection>();
   /** Which seat each join or claim command got, in case its answer was lost. */
   const seatByCommand = new Map<string, PlayerId>();
-  let players: Player[] = [];
-  let language: Language = 'en';
+  const session = new Session(createBadAnswers(options.prompts ?? starterPrompts), {
+    now: () => ports.now(),
+    newSecret: () => ports.newSecret(),
+    random: () => toFraction(ports.newSecret()),
+  });
   let addresses: string[] = [];
   let selected: string | null = null;
+  let wakingAt: number | null = null;
+
+  function sessionView() {
+    const intro =
+      session.phase === 'intro'
+        ? {
+            step: session.introStep,
+            stepId: session.introStepId(),
+            totalSteps: session.introSteps(),
+            ready: [...session.ready],
+          }
+        : null;
+    return {
+      phase: session.phase,
+      turn: session.turn,
+      clock: session.clock(),
+      pause: session.pause,
+      intro,
+    };
+  }
 
   function screenView(local: boolean): ScreenView {
     return {
-      phase: 'lobby',
-      language,
-      players: players.map(({ id, name, connected }) => ({ id, name, connected })),
+      ...sessionView(),
+      language: session.language,
+      players: session.players.map(({ id, name, seat, connected }) => ({
+        id,
+        name,
+        seat,
+        connected,
+      })),
+      rounds: session.rounds,
+      standings: session.standings(),
+      canStart: session.canStart(),
+      game: session.screenGame(),
       joinUrl: selected === null ? null : `http://${selected}:${ports.port}/`,
       addresses: local ? [...addresses] : [],
       selectedAddress: selected,
       canControl: local,
+    };
+  }
+
+  function playerView(player: Player): PlayerView {
+    const standing = session.standings().find((candidate) => candidate.id === player.id)!;
+    return {
+      ...sessionView(),
+      playerId: player.id,
+      name: player.name,
+      seat: player.seat,
+      playerCount: session.players.length,
+      score: standing.score,
+      rank: session.phase === 'final' ? standing.rank : null,
+      game: session.playerGame(player.id),
     };
   }
 
@@ -68,15 +132,20 @@ export function createHost(ports: HostPorts): Host {
       ports.send(id, { type: 'screen-view', view: screenView(connection.local) });
       return;
     }
-    const player = players.find((candidate) => candidate.id === connection.playerId);
-    if (player) {
-      const view = { phase: 'lobby' as const, name: player.name, playerCount: players.length };
-      ports.send(id, { type: 'player-view', view });
-    }
+    const player = session.players.find((candidate) => candidate.id === connection.playerId);
+    if (player) ports.send(id, { type: 'player-view', view: playerView(player) });
   }
 
   function updateAll(): void {
     for (const [id, connection] of connections) update(id, connection);
+    scheduleWake();
+  }
+
+  function scheduleWake(): void {
+    const next = session.wakeAt();
+    if (next === wakingAt) return;
+    wakingAt = next;
+    ports.wakeAt(next);
   }
 
   function refuse(
@@ -101,8 +170,8 @@ export function createHost(ports: HostPorts): Host {
     }
     connection.role = 'player';
     connection.playerId = player.id;
-    players = setConnected(players, player.id, true);
     ports.send(id, { type: 'seated', playerId: player.id, token: player.rejoinToken });
+    session.setConnected(player.id, true);
     updateAll();
   }
 
@@ -118,52 +187,74 @@ export function createHost(ports: HostPorts): Host {
     }
 
     if (message.type === 'rejoin') {
-      const player = findByToken(players, message.token);
+      const player = session.findByToken(message.token);
       if (player) seat(id, connection, player);
       else refuse(id, message.id, 'unknown-player');
       return;
     }
 
-    const earlier = players.find((player) => player.id === seatByCommand.get(message.id));
+    const earlier = session.players.find((player) => player.id === seatByCommand.get(message.id));
     if (earlier) {
       seat(id, connection, earlier);
       return;
     }
 
     if (message.type === 'join') {
-      const result = join(players, message.name, ports.newSecret);
+      const result = session.join(message.name);
       if (!result.ok) {
         refuse(id, message.id, result.code, 'suggestion' in result ? result.suggestion : undefined);
         return;
       }
-      players = result.players;
       seatByCommand.set(message.id, result.player.id);
       seat(id, connection, result.player);
       return;
     }
 
-    const result = claim(players, message.name, ports.newSecret);
-    if (!result) {
+    const player = session.claim(message.name);
+    if (!player) {
       refuse(id, message.id, 'unknown-player');
       return;
     }
-    players = result.players;
-    seatByCommand.set(message.id, result.player.id);
-    seat(id, connection, result.player);
+    seatByCommand.set(message.id, player.id);
+    seat(id, connection, player);
   }
 
-  function control(
-    id: ConnectionId,
-    connection: Connection,
-    message: Extract<ClientMessage, { type: 'set-language' | 'select-address' }>,
-  ): void {
-    if (!connection.local || connection.role !== 'screen') {
-      refuse(id, message.id, 'not-allowed');
-      return;
+  /** Returns true if something visible changed. */
+  function control(message: ControlMessage): boolean {
+    switch (message.type) {
+      case 'set-language':
+        return session.setLanguage(message.language);
+      case 'set-rounds':
+        return session.setRounds(message.rounds);
+      case 'select-address':
+        if (!addresses.includes(message.address)) return false;
+        selected = message.address;
+        return true;
+      case 'start':
+        return session.start();
+      case 'play-again':
+        return session.playAgain();
+      case 'skip':
+        return session.skip(message.turn);
+      case 'pause':
+        return session.setPaused(true);
+      case 'resume':
+        return session.setPaused(false);
+      case 'to-lobby':
+        return session.toLobby();
+      case 'remove-player':
+        return removePlayer(message.playerId);
     }
-    if (message.type === 'set-language') language = message.language;
-    else if (addresses.includes(message.address)) selected = message.address;
-    updateAll();
+  }
+
+  function removePlayer(playerId: PlayerId): boolean {
+    for (const [id, connection] of connections) {
+      if (connection.playerId !== playerId) continue;
+      connections.delete(id);
+      ports.send(id, { type: 'removed' });
+      ports.close(id);
+    }
+    return session.remove(playerId);
   }
 
   return {
@@ -187,10 +278,23 @@ export function createHost(ports: HostPorts): Host {
         case 'rejoin':
           takeSeat(id, connection, message);
           return;
-        case 'set-language':
-        case 'select-address':
-          control(id, connection, message);
+        case 'ready':
+          if (connection.playerId !== undefined && session.markReady(connection.playerId)) {
+            updateAll();
+          }
           return;
+        case 'game':
+          if (connection.playerId === undefined) return;
+          if (session.command(connection.playerId, message.command)) updateAll();
+          return;
+        default:
+          if (!connection.local || connection.role !== 'screen') {
+            refuse(id, message.id, 'not-allowed');
+          } else if (control(message)) {
+            updateAll();
+          } else {
+            update(id, connection);
+          }
       }
     },
 
@@ -199,8 +303,15 @@ export function createHost(ports: HostPorts): Host {
       if (!connection) return;
       connections.delete(id);
       if (connection.playerId === undefined) return;
-      players = setConnected(players, connection.playerId, false);
+      session.setConnected(connection.playerId, false);
       updateAll();
+    },
+
+    wake() {
+      // A timer that fires early is set again.
+      wakingAt = null;
+      if (session.wake()) updateAll();
+      else scheduleWake();
     },
 
     setAddresses(next) {
