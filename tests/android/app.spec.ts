@@ -537,6 +537,8 @@ test('installs its own next version from the lobby', async () => {
     await screen.getByRole('button', { name: /^Settings/ }).click({ timeout: 30_000 });
     // The app's own check finds the newer app, if the one at the start has not already.
     await screen.getByRole('button', { name: 'Check for app updates' }).click({ timeout: 30_000 });
+    // One thing at a time: a press while it is still looking would be ignored.
+    await expect.poll(log, { timeout: 60_000 }).toContain('Looked for a newer app: UPDATED');
     await screen.getByRole('button', { name: /^Update the app/ }).click({ timeout: 90_000 });
     // Android asks first on versions before 12, and on later ones if the app was updated
     // moments before, as happens when this test is repeated.
