@@ -1,6 +1,10 @@
 name: Android
 
 on:
+  # The half-hour run: every night, and by hand from the Actions page.
+  schedule:
+    - cron: '30 1 * * *'
+  workflow_dispatch:
   push:
     branches: [main]
     paths:
@@ -31,11 +35,17 @@ on:
         '.github/workflows/android.yml',
       ]
 
+# A newer push to a pull request stops the run for the older one. Runs on main all finish.
+concurrency:
+  group: ${{ github.workflow }}-${{ github.event_name == 'pull_request' && github.ref || github.run_id }}
+  cancel-in-progress: true
+
 permissions:
   contents: read
 
 jobs:
   build:
+    timeout-minutes: 15
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v7
@@ -109,10 +119,12 @@ jobs:
 
   emulator:
     needs: build
+    if: github.event_name == 'push' || github.event_name == 'pull_request'
     strategy:
       fail-fast: false
       matrix:
-        api-level: [29, 31, 34, 35]
+        # A pull request tries the oldest and the newest, main all four.
+        api-level: ${{ fromJSON(github.event_name == 'pull_request' && '[29, 35]' || '[29, 31, 34, 35]') }}
     # A hung emulator would otherwise hold back publishing for hours.
     timeout-minutes: 25
     runs-on: ubuntu-latest
@@ -166,9 +178,9 @@ jobs:
 
   soak:
     needs: build
-    # Half an hour with phones connected, only for what is already merged.
-    if: github.ref == 'refs/heads/main'
-    # A hung emulator would otherwise hold back publishing for hours.
+    # Half an hour with phones connected. It holds nothing back, but a failure fails the run.
+    if: github.event_name == 'schedule' || github.event_name == 'workflow_dispatch'
+    # A hung emulator would otherwise sit for hours.
     timeout-minutes: 50
     runs-on: ubuntu-latest
     steps:
@@ -218,7 +230,8 @@ jobs:
 
   publish:
     needs: emulator
-    if: github.ref == 'refs/heads/main'
+    if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+    timeout-minutes: 10
     runs-on: ubuntu-latest
     permissions:
       contents: write
@@ -238,7 +251,8 @@ jobs:
   # What installed apps download without a new installation. See docs/updates.md.
   publish-updates:
     needs: emulator
-    if: github.ref == 'refs/heads/main'
+    if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+    timeout-minutes: 10
     runs-on: ubuntu-latest
     permissions:
       contents: write
