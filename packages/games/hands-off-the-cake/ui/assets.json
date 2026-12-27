@@ -1,1 +1,7 @@
-[]
+[
+  {
+    "source": "@fontsource/pacifico 6.0.1, the font's Latin file",
+    "licence": "SIL Open Font License 1.1, ui/fonts/LICENSE-pacifico.md",
+    "files": ["fonts/pacifico-latin-400-normal.woff2"]
+  }
+]

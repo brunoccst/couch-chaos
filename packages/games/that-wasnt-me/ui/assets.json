@@ -1,1 +1,7 @@
-[]
+[
+  {
+    "source": "@fontsource/dancing-script 6.0.1, the font's Latin file",
+    "licence": "SIL Open Font License 1.1, ui/fonts/LICENSE-dancing-script.md",
+    "files": ["fonts/dancing-script-latin-700-normal.woff2"]
+  }
+]
