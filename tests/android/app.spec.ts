@@ -527,7 +527,26 @@ test('installs its own next version from the lobby', async () => {
         },
         { timeout: 120_000 },
       )
-      .toBe(before + 1);
+      .toBe(before + 1)
+      .catch((error: unknown) => {
+        // What was on screen and what Android said, for a run that cannot be opened.
+        const texts = [...onScreen().matchAll(/(?:text|resource-id|package)="([^"]+)"/g)];
+        const said = adb('logcat', '-d')
+          .toString()
+          .split('\n')
+          .filter((line) =>
+            /PackageInstaller|packageinstaller|InstallStart|CouchChaos|BAL_|Background activity/.test(
+              line,
+            ),
+          );
+        console.log(
+          `::notice title=Not installed, API ${api}::` +
+            [...new Set(texts.map((match) => match[1]))].join(' | ') +
+            '%0A' +
+            said.slice(-30).join('%0A'),
+        );
+        throw error;
+      });
 
     release = null;
     // The new version's number shows a moment before Android has finished the install, and a
