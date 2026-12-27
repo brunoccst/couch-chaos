@@ -3,6 +3,7 @@ import { join } from 'node:path';
 import { app, BrowserWindow, dialog, session } from 'electron';
 import type { LibraryRequest } from '@couch-chaos/protocol';
 import { librarian, type Librarian } from './librarian.ts';
+import { buildNumber, replaceAppImage, runInstaller, selfUpdatePlatform } from './self-update.ts';
 import { startGame, type Folders, type Game } from './shell.ts';
 import { UPDATES_URL } from './updates.ts';
 
@@ -90,9 +91,17 @@ async function run(folders: Required<Pick<Folders, 'builtIn' | 'downloaded' | 'd
       store: downloaded.path,
       fetch: (url, init) => internet.fetch(url, { ...init, credentials: 'omit' }),
       idle: () => server.host.status().playerCount === 0,
+      // Builds that are not numbered, as on a developer's machine, are left alone.
+      ...(buildNumber(app.getVersion()) && {
+        app: {
+          build: buildNumber(app.getVersion()),
+          platform: selfUpdatePlatform(process.platform, process.env),
+        },
+      }),
     },
     {
       changed: (library) => server.host.setLibrary(library),
+      appReady: installApp,
       // Moves to the new packages at once if nobody has joined, or at the next start.
       async installed() {
         if (server.host.status().playerCount > 0) return;
@@ -114,6 +123,21 @@ async function run(folders: Required<Pick<Folders, 'builtIn' | 'downloaded' | 'd
     void dialog.showMessageBox({ type: 'warning', message: server.promptProblem });
   }
   void books.start().catch(fail);
+}
+
+function installApp(file: string): void {
+  try {
+    if (process.platform === 'win32') {
+      runInstaller(file);
+    } else {
+      const running = process.env.APPIMAGE!;
+      replaceAppImage(file, running);
+      app.relaunch({ execPath: running });
+    }
+    app.quit();
+  } catch (error) {
+    fail(error);
+  }
 }
 
 function fail(error: unknown): void {

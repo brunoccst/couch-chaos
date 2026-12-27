@@ -1,12 +1,12 @@
 // Runs against the app installed on an emulator. Phones are browsers on this computer.
 import { execFileSync } from 'node:child_process';
 import { generateKeyPairSync } from 'node:crypto';
-import { cpSync, mkdtempSync, readFileSync, writeFileSync } from 'node:fs';
+import { cpSync, existsSync, mkdtempSync, readFileSync, writeFileSync } from 'node:fs';
 import { createServer, type Server } from 'node:http';
 import { tmpdir } from 'node:os';
 import { join as path } from 'node:path';
 import { expect, test, chromium, type Browser, type Page } from '@playwright/test';
-import { publish } from '../../tools/publish-updates/publish.ts';
+import { publish, publishApp } from '../../tools/publish-updates/publish.ts';
 
 const APP = 'party.couchchaos.host';
 /** The app's own port on the emulator. */
@@ -468,6 +468,47 @@ test('updates itself, keeps the update offline and refuses what is not ours', as
     release = null;
     adb('shell', 'am', 'force-stop', APP);
     adb('shell', 'run-as', APP, 'rm', '-r', 'files/packages');
+  }
+});
+
+const installedBuild = () =>
+  Number(/versionCode=(\d+)/.exec(adb('shell', 'dumpsys', 'package', APP).toString())![1]);
+
+test('installs its own next version from the lobby', async () => {
+  // Built only for the emulator runs that test this.
+  test.skip(!existsSync('couch-chaos-next.apk'), 'No next version was built');
+  test.setTimeout(5 * 60_000);
+  const before = installedBuild();
+  const api = Number(adb('shell', 'getprop', 'ro.build.version.sdk').toString());
+  // What a host allows once, the first time.
+  adb('shell', 'appops', 'set', APP, 'REQUEST_INSTALL_PACKAGES', 'allow');
+  const source = newRelease('Updated from outside');
+  publishApp('android', before + 1, { android: 'couch-chaos-next.apk' }, source, keys);
+  release = source;
+  try {
+    await restart();
+    const screen = await sharedScreen();
+    await screen.getByRole('button', { name: /^Update the app/ }).click({ timeout: 90_000 });
+    // Android 12 and later take an app's own update without a question. Older ones ask.
+    if (api < 31) {
+      await shows('Do you want');
+      await expect(() => tap(onScreen().includes('text="Install"') ? 'Install' : 'Update')).toPass({
+        timeout: 30_000,
+      });
+    }
+    await expect.poll(installedBuild, { timeout: 120_000 }).toBe(before + 1);
+
+    release = null;
+    open();
+    await expect.poll(appAnswers, { timeout: 60_000 }).toBe(true);
+    // What was downloaded before is still there.
+    expect(await phonePage()).toContain('Updated from outside');
+  } finally {
+    release = null;
+    adb('shell', 'am', 'force-stop', APP);
+    adb('shell', 'run-as', APP, 'rm', '-rf', 'files/packages');
+    // Back to the version under test, for whatever runs after this.
+    if (installedBuild() !== before) adb('install', '-r', '-d', 'couch-chaos.apk');
   }
 });
 

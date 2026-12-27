@@ -143,3 +143,52 @@ export function parseList(json: string): UpdateList | null {
 export function isSafeName(name: string): boolean {
   return name.split('/').every((part) => /^[\w.-]+$/.test(part) && part !== '.' && part !== '..');
 }
+
+/*
+ * New versions of the installed app itself. Each system family has its own signed list, because
+ * its builds are made and published on their own.
+ */
+
+export type AppFamily = 'android' | 'desktop';
+export const appListFile = (family: AppFamily): string => `app-${family}.json`;
+
+/** A file that the app can install by itself. */
+export type AppPlatform = 'android' | 'windows' | 'linux';
+
+export interface AppFile {
+  name: string;
+  /** In bytes. */
+  size: number;
+  sha256: string;
+}
+
+export interface AppList {
+  /** The build number. Higher is newer. */
+  version: number;
+  files: Partial<Record<AppPlatform, AppFile>>;
+}
+
+/** The version people see for a build number. */
+export const appVersion = (build: number): string => `0.1.${build}`;
+
+export function parseAppList(json: string): AppList | null {
+  let data: unknown;
+  try {
+    data = JSON.parse(json);
+  } catch {
+    return null;
+  }
+  const { version, files } = (data ?? {}) as Record<string, unknown>;
+  if (!isNumber(version) || typeof files !== 'object' || files === null) return null;
+  const list: AppList = { version, files: {} };
+  for (const platform of ['android', 'windows', 'linux'] as const) {
+    const entry = (files as Record<string, unknown>)[platform];
+    if (entry === undefined) continue;
+    const { name, size, sha256 } = (entry ?? {}) as Record<string, unknown>;
+    if (typeof name !== 'string' || !isSafeName(name) || name.includes('/')) return null;
+    if (!isNumber(size) || typeof sha256 !== 'string' || !/^[0-9a-f]{64}$/.test(sha256))
+      return null;
+    list.files[platform] = { name, size, sha256 };
+  }
+  return list;
+}

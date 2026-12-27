@@ -90,4 +90,7 @@ export const ptBR: Messages = {
   upToDate: 'Tudo está atualizado.',
   updateFailed: 'Não deu certo. O aparelho está online?',
   emptyLobbyOnly: 'Só dá para baixar enquanto ninguém entrou.',
+  appAvailable: 'Há uma versão nova do app: {version}',
+  updateApp: 'Atualizar o app ({size} MB)',
+  appByHand: 'Baixe nos releases do projeto no GitHub e substitua esta cópia.',
 };

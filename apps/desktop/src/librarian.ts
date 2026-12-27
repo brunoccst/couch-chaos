@@ -1,8 +1,11 @@
 /** Does what the screens ask about updates and games, one thing at a time. */
+import { join } from 'node:path';
 import type { Library, LibraryRequest } from '@couch-chaos/protocol';
 import {
+  appUpdate,
   autoUpdates,
   availableGames,
+  downloadApp,
   installGame,
   removeGame,
   setAutoUpdates,
@@ -24,16 +27,24 @@ export function librarian(
     changed(library: Library): void;
     /** Other packages are installed than before. */
     installed(): Promise<void>;
+    /** A newer version of the app has been downloaded to `file`. */
+    appReady?(file: string): void;
   },
+  /** Where a newer app is downloaded to. */
+  appFolder = join(settings.store, '..', 'app-update'),
 ): Librarian {
   let state: Library['state'] = 'idle';
   let working = false;
 
-  const current = (): Library => ({
-    auto: autoUpdates(settings.store),
-    state,
-    available: availableGames(settings),
-  });
+  const current = (): Library => {
+    const app = appUpdate(settings);
+    return {
+      auto: autoUpdates(settings.store),
+      state,
+      available: availableGames(settings),
+      ...(app && { app }),
+    };
+  };
   const show = (next: Library['state']) => {
     state = next;
     events.changed(current());
@@ -63,6 +74,14 @@ export function librarian(
           return;
         case 'check':
           return work('checking', () => update(settings, { force: true }));
+        case 'update-app':
+          if (!settings.idle()) return;
+          return work('downloading', async () => {
+            const result = await downloadApp(settings, appFolder);
+            if (typeof result === 'string') return result;
+            events.appReady?.(result.file);
+            return 'busy';
+          });
         case 'download':
           return work('downloading', () => installGame(settings, request.game));
         case 'remove':
