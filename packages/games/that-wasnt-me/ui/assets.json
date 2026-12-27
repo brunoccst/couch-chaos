@@ -3,5 +3,27 @@
     "source": "@fontsource/dancing-script 6.0.1, the font's Latin file",
     "licence": "SIL Open Font License 1.1, ui/fonts/LICENSE-dancing-script.md",
     "files": ["fonts/dancing-script-latin-700-normal.woff2"]
+  },
+  {
+    "source": "Composed and synthesised for Couch Chaos by tools/render-audio",
+    "licence": "Original work, part of this project",
+    "files": [
+      "audio/ballot-drop.mp3",
+      "audio/card-deal.mp3",
+      "audio/card-slap.mp3",
+      "audio/card-turn.mp3",
+      "audio/countdown.mp3",
+      "audio/drum-roll.mp3",
+      "audio/fanfare.mp3",
+      "audio/masks-final.mp3",
+      "audio/masks-guess.mp3",
+      "audio/masks-intro.mp3",
+      "audio/masks-write.mp3",
+      "audio/page-flip.mp3",
+      "audio/player-done.mp3",
+      "audio/point-tick.mp3",
+      "audio/vote-land.mp3",
+      "audio/win-sting.mp3"
+    ]
   }
 ]

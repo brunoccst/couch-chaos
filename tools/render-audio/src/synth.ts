@@ -32,7 +32,8 @@ export type Instrument =
   | 'rip'
   | 'honk'
   | 'whistle'
-  | 'gong';
+  | 'gong'
+  | 'violin';
 
 export interface Note {
   instrument: Instrument;
@@ -140,6 +141,7 @@ export function voice(note: Note, seed: number): Float32Array {
     honk: 0.06,
     whistle: 0.08,
     gong: 3,
+    violin: 0.16,
   };
   const out = new Float32Array(Math.ceil((length + tail[instrument]) * SAMPLE_RATE));
   /** A vibrato that sets in after a moment. */
@@ -339,6 +341,18 @@ export function voice(note: Note, seed: number): Float32Array {
           0.32 * Math.sin(TAU * hz * 3.01 * t) * Math.exp(-t * 7) +
           0.14 * Math.sin(TAU * hz * 6.2 * t) * Math.exp(-t * 18);
         out[i] = 0.8 * bars * Math.min(1, t * 900);
+      }
+      break;
+    }
+    case 'violin': {
+      // A bowed string: it swells in, and the vibrato follows.
+      const osc = saw();
+      const body = filter(2600, 0.9);
+      const wood = filter(1100, 2.5);
+      for (let i = 0; i < out.length; i++) {
+        const t = i / SAMPLE_RATE;
+        const value = body(osc(glide(t) * vibrato(t, 5.8, 0.009, 0.12))).low;
+        out[i] = 0.5 * (value + 0.6 * wood(value).band) * hold(t, length, 0.045, 0.12);
       }
       break;
     }
