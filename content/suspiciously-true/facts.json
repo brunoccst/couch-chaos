@@ -1,0 +1,1612 @@
+[
+  {
+    "id": "zebra-cows",
+    "topic": "animals",
+    "source": "The Ig Nobel winners' study",
+    "en": {
+      "text": "Japanese researchers found that cows painted like ____ are bothered by fewer biting flies.",
+      "truth": "zebras",
+      "decoys": [
+        "tigers",
+        "leopards",
+        "skeletons",
+        "giraffes"
+      ]
+    },
+    "de": {
+      "text": "Japanische Forscher fanden heraus: Kühe, die wie ____ angemalt sind, werden von weniger Stechfliegen geplagt.",
+      "truth": "Zebras",
+      "decoys": [
+        "Tiger",
+        "Leoparden",
+        "Skelette",
+        "Giraffen"
+      ]
+    },
+    "pt-BR": {
+      "text": "Pesquisadores japoneses descobriram que vacas pintadas como ____ são menos atacadas por moscas que picam.",
+      "truth": "zebras",
+      "decoys": [
+        "tigres",
+        "leopardos",
+        "esqueletos",
+        "girafas"
+      ]
+    }
+  },
+  {
+    "id": "platypus-glow",
+    "topic": "animals",
+    "source": "National Geographic",
+    "en": {
+      "text": "Under ultraviolet light, a platypus's fur ____.",
+      "truth": "glows blue-green",
+      "decoys": [
+        "turns bright pink",
+        "shows hidden stripes",
+        "becomes see-through",
+        "changes to pure white"
+      ]
+    },
+    "de": {
+      "text": "Unter UV-Licht ____ das Fell eines Schnabeltiers.",
+      "truth": "leuchtet blaugrün",
+      "decoys": [
+        "wird knallpink",
+        "zeigt versteckte Streifen",
+        "wird durchsichtig",
+        "wird schneeweiß"
+      ]
+    },
+    "pt-BR": {
+      "text": "Sob luz ultravioleta, o pelo do ornitorrinco ____.",
+      "truth": "brilha em azul-esverdeado",
+      "decoys": [
+        "fica rosa-choque",
+        "mostra listras escondidas",
+        "fica transparente",
+        "fica branco como neve"
+      ]
+    }
+  },
+  {
+    "id": "otter-rock",
+    "topic": "animals",
+    "source": "NOAA Ocean Today",
+    "en": {
+      "text": "A sea otter has a loose pocket of skin under its arm where it can keep its favourite ____.",
+      "truth": "rock",
+      "decoys": [
+        "shell",
+        "feather",
+        "fish bone",
+        "piece of seaweed"
+      ]
+    },
+    "de": {
+      "text": "Ein Seeotter hat unter dem Arm eine Hautfalte, in der er ____ aufbewahren kann.",
+      "truth": "seinen Lieblingsstein",
+      "decoys": [
+        "seine Lieblingsmuschel",
+        "seine Lieblingsfeder",
+        "seine Lieblingsgräte",
+        "sein Lieblingsstück Seetang"
+      ]
+    },
+    "pt-BR": {
+      "text": "A lontra-marinha tem uma bolsa de pele debaixo do braço onde pode guardar ____ favorito.",
+      "truth": "a pedra",
+      "decoys": [
+        "a concha",
+        "a pena",
+        "a espinha de peixe",
+        "o pedaço de alga"
+      ]
+    }
+  },
+  {
+    "id": "reindeer-eyes",
+    "topic": "animals",
+    "source": "UCL and the Royal Society",
+    "en": {
+      "text": "The mirror layer in a reindeer's eyes is golden in summer and turns ____ in winter.",
+      "truth": "deep blue",
+      "decoys": [
+        "blood red",
+        "bright green",
+        "silver white",
+        "purple"
+      ]
+    },
+    "de": {
+      "text": "Die Spiegelschicht im Auge eines Rentiers ist im Sommer golden und wird im Winter ____.",
+      "truth": "tiefblau",
+      "decoys": [
+        "blutrot",
+        "knallgrün",
+        "silberweiß",
+        "violett"
+      ]
+    },
+    "pt-BR": {
+      "text": "A camada espelhada no olho da rena é dourada no verão e fica ____ no inverno.",
+      "truth": "azul-escura",
+      "decoys": [
+        "vermelho-sangue",
+        "verde-limão",
+        "branco-prateada",
+        "roxa"
+      ]
+    }
+  },
+  {
+    "id": "koala-prints",
+    "topic": "animals",
+    "source": "PBS NOVA",
+    "en": {
+      "text": "Koalas have ____ that look almost exactly like a human's.",
+      "truth": "fingerprints",
+      "decoys": [
+        "ear shapes",
+        "eyebrows",
+        "belly buttons",
+        "baby teeth"
+      ]
+    },
+    "de": {
+      "text": "Koalas haben ____, die fast genauso aussehen wie beim Menschen.",
+      "truth": "Fingerabdrücke",
+      "decoys": [
+        "Ohrformen",
+        "Augenbrauen",
+        "Bauchnabel",
+        "Milchzähne"
+      ]
+    },
+    "pt-BR": {
+      "text": "Os coalas têm ____ quase iguais aos dos humanos.",
+      "truth": "impressões digitais",
+      "decoys": [
+        "formatos de orelha",
+        "desenhos de sobrancelha",
+        "umbigos",
+        "dentes de leite"
+      ]
+    }
+  },
+  {
+    "id": "octopus-punch",
+    "topic": "animals",
+    "source": "Smithsonian Magazine",
+    "en": {
+      "text": "Octopuses that hunt together with fish sometimes ____ their hunting partners.",
+      "truth": "punch",
+      "decoys": [
+        "tickle",
+        "hug",
+        "spit ink at",
+        "hide from"
+      ]
+    },
+    "de": {
+      "text": "Kraken, die zusammen mit Fischen jagen, ____ ihre Jagdpartner manchmal.",
+      "truth": "boxen",
+      "decoys": [
+        "kitzeln",
+        "umarmen",
+        "bespucken",
+        "ignorieren"
+      ]
+    },
+    "pt-BR": {
+      "text": "Polvos que caçam junto com peixes às vezes ____.",
+      "truth": "socam os parceiros",
+      "decoys": [
+        "fazem cócegas nos parceiros",
+        "abraçam os parceiros",
+        "cospem tinta nos parceiros",
+        "se escondem dos parceiros"
+      ]
+    }
+  },
+  {
+    "id": "named-cows",
+    "topic": "animals",
+    "source": "Newcastle University",
+    "en": {
+      "text": "A British study found that cows give more milk when the farmer ____.",
+      "truth": "calls them by name",
+      "decoys": [
+        "plays them jazz",
+        "wears a white coat",
+        "wishes them good night",
+        "paints the shed blue"
+      ]
+    },
+    "de": {
+      "text": "Laut einer britischen Studie geben Kühe mehr Milch, wenn der Bauer ____.",
+      "truth": "sie beim Namen nennt",
+      "decoys": [
+        "ihnen Jazz vorspielt",
+        "einen weißen Kittel trägt",
+        "ihnen gute Nacht sagt",
+        "den Stall blau streicht"
+      ]
+    },
+    "pt-BR": {
+      "text": "Um estudo britânico descobriu que as vacas dão mais leite quando o fazendeiro ____.",
+      "truth": "as chama pelo nome",
+      "decoys": [
+        "toca jazz para elas",
+        "usa um jaleco branco",
+        "lhes dá boa-noite",
+        "pinta o curral de azul"
+      ]
+    }
+  },
+  {
+    "id": "driving-rats",
+    "topic": "animals",
+    "source": "University of Richmond",
+    "en": {
+      "text": "Scientists at the University of Richmond taught rats to ____.",
+      "truth": "drive tiny cars",
+      "decoys": [
+        "play tiny pianos",
+        "sort laundry",
+        "paint pictures",
+        "use a toilet"
+      ]
+    },
+    "de": {
+      "text": "Forscher der University of Richmond haben Ratten beigebracht, ____.",
+      "truth": "kleine Autos zu fahren",
+      "decoys": [
+        "Mini-Klavier zu spielen",
+        "Wäsche zu sortieren",
+        "Bilder zu malen",
+        "aufs Klo zu gehen"
+      ]
+    },
+    "pt-BR": {
+      "text": "Cientistas da Universidade de Richmond ensinaram ratos a ____.",
+      "truth": "dirigir carrinhos",
+      "decoys": [
+        "tocar pianinhos",
+        "separar roupa suja",
+        "pintar quadros",
+        "usar o vaso sanitário"
+      ]
+    }
+  },
+  {
+    "id": "butterfly-feet",
+    "topic": "animals",
+    "source": "Florida Museum of Natural History",
+    "en": {
+      "text": "A butterfly does much of its tasting with its ____.",
+      "truth": "feet",
+      "decoys": [
+        "wings",
+        "eyes",
+        "belly",
+        "knees"
+      ]
+    },
+    "de": {
+      "text": "Ein Schmetterling schmeckt vor allem mit den ____.",
+      "truth": "Füßen",
+      "decoys": [
+        "Flügeln",
+        "Augen",
+        "Bauchschuppen",
+        "Knien"
+      ]
+    },
+    "pt-BR": {
+      "text": "A borboleta sente boa parte dos sabores com ____.",
+      "truth": "as patas",
+      "decoys": [
+        "as asas",
+        "os olhos",
+        "a barriga",
+        "os joelhos"
+      ]
+    }
+  },
+  {
+    "id": "soldier-bear",
+    "topic": "history",
+    "source": "British Library",
+    "en": {
+      "text": "In the Second World War, a Polish army unit had a bear that helped carry ____.",
+      "truth": "ammunition",
+      "decoys": [
+        "the soldiers' mail",
+        "wounded men",
+        "barrels of beer",
+        "the regimental piano"
+      ]
+    },
+    "de": {
+      "text": "Im Zweiten Weltkrieg hatte eine polnische Einheit einen Bären, der half, ____ zu tragen.",
+      "truth": "Munition",
+      "decoys": [
+        "die Feldpost",
+        "Verwundete",
+        "Bierfässer",
+        "das Regimentsklavier"
+      ]
+    },
+    "pt-BR": {
+      "text": "Na Segunda Guerra, uma unidade polonesa tinha um urso que ajudava a carregar ____.",
+      "truth": "munição",
+      "decoys": [
+        "o correio dos soldados",
+        "os feridos",
+        "barris de cerveja",
+        "o piano do regimento"
+      ]
+    }
+  },
+  {
+    "id": "emu-war",
+    "topic": "history",
+    "source": "National Geographic",
+    "en": {
+      "text": "In 1932, Australia sent soldiers with machine guns to fight ____.",
+      "truth": "emus",
+      "decoys": [
+        "kangaroos",
+        "rabbits",
+        "camels",
+        "cane toads"
+      ]
+    },
+    "de": {
+      "text": "1932 schickte Australien Soldaten mit Maschinengewehren in den Kampf gegen ____.",
+      "truth": "Emus",
+      "decoys": [
+        "Kängurus",
+        "Kaninchen",
+        "Kamele",
+        "Riesenkröten"
+      ]
+    },
+    "pt-BR": {
+      "text": "Em 1932, a Austrália mandou soldados com metralhadoras para combater ____.",
+      "truth": "emus",
+      "decoys": [
+        "cangurus",
+        "coelhos",
+        "camelos",
+        "sapos-cururus"
+      ]
+    }
+  },
+  {
+    "id": "beer-flood",
+    "topic": "history",
+    "source": "Smithsonian Magazine",
+    "en": {
+      "text": "In 1814, a London neighbourhood was hit by a deadly flood of ____.",
+      "truth": "beer",
+      "decoys": [
+        "gravy",
+        "milk",
+        "ink",
+        "vinegar"
+      ]
+    },
+    "de": {
+      "text": "1814 wurde ein Londoner Viertel von einer tödlichen Flut aus ____ getroffen.",
+      "truth": "Bier",
+      "decoys": [
+        "Bratensoße",
+        "Milch",
+        "Tinte",
+        "Essig"
+      ]
+    },
+    "pt-BR": {
+      "text": "Em 1814, um bairro de Londres foi atingido por uma inundação mortal de ____.",
+      "truth": "cerveja",
+      "decoys": [
+        "molho de carne",
+        "leite",
+        "tinta",
+        "vinagre"
+      ]
+    }
+  },
+  {
+    "id": "marathon-car",
+    "topic": "culture",
+    "source": "Olympics.com",
+    "en": {
+      "text": "The first man to cross the finish line of the 1904 Olympic marathon had covered much of the way ____.",
+      "truth": "in a car",
+      "decoys": [
+        "on a mule",
+        "on a bicycle",
+        "in a milk cart",
+        "on a tram"
+      ]
+    },
+    "de": {
+      "text": "Der Erste im Ziel des Olympia-Marathons 1904 hatte einen großen Teil der Strecke ____ zurückgelegt.",
+      "truth": "im Auto",
+      "decoys": [
+        "auf einem Maultier",
+        "auf dem Fahrrad",
+        "im Milchwagen",
+        "in der Straßenbahn"
+      ]
+    },
+    "pt-BR": {
+      "text": "O primeiro a cruzar a chegada da maratona olímpica de 1904 fez boa parte do caminho ____.",
+      "truth": "de carro",
+      "decoys": [
+        "de mula",
+        "de bicicleta",
+        "numa carroça de leite",
+        "de bonde"
+      ]
+    }
+  },
+  {
+    "id": "urine-tax",
+    "topic": "history",
+    "source": "Histories of ancient Rome",
+    "en": {
+      "text": "The Roman emperor Vespasian put a tax on ____.",
+      "truth": "urine",
+      "decoys": [
+        "beards",
+        "sneezing",
+        "shadows",
+        "left sandals"
+      ]
+    },
+    "de": {
+      "text": "Der römische Kaiser Vespasian erhob eine Steuer auf ____.",
+      "truth": "Urin",
+      "decoys": [
+        "Bärte",
+        "Niesen",
+        "Schatten",
+        "linke Sandalen"
+      ]
+    },
+    "pt-BR": {
+      "text": "O imperador romano Vespasiano criou um imposto sobre ____.",
+      "truth": "urina",
+      "decoys": [
+        "barbas",
+        "espirros",
+        "sombras",
+        "sandálias do pé esquerdo"
+      ]
+    }
+  },
+  {
+    "id": "suspicious-salmon",
+    "topic": "laws",
+    "source": "legislation.gov.uk",
+    "en": {
+      "text": "A British law makes it an offence to handle ____ in suspicious circumstances.",
+      "truth": "salmon",
+      "decoys": [
+        "cheese",
+        "umbrellas",
+        "swans' eggs",
+        "top hats"
+      ]
+    },
+    "de": {
+      "text": "Ein britisches Gesetz verbietet, unter verdächtigen Umständen mit ____ zu hantieren.",
+      "truth": "Lachs",
+      "decoys": [
+        "Käse",
+        "Regenschirmen",
+        "Schwaneneiern",
+        "Zylinderhüten"
+      ]
+    },
+    "pt-BR": {
+      "text": "Uma lei britânica considera crime manusear ____ em circunstâncias suspeitas.",
+      "truth": "salmão",
+      "decoys": [
+        "queijo",
+        "guarda-chuvas",
+        "ovos de cisne",
+        "cartolas"
+      ]
+    }
+  },
+  {
+    "id": "doormat-hour",
+    "topic": "laws",
+    "source": "legislation.gov.uk",
+    "en": {
+      "text": "Under an old London law, you may shake your ____ in the street only before 8 a.m.",
+      "truth": "doormat",
+      "decoys": [
+        "tablecloth",
+        "wig",
+        "umbrella",
+        "bedsheets"
+      ]
+    },
+    "de": {
+      "text": "Nach einem alten Londoner Gesetz darf man ____ nur vor 8 Uhr morgens auf der Straße ausschütteln.",
+      "truth": "die Fußmatte",
+      "decoys": [
+        "die Tischdecke",
+        "die Perücke",
+        "den Regenschirm",
+        "die Bettwäsche"
+      ]
+    },
+    "pt-BR": {
+      "text": "Por uma lei antiga de Londres, só se pode sacudir ____ na rua antes das 8 da manhã.",
+      "truth": "o capacho",
+      "decoys": [
+        "a toalha de mesa",
+        "a peruca",
+        "o guarda-chuva",
+        "o lençol"
+      ]
+    }
+  },
+  {
+    "id": "moon-customs",
+    "topic": "space",
+    "source": "Space.com",
+    "en": {
+      "text": "After coming back from the Moon, the Apollo 11 crew had to fill in a ____.",
+      "truth": "customs form",
+      "decoys": [
+        "parking ticket",
+        "lost property report",
+        "tourist survey",
+        "dog licence"
+      ]
+    },
+    "de": {
+      "text": "Nach der Rückkehr vom Mond musste die Crew von Apollo 11 ____ ausfüllen.",
+      "truth": "eine Zollerklärung",
+      "decoys": [
+        "einen Strafzettel",
+        "eine Verlustanzeige",
+        "einen Touristenfragebogen",
+        "einen Hundesteuerbescheid"
+      ]
+    },
+    "pt-BR": {
+      "text": "Ao voltar da Lua, a tripulação da Apollo 11 teve de preencher ____.",
+      "truth": "uma declaração de alfândega",
+      "decoys": [
+        "uma multa de estacionamento",
+        "um boletim de objetos perdidos",
+        "uma pesquisa para turistas",
+        "um registro de cachorro"
+      ]
+    }
+  },
+  {
+    "id": "space-sandwich",
+    "topic": "space",
+    "source": "NASA",
+    "en": {
+      "text": "In 1965, astronaut John Young got into trouble for smuggling ____ into space.",
+      "truth": "a corned beef sandwich",
+      "decoys": [
+        "a harmonica",
+        "a pet cricket",
+        "a bottle of cola",
+        "a yo-yo"
+      ]
+    },
+    "de": {
+      "text": "1965 bekam der Astronaut John Young Ärger, weil er ____ ins All geschmuggelt hatte.",
+      "truth": "ein Corned-Beef-Sandwich",
+      "decoys": [
+        "eine Mundharmonika",
+        "eine Grille als Haustier",
+        "eine Flasche Cola",
+        "ein Jo-Jo"
+      ]
+    },
+    "pt-BR": {
+      "text": "Em 1965, o astronauta John Young arrumou problema por contrabandear ____ para o espaço.",
+      "truth": "um sanduíche de carne enlatada",
+      "decoys": [
+        "uma gaita",
+        "um grilo de estimação",
+        "uma garrafa de refrigerante",
+        "um ioiô"
+      ]
+    }
+  },
+  {
+    "id": "guinea-pig",
+    "topic": "laws",
+    "source": "Swissinfo",
+    "en": {
+      "text": "In Switzerland, the law says you may not keep ____ on its own.",
+      "truth": "a guinea pig",
+      "decoys": [
+        "a goldfish bowl",
+        "a garden gnome",
+        "a cactus",
+        "a tortoise"
+      ]
+    },
+    "de": {
+      "text": "In der Schweiz darf man ____ laut Gesetz nicht allein halten.",
+      "truth": "ein Meerschweinchen",
+      "decoys": [
+        "ein Goldfischglas",
+        "einen Gartenzwerg",
+        "einen Kaktus",
+        "eine Schildkröte"
+      ]
+    },
+    "pt-BR": {
+      "text": "Na Suíça, a lei proíbe ter ____ sem companhia.",
+      "truth": "um porquinho-da-índia",
+      "decoys": [
+        "um aquário",
+        "um anão de jardim",
+        "um cacto",
+        "um jabuti"
+      ]
+    }
+  },
+  {
+    "id": "penguin-general",
+    "topic": "animals",
+    "source": "Edinburgh Zoo",
+    "en": {
+      "text": "In 2023, a penguin at Edinburgh Zoo was promoted to ____.",
+      "truth": "major general",
+      "decoys": [
+        "head zookeeper",
+        "lord mayor",
+        "ship's captain",
+        "professor"
+      ]
+    },
+    "de": {
+      "text": "2023 wurde ein Pinguin im Zoo von Edinburgh zum ____ befördert.",
+      "truth": "Generalmajor",
+      "decoys": [
+        "Chefpfleger",
+        "Oberbürgermeister",
+        "Kapitän",
+        "Professor"
+      ]
+    },
+    "pt-BR": {
+      "text": "Em 2023, um pinguim do zoológico de Edimburgo foi promovido a ____.",
+      "truth": "general de divisão",
+      "decoys": [
+        "chefe dos tratadores",
+        "prefeito",
+        "capitão de navio",
+        "professor"
+      ]
+    }
+  },
+  {
+    "id": "wombat-cubes",
+    "topic": "animals",
+    "source": "Royal Society of Chemistry",
+    "en": {
+      "text": "Bare-nosed wombats are known for droppings shaped like ____.",
+      "truth": "cubes",
+      "decoys": [
+        "stars",
+        "rings",
+        "pyramids",
+        "corkscrews"
+      ]
+    },
+    "de": {
+      "text": "Nacktnasenwombats sind für Kot in Form von ____ bekannt.",
+      "truth": "Würfeln",
+      "decoys": [
+        "Sternen",
+        "Ringen",
+        "Pyramiden",
+        "Korkenziehern"
+      ]
+    },
+    "pt-BR": {
+      "text": "Os vombates são conhecidos por fazer cocô em formato de ____.",
+      "truth": "cubo",
+      "decoys": [
+        "estrela",
+        "rosquinha",
+        "pirâmide",
+        "saca-rolha"
+      ]
+    }
+  },
+  {
+    "id": "ketchup-medicine",
+    "topic": "food",
+    "source": "Popular Science",
+    "en": {
+      "text": "In the 1830s, some people bought ketchup as ____.",
+      "truth": "medicine",
+      "decoys": [
+        "shoe polish",
+        "hair dye",
+        "candle fuel",
+        "a face cream"
+      ]
+    },
+    "de": {
+      "text": "In den 1830er-Jahren kauften manche Leute Ketchup als ____.",
+      "truth": "Medizin",
+      "decoys": [
+        "Schuhcreme",
+        "Haarfärbemittel",
+        "Lampenöl",
+        "Gesichtscreme"
+      ]
+    },
+    "pt-BR": {
+      "text": "Na década de 1830, algumas pessoas compravam ketchup como ____.",
+      "truth": "remédio",
+      "decoys": [
+        "graxa de sapato",
+        "tintura de cabelo",
+        "combustível de lamparina",
+        "creme facial"
+      ]
+    }
+  },
+  {
+    "id": "rented-pineapple",
+    "topic": "food",
+    "source": "ianVisits",
+    "en": {
+      "text": "In Georgian Britain, people who couldn't afford a pineapple could ____ one to show off.",
+      "truth": "rent",
+      "decoys": [
+        "draw lots for",
+        "sniff, for a fee,",
+        "borrow from church",
+        "knit"
+      ]
+    },
+    "de": {
+      "text": "Wer sich im georgianischen England keine Ananas leisten konnte, konnte zum Angeben eine ____.",
+      "truth": "mieten",
+      "decoys": [
+        "in der Lotterie gewinnen",
+        "gegen Geld beschnuppern",
+        "bei der Kirche ausleihen",
+        "aus Wolle stricken"
+      ]
+    },
+    "pt-BR": {
+      "text": "Na Inglaterra do século 18, quem não podia comprar um abacaxi podia ____ um para se exibir.",
+      "truth": "alugar",
+      "decoys": [
+        "sortear",
+        "pagar para cheirar",
+        "pegar emprestado na igreja",
+        "tricotar"
+      ]
+    }
+  },
+  {
+    "id": "purple-carrots",
+    "topic": "food",
+    "source": "BBC Science Focus",
+    "en": {
+      "text": "When people first farmed carrots, many of them were ____ instead of orange.",
+      "truth": "purple",
+      "decoys": [
+        "blue",
+        "bright red",
+        "black and white",
+        "pink"
+      ]
+    },
+    "de": {
+      "text": "Als man anfing, Karotten anzubauen, waren viele ____ statt orange.",
+      "truth": "violett",
+      "decoys": [
+        "blau",
+        "knallrot",
+        "schwarz-weiß",
+        "rosa"
+      ]
+    },
+    "pt-BR": {
+      "text": "Quando se começou a cultivar cenouras, muitas eram ____ em vez de laranja.",
+      "truth": "roxas",
+      "decoys": [
+        "azuis",
+        "vermelho-vivo",
+        "pretas e brancas",
+        "cor-de-rosa"
+      ]
+    }
+  },
+  {
+    "id": "child-popsicle",
+    "topic": "food",
+    "source": "Lemelson-MIT",
+    "en": {
+      "text": "The American ice lolly called the Popsicle was invented by ____.",
+      "truth": "an 11-year-old boy",
+      "decoys": [
+        "a dentist",
+        "a fisherman",
+        "a retired clown",
+        "a train driver"
+      ]
+    },
+    "de": {
+      "text": "Das amerikanische Eis am Stiel namens Popsicle wurde von ____ erfunden.",
+      "truth": "einem elfjährigen Jungen",
+      "decoys": [
+        "einem Zahnarzt",
+        "einem Fischer",
+        "einem Clown im Ruhestand",
+        "einem Lokführer"
+      ]
+    },
+    "pt-BR": {
+      "text": "O picolé americano chamado Popsicle foi inventado por ____.",
+      "truth": "um menino de 11 anos",
+      "decoys": [
+        "um dentista",
+        "um pescador",
+        "um palhaço aposentado",
+        "um maquinista"
+      ]
+    }
+  },
+  {
+    "id": "wartime-fanta",
+    "topic": "food",
+    "source": "The Local",
+    "en": {
+      "text": "The soft drink Fanta was created in ____ during the Second World War.",
+      "truth": "Germany",
+      "decoys": [
+        "Brazil",
+        "Canada",
+        "Spain",
+        "Australia"
+      ]
+    },
+    "de": {
+      "text": "Die Limonade Fanta wurde im Zweiten Weltkrieg in ____ erfunden.",
+      "truth": "Deutschland",
+      "decoys": [
+        "Brasilien",
+        "Kanada",
+        "Spanien",
+        "Australien"
+      ]
+    },
+    "pt-BR": {
+      "text": "O refrigerante Fanta foi criado na Segunda Guerra, ____.",
+      "truth": "na Alemanha",
+      "decoys": [
+        "no Brasil",
+        "no Canadá",
+        "na Espanha",
+        "na Austrália"
+      ]
+    }
+  },
+  {
+    "id": "bubble-wallpaper",
+    "topic": "inventions",
+    "source": "Smithsonian Magazine",
+    "en": {
+      "text": "The inventors of bubble wrap were first trying to make ____.",
+      "truth": "wallpaper",
+      "decoys": [
+        "a swimming costume",
+        "a mattress",
+        "a lampshade",
+        "a shower hat"
+      ]
+    },
+    "de": {
+      "text": "Die Erfinder der Luftpolsterfolie wollten eigentlich ____ herstellen.",
+      "truth": "Tapete",
+      "decoys": [
+        "einen Badeanzug",
+        "eine Matratze",
+        "einen Lampenschirm",
+        "eine Duschhaube"
+      ]
+    },
+    "pt-BR": {
+      "text": "Os inventores do plástico-bolha estavam tentando criar ____.",
+      "truth": "um papel de parede",
+      "decoys": [
+        "um maiô",
+        "um colchão",
+        "um abajur",
+        "uma touca de banho"
+      ]
+    }
+  },
+  {
+    "id": "dough-cleaner",
+    "topic": "inventions",
+    "source": "National Museum of Play",
+    "en": {
+      "text": "Before it became a toy, Play-Doh was sold as ____.",
+      "truth": "wallpaper cleaner",
+      "decoys": [
+        "bread dough",
+        "shoe putty",
+        "a hair product",
+        "window sealant for ships"
+      ]
+    },
+    "de": {
+      "text": "Bevor Play-Doh ein Spielzeug wurde, verkaufte man die Masse als ____.",
+      "truth": "Tapetenreiniger",
+      "decoys": [
+        "Brotteig",
+        "Schuhkitt",
+        "Haarpflegemittel",
+        "Dichtungsmasse für Schiffe"
+      ]
+    },
+    "pt-BR": {
+      "text": "Antes de virar brinquedo, a massinha Play-Doh era vendida como ____.",
+      "truth": "limpador de papel de parede",
+      "decoys": [
+        "massa de pão",
+        "cola de sapato",
+        "produto para cabelo",
+        "vedante de navios"
+      ]
+    }
+  },
+  {
+    "id": "pringles-grave",
+    "topic": "inventions",
+    "source": "CBS News",
+    "en": {
+      "text": "The man who designed the Pringles can had some of his ashes buried in ____.",
+      "truth": "a Pringles can",
+      "decoys": [
+        "a potato sack",
+        "a crisp factory wall",
+        "his favourite hat",
+        "a biscuit tin"
+      ]
+    },
+    "de": {
+      "text": "Der Erfinder der Pringles-Dose ließ einen Teil seiner Asche in ____ beerdigen.",
+      "truth": "einer Pringles-Dose",
+      "decoys": [
+        "einem Kartoffelsack",
+        "einer Chipsfabrikwand",
+        "seinem Lieblingshut",
+        "einer Keksdose"
+      ]
+    },
+    "pt-BR": {
+      "text": "O criador da lata de Pringles teve parte das cinzas enterrada ____.",
+      "truth": "numa lata de Pringles",
+      "decoys": [
+        "num saco de batatas",
+        "na parede da fábrica",
+        "no chapéu favorito",
+        "numa lata de biscoitos"
+      ]
+    }
+  },
+  {
+    "id": "birth-chainsaw",
+    "topic": "inventions",
+    "source": "BBC Science Focus",
+    "en": {
+      "text": "An early, hand-cranked kind of chainsaw was invented to help with ____.",
+      "truth": "childbirth",
+      "decoys": [
+        "cutting wedding cakes",
+        "haircuts",
+        "opening oysters",
+        "ice sculpture"
+      ]
+    },
+    "de": {
+      "text": "Eine frühe Kettensäge mit Handkurbel wurde erfunden, um bei ____ zu helfen.",
+      "truth": "Geburten",
+      "decoys": [
+        "Hochzeitstorten",
+        "Haarschnitten",
+        "dem Öffnen von Austern",
+        "Eisskulpturen"
+      ]
+    },
+    "pt-BR": {
+      "text": "Um tipo antigo de motosserra, a manivela, foi inventado para ajudar em ____.",
+      "truth": "partos",
+      "decoys": [
+        "cortes de bolo de casamento",
+        "cortes de cabelo",
+        "aberturas de ostras",
+        "esculturas de gelo"
+      ]
+    }
+  },
+  {
+    "id": "coffee-webcam",
+    "topic": "inventions",
+    "source": "Guinness World Records",
+    "en": {
+      "text": "The world's first webcam was used to keep an eye on ____.",
+      "truth": "a coffee pot",
+      "decoys": [
+        "a sleeping cat",
+        "a parking space",
+        "a pot of beans",
+        "a photocopier"
+      ]
+    },
+    "de": {
+      "text": "Die erste Webcam der Welt behielt ____ im Blick.",
+      "truth": "eine Kaffeemaschine",
+      "decoys": [
+        "eine schlafende Katze",
+        "einen Parkplatz",
+        "einen Topf Bohnen",
+        "einen Kopierer"
+      ]
+    },
+    "pt-BR": {
+      "text": "A primeira webcam do mundo servia para vigiar ____.",
+      "truth": "uma cafeteira",
+      "decoys": [
+        "um gato dormindo",
+        "uma vaga de estacionamento",
+        "uma panela de feijão",
+        "uma copiadora"
+      ]
+    }
+  },
+  {
+    "id": "prison-treadmill",
+    "topic": "inventions",
+    "source": "The Open University",
+    "en": {
+      "text": "In the 1800s, British prisons used the treadmill as a form of ____.",
+      "truth": "punishment",
+      "decoys": [
+        "entertainment",
+        "medical check",
+        "dance lesson",
+        "timekeeping"
+      ]
+    },
+    "de": {
+      "text": "Im 19. Jahrhundert diente die Tretmühle in britischen Gefängnissen als ____.",
+      "truth": "Strafe",
+      "decoys": [
+        "Unterhaltung",
+        "Gesundheitstest",
+        "Tanzunterricht",
+        "Uhr"
+      ]
+    },
+    "pt-BR": {
+      "text": "No século 19, as prisões britânicas usavam a esteira como ____.",
+      "truth": "castigo",
+      "decoys": [
+        "diversão",
+        "exame médico",
+        "aula de dança",
+        "relógio"
+      ]
+    }
+  },
+  {
+    "id": "laser-pointer",
+    "topic": "inventions",
+    "source": "eBay",
+    "en": {
+      "text": "The first thing ever sold on eBay was a broken ____.",
+      "truth": "laser pointer",
+      "decoys": [
+        "toaster",
+        "garden gnome",
+        "alarm clock",
+        "typewriter"
+      ]
+    },
+    "de": {
+      "text": "Das Erste, was je auf eBay verkauft wurde, war ein kaputter ____.",
+      "truth": "Laserpointer",
+      "decoys": [
+        "Toaster",
+        "Gartenzwerg",
+        "Wecker",
+        "Videorekorder"
+      ]
+    },
+    "pt-BR": {
+      "text": "A primeira coisa vendida no eBay foi um ____ quebrado.",
+      "truth": "apontador laser",
+      "decoys": [
+        "ventilador",
+        "anão de jardim",
+        "despertador",
+        "videocassete"
+      ]
+    }
+  },
+  {
+    "id": "unicorn-scotland",
+    "topic": "places",
+    "source": "National Trust for Scotland",
+    "en": {
+      "text": "The official national animal of Scotland is ____.",
+      "truth": "the unicorn",
+      "decoys": [
+        "the Highland cow",
+        "the puffin",
+        "the sheep",
+        "the Loch Ness monster"
+      ]
+    },
+    "de": {
+      "text": "Das offizielle Nationaltier Schottlands ist ____.",
+      "truth": "das Einhorn",
+      "decoys": [
+        "das Hochlandrind",
+        "der Papageitaucher",
+        "das Schaf",
+        "das Ungeheuer von Loch Ness"
+      ]
+    },
+    "pt-BR": {
+      "text": "O animal nacional oficial da Escócia é ____.",
+      "truth": "o unicórnio",
+      "decoys": [
+        "a vaca das Terras Altas",
+        "o papagaio-do-mar",
+        "a ovelha",
+        "o monstro do lago Ness"
+      ]
+    }
+  },
+  {
+    "id": "latin-atm",
+    "topic": "places",
+    "source": "Wanted in Rome",
+    "en": {
+      "text": "In Vatican City, there are cash machines that can give instructions in ____.",
+      "truth": "Latin",
+      "decoys": [
+        "Gregorian chant",
+        "Ancient Greek",
+        "rhyming verse",
+        "Morse code"
+      ]
+    },
+    "de": {
+      "text": "Im Vatikan gibt es Geldautomaten, die Anweisungen ____ geben können.",
+      "truth": "auf Latein",
+      "decoys": [
+        "als gregorianischen Gesang",
+        "auf Altgriechisch",
+        "in Reimen",
+        "im Morsecode"
+      ]
+    },
+    "pt-BR": {
+      "text": "No Vaticano, há caixas eletrônicos que dão instruções ____.",
+      "truth": "em latim",
+      "decoys": [
+        "em canto gregoriano",
+        "em grego antigo",
+        "em versos rimados",
+        "em código Morse"
+      ]
+    }
+  },
+  {
+    "id": "landlocked-navy",
+    "topic": "places",
+    "source": "Foreign Policy",
+    "en": {
+      "text": "Bolivia has no coast, but it does have ____.",
+      "truth": "a navy",
+      "decoys": [
+        "a whale police",
+        "a surfing ministry",
+        "a state cruise liner",
+        "a national beach"
+      ]
+    },
+    "de": {
+      "text": "Bolivien hat keine Küste, aber ____.",
+      "truth": "eine Marine",
+      "decoys": [
+        "eine Walschutzpolizei",
+        "ein Surfministerium",
+        "ein staatliches Kreuzfahrtschiff",
+        "einen Nationalstrand"
+      ]
+    },
+    "pt-BR": {
+      "text": "A Bolívia não tem litoral, mas tem ____.",
+      "truth": "uma marinha de guerra",
+      "decoys": [
+        "uma polícia das baleias",
+        "um ministério do surfe",
+        "um navio de cruzeiro estatal",
+        "uma praia nacional"
+      ]
+    }
+  },
+  {
+    "id": "front-door-border",
+    "topic": "places",
+    "source": "The Brussels Times",
+    "en": {
+      "text": "In the Belgian-Dutch town of Baarle, the position of a house's ____ decides where its owner pays taxes.",
+      "truth": "front door",
+      "decoys": [
+        "chimney",
+        "letterbox",
+        "toilet",
+        "doorbell"
+      ]
+    },
+    "de": {
+      "text": "Im belgisch-niederländischen Ort Baarle entscheidet die Lage ____ eines Hauses, wo man Steuern zahlt.",
+      "truth": "der Haustür",
+      "decoys": [
+        "des Schornsteins",
+        "des Briefkastens",
+        "der Toilette",
+        "der Türklingel"
+      ]
+    },
+    "pt-BR": {
+      "text": "Na cidade belga-holandesa de Baarle, a posição ____ de uma casa decide onde o dono paga impostos.",
+      "truth": "da porta da frente",
+      "decoys": [
+        "da chaminé",
+        "da caixa de correio",
+        "do vaso sanitário",
+        "da campainha"
+      ]
+    }
+  },
+  {
+    "id": "venice-pigeons",
+    "topic": "laws",
+    "source": "City of Venice",
+    "en": {
+      "text": "In the streets and squares of Venice, you can be fined for ____.",
+      "truth": "feeding pigeons",
+      "decoys": [
+        "singing on a bridge",
+        "wearing a mask",
+        "whistling at a gondola",
+        "carrying a balloon"
+      ]
+    },
+    "de": {
+      "text": "Auf den Straßen und Plätzen Venedigs kann man bestraft werden, wenn man ____.",
+      "truth": "Tauben füttert",
+      "decoys": [
+        "auf einer Brücke singt",
+        "eine Maske trägt",
+        "einer Gondel nachpfeift",
+        "einen Luftballon trägt"
+      ]
+    },
+    "pt-BR": {
+      "text": "Nas ruas e praças de Veneza, você pode ser multado por ____.",
+      "truth": "alimentar pombos",
+      "decoys": [
+        "cantar numa ponte",
+        "usar máscara",
+        "assobiar para uma gôndola",
+        "carregar um balão"
+      ]
+    }
+  },
+  {
+    "id": "autobahn-fuel",
+    "topic": "laws",
+    "source": "Jalopnik",
+    "en": {
+      "text": "On the German Autobahn, it is against the rules to ____.",
+      "truth": "run out of fuel",
+      "decoys": [
+        "sing while driving",
+        "drive in your socks",
+        "eat a sandwich",
+        "wave at trucks"
+      ]
+    },
+    "de": {
+      "text": "Auf der deutschen Autobahn ist es verboten, ____.",
+      "truth": "ohne Sprit liegen zu bleiben",
+      "decoys": [
+        "beim Fahren zu singen",
+        "in Socken zu fahren",
+        "ein Brot zu essen",
+        "Lastwagen zu winken"
+      ]
+    },
+    "pt-BR": {
+      "text": "Nas Autobahns alemãs, é proibido ____.",
+      "truth": "ficar sem combustível",
+      "decoys": [
+        "cantar ao volante",
+        "dirigir de meias",
+        "comer um sanduíche",
+        "acenar para caminhões"
+      ]
+    }
+  },
+  {
+    "id": "gum-ban",
+    "topic": "laws",
+    "source": "Singapore reporting",
+    "en": {
+      "text": "In 1992, Singapore banned the sale of ____.",
+      "truth": "chewing gum",
+      "decoys": [
+        "whistles",
+        "balloons",
+        "instant noodles",
+        "glitter"
+      ]
+    },
+    "de": {
+      "text": "1992 verbot Singapur den Verkauf von ____.",
+      "truth": "Kaugummi",
+      "decoys": [
+        "Trillerpfeifen",
+        "Luftballons",
+        "Instantnudeln",
+        "Glitzer"
+      ]
+    },
+    "pt-BR": {
+      "text": "Em 1992, Singapura proibiu a venda de ____.",
+      "truth": "chiclete",
+      "decoys": [
+        "apitos",
+        "balões",
+        "macarrão instantâneo",
+        "glitter"
+      ]
+    }
+  },
+  {
+    "id": "venus-day",
+    "topic": "space",
+    "source": "NASA",
+    "en": {
+      "text": "On Venus, one turn around its own axis takes longer than ____.",
+      "truth": "its trip around the Sun",
+      "decoys": [
+        "a human lifetime",
+        "a century on Earth",
+        "Jupiter's trip around the Sun",
+        "ten Earth years"
+      ]
+    },
+    "de": {
+      "text": "Auf der Venus dauert eine Drehung um die eigene Achse länger als ____.",
+      "truth": "ihre Runde um die Sonne",
+      "decoys": [
+        "ein Menschenleben",
+        "ein Jahrhundert auf der Erde",
+        "Jupiters Runde um die Sonne",
+        "zehn Erdenjahre"
+      ]
+    },
+    "pt-BR": {
+      "text": "Em Vênus, uma volta em torno de si mesmo demora mais que ____.",
+      "truth": "a volta em torno do Sol",
+      "decoys": [
+        "uma vida humana",
+        "um século na Terra",
+        "a volta de Júpiter em torno do Sol",
+        "dez anos terrestres"
+      ]
+    }
+  },
+  {
+    "id": "mars-sunset",
+    "topic": "space",
+    "source": "NASA",
+    "en": {
+      "text": "Seen from Mars, the glow around the setting Sun is ____.",
+      "truth": "blue",
+      "decoys": [
+        "bright green",
+        "pink with purple stripes",
+        "pitch black",
+        "golden with glitter"
+      ]
+    },
+    "de": {
+      "text": "Vom Mars aus gesehen ist der Schein um die untergehende Sonne ____.",
+      "truth": "blau",
+      "decoys": [
+        "knallgrün",
+        "rosa mit lila Streifen",
+        "pechschwarz",
+        "golden glitzernd"
+      ]
+    },
+    "pt-BR": {
+      "text": "Visto de Marte, o brilho em volta do sol poente é ____.",
+      "truth": "azul",
+      "decoys": [
+        "verde-limão",
+        "rosa com listras roxas",
+        "preto como breu",
+        "dourado e cintilante"
+      ]
+    }
+  },
+  {
+    "id": "space-smell",
+    "topic": "space",
+    "source": "Space.com",
+    "en": {
+      "text": "Astronauts back from a spacewalk say space smells a bit like ____.",
+      "truth": "welding fumes",
+      "decoys": [
+        "fresh laundry",
+        "old cheese",
+        "mint toothpaste",
+        "wet dog"
+      ]
+    },
+    "de": {
+      "text": "Astronauten sagen nach Außeneinsätzen, das All rieche ein bisschen nach ____.",
+      "truth": "Schweißarbeiten",
+      "decoys": [
+        "frischer Wäsche",
+        "altem Käse",
+        "Minzzahnpasta",
+        "nassem Hund"
+      ]
+    },
+    "pt-BR": {
+      "text": "Astronautas que voltam de caminhadas espaciais dizem que o espaço cheira um pouco a ____.",
+      "truth": "fumaça de solda",
+      "decoys": [
+        "roupa lavada",
+        "queijo velho",
+        "pasta de dente de menta",
+        "cachorro molhado"
+      ]
+    }
+  },
+  {
+    "id": "moon-golf",
+    "topic": "space",
+    "source": "Smithsonian Magazine",
+    "en": {
+      "text": "In 1971, astronaut Alan Shepard played a little ____ on the Moon.",
+      "truth": "golf",
+      "decoys": [
+        "tennis",
+        "violin",
+        "chess",
+        "bowling"
+      ]
+    },
+    "de": {
+      "text": "1971 spielte der Astronaut Alan Shepard auf dem Mond ein bisschen ____.",
+      "truth": "Golf",
+      "decoys": [
+        "Tennis",
+        "Geige",
+        "Schach",
+        "Kegeln"
+      ]
+    },
+    "pt-BR": {
+      "text": "Em 1971, o astronauta Alan Shepard jogou um pouco de ____ na Lua.",
+      "truth": "golfe",
+      "decoys": [
+        "tênis",
+        "peteca",
+        "xadrez",
+        "boliche"
+      ]
+    }
+  },
+  {
+    "id": "art-medals",
+    "topic": "culture",
+    "source": "Olympics.com",
+    "en": {
+      "text": "The Olympics once handed out medals for ____.",
+      "truth": "town planning",
+      "decoys": [
+        "flower arranging",
+        "hairdressing",
+        "cake baking",
+        "stamp collecting"
+      ]
+    },
+    "de": {
+      "text": "Bei den Olympischen Spielen gab es früher Medaillen für ____.",
+      "truth": "Städtebau",
+      "decoys": [
+        "Blumenstecken",
+        "Frisuren",
+        "Tortenbacken",
+        "Briefmarkensammeln"
+      ]
+    },
+    "pt-BR": {
+      "text": "As Olimpíadas já deram medalhas de ____.",
+      "truth": "planejamento urbano",
+      "decoys": [
+        "arranjo de flores",
+        "penteados",
+        "confeitaria de bolos",
+        "coleção de selos"
+      ]
+    }
+  },
+  {
+    "id": "tug-olympics",
+    "topic": "culture",
+    "source": "Olympics.com",
+    "en": {
+      "text": "From 1900 to 1920, ____ was an Olympic sport.",
+      "truth": "tug of war",
+      "decoys": [
+        "sack racing",
+        "pillow fighting",
+        "leapfrog",
+        "egg-and-spoon racing"
+      ]
+    },
+    "de": {
+      "text": "Von 1900 bis 1920 war ____ eine olympische Disziplin.",
+      "truth": "Tauziehen",
+      "decoys": [
+        "Sackhüpfen",
+        "Kissenschlacht",
+        "Bockspringen",
+        "Eierlauf"
+      ]
+    },
+    "pt-BR": {
+      "text": "De 1900 a 1920, ____ foi um esporte olímpico.",
+      "truth": "o cabo de guerra",
+      "decoys": [
+        "a corrida de saco",
+        "a guerra de travesseiros",
+        "o pula-carniça",
+        "a corrida do ovo na colher"
+      ]
+    }
+  }
+]

@@ -1,0 +1,600 @@
+{
+  "zebra-cows": {
+    "checked": "2026-12-27",
+    "sources": [
+      {
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6776349/",
+        "quote": "numbers of biting flies on Japanese Black cows painted with black-and-white stripes were significantly lower"
+      },
+      {
+        "url": "https://www.the-scientist.com/zebra-cows-repel-flies-and-win-ig-nobel-prize-73483",
+        "quote": "cows painted with white stripes had significantly fewer flies on their bodies"
+      }
+    ]
+  },
+  "platypus-glow": {
+    "checked": "2026-12-27",
+    "sources": [
+      {
+        "url": "https://www.nationalgeographic.com/animals/article/glowing-platypus",
+        "quote": "their fur glows a bluish-green hue under ultraviolet (UV) light"
+      },
+      {
+        "url": "https://www.sciencenews.org/article/platypus-glow-blue-green-ultraviolet-light-fluorescent-fur",
+        "quote": "dense, waterproof fur absorbs ultraviolet light and emits a blue-green glow"
+      }
+    ]
+  },
+  "otter-rock": {
+    "checked": "2026-12-27",
+    "sources": [
+      {
+        "url": "https://oceantoday.noaa.gov/seaotteranatomy",
+        "quote": "Under each forearm are baggy pockets of loose skin ... It also stores favorite rocks"
+      },
+      {
+        "url": "https://www.doi.gov/blog/12-facts-about-otters-sea-otter-awareness-week",
+        "quote": "loose patch of skin under their armpit to store both the food they've foraged and their rock"
+      }
+    ]
+  },
+  "reindeer-eyes": {
+    "checked": "2026-12-27",
+    "sources": [
+      {
+        "url": "https://www.ucl.ac.uk/news/2022/jul/opinion-how-reindeer-eyes-transform-winter-give-them-twilight-vision",
+        "quote": "reflecting gold-turquoise light in the summer and mirroring deep blue in the winter"
+      },
+      {
+        "url": "https://royalsociety.org/news/2013/arctic-reindeer-eyesight-adaption",
+        "quote": "In winter, the tapetum lucidums were deep blue"
+      }
+    ]
+  },
+  "koala-prints": {
+    "checked": "2026-12-27",
+    "sources": [
+      {
+        "url": "https://www.pbs.org/wgbh/nova/article/koala-fingerprints",
+        "quote": "fingerprints were so similar to humans' that they could easily be mixed up by detectives"
+      },
+      {
+        "url": "https://www.livescience.com/14007-koalas-human-fingerprints.html",
+        "quote": "have fingerprints that are almost identical to human ones"
+      }
+    ]
+  },
+  "octopus-punch": {
+    "checked": "2026-12-27",
+    "sources": [
+      {
+        "url": "https://www.smithsonianmag.com/smart-news/video-octopuses-sucker-punching-fish-180976629/",
+        "quote": "sucker punching their finned teammates with balled up arms"
+      },
+      {
+        "url": "https://www.nationalgeographic.com/animals/article/octopuses-punch-fish-predators-red-sea",
+        "quote": "the color-changing octopus whipped out its arm and landed a punch"
+      }
+    ]
+  },
+  "named-cows": {
+    "checked": "2026-12-27",
+    "sources": [
+      {
+        "url": "https://www.ncl.ac.uk/press/articles/archive/2012/01/names-give-cows-a-lotta-bottle.html",
+        "quote": "A cow with a name produces more milk than one without"
+      },
+      {
+        "url": "https://www.scientificamerican.com/blog/news-blog/cows-with-names-make-more-milk-2009-01-28/",
+        "quote": "farmers who address their cows by name reported 258-liter higher milk yields"
+      }
+    ]
+  },
+  "driving-rats": {
+    "checked": "2026-12-27",
+    "sources": [
+      {
+        "url": "https://magazine.richmond.edu/article/-/25752",
+        "quote": "I taught rats to drive"
+      },
+      {
+        "url": "https://abcnews.com/US/rats-learn-drive-study-shows/story?id=66498416",
+        "quote": "trained six female rats and 11 male rats how to drive a 'rodent operated vehicle'"
+      }
+    ]
+  },
+  "butterfly-feet": {
+    "checked": "2026-12-27",
+    "sources": [
+      {
+        "url": "https://www.floridamuseum.ufl.edu/exhibits/blog/butterfly-moment-how-do-they-taste/",
+        "quote": "most of the taste buds are focused on their feet"
+      },
+      {
+        "url": "https://www.nationalgeographic.com/animals/article/insects-butterflies-anatomy-senses-animals",
+        "quote": "For a butterfly, tasting with your feet isn't gross"
+      }
+    ]
+  },
+  "soldier-bear": {
+    "checked": "2026-12-27",
+    "sources": [
+      {
+        "url": "https://www.bl.uk/stories/blogs/posts/wojtek-the-soldier-bear-from-the-polish-army",
+        "quote": "carried the large boxes of ammunition from the supply lorries to the artillery positions"
+      },
+      {
+        "url": "https://blog.historicenvironment.scot/2018/05/wojtek-the-bear-that-went-to-war",
+        "quote": "the figure of Wojtek carrying a shell as their official emblem"
+      }
+    ]
+  },
+  "emu-war": {
+    "checked": "2026-12-27",
+    "sources": [
+      {
+        "url": "https://www.nationalgeographic.com/history/article/australian-emu-war-history",
+        "quote": "dispatched soldiers armed with machine guns to eliminate more than 20,000 emus"
+      },
+      {
+        "url": "https://www.scientificamerican.com/blog/running-ponies/the-great-emu-war-in-which-some-large-flightless-birds-unwittingly-foiled-the-australian-army/",
+        "quote": "But then the machine-gun jammed ... They can face machine guns"
+      }
+    ]
+  },
+  "beer-flood": {
+    "checked": "2026-12-27",
+    "sources": [
+      {
+        "url": "https://www.smithsonianmag.com/smart-news/1814-beer-flood-killed-eight-people-180964256/",
+        "quote": "giant vat of porter at the Horse Shoe Brewery broke"
+      },
+      {
+        "url": "https://www.historic-uk.com/HistoryUK/HistoryofBritain/The-London-Beer-Flood-of-1814/",
+        "quote": "release of a beer tsunami onto the streets around Tottenham Court Road"
+      }
+    ]
+  },
+  "marathon-car": {
+    "checked": "2026-12-27",
+    "sources": [
+      {
+        "url": "https://www.olympics.com/ioc/news/the-strange-case-of-the-st-louis-1904-marathon",
+        "quote": "had hailed a car ride back to the stadium"
+      },
+      {
+        "url": "https://www.smithsonianmag.com/history/the-1904-olympic-marathon-may-have-been-the-strangest-ever-14910747/",
+        "quote": "decide to hitch a ride in one of the accompanying automobiles"
+      }
+    ]
+  },
+  "urine-tax": {
+    "checked": "2026-12-27",
+    "sources": [
+      {
+        "url": "https://en.wikipedia.org/wiki/Pecunia_non_olet",
+        "quote": "Vespasian imposed a urine tax on the distribution of urine from Rome's public urinals"
+      },
+      {
+        "url": "https://www.amusingplanet.com/2025/07/pecunia-non-olet-urine-tax-of-ancient.html",
+        "quote": "introduced a tax on the collection of urine from these public latrines"
+      }
+    ]
+  },
+  "suspicious-salmon": {
+    "checked": "2026-12-27",
+    "sources": [
+      {
+        "url": "https://www.legislation.gov.uk/ukpga/1986/62/section/32/enacted",
+        "quote": "Handling salmon in suspicious circumstances"
+      },
+      {
+        "url": "https://en.wikipedia.org/wiki/Salmon_Act_1986",
+        "quote": "illegal to handle salmon in suspicious circumstances"
+      }
+    ]
+  },
+  "doormat-hour": {
+    "checked": "2026-12-27",
+    "sources": [
+      {
+        "url": "https://www.legislation.gov.uk/ukpga/Vict/2-3/47/section/60",
+        "quote": "beat or shake any carpet, rug, or mat (except door mats before the hour of eight in the morning)"
+      },
+      {
+        "url": "https://www.crimeandinvestigation.co.uk/articles/strangest-british-laws-still-use-today",
+        "quote": "exception for doormats which can be shaken, but only before 8am"
+      }
+    ]
+  },
+  "moon-customs": {
+    "checked": "2026-12-27",
+    "sources": [
+      {
+        "url": "https://www.space.com/7044-moon-apollo-astronauts-customs.html",
+        "quote": "going through customs, a more mundane aspect of life on Earth"
+      },
+      {
+        "url": "https://www.spacecentre.co.uk/collections/categories/apollo/us-customs-declaration-signed-by-the-returning-apollo-11-crew/",
+        "quote": "even trips to the Moon were subject to the red tape of the U.S. Treasury's Customs Service"
+      }
+    ]
+  },
+  "space-sandwich": {
+    "checked": "2026-12-27",
+    "sources": [
+      {
+        "url": "https://www.nasa.gov/image-article/contraband-corned-beef-gemini-iii-mission",
+        "quote": "The first corned beef sandwich to orbit Earth was smuggled aboard Gemini III"
+      },
+      {
+        "url": "https://airandspace.si.edu/stories/editorial/how-astronaut-smuggled-sandwich-space",
+        "quote": "I hid a sandwich in my spacesuit"
+      }
+    ]
+  },
+  "guinea-pig": {
+    "checked": "2026-12-27",
+    "sources": [
+      {
+        "url": "https://www.swissinfo.ch/eng/culture/loo-flushing--explosives---gold_fact-check--lonely-guinea-pigs-and-other-quirky-swiss-rumours/45067078",
+        "quote": "guinea pigs are very social animals and may not be kept on their own"
+      },
+      {
+        "url": "https://blogs.loc.gov/law/2021/01/laws-involving-animals-real-and-mythical/",
+        "quote": "social animals must be given adequate social contact with animals of the same species"
+      }
+    ]
+  },
+  "penguin-general": {
+    "checked": "2026-12-27",
+    "sources": [
+      {
+        "url": "https://www.edinburghzoo.org.uk/news/major-general-sir-nils-olav-baron-bouvet-islands",
+        "quote": "Sir Nils' promotion to Major General in 2023"
+      },
+      {
+        "url": "https://www.guinnessworldrecords.com/world-records/103607-highest-ranking-penguin",
+        "quote": "Major General ... bestowed the honour on 21 August 2023"
+      }
+    ]
+  },
+  "wombat-cubes": {
+    "checked": "2026-12-27",
+    "sources": [
+      {
+        "url": "https://www.rsc.org/news-events/articles/2021/jan/wombat-poo/",
+        "quote": "renowned for producing distinctive, cube-shaped poos"
+      },
+      {
+        "url": "https://www.nationalgeographic.com/animals/article/wombat-poop-cube-why-is-it-square-shaped",
+        "quote": "the only animals in the world that produce cube-shaped scat"
+      }
+    ]
+  },
+  "ketchup-medicine": {
+    "checked": "2026-12-27",
+    "sources": [
+      {
+        "url": "https://www.popsci.com/science/ketchup-history-medicine/",
+        "quote": "long before ketchup became a dip, doctors prescribed it for indigestion and diarrhea (paraphrase)"
+      },
+      {
+        "url": "https://blog.newspapers.library.in.gov/tag/ohio-river/",
+        "quote": "ketchup compounds sold as medicine"
+      }
+    ]
+  },
+  "rented-pineapple": {
+    "checked": "2026-12-27",
+    "sources": [
+      {
+        "url": "https://www.ianvisits.co.uk/articles/when-lononders-would-rent-pineapples-instead-of-eating-them-36529",
+        "quote": "would rent them for display only and send them back the next day"
+      },
+      {
+        "url": "https://theweek.com/articles/785763/how-pineapples-became-status-symbol",
+        "quote": "a bevy of pineapple-rental shops sprang up"
+      }
+    ]
+  },
+  "purple-carrots": {
+    "checked": "2026-12-27",
+    "sources": [
+      {
+        "url": "https://askdruniverse.wsu.edu/2020/04/17/why-are-carrots-orange/",
+        "quote": "the first types that were bred and fed upon by humans were purple and yellowish"
+      },
+      {
+        "url": "https://www.sciencefocus.com/qanda/carrot-colours-orange",
+        "quote": "the dominant variety was actually a deep purple"
+      }
+    ]
+  },
+  "child-popsicle": {
+    "checked": "2026-12-27",
+    "sources": [
+      {
+        "url": "https://lemelson.mit.edu/resources/frank-epperson",
+        "quote": "The Popsicle was invented by Frank Epperson when he was just eleven years old"
+      },
+      {
+        "url": "https://www.npr.org/sections/thesalt/2015/07/22/425294957/how-an-11-year-old-boy-invented-the-popsicle",
+        "quote": "the fruits of an 11-year-old entrepreneur's labor"
+      }
+    ]
+  },
+  "wartime-fanta": {
+    "checked": "2026-12-27",
+    "sources": [
+      {
+        "url": "https://www.thelocal.de/20170523/fanta-how-the-nazi-era-drink-became-the-world-famous-brand",
+        "quote": "created in Germany, and owes its existence to ingredient shortages during the Second World War"
+      },
+      {
+        "url": "https://www.history.co.uk/articles/fanta-origins-nazi-germany",
+        "quote": "Fanta came to be in Germany in 1941"
+      }
+    ]
+  },
+  "bubble-wallpaper": {
+    "checked": "2026-12-27",
+    "sources": [
+      {
+        "url": "https://www.smithsonianmag.com/innovation/accidental-invention-bubble-wrap-180971325/",
+        "quote": "failed attempt to create a kind of wallpaper"
+      },
+      {
+        "url": "https://www.mentalfloss.com/history/original-purpose-bubble-wrap",
+        "quote": "trying to create a textured wallpaper in 1957"
+      }
+    ]
+  },
+  "dough-cleaner": {
+    "checked": "2026-12-27",
+    "sources": [
+      {
+        "url": "https://www.museumofplay.org/blog/the-history-of-play-doh-good-clean-fun/",
+        "quote": "marketed and sold solely for another purpose: wallpaper cleaner"
+      },
+      {
+        "url": "https://www.smithsonianmag.com/innovation/accidental-invention-play-doh-180973527/",
+        "quote": "a putty used to clean soot off of wallpaper"
+      }
+    ]
+  },
+  "pringles-grave": {
+    "checked": "2026-12-27",
+    "sources": [
+      {
+        "url": "https://www.cbsnews.com/news/mans-final-resting-place-a-pringles-can",
+        "quote": "a portion of his ashes has been buried in one of the iconic cans"
+      },
+      {
+        "url": "https://time.com/archive/6904379/the-man-buried-in-a-pringles-can",
+        "quote": "his children buried the ashes in one of his iconic cans"
+      }
+    ]
+  },
+  "birth-chainsaw": {
+    "checked": "2026-12-27",
+    "sources": [
+      {
+        "url": "https://www.sciencefocus.com/science/why-was-the-chainsaw-invented",
+        "quote": "begun life as a medical instrument, used to assist in childbirth"
+      },
+      {
+        "url": "https://www.history.com/articles/chainsaw-invention-origins-delivery-labor",
+        "quote": "That's how the chainsaw became part of childbirth"
+      }
+    ]
+  },
+  "coffee-webcam": {
+    "checked": "2026-12-27",
+    "sources": [
+      {
+        "url": "https://www.guinnessworldrecords.com/world-records/114885-first-webcam",
+        "quote": "live images of the now famous coffee pot"
+      },
+      {
+        "url": "https://www.technologyreview.com/2001/06/01/235785/coffee-cam/amp/",
+        "quote": "a University of Cambridge coffeepot"
+      }
+    ]
+  },
+  "prison-treadmill": {
+    "checked": "2026-12-27",
+    "sources": [
+      {
+        "url": "https://www.open.edu/openlearn/history-the-arts/history/the-legacy-the-victorian-prison-treadmill",
+        "quote": "a machine used to punish prisoners"
+      },
+      {
+        "url": "https://www.pbs.org/wgbh/nova/article/retroscience-original-treadmill",
+        "quote": "engineer who created the treadmill had the same idea in 1818"
+      }
+    ]
+  },
+  "laser-pointer": {
+    "checked": "2026-12-27",
+    "sources": [
+      {
+        "url": "https://www.ebayinc.com/stories/news/meet-the-buyer-of-the-broken-laser-pointer/",
+        "quote": "the first item: a broken laser pointer"
+      },
+      {
+        "url": "https://time.com/4018841/first-item-sold-listed-ebay/",
+        "quote": "First item sold on eBay was a broken laser pointer"
+      }
+    ]
+  },
+  "unicorn-scotland": {
+    "checked": "2026-12-27",
+    "sources": [
+      {
+        "url": "https://www.nts.org.uk/stories/the-unicorn-scotlands-national-animal",
+        "quote": "the unicorn really is the official national animal of Scotland"
+      },
+      {
+        "url": "https://www.visitscotland.com/inspiration/culture/national-animal-unicorn",
+        "quote": "perfect fit to be Scotland's national animal"
+      }
+    ]
+  },
+  "latin-atm": {
+    "checked": "2026-12-27",
+    "sources": [
+      {
+        "url": "https://www.wantedinrome.com/news/latin-language-cashpoint.html",
+        "quote": "an ATM has opened in the Vatican that gives instructions to users in Latin"
+      },
+      {
+        "url": "https://www.grunge.com/614822/the-vatican-is-home-to-this-one-of-a-kind-atm",
+        "quote": "the Vatican Bank's ATMs ... have instructions in Latin"
+      }
+    ]
+  },
+  "landlocked-navy": {
+    "checked": "2026-12-27",
+    "sources": [
+      {
+        "url": "https://foreignpolicy.com/2008/08/28/a-navy-without-an-ocean/",
+        "quote": "Bolivia, a landlocked country, to build up its navy"
+      },
+      {
+        "url": "https://en.wikipedia.org/wiki/Bolivian_Navy",
+        "quote": "The landlocked Andean nation maintains a small navy"
+      }
+    ]
+  },
+  "front-door-border": {
+    "checked": "2026-12-27",
+    "sources": [
+      {
+        "url": "https://www.brusselstimes.com/1987760/hidden-belgium-the-house-with-a-border-running-through-the-front-door",
+        "quote": "The border between Belgium and the Netherlands runs straight through the front door"
+      },
+      {
+        "url": "https://www.wanderlust.co.uk/content/the-town-that-straddles-belgium-and-the-netherlands",
+        "quote": "the position of the front door decides which municipality the owner pays taxes to"
+      }
+    ]
+  },
+  "venice-pigeons": {
+    "checked": "2026-12-27",
+    "sources": [
+      {
+        "url": "https://comune.venezia.it/en/node/7156",
+        "quote": "Feeding pigeons, seagulls and other birds is prohibited in streets, squares and other public places"
+      },
+      {
+        "url": "https://www.irishtimes.com/news/italian-bird-lovers-defy-new-pecking-order-to-keep-venice-a-home-for-pigeons-1.1218223",
+        "quote": "people trying to feed the birds will be fined"
+      }
+    ]
+  },
+  "autobahn-fuel": {
+    "checked": "2026-12-27",
+    "sources": [
+      {
+        "url": "https://www.jalopnik.com/2220691/rules-to-know-for-driving-on-autobahn-germany/",
+        "quote": "it is illegal to run out of fuel on the Autobahn"
+      },
+      {
+        "url": "https://www.explore.com/1376719/run-out-gas-european-country-expect-fine-germany-highway-road-trip",
+        "quote": "Running out of gas on this road is against the law"
+      }
+    ]
+  },
+  "gum-ban": {
+    "checked": "2026-12-27",
+    "sources": [
+      {
+        "url": "https://en.wikipedia.org/wiki/Chewing_gum_sales_ban_in_Singapore",
+        "quote": "The sale of chewing gum in Singapore has been illegal since 1992"
+      },
+      {
+        "url": "https://www.nbcnews.com/id/wbna5066384",
+        "quote": "Singapore is lifting its notorious ban on chewing gum after 12 long years (for some gum)"
+      }
+    ]
+  },
+  "venus-day": {
+    "checked": "2026-12-27",
+    "sources": [
+      {
+        "url": "https://science.nasa.gov/venus/facts",
+        "quote": "243 Earth days long, longer even than a Venus year"
+      },
+      {
+        "url": "https://www.snopes.com/fact-check/one-day-on-venus-is-longer-than-a-year-on-venus/",
+        "quote": "verdict: This claim is true"
+      }
+    ]
+  },
+  "mars-sunset": {
+    "checked": "2026-12-27",
+    "sources": [
+      {
+        "url": "https://science.nasa.gov/image-article/apod-2025-june-15-two-worlds-one-sun/",
+        "quote": "the Martian sunset is noticeably bluer near the Sun"
+      },
+      {
+        "url": "https://www.csmonitor.com/Science/2015/0511/A-blue-sunset-on-the-Red-Planet-animation",
+        "quote": "tinted blue because of the way dust in the Martian atmosphere scatters sunlight"
+      }
+    ]
+  },
+  "space-smell": {
+    "checked": "2026-12-27",
+    "sources": [
+      {
+        "url": "https://www.space.com/16688-what-does-space-smell-like.html",
+        "quote": "metallic, with notes like seared steak and welding fumes"
+      },
+      {
+        "url": "https://www.science.org.au/curious/space-time/smells-space",
+        "quote": "sweet-smelling welding fumes"
+      }
+    ]
+  },
+  "moon-golf": {
+    "checked": "2026-12-27",
+    "sources": [
+      {
+        "url": "https://www.smithsonianmag.com/smithsonian-institution/when-astronaut-alan-shepard-hit-golf-shot-heard-round-world-180976903/",
+        "quote": "whacking a golf ball on the Moon"
+      },
+      {
+        "url": "https://www.astronomy.com/today-in-the-history-of-astronomy/feb-6-1971-teeing-off-on-the-moon/",
+        "quote": "Alan Shepard hits a golf ball on the lunar surface"
+      }
+    ]
+  },
+  "art-medals": {
+    "checked": "2026-12-27",
+    "sources": [
+      {
+        "url": "https://olympics.com/en/news/look-to-the-past-when-olympic-medals-were-awarded-for-architecture-music-and-lit",
+        "quote": "architecture made an appearance with its own town planning category"
+      },
+      {
+        "url": "https://www.olympedia.org/sports/ART",
+        "quote": "Architecture (Architectural Designs, Designs for Town Planning)"
+      }
+    ]
+  },
+  "tug-olympics": {
+    "checked": "2026-12-27",
+    "sources": [
+      {
+        "url": "https://olympics.com/en/news/antwerp-1920-tug-of-war-and-a-72-year-old-medallist",
+        "quote": "tug of war was an Olympic sport on five occasions"
+      },
+      {
+        "url": "https://www.olympedia.org/sports/TOW",
+        "quote": "In 1900, 1904, 1906, 1908, 1912, and 1920, tug-of-war was contested"
+      }
+    ]
+  }
+}
