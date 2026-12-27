@@ -251,3 +251,149 @@ export const introMusic = (): Note[] => {
     ...line('trombone', 9, '-:2 C3:0.66 C#3:0.34 C3>F3:1', { volume: 0.4 }),
   ];
 };
+
+/* The two guessing games have short tunes of their own: eight bars, same tempo. */
+export const SHORT_BARS = 8;
+
+const shortBars = <T>(chords: Chord[], make: (bar: number, chord: Chord) => T[]): T[] =>
+  chords.flatMap((each, bar) => make(bar, each));
+
+const tuneLines = (instrument: Note['instrument'], tunes: string[], volume: number, pan = 0.1) =>
+  tunes.flatMap((text, bar) => line(instrument, bar, text, { volume, pan }));
+
+const Gmaj = chord('G2', 'D3', 'B3 D4 G4');
+const Em = chord('E2', 'B2', 'G3 B3 D4');
+const Cmaj = chord('C2', 'G2', 'E3 G3 C4');
+const D = chord('D2', 'A2', 'F#3 A3 C4');
+const A7 = chord('A1', 'E2', 'G3 C#4 E4');
+
+/** Suspiciously True: a case to crack, in D minor. */
+const CASE_CHORDS = [Dm, Dm, Gm, A7, Dm, Bb, Gm, A7];
+/** That's Not a Horse: a bouncy afternoon at the easel, in G. */
+const SKETCH_CHORDS = [Gmaj, Em, Cmaj, D, Gmaj, Cmaj, D, Gmaj];
+
+/** Bass that creeps up to each chord and stops short. */
+const creeping = (chords: Chord[], volume: number): Note[] =>
+  shortBars(chords, (bar, { bass, fifth }) =>
+    [
+      [0, pitch(bass)],
+      [1.66, pitch(bass) + 2],
+      [2, pitch(bass) + 3],
+      [3, pitch(fifth)],
+    ].map(([beat, midi]) => at('bass', bar, beat!, { midi: midi!, length: BEAT * 0.35, volume })),
+  );
+
+/** Bass that hops between the root and the fifth. */
+const hopping = (chords: Chord[], volume: number): Note[] =>
+  shortBars(chords, (bar, { bass, fifth }) =>
+    [bass, fifth, bass, fifth].map((name, beat) =>
+      at('bass', bar, beat, { midi: pitch(name), length: BEAT * 0.5, volume }),
+    ),
+  );
+
+const stabs = (chords: Chord[], volume: number, beats: number[]): Note[] =>
+  shortBars(chords, (bar, { notes }) =>
+    beats.flatMap((beat) =>
+      notes.map((name, i) =>
+        at('organ', bar, beat, {
+          midi: pitch(name),
+          length: BEAT * 0.25,
+          volume,
+          pan: -0.3 + i * 0.15,
+        }),
+      ),
+    ),
+  );
+
+const CASE_TUNE = [
+  'D5:0.66 E5:0.34 F5:1 -:2',
+  '-:1 A4:0.66 C#5:0.34 D5:1.5 -:0.5',
+  'Bb4:1 D5:1 G5:1.5 -:0.5',
+  'E5:0.66 F5:0.34 E5:1 C#5:2',
+  'D5:0.66 E5:0.34 F5:1 A5:1.5 -:0.5',
+  'F5:1.5 D5:0.5 -:2',
+  'Bb4:0.66 C5:0.34 D5:1 G4:1 -:1',
+  'C#5:1 E5:1 A4:1 -:1',
+];
+
+const SKETCH_TUNE = [
+  'B4:0.66 D5:0.34 G5:1 D5:1 B4:1',
+  'E5:1.5 G5:0.5 -:1 E5:1',
+  'C5:0.66 E5:0.34 G5:1 A5:1 G5:1',
+  'F#5:1 A5:1 D5:1.5 -:0.5',
+  'B4:0.66 D5:0.34 G5:1 B5:1.5 -:0.5',
+  'G5:1 E5:1 C5:1 E5:1',
+  'D5:0.66 E5:0.34 F#5:1 A5:1 C5:1',
+  'G5:2 -:2',
+];
+
+export const caseWrite = (): Note[] => [
+  ...creeping(CASE_CHORDS, 0.75),
+  ...snaps(SHORT_BARS, 0.35),
+  ...brushes(SHORT_BARS, 0.1),
+  ...tuneLines('vibes', CASE_TUNE, 0.34),
+];
+
+export const caseGuess = (): Note[] => [
+  ...creeping(CASE_CHORDS, 0.7),
+  ...shortBars(CASE_CHORDS, (bar) => [at('snap', bar, 2, { volume: 0.45, pan: 0.2 })]),
+  ...stabs(CASE_CHORDS, 0.12, [1.66]),
+];
+
+export const caseFinal = (): Note[] => [
+  ...hopping(CASE_CHORDS, 0.8),
+  ...snaps(SHORT_BARS, 0.4),
+  ...brushes(SHORT_BARS, 0.2),
+  ...stabs(CASE_CHORDS, 0.13, [0.66, 1.66, 3]),
+  ...tuneLines('organ', CASE_TUNE, 0.28, 0.15),
+  ...tuneLines('vibes', CASE_TUNE, 0.3, -0.2),
+];
+
+export const sketchWrite = (): Note[] => [
+  ...hopping(SKETCH_CHORDS, 0.7),
+  ...brushes(SHORT_BARS, 0.14),
+  ...stabs(SKETCH_CHORDS, 0.11, [1, 3]),
+  ...tuneLines('vibes', SKETCH_TUNE, 0.4),
+];
+
+export const sketchGuess = (): Note[] => [
+  ...hopping(SKETCH_CHORDS, 0.6),
+  ...snaps(SHORT_BARS, 0.35),
+  ...stabs(SKETCH_CHORDS, 0.1, [1.66, 3.66]),
+];
+
+export const sketchFinal = (): Note[] => [
+  ...walkingShort(SKETCH_CHORDS, 0.8),
+  ...snaps(SHORT_BARS, 0.4),
+  ...brushes(SHORT_BARS, 0.2),
+  ...stabs(SKETCH_CHORDS, 0.13, [0.66, 1.66, 3]),
+  ...tuneLines('organ', SKETCH_TUNE, 0.28, 0.15),
+  ...tuneLines('vibes', SKETCH_TUNE, 0.3, -0.2),
+];
+
+const walkingShort = (chords: Chord[], volume: number): Note[] => [
+  ...hopping(chords, volume),
+  ...shortBars(chords, (bar) => [
+    at('kick', bar, 0, { volume: 0.7 }),
+    at('kick', bar, 2, { volume: 0.55 }),
+    at('snare', bar, 1, { volume: 0.3 }),
+    at('snare', bar, 3, { volume: 0.32 }),
+  ]),
+];
+
+/** A short band call: bass, then the chords, then the tune. */
+const call = (chords: Chord[], tunes: string[]): Note[] => {
+  const after = (step: number, notes: Note[]) =>
+    notes.filter((note) => note.at >= step * INTRO_STEP - 0.001);
+  return [
+    ...after(0, hopping(chords, 0.7)),
+    ...after(1, snaps(chords.length, 0.4)),
+    ...after(2, stabs(chords, 0.12, [1.66, 3])),
+    ...after(3, tuneLines('vibes', tunes, 0.45)),
+  ];
+};
+
+export const caseIntro = (): Note[] =>
+  call([...CASE_CHORDS, Dm, Dm], [...CASE_TUNE, 'D5:4', '-:4']);
+export const sketchIntro = (): Note[] =>
+  call([...SKETCH_CHORDS, Gmaj, Gmaj], [...SKETCH_TUNE, 'G5:4', '-:4']);

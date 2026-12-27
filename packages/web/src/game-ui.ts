@@ -58,14 +58,3 @@ export interface GameUi {
   drawPhone(element: Element, props: PhoneProps | null): void;
   sound: GameSound;
 }
-
-/** For a game that has no sounds of its own yet. */
-export const SILENT: GameSound = {
-  cues: {},
-  introStepSeconds: 0,
-  layers: {},
-  echoes: {},
-  music: () => null,
-  effects: () => [],
-  timed: () => null,
-};
