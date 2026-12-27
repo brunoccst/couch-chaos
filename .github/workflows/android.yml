@@ -113,6 +113,8 @@ jobs:
       fail-fast: false
       matrix:
         api-level: [29, 31, 34, 35]
+    # A hung emulator would otherwise hold back publishing for hours.
+    timeout-minutes: 25
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v7
@@ -151,6 +153,8 @@ jobs:
           target: google_apis
           arch: x86_64
           profile: pixel_c
+          # Unset, the emulator gives an app 16 MB, which no tablet or TV box does.
+          heap-size: 256M
           script: |
             adb install couch-chaos.apk
             npx playwright test --project=android --reporter=list,github
@@ -164,6 +168,8 @@ jobs:
     needs: build
     # Half an hour with phones connected, only for what is already merged.
     if: github.ref == 'refs/heads/main'
+    # A hung emulator would otherwise hold back publishing for hours.
+    timeout-minutes: 50
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v7
@@ -180,6 +186,10 @@ jobs:
         with:
           name: dist-packages
           path: dist-packages
+      - uses: actions/download-artifact@v8
+        with:
+          name: dist-test-packages
+          path: dist-test-packages
       - name: Let the emulator use hardware acceleration
         run: |
           echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' |
@@ -195,6 +205,8 @@ jobs:
           target: google_apis
           arch: x86_64
           profile: pixel_c
+          # Unset, the emulator gives an app 16 MB, which no tablet or TV box does.
+          heap-size: 256M
           script: |
             adb install couch-chaos.apk
             npx playwright test --project=android --reporter=list,github
