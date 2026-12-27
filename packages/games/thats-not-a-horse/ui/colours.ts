@@ -1,5 +1,5 @@
 /** The painter's studio: sky blue walls, cream paper and tubes of paint. */
-import type { GameColours } from '@couch-chaos/web/kit';
+import type { GameColours } from '@couch-chaos/web/theme';
 
 export const colours: GameColours = {
   strip: '#fff7df',

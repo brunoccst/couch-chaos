@@ -1,5 +1,5 @@
 /** The comedy theatre: red velvet, gold and footlights. */
-import type { GameColours } from '@couch-chaos/web/kit';
+import type { GameColours } from '@couch-chaos/web/theme';
 
 export const colours: GameColours = {
   strip: '#fff3dc',
