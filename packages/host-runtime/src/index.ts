@@ -195,6 +195,7 @@ export function createHost(ports: HostPorts, options: HostOptions): Host {
         connected,
       })),
       rounds: session.rounds,
+      roundChoices: session.roundChoices(),
       games: [...games.values()].map(({ module, names = {}, removable = false }) => ({
         id: module.id,
         names,

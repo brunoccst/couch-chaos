@@ -350,14 +350,17 @@ textarea {
 }
 
 /* Text on the stage sits on paper or on a dark strip, so it stays readable. */
-:is(.screen.stage, .screen.stage > .game-slot) > p,
+.screen.stage > p,
+.screen.stage > .game-slot > p,
 .toolbar > details,
 .toolbar > .small,
 .toolbar > .how-to,
-:is(.screen.stage, .screen.stage > .game-slot) > h2,
+.screen.stage > h2,
+.screen.stage > .game-slot > h2,
 .intro-page > p,
 .intro-page > h2,
-:is(.screen.stage, .screen.stage > .game-slot) > ol,
+.screen.stage > ol,
+.screen.stage > .game-slot > ol,
 .screen.stage > details {
   padding: 0.3rem 1.2rem;
   border-radius: 1rem;
@@ -365,7 +368,8 @@ textarea {
   color: var(--paper);
 }
 
-:is(.screen.stage, .screen.stage > .game-slot) > .prompt,
+.screen.stage > .prompt,
+.screen.stage > .game-slot > .prompt,
 .intro-page > .prompt {
   padding: 1.5rem 2rem;
   border: 0.25rem solid var(--ink);
@@ -457,7 +461,8 @@ textarea {
   font-size: 1.5em;
 }
 
-:is(.screen.stage, .screen.stage > .game-slot) > .standings {
+.screen.stage > .standings,
+.screen.stage > .game-slot > .standings {
   padding: 0.5rem 1.5rem 0.5rem 3rem;
 }
 
@@ -588,7 +593,8 @@ textarea {
   padding-block: 2vh;
 }
 
-:is(.screen.stage, .screen.stage > .game-slot) > .prompt {
+.screen.stage > .prompt,
+.screen.stage > .game-slot > .prompt {
   padding: 0.6em 1em;
   font-size: 1.7em;
 }
@@ -1088,4 +1094,24 @@ textarea {
 /* A game draws into this element, which the layout should not notice. */
 .game-slot {
   display: contents;
+}
+
+/* Answers that must not give their author away by how they were typed. */
+.caps {
+  text-transform: uppercase;
+}
+
+/* Nine answers, their results and eight scores still have to leave room for the controls. */
+.screen .cards.many {
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  font-size: 0.9em;
+}
+
+.screen.stage .scores .standings {
+  columns: 4;
+  margin: 0;
+  padding: 0.3em 1.5em 0.3em 3em;
+  border-radius: 1rem;
+  background: #2f2545e6;
+  font-size: 1em;
 }

@@ -17,6 +17,7 @@ const view = (over: Partial<ScreenView> = {}): ScreenView => ({
   language: 'en',
   players: [],
   rounds: 3,
+  roundChoices: [3, 5, 7],
   standings: [],
   canStart: false,
   gamePath: '',

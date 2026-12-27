@@ -1,3 +1,4 @@
+import type { Language } from './language.ts';
 import type { Player, PlayerId } from './lobby.ts';
 
 /** What the session tells a game. A game owns only its own rules. */
@@ -5,6 +6,8 @@ export interface GameContext {
   /** Everyone currently in the session, including disconnected players. */
   readonly players: readonly Player[];
   readonly rounds: number;
+  /** The shared screen's language. A game that keeps one answer language reads it at the start. */
+  readonly language: Language;
   /** While true, a game must not move to another stage or accept final answers. */
   readonly paused: boolean;
   /** A number from 0 up to but not including 1. */
@@ -41,6 +44,8 @@ export interface IntroStep {
 export interface GameModule<State, Command, ScreenGame, PlayerGame> {
   id: string;
   introSteps: readonly IntroStep[];
+  /** The lengths the host can pick in the lobby, if the game has its own. */
+  length?: { choices: readonly number[]; standard: number };
   /** Returns null for anything that is not a command of this game. */
   parseCommand(data: unknown): Command | null;
   start(context: GameContext): GameStep<State>;

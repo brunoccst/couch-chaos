@@ -1,5 +1,6 @@
 /** The parts of the shared pages that a game's screens are built from. */
 export { Countdown } from './clock.tsx';
+export { LANGUAGE_NAMES } from './languages.ts';
 export { newCommandId } from './connection.ts';
 export { CountUp } from './motion/motion.tsx';
 export { Art, Cushion } from './shared/art/art.tsx';
