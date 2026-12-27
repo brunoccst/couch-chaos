@@ -1,0 +1,5 @@
+{
+  "name": "@couch-chaos/check-offline",
+  "private": true,
+  "type": "module"
+}

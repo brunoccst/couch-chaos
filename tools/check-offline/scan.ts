@@ -1,0 +1,70 @@
+import { readdirSync, readFileSync } from 'node:fs';
+import { extname, join } from 'node:path';
+
+/**
+ * Identifiers that look like URLs but are never fetched. Entries must match exactly.
+ * Add one only after checking that the app does not load it.
+ */
+export const ALLOWED_URLS: ReadonlySet<string> = new Set([
+  'http://www.w3.org/1998/Math/MathML',
+  'http://www.w3.org/1999/xhtml',
+  'http://www.w3.org/1999/xlink',
+  'http://www.w3.org/2000/svg',
+  'http://www.w3.org/XML/1998/namespace',
+]);
+
+const TEXT_EXTENSIONS = new Set([
+  '.cjs',
+  '.css',
+  '.htm',
+  '.html',
+  '.js',
+  '.json',
+  '.mjs',
+  '.svg',
+  '.txt',
+  '.webmanifest',
+  '.xml',
+]);
+
+/** An absolute URL with a literal host. A host built at run time does not match. */
+const ABSOLUTE_URL = /\b(?:https?|wss?|ftp):(?:\/\/|\\\/\\\/)[a-z0-9[][^\s"'`<>()\\{}]*/gi;
+
+/** A "//host.tld" reference in an attribute, url(), @import or string. */
+const PROTOCOL_RELATIVE_URL =
+  /(?:["'`]|=|url\(\s*|@import\s+)(\/\/[a-z0-9-]+(?:\.[a-z0-9-]+)+[^\s"'`<>()\\{}]*)/gi;
+
+export interface Finding {
+  file: string;
+  line: number;
+  url: string;
+}
+
+export interface ScanResult {
+  filesScanned: number;
+  findings: Finding[];
+}
+
+export function findExternalUrls(text: string): { line: number; url: string }[] {
+  return text.split('\n').flatMap((content, index) => {
+    const absolute = [...content.matchAll(ABSOLUTE_URL)].map((match) => match[0]);
+    const relative = [...content.matchAll(PROTOCOL_RELATIVE_URL)].map((match) => match[1]!);
+    return [...absolute, ...relative]
+      .filter((url) => !ALLOWED_URLS.has(url))
+      .map((url) => ({ line: index + 1, url }));
+  });
+}
+
+export function scanDirectory(directory: string): ScanResult {
+  const files = readdirSync(directory, { recursive: true, withFileTypes: true })
+    .filter((entry) => entry.isFile() && TEXT_EXTENSIONS.has(extname(entry.name).toLowerCase()))
+    .map((entry) => join(entry.parentPath, entry.name))
+    .sort();
+
+  return {
+    filesScanned: files.length,
+    findings: files.flatMap((file) =>
+      findExternalUrls(readFileSync(file, 'utf8')).map((found) => ({ file, ...found })),
+    ),
+  };
+}
