@@ -2,6 +2,8 @@ appId: io.github.brunoccst.couchchaos
 productName: Couch Chaos
 # Nothing is published or updated online, so no update information is written.
 publish: null
+# Every platform's icon is made from this picture, drawn by tools/render-icon.
+icon: icon.png
 directories:
   output: release
 files:
