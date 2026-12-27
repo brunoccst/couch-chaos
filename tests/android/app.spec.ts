@@ -86,6 +86,8 @@ test.beforeAll(async () => {
   browser = await chromium.launch();
   adb('forward', 'tcp:18321', `tcp:${APP_PORT}`);
   adb('emu', 'redir', 'add', `tcp:15000:${APP_PORT}`);
+  // A slow emulator reports its own launcher as not responding, on top of the app.
+  adb('shell', 'settings', 'put', 'global', 'hide_error_dialogs', '1');
 });
 
 test.afterAll(async () => {
