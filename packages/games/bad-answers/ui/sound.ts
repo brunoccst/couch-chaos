@@ -45,7 +45,7 @@ export const sound: GameSound = {
 
     if (entered) {
       if (game.stage === 'prompt') effects.push('fanfare', 'card-slap');
-      if (game.stage === 'vote') effects.push('card-deal');
+      if (game.stage === 'vote') effects.push('card-deal', 'skid');
       if (game.stage === 'results' && game.cards.length > 0) effects.push('drum-roll');
     } else if (game.done.length > before!.done.length) {
       effects.push(game.stage === 'answer' ? 'player-done' : 'ballot-drop');
@@ -56,10 +56,12 @@ export const sound: GameSound = {
       const hidden = new Set(before.cards.filter((card) => !card.result).map((card) => card.id));
       const turned = game.cards.filter((card) => card.result && hidden.has(card.id));
       if (turned.some((card) => card.result!.votes > 0)) effects.push('vote-land');
-      if (turned.some((card) => card.result!.votes === 0)) effects.push('sad-trombone');
+      if (turned.some((card) => card.result!.votes === 0)) {
+        effects.push('whistle', 'slam', 'spring', 'birds');
+      }
       if (game.reveal.step >= game.reveal.totalSteps) {
         const winners = game.cards.filter((card) => card.result?.winner).length;
-        if (winners > 0) effects.push(winners > 1 ? 'tie-sting' : 'win-sting');
+        if (winners > 0) effects.push('stretch', winners > 1 ? 'tie-sting' : 'win-sting');
       }
     }
     return effects;

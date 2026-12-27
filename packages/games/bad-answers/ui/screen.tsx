@@ -13,6 +13,37 @@ import type { ScreenGame } from '../src/index.ts';
 import { TEXTS } from '../src/texts.ts';
 import { ballotBoxSvg } from './art/stage.ts';
 
+/**
+ * How an author takes the result. Both gags end on a held drawing, which is all that shows
+ * when movement is turned off.
+ */
+function Reaction(props: { seat: number; votes: number; winner: boolean; noVotes: string }) {
+  if (props.winner) {
+    return (
+      <span class="gag gag-winner">
+        <span class="burst" />
+        <Cushion seat={props.seat} mood="cheer" />
+      </span>
+    );
+  }
+  if (props.votes === 0) {
+    return (
+      <span class="gag gag-flattened">
+        <Cushion seat={props.seat} mood="dizzy" class="after" />
+        <Cushion seat={props.seat} mood="flat" class="squashed" />
+        <span class="slab" aria-hidden="true">
+          {props.noVotes}
+        </span>
+      </span>
+    );
+  }
+  return (
+    <span class="gag">
+      <Cushion seat={props.seat} />
+    </span>
+  );
+}
+
 /** "+{points}" with the number counting up. */
 function Points({ template, value }: { template: string; value: number }) {
   const [before, after] = template.split('{points}');
@@ -37,22 +68,25 @@ function Cards({ view, game }: { view: ScreenView; game: ScreenGame }) {
           {card.result && (
             <p class="result">
               {seatOf(card.result.playerId) !== undefined && (
-                <Cushion
+                <Reaction
                   seat={seatOf(card.result.playerId)!}
-                  mood={card.result.winner ? 'cheer' : card.result.votes === 0 ? 'sad' : 'idle'}
-                  class="tiny"
+                  votes={card.result.votes}
+                  winner={card.result.winner}
+                  noVotes={fill(text.votes, { votes: '0' })}
                 />
               )}
-              <span class="name">{card.result.author}</span>
-              {' · '}
-              {fill(text.votes, { votes: String(card.result.votes) })}
-              {card.result.votes > 0 && (
-                <strong>
-                  {' '}
-                  <Points template={text.points} value={card.result.votes * 100} />
-                </strong>
-              )}
-              {card.result.winner && <strong> · {text.winner}</strong>}
+              <span>
+                <span class="name">{card.result.author}</span>
+                {' · '}
+                {fill(text.votes, { votes: String(card.result.votes) })}
+                {card.result.votes > 0 && (
+                  <strong>
+                    {' '}
+                    <Points template={text.points} value={card.result.votes * 100} />
+                  </strong>
+                )}
+                {card.result.winner && <strong> · {text.winner}</strong>}
+              </span>
             </p>
           )}
         </li>

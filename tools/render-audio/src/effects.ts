@@ -91,14 +91,54 @@ export const EFFECTS: Record<string, Effect> = {
   'vote-land': { seconds: 0.35, level: 0.5, notes: [hit('vibes', 0, 'C6', 0.05)] },
   'point-tick': { seconds: 0.12, level: 0.25, notes: [hit('tick', 0, 'C7', 0.03)] },
   'drum-roll': { seconds: 1.9, level: 0.6, notes: drumRoll() },
-  'sad-trombone': {
-    seconds: 2.2,
-    level: 0.6,
+  /*
+   * The slapstick moments. A character with no votes hears the first four in a row, so each
+   * starts where its picture happens: the fall, the landing, the way back up and the birds.
+   */
+  whistle: {
+    seconds: 0.55,
+    level: 0.4,
+    notes: [hit('organ', 0, 'C5', 0.45, 0.7, { from: pitch('C7') })],
+  },
+  slam: {
+    seconds: 0.95,
+    level: 0.75,
     notes: [
-      hit('trombone', 0, 'G3', 0.32),
-      hit('trombone', 0.38, 'F#3', 0.32),
-      hit('trombone', 0.76, 'F3', 0.32),
-      hit('trombone', 1.14, 'D3', 0.85, 1, { from: pitch('E3') }),
+      hit('kick', 0.55, 'C2', 0.12, 1),
+      hit('thud', 0.55, 'C6', 0.18, 0.9),
+      hit('snare', 0.55, 'C4', 0.05, 0.4),
+    ],
+  },
+  spring: {
+    seconds: 1.75,
+    level: 0.5,
+    // A wobbling note that dies away.
+    notes: Array.from({ length: 9 }, (_, i) =>
+      hit('organ', 1.15 + i * 0.055, i % 2 ? 'F4' : 'C5', 0.05, 1 - i * 0.09, {
+        from: pitch(i % 2 ? 'C5' : 'F4'),
+      }),
+    ),
+  },
+  birds: {
+    seconds: 2.5,
+    level: 0.3,
+    notes: Array.from({ length: 10 }, (_, i) =>
+      hit('vibes', 1.5 + i * 0.08, ['E7', 'G7', 'C7'][i % 3]!, 0.03, 0.8 - i * 0.05),
+    ),
+  },
+  // The winner winds up for the leap.
+  stretch: {
+    seconds: 0.6,
+    level: 0.45,
+    notes: [hit('trombone', 0, 'C5', 0.4, 0.8, { from: pitch('C3') })],
+  },
+  // The answers slide in for the vote.
+  skid: {
+    seconds: 0.7,
+    level: 0.4,
+    notes: [
+      ...Array.from({ length: 14 }, (_, i) => hit('hat', i * 0.028, 'C6', 0.03, 1 - i * 0.05)),
+      hit('organ', 0, 'F5', 0.35, 0.25, { from: pitch('C6') }),
     ],
   },
   fanfare: {
