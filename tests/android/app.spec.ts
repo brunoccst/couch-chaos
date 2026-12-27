@@ -88,7 +88,11 @@ const onScreen = () => {
 const shows = (text: string) => expect.poll(onScreen, { timeout: 30_000 }).toContain(text);
 const hides = (text: string) => expect.poll(onScreen, { timeout: 30_000 }).not.toContain(text);
 
-const open = () => adb('shell', 'am', 'start', '-W', '-n', `${APP}/.MainActivity`);
+// `-W` waits for the app to appear, and never returns if Android drops the start.
+const open = () =>
+  execFileSync('adb', ['shell', 'am', 'start', '-W', '-n', `${APP}/.MainActivity`], {
+    timeout: 30_000,
+  });
 const back = () => adb('shell', 'input', 'keyevent', 'BACK');
 
 /** Taps the dialog button with this text. */
@@ -495,7 +499,7 @@ const installedBuild = () =>
 test('installs its own next version from the lobby', async () => {
   // Built only for the emulator runs that test this.
   test.skip(!existsSync('couch-chaos-next.apk'), 'No next version was built');
-  test.setTimeout(5 * 60_000);
+  test.setTimeout(8 * 60_000);
   const before = installedBuild();
   const api = Number(adb('shell', 'getprop', 'ro.build.version.sdk').toString());
   // What a host allows once, the first time.
@@ -530,9 +534,13 @@ test('installs its own next version from the lobby', async () => {
     // start in that moment can be lost. So open it until it answers, as a host would tap again.
     const starts: string[] = [];
     await expect(async () => {
-      starts.push(open().toString().replaceAll('\n', ' '));
+      try {
+        starts.push(open().toString().replaceAll('\n', ' '));
+      } catch {
+        starts.push('A start did not return.');
+      }
       await expect.poll(appAnswers, { timeout: 15_000 }).toBe(true);
-    }).toPass({ timeout: 120_000 });
+    }).toPass({ timeout: 180_000 });
     const around = adb('logcat', '-d')
       .toString()
       .split('\n')
