@@ -13,7 +13,7 @@ export interface Cue {
   /** Stable id, used by the presentation packs. */
   id: string;
   /** Who owns the file: the shared pages or one game. */
-  pack: 'shared' | 'games/bad-answers';
+  pack: 'shared' | 'games/bad-answers' | 'games/suspiciously-true' | 'games/thats-not-a-horse';
   channels: Float32Array[];
   /** Loop points in seconds, for cues that repeat. */
   loop?: { start: number; end: number };
@@ -31,8 +31,15 @@ function master(channels: Stereo, gain: number): Stereo {
   ) as Stereo;
 }
 
-function loopCue(id: string, pack: Cue['pack'], notes: Note[], target: number, seed: number): Cue {
-  const length = Math.round(music.BARS * music.BAR * SAMPLE_RATE);
+function loopCue(
+  id: string,
+  pack: Cue['pack'],
+  notes: Note[],
+  target: number,
+  seed: number,
+  bars = music.BARS,
+): Cue {
+  const length = Math.round(bars * music.BAR * SAMPLE_RATE);
   const raw = mix(notes, length, { circular: true, seed });
   const mastered = master(raw, 10 ** ((target - loudness(raw)) / 20));
   const pad = LOOP_PAD * SAMPLE_RATE;
@@ -78,6 +85,52 @@ export function buildCues(): Cue[] {
     loopCue('vote', bad, music.voteLoop(), -21, 4),
     loopCue('final', bad, music.finalLoop(), -17, 5),
     ...effects,
+    ...guessingCues('games/suspiciously-true', 'case', effects, [
+      music.caseIntro(),
+      music.caseWrite(),
+      music.caseGuess(),
+      music.caseFinal(),
+    ]),
+    ...guessingCues('games/thats-not-a-horse', 'sketch', effects, [
+      music.sketchIntro(),
+      music.sketchWrite(),
+      music.sketchGuess(),
+      music.sketchFinal(),
+    ]),
+  ];
+}
+
+/** The effects a guessing game uses, which travel in its own package. */
+const GUESSING_EFFECTS = [
+  'ballot-drop',
+  'card-deal',
+  'card-slap',
+  'card-turn',
+  'drum-roll',
+  'fanfare',
+  'player-done',
+  'point-tick',
+  'vote-land',
+  'win-sting',
+];
+
+function guessingCues(pack: Cue['pack'], name: string, effects: Cue[], tunes: Note[][]): Cue[] {
+  const [introNotes, write, guess, final] = tunes as [Note[], Note[], Note[], Note[]];
+  const intro = mix(introNotes, Math.round((music.INTRO_BARS * music.BAR + 1) * SAMPLE_RATE), {
+    seed: 7,
+  });
+  return [
+    {
+      id: `${name}-intro`,
+      pack,
+      channels: master(intro, 10 ** ((-18 - loudness(intro)) / 20)),
+    },
+    loopCue(`${name}-write`, pack, write, -20, 8, music.SHORT_BARS),
+    loopCue(`${name}-guess`, pack, guess, -21, 9, music.SHORT_BARS),
+    loopCue(`${name}-final`, pack, final, -17, 10, music.SHORT_BARS),
+    ...effects
+      .filter((effect) => GUESSING_EFFECTS.includes(effect.id))
+      .map((effect) => ({ ...effect, pack })),
   ];
 }
 
@@ -108,6 +161,8 @@ export interface RenderedFile {
 export const FOLDERS: Record<Cue['pack'], string> = {
   shared: 'packages/web/src/shared/audio',
   'games/bad-answers': 'packages/games/bad-answers/ui/audio',
+  'games/suspiciously-true': 'packages/games/suspiciously-true/ui/audio',
+  'games/thats-not-a-horse': 'packages/games/thats-not-a-horse/ui/audio',
 };
 
 /** Every file the tool owns, including the cue lists the sound player reads. */
