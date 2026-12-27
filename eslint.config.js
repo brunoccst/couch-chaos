@@ -18,6 +18,7 @@ export default tseslint.config(
       '**/dist/**',
       'dist-packages/**',
       'dist-test-packages/**',
+      'dist-later-packages/**',
       '**/release/**',
       'coverage/**',
     ],
