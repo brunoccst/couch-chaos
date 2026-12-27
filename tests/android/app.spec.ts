@@ -84,6 +84,9 @@ const players = (screen: Page) => screen.getByTestId('players').getByRole('listi
 
 test.beforeAll(async () => {
   browser = await chromium.launch();
+  // Needed to end the engine's process. This restarts adb, so it comes before the forwarding.
+  adb('root');
+  adb('wait-for-device');
   adb('forward', 'tcp:18321', `tcp:${APP_PORT}`);
   adb('emu', 'redir', 'add', `tcp:15000:${APP_PORT}`);
   // A slow emulator reports its own launcher as not responding, on top of the app.
@@ -212,6 +215,68 @@ test('a full round, with the host’s own prompt file', async () => {
   } finally {
     adb('shell', 'run-as', APP, 'rm', 'files/prompts.json');
   }
+});
+
+test('the game goes on when Android ends the engine’s process', async () => {
+  const engines = () =>
+    adb('shell', 'ps', '-A', '-o', 'PID,NAME')
+      .toString()
+      .split('\n')
+      .filter((line) => line.includes('js_sandboxed_process'))
+      .map((line) => line.trim().split(/\s+/)[0]!);
+  const api = Number(adb('shell', 'getprop', 'ro.build.version.sdk').toString());
+
+  const screen = await sharedScreen();
+  const phones: Page[] = [];
+  for (const name of ['Ana', 'Ben', 'Cleo']) {
+    phones.push(await phone());
+    await join(phones.at(-1)!, name);
+  }
+  // Images before Android 14 have an old WebView, so the app uses the engine built into it.
+  test.skip(api < 34 && engines().length === 0, 'This engine runs inside the app');
+  const [ana, ben, cleo] = phones as [Page, Page, Page];
+  const press = (page: Page, name: string) =>
+    page.getByRole('button', { name, exact: true }).click({ timeout: 30_000 });
+  const answer = async (page: Page, text: string) => {
+    await page.getByLabel('Your answer').fill(text);
+    await press(page, 'Send');
+  };
+  const vote = async () => {
+    await press(ana, 'banana');
+    await press(ben, 'cherry');
+    await press(cleo, 'banana');
+    await press(screen, 'Skip');
+    await expect(ben.getByText('You got 200 points.')).toBeVisible({ timeout: 30_000 });
+  };
+
+  await press(screen, 'Start');
+  for (const page of phones) await press(page, 'Got it');
+  await press(screen, 'Skip');
+  await answer(ana, 'apple');
+  await answer(ben, 'banana');
+  await answer(cleo, 'cherry');
+  await vote();
+  await press(screen, 'Skip');
+
+  await expect(screen.getByText('Round 2 of')).toBeVisible({ timeout: 30_000 });
+  await press(screen, 'Skip');
+  await answer(ana, 'apple');
+  await expect(screen.getByTestId('done')).toHaveText('1 of 3 done');
+
+  const [engine] = engines();
+  expect(engine, 'a process for the engine').toBeDefined();
+  adb('shell', 'kill', '-9', engine!);
+  await expect
+    .poll(() => adb('logcat', '-d', '-s', 'CouchChaos:I').toString(), { timeout: 60_000 })
+    .toContain('The game goes on in a new');
+  expect(engines()).not.toContain(engine);
+
+  // Ana's answer and everyone's points are still there, and nobody has to join again.
+  await expect(screen.getByTestId('done')).toHaveText('1 of 3 done');
+  await answer(ben, 'banana');
+  await answer(cleo, 'cherry');
+  await vote();
+  await expect(ben.getByTestId('score')).toHaveText('Your score: 400');
 });
 
 test('the game goes on while the app is in the background', async () => {

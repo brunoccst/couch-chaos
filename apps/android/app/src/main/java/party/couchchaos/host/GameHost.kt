@@ -38,7 +38,8 @@ private const val PROMPTS_FILE = "prompts.json"
 
 /**
  * The server, the engine and the game in it. The game's state lives in the engine, and only one
- * thread talks to the engine.
+ * thread talks to the engine. Google's engine runs in a process of its own that Android may end,
+ * so the latest state is kept here too and a new engine carries on from it.
  */
 class GameHost(private val context: Context) {
     private val thread = Executors.newSingleThreadScheduledExecutor()
@@ -47,6 +48,10 @@ class GameHost(private val context: Context) {
     private var engine: ScriptEngine? = null
     private var server: GameServer? = null
     private var alarm: ScheduledFuture<*>? = null
+    private var port = 0
+
+    /** The game as of the last event that worked. */
+    private var snapshot: String? = null
 
     @Volatile var playerCount = 0
         private set
@@ -61,22 +66,36 @@ class GameHost(private val context: Context) {
     fun start(ready: (Int) -> Unit, failed: (Throwable) -> Unit) {
         thread.execute {
             try {
-                val started = startEngine(context)
-                engine = started
-                engineName = started.name
-                started.evaluate(readAsset("host.js") + ";'loaded'")
-                val port = freePort()
-                val output = call(JSONObject().put("type", "start").put("port", port))
-                loadPrompts()
+                port = freePort()
+                val output = launchEngine()
                 server = GameServer(context.assets, this, port, output.getLong("maxFrameSize"))
                 thread.scheduleWithFixedDelay(::checkAddresses, 0, ADDRESS_CHECK_SECONDS, TimeUnit.SECONDS)
-                Log.i("CouchChaos", "Hosting on port $port with ${started.name}")
+                Log.i("CouchChaos", "Hosting on port $port with $engineName")
                 ready(port)
             } catch (error: Throwable) {
                 Log.e("CouchChaos", "The game could not start", error)
                 failed(error)
             }
         }
+    }
+
+    /** Starts an engine with the game in it, from the kept state if there is one. */
+    private fun launchEngine(): JSONObject {
+        val started = startEngine(context)
+        engine = started
+        engineName = started.name
+        started.evaluate(readAsset("host.js") + ";'loaded'")
+        loadPrompts()
+        val start = JSONObject().put("type", "start").put("port", port)
+        snapshot?.let { start.put("snapshot", it) }
+        return send(start)
+    }
+
+    private fun restartEngine() {
+        runCatching { engine?.close() }
+        engine = null
+        launchEngine()
+        Log.i("CouchChaos", "The game goes on in a new $engineName engine")
     }
 
     fun connect(id: String, local: Boolean, messages: Channel<String>) {
@@ -98,7 +117,7 @@ class GameHost(private val context: Context) {
         thread.execute {
             val result =
                 try {
-                    val outcome = usePrompts(json)
+                    val outcome = usePrompts(json, ::call)
                     if (outcome.error == null) {
                         val file = context.filesDir.resolve(PROMPTS_FILE)
                         if (json == null) file.delete() else file.writeText(json)
@@ -115,7 +134,7 @@ class GameHost(private val context: Context) {
     private fun loadPrompts() {
         val file = context.filesDir.resolve(PROMPTS_FILE)
         if (!file.exists()) return
-        val result = usePrompts(file.readText())
+        val result = usePrompts(file.readText(), ::send)
         if (result.error == null) {
             Log.i("CouchChaos", "Using ${result.count} prompts of the host's own")
         } else {
@@ -123,9 +142,9 @@ class GameHost(private val context: Context) {
         }
     }
 
-    private fun usePrompts(json: String?): ImportResult {
+    private fun usePrompts(json: String?, run: (JSONObject) -> JSONObject): ImportResult {
         val event = JSONObject().put("type", "prompts").put("json", json ?: JSONObject.NULL)
-        val outcome = call(event).getJSONObject("prompts")
+        val outcome = run(event).getJSONObject("prompts")
         return if (outcome.has("error")) {
             ImportResult(error = outcome.getString("error"))
         } else {
@@ -152,8 +171,20 @@ class GameHost(private val context: Context) {
         }
     }
 
-    /** Must run on [thread]. Passes an event to the game and does what it answers. */
+    /** Like [send], and starts a new engine first if this one is gone. */
     private fun call(event: JSONObject): JSONObject {
+        try {
+            return send(event)
+        } catch (error: Exception) {
+            if (engine?.isLost(error) == false) throw error
+            Log.w("CouchChaos", "The JavaScript engine is gone, starting a new one", error)
+            restartEngine()
+            return send(event)
+        }
+    }
+
+    /** Must run on [thread]. Passes an event to the game and does what it answers. */
+    private fun send(event: JSONObject): JSONObject {
         val secrets = JSONArray()
         repeat(SECRETS_PER_CALL) { secrets.put(newSecret()) }
         val input =
@@ -164,6 +195,8 @@ class GameHost(private val context: Context) {
                 .toString()
         val output = JSONObject(checkNotNull(engine).evaluate("couchChaos(${JSONObject.quote(input)})"))
 
+        // The prompts are loaded before the game is restored, and must not replace what is kept.
+        if (event.getString("type") != "prompts") snapshot = output.getString("snapshot")
         playerCount = output.getInt("playerCount")
         val texts = output.getJSONObject("texts")
         this.texts =

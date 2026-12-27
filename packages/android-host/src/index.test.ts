@@ -77,4 +77,39 @@ describe('Android bridge', () => {
     expect(call({ type: 'prompts', json: null }).prompts).toEqual({ count: 50 });
     expect(call({ type: 'disconnect', id: 'nobody' }).prompts).toBeUndefined();
   });
+
+  it('carries a game over to a new engine', () => {
+    const before = start();
+    before({ type: 'interfaces', found: [{ name: 'wlan0', address: '192.168.1.20' }] });
+    before({ type: 'connect', id: 'screen', local: true });
+    before({ type: 'receive', id: 'screen', raw: '{"type":"watch"}' });
+    for (const name of ['Ana', 'Ben', 'Cleo']) {
+      before({ type: 'connect', id: name, local: false });
+      before({ type: 'receive', id: name, raw: JSON.stringify({ type: 'join', id: name, name }) });
+    }
+    const send = (id: string, message: object) =>
+      ({ type: 'receive', id, raw: JSON.stringify(message) }) as const;
+    const started = before(send('screen', { type: 'start', id: 'go' }));
+    const paused = before(send('screen', { type: 'pause', id: 'wait' }));
+
+    const after = createBridge();
+    const call = (event: ShellEvent) =>
+      JSON.parse(
+        after(JSON.stringify({ event, now: 2000, secrets: Array(64).fill('spare') })),
+      ) as ShellOutput;
+    const restored = call({ type: 'start', port: 8321, snapshot: paused.snapshot });
+    expect(restored.playerCount).toBe(3);
+    expect(restored.actions).toEqual([]);
+    expect(restored.snapshot).toBe(paused.snapshot);
+
+    // The same connections go on, and the stopped clock starts again from where it was.
+    const resumed = call(send('screen', { type: 'resume', id: 'on' }));
+    expect(messages(resumed).map((message) => message.id)).toEqual([
+      'screen',
+      'Ana',
+      'Ben',
+      'Cleo',
+    ]);
+    expect(resumed.wakeAt).toBe(started.wakeAt! + 1000);
+  });
 });

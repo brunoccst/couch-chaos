@@ -11,7 +11,8 @@ import { MAX_MESSAGE_LENGTH, type HostMessage } from '@couch-chaos/protocol';
 
 /** What the Android shell tells the game. */
 export type ShellEvent =
-  | { type: 'start'; port: number }
+  /** `snapshot` carries on the game of an engine that was lost. */
+  | { type: 'start'; port: number; snapshot?: string }
   | { type: 'connect'; id: string; local: boolean }
   | { type: 'receive'; id: string; raw: string }
   | { type: 'disconnect'; id: string }
@@ -42,6 +43,8 @@ export interface ShellOutput {
    */
   wakeAt?: number | null;
   playerCount: number;
+  /** The game after this event. The shell keeps it in memory, to restart a lost engine. */
+  snapshot: string;
   /** The longest WebSocket message the shell should accept, in bytes. */
   maxFrameSize: number;
   /** How a `prompts` event went: the number of prompts now in use, or why the file failed. */
@@ -110,6 +113,7 @@ export function createBridge(): (input: string) => string {
     switch (event.type) {
       case 'start':
         port = event.port;
+        if (event.snapshot !== undefined) host.restore(event.snapshot);
         return;
       case 'connect':
         host.connect(event.id, { local: event.local });
@@ -144,6 +148,7 @@ export function createBridge(): (input: string) => string {
     const output: ShellOutput = {
       actions: actions.splice(0),
       playerCount,
+      snapshot: host.snapshot(),
       maxFrameSize: MAX_MESSAGE_LENGTH * 4,
       texts: {
         closeQuestion: text.closeQuestion,
