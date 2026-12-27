@@ -1,30 +1,27 @@
 /** One picture for each step of the introduction. */
-import { castSvg } from '@couch-chaos/web/art/cast';
-import { cut, ellipse, type Point } from '@couch-chaos/web/art/paper';
+import { castSvg, type Expression } from '@couch-chaos/web/art/cast';
+import { inked, smooth } from '@couch-chaos/web/art/ink';
+import { ellipse } from '@couch-chaos/web/art/paper';
 import { ballotBoxSvg } from './stage.ts';
 
-const shape = (points: Point[], fill: string, seed: number, jitter = 3): string =>
-  `<path d="${cut(points, seed, jitter, 40)}" fill="${fill}"/>`;
+const inkedShape = (id: string, d: string, fill: string): string =>
+  inked(`intro-${id}`, d, fill, '', { width: 5 });
 
-const card = (x: number, y: number, seed: number, lines = 2): string =>
-  shape(
-    [
-      [x, y],
-      [x + 110, y - 4],
-      [x + 114, y + 76],
-      [x + 3, y + 80],
-    ],
+/** An answer card, with lines of writing on it. */
+const card = (x: number, y: number, id: string, lines = 2): string =>
+  inkedShape(
+    id,
+    `M${x} ${y}L${x + 110} ${y - 4}L${x + 114} ${y + 76}L${x + 3} ${y + 80}Z`,
     '#fff6e5',
-    seed,
   ) +
   Array.from(
     { length: lines },
     (_, i) =>
-      `<rect class="type" x="${x + 18}" y="${y + 22 + i * 18}" width="${76 - i * 18}" height="8" rx="4" fill="#2a1e33"/>`,
+      `<rect class="type" x="${x + 18}" y="${y + 22 + i * 18}" width="${76 - i * 18}" height="8" rx="4" fill="#21162b"/>`,
   ).join('');
 
-/** A cushion placed inside a bigger drawing. */
-const cushion = (seat: number, x: number, y: number, size: number, mood: 'idle' | 'cheer') =>
+/** A character placed inside a bigger drawing. */
+const actor = (seat: number, x: number, y: number, size: number, mood: Expression) =>
   castSvg(seat, mood, `intro-${seat}-${mood}-${x}`, 'close').replace(
     '<svg ',
     `<svg overflow="visible" x="${x}" y="${y}" width="${size}" height="${size}" `,
@@ -34,52 +31,44 @@ const picture = (content: string): string =>
   `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 200">${content}</svg>`;
 
 const STEPS: Record<string, () => string> = {
+  // One scribbles, pleased with itself.
   write: () =>
     picture(
-      cushion(0, 30, 40, 140, 'idle') +
-        card(210, 56, 61, 3) +
-        shape(
-          [
-            [316, 120],
-            [368, 54],
-            [386, 68],
-            [334, 134],
-            [310, 142],
-          ],
-          '#f2b134',
-          62,
-          1,
-        ),
+      actor(0, 20, 25, 165, 'done') +
+        card(215, 56, 'write', 3) +
+        inkedShape('pencil', 'M320 122L370 56L389 70L338 136L312 146Z', '#ffc857'),
     ),
+  // The cards stay secret, and two neighbours try to guess.
   anonymous: () =>
     picture(
-      [30, 145, 260]
-        .map(
-          (x, i) =>
-            card(x, 60, 70 + i, 0) +
-            `<text x="${x + 56}" y="120" text-anchor="middle" font-size="52" font-weight="700" fill="#c73f28">?</text>`,
-        )
-        .join(''),
+      actor(2, 0, 80, 115, 'idle') +
+        actor(6, 290, 80, 115, 'shocked') +
+        [95, 195]
+          .map(
+            (x, i) =>
+              card(x, 50 + i * 22, `secret${i}`, 0) +
+              `<text class="pop" x="${x + 56}" y="${110 + i * 22}" text-anchor="middle" font-size="52" font-weight="700" fill="#d8452c">?</text>`,
+          )
+          .join(''),
     ),
   vote: () =>
     picture(
-      cushion(1, 30, 50, 130, 'idle') +
-        ballotBoxSvg().replace('<svg ', '<svg x="200" y="10" width="180" height="180" '),
+      actor(1, 25, 35, 160, 'idle') +
+        ballotBoxSvg('intro-box').replace('<svg ', '<svg x="200" y="10" width="180" height="180" '),
     ),
+  // One jumps for joy while another takes it badly.
   score: () =>
     picture(
-      cushion(3, 130, 20, 150, 'cheer') +
+      actor(3, 110, 35, 165, 'cheer') +
+        actor(4, 270, 80, 115, 'sad') +
         [
-          [60, 60],
-          [330, 50],
-          [345, 135],
-          [55, 145],
+          [50, 60],
+          [330, 40],
+          [80, 150],
         ]
-          .map(([x, y], i) =>
-            shape(ellipse(x!, y!, 22, 22, 12), '#f2b134', 80 + i, 2).replace(
-              '<path ',
-              '<path class="pop" ',
-            ),
+          .map(
+            ([x, y], i) =>
+              `<g class="pop">${inkedShape(`coin${i}`, smooth(ellipse(x!, y!, 22, 22, 12)), '#ffc857')}</g>`,
           )
           .join(''),
     ),
