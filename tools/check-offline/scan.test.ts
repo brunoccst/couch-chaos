@@ -27,8 +27,13 @@ describe('findExternalUrls', () => {
     'const address = "http://" + host;',
     '<script src="/assets/app.js"></script>',
     '// a comment about code',
+    'window.loadURL(`http://localhost:${port}/screen.html`)',
   ])('accepts %s', (text) => {
     expect(urls(text)).toEqual([]);
+  });
+
+  it('does not treat a domain that starts with localhost as this device', () => {
+    expect(urls('"http://localhost.example.com/"')).toEqual(['http://localhost.example.com/']);
   });
 
   it('does not allow a URL that only starts like an allowed one', () => {

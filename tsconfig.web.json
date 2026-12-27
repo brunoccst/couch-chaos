@@ -1,0 +1,12 @@
+{
+  // Pages, which run in a browser.
+  "extends": "./tsconfig.base.json",
+  "compilerOptions": {
+    "lib": ["ES2022", "DOM", "DOM.Iterable"],
+    "types": ["vite/client"],
+    "jsx": "react-jsx",
+    "jsxImportSource": "preact"
+  },
+  "include": ["packages/web/src"],
+  "exclude": ["**/*.test.ts"]
+}

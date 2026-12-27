@@ -2,8 +2,16 @@
   // Tests and tooling, which run on Node.js.
   "extends": "./tsconfig.base.json",
   "compilerOptions": {
-    "lib": ["ES2022"],
+    "lib": ["ES2022", "DOM"],
     "types": ["node"]
   },
-  "include": ["packages/**/*.test.ts", "tools/**/*.ts", "vitest.config.ts"]
+  "include": [
+    "packages/**/*.test.ts",
+    "packages/web/vite.config.ts",
+    "apps/desktop/**/*.ts",
+    "tools/**/*.ts",
+    "tests/**/*.ts",
+    "vitest.config.ts",
+    "playwright.config.ts"
+  ]
 }

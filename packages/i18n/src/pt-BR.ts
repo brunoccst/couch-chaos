@@ -11,6 +11,11 @@ export const ptBR: Messages = {
   away: 'ausente',
   language: 'Idioma',
   networkAddress: 'Endereço de rede',
+  playerCount: '{count} de {max}',
+  closeQuestion: 'Fechar o Couch Chaos?',
+  closeWarning: 'Todos serão desconectados.',
+  close: 'Fechar',
+  keepOpen: 'Manter aberto',
 
   yourName: 'Seu nome',
   join: 'Entrar',

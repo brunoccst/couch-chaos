@@ -8,7 +8,9 @@ The first game is **Bad Answers Only**: get a prompt, write a funny answer, then
 
 ## Status
 
-In early development. There is nothing to play yet.
+In early development. There is a lobby that phones can join, and no game yet.
+
+- [Hosting on Windows](docs/windows.md)
 
 ## Development
 
@@ -21,4 +23,13 @@ npm run check
 
 `npm run check` runs the type checks, linting and tests. `npm run format` fixes formatting.
 
-`node tools/check-offline/cli.ts <build folder>` fails if a build references an external URL.
+```powershell
+npm start                  # build and open the desktop app
+npm run build              # build only
+npm run check:offline      # fail if the build references an external URL
+npx playwright install chromium
+npm run test:e2e           # browser tests with simulated phones
+npm run package            # Windows installer and portable app in apps/desktop/release
+```
+
+`npm run test:desktop` tests the desktop app itself. It needs a build first.
