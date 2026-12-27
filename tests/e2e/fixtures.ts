@@ -1,3 +1,6 @@
+import { cpSync, mkdtempSync, rmSync } from 'node:fs';
+import { tmpdir } from 'node:os';
+import { join as path } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { test as base, expect, type Page } from '@playwright/test';
 import { openGame, type Game } from '../../apps/desktop/src/shell.ts';
@@ -6,19 +9,30 @@ export { expect };
 
 const builtIn = fileURLToPath(new URL('../../apps/desktop/dist/packages', import.meta.url));
 
+const laterGames = fileURLToPath(new URL('../../dist-later-packages', import.meta.url));
+
 /** A game with the built pages. Fails the test if any page asks for something outside it. */
 export const test = base.extend<{
+  /** The id of a game that is not released yet, to have it installed for a test. */
+  laterGame: string | null;
   game: Game;
   screen: Page;
   openPhone: (locale?: string) => Promise<Page>;
 }>({
-  // Playwright requires the braces, even when nothing is taken from them.
-  // eslint-disable-next-line no-empty-pattern
-  game: async ({}, use) => {
-    const game = await openGame({ builtIn }, [0]);
+  laterGame: [null, { option: true }],
+
+  game: async ({ laterGame }, use) => {
+    let folder = builtIn;
+    if (laterGame !== null) {
+      folder = mkdtempSync(path(tmpdir(), 'couch-chaos-later-'));
+      cpSync(builtIn, folder, { recursive: true });
+      cpSync(path(laterGames, laterGame), path(folder, laterGame), { recursive: true });
+    }
+    const game = await openGame({ builtIn: folder }, [0]);
     game.host.setAddresses(['192.168.1.20', '10.0.0.5']);
     await use(game);
     await game.close();
+    if (folder !== builtIn) rmSync(folder, { recursive: true, force: true });
   },
 
   context: async ({ context, game }, use) => {
