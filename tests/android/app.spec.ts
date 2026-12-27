@@ -715,6 +715,7 @@ test('eight full drawings reach the host, and the game stays quick', async () =>
   );
 
   // Back to how the other tests expect the app.
+  await screen.getByRole('button', { name: 'Settings' }).click();
   await press(screen, 'End game');
   await press(screen, 'Press again to end the game');
   await choose('Bad Answers Only');

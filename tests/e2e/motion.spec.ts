@@ -61,6 +61,7 @@ test('calm animations follow the device, and can be switched on and off', async 
   await expect(screen.getByTestId('cards')).toContainText('+200');
   expect(await running(screen)).toBe(0);
 
+  await screen.getByRole('button', { name: 'Settings' }).click();
   await screen.getByLabel('Calm animations').uncheck();
   await expect(motion(screen)).toHaveAttribute('data-motion', 'full');
   // The choice beats the device setting, and survives a reload.

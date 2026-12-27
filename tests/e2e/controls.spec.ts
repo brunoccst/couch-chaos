@@ -127,6 +127,16 @@ test('the shared screen fits a TV with eight players, without scrolling', async 
     await phone.getByRole('button', { name: 'Send' }).click();
   }
   await fits('vote');
+  // Readable from a couch: eight long answers and the question, on a full HD screen.
+  const sizes = () =>
+    screen.evaluate(() =>
+      ['[data-testid="prompt"]', '.cards .answer'].map((selector) =>
+        parseFloat(getComputedStyle(document.querySelector(selector)!).fontSize),
+      ),
+    );
+  const [prompt, answer] = await sizes();
+  expect(prompt).toBeGreaterThan(48);
+  expect(answer).toBeGreaterThan(30);
   for (const phone of phones) await phone.locator('.choices button:enabled').first().click();
   await next();
   await expect(screen.getByTestId('standings')).toBeVisible();
