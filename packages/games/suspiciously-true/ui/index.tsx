@@ -1,5 +1,5 @@
 /** Suspiciously True, as the shared pages see it. Plain screens until its art and sound exist. */
-import type { GameUi } from '@couch-chaos/web/kit';
+import { SILENT, type GameUi } from '@couch-chaos/web/kit';
 import { render } from 'preact';
 import type { ScreenGame } from '../src/index.ts';
 import { TEXTS } from '../src/texts.ts';
@@ -23,15 +23,7 @@ export const suspiciouslyTrueUi: GameUi = {
   drawPhone(element, props) {
     render(props && <Question {...props} />, element);
   },
-  sound: {
-    cues: {},
-    introStepSeconds: 0,
-    layers: {},
-    echoes: {},
-    music: () => null,
-    effects: () => [],
-    timed: () => null,
-  },
+  sound: SILENT,
 };
 
 export default suspiciouslyTrueUi;

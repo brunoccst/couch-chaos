@@ -1,9 +1,14 @@
 /** Suspiciously True: hide a strange true fact among answers that the players invent. */
 import {
+  addLaughs,
   answerText,
+  cardsOfPlayers,
   cleanText,
   makeChoices,
   nearlySame,
+  onlyPlayers,
+  pickedBy,
+  revealOrderOf,
   shuffle,
   type Choice,
   type Effect,
@@ -225,16 +230,8 @@ export function createSuspiciouslyTrue(
     };
   }
 
-  function pickedBy(state: State, cardId: string): PlayerId[] {
-    return Object.keys(state.picks).filter((id) => state.picks[id] === cardId);
-  }
-
   function startReveal(state: State): GameStep<State> {
-    const fooled = state.cards
-      .filter((card) => card.kind !== 'truth' && pickedBy(state, card.id).length > 0)
-      .sort((a, b) => pickedBy(state, a.id).length - pickedBy(state, b.id).length);
-    const truth = state.cards.filter((card) => card.kind === 'truth');
-    const revealOrder = [...fooled, ...truth].map((card) => card.id);
+    const revealOrder = revealOrderOf(state.cards, state.picks);
     return {
       state: { ...state, stage: 'reveal', revealOrder, revealStep: 0 },
       effects: [{ type: 'timer', durationMs: REVEAL_START_MS }],
@@ -252,7 +249,7 @@ export function createSuspiciouslyTrue(
     };
     for (const cardId of state.revealOrder.slice(state.revealStep, step)) {
       const card = state.cards.find((candidate) => candidate.id === cardId)!;
-      const pickers = pickedBy(state, cardId);
+      const pickers = pickedBy(state.picks, cardId);
       if (card.kind === 'truth') for (const id of pickers) award(id, points.truth);
       else if (pickers.length > 0) {
         for (const id of card.authors) award(id, pickers.length * points.fool);
@@ -263,19 +260,8 @@ export function createSuspiciouslyTrue(
     return { state: { ...state, revealStep: step, earned }, effects };
   }
 
-  /** Adds this question's laughs to the authors of the answers that got them. */
-  function countLaughs(state: State): Record<PlayerId, number> {
-    const totals = { ...state.laughTotals };
-    for (const cardId of Object.values(state.laughs)) {
-      for (const author of state.cards.find((card) => card.id === cardId)?.authors ?? []) {
-        totals[author] = (totals[author] ?? 0) + 1;
-      }
-    }
-    return totals;
-  }
-
   function moveOn(state: State, context: GameContext): GameStep<State> {
-    const laughTotals = countLaughs(state);
+    const laughTotals = addLaughs(state.laughTotals, state.laughs, state.cards);
     if (state.question < context.rounds) {
       const { language, usedFactIds } = state;
       return newQuestion(context, state.question + 1, { language, usedFactIds, laughTotals });
@@ -332,12 +318,8 @@ export function createSuspiciouslyTrue(
   function dropRemoved(state: State, context: GameContext): State {
     const present = new Set(context.players.map((player) => player.id));
     if (state.participants.every((id) => present.has(id))) return state;
-    const keep = <Value>(record: Record<PlayerId, Value>): Record<PlayerId, Value> =>
-      Object.fromEntries(Object.entries(record).filter(([id]) => present.has(id)));
-    // A lie that nobody is left to have written leaves the table.
-    const cards = state.cards
-      .map((card) => ({ ...card, authors: card.authors.filter((id) => present.has(id)) }))
-      .filter((card) => card.kind !== 'lie' || card.authors.length > 0);
+    const keep = <Value>(record: Record<PlayerId, Value>) => onlyPlayers(record, present);
+    const cards = cardsOfPlayers(state.cards, present);
     const ids = new Set(cards.map((card) => card.id));
     const onTable = (record: Record<PlayerId, string>) =>
       Object.fromEntries(Object.entries(keep(record)).filter(([, id]) => ids.has(id)));
@@ -428,7 +410,7 @@ export function createSuspiciouslyTrue(
       id: card.id,
       text: card.text,
       result: revealed
-        ? { kind: card.kind, authors: [...card.authors], pickedBy: pickedBy(state, card.id) }
+        ? { kind: card.kind, authors: [...card.authors], pickedBy: pickedBy(state.picks, card.id) }
         : null,
     };
   }

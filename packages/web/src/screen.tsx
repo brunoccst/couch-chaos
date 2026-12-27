@@ -179,7 +179,7 @@ function Screen() {
             >
               {view.roundChoices.map((rounds) => (
                 <option key={rounds} value={rounds}>
-                  {rounds}
+                  {game.lengthName?.(rounds, view.language) ?? rounds}
                 </option>
               ))}
             </select>
