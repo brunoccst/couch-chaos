@@ -16,7 +16,10 @@ const HOST_URL = 'http://127.0.0.1:18321';
 /** Reaches the app over the emulator's network, like a phone on the Wi-Fi. */
 const PHONE_URL = 'http://127.0.0.1:15000';
 
-const adb = (...args: string[]) => execFileSync('adb', args, { maxBuffer: 32 * 1024 * 1024 });
+// With a limit, because a command that never returns would hang the whole run: the test's own
+// timeout cannot fire while this waits.
+const adb = (...args: string[]) =>
+  execFileSync('adb', args, { maxBuffer: 32 * 1024 * 1024, timeout: 120_000 });
 const sleep = (ms: number) => new Promise((resolve) => setTimeout(resolve, ms));
 
 let browser: Browser;

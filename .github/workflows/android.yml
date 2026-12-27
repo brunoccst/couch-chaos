@@ -113,6 +113,8 @@ jobs:
       fail-fast: false
       matrix:
         api-level: [29, 31, 34, 35]
+    # A hung emulator would otherwise hold back publishing for hours.
+    timeout-minutes: 25
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v7
@@ -165,6 +167,8 @@ jobs:
     needs: build
     # Half an hour with phones connected, only for what is already merged.
     if: github.ref == 'refs/heads/main'
+    # A hung emulator would otherwise hold back publishing for hours.
+    timeout-minutes: 50
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v7
