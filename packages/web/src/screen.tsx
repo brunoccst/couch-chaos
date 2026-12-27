@@ -38,7 +38,7 @@ function Screen() {
   const connection = useRef<Connection | null>(null);
   const language = view?.language ?? pickLanguage(navigator.languages);
   const text = MESSAGES[language];
-  const game = useGame(view?.gamePath);
+  const game = useGame(view?.gamePath, view?.phase === 'lobby');
   const sound = useSound(view, game?.sound ?? null);
   const motion = useMotion(`${view?.phase} ${view && game?.moment(view)} ${view?.players.length}`);
 

@@ -3,8 +3,12 @@ import type { GameUi } from '../game-ui.ts';
 
 const RETRY_MS = 2000;
 
-/** The screens of the game that the host runs, loaded from its package. Null until then. */
-export function useGame(path: string | undefined): GameUi | null {
+/**
+ * The screens of the game that the host runs, loaded from its package. Null until then, except
+ * that with `keep` the previous game's screens stay while another's load, so that choosing a
+ * game in the lobby does not blank the page.
+ */
+export function useGame(path: string | undefined, keep: boolean): GameUi | null {
   const [loaded, setLoaded] = useState<{ path: string; game: GameUi } | null>(null);
   const [attempt, setAttempt] = useState(0);
 
@@ -32,5 +36,5 @@ export function useGame(path: string | undefined): GameUi | null {
     };
   }, [path, attempt]);
 
-  return loaded && loaded.path === path ? loaded.game : null;
+  return loaded && (keep || loaded.path === path) ? loaded.game : null;
 }
