@@ -149,7 +149,7 @@
     "topic": "animals",
     "source": "Newcastle University",
     "en": {
-      "text": "A British study found that cows give more milk when the farmer ____.",
+      "text": "One survey of British farms found that cows give more milk where the farmer ____.",
       "truth": "calls them by name",
       "decoys": [
         "plays them jazz",
@@ -159,7 +159,7 @@
       ]
     },
     "de": {
-      "text": "Laut einer britischen Studie geben Kühe mehr Milch, wenn der Bauer ____.",
+      "text": "Eine Umfrage auf britischen Höfen ergab: Kühe geben mehr Milch, wo der Bauer ____.",
       "truth": "sie beim Namen nennt",
       "decoys": [
         "ihnen Jazz vorspielt",
@@ -169,7 +169,7 @@
       ]
     },
     "pt-BR": {
-      "text": "Um estudo britânico descobriu que as vacas dão mais leite quando o fazendeiro ____.",
+      "text": "Uma pesquisa em fazendas britânicas apontou que as vacas dão mais leite onde o fazendeiro ____.",
       "truth": "as chama pelo nome",
       "decoys": [
         "toca jazz para elas",
@@ -719,17 +719,17 @@
     "topic": "inventions",
     "source": "eBay",
     "en": {
-      "text": "The first thing ever sold on eBay was a broken ____.",
+      "text": "eBay says that the first thing ever sold on its site was a broken ____.",
       "truth": "laser pointer",
       "decoys": ["fan", "garden gnome", "alarm clock", "video recorder"]
     },
     "de": {
-      "text": "Das Erste, was je auf eBay verkauft wurde, war ein kaputter ____.",
+      "text": "Laut eBay war das Erste, was dort je verkauft wurde, ein kaputter ____.",
       "truth": "Laserpointer",
       "decoys": ["Ventilator", "Gartenzwerg", "Wecker", "Videorekorder"]
     },
     "pt-BR": {
-      "text": "A primeira coisa vendida no eBay foi um ____ quebrado.",
+      "text": "Segundo o eBay, a primeira coisa vendida no site foi um ____ quebrado.",
       "truth": "apontador laser",
       "decoys": ["ventilador", "anão de jardim", "despertador", "videocassete"]
     }
@@ -1464,17 +1464,17 @@
     "topic": "food",
     "source": "Lemelson-MIT",
     "en": {
-      "text": "In a deal with Nestlé, the inventor of the chocolate chip cookie got a lifetime supply of ____.",
+      "text": "The story goes that Nestlé gave the inventor of the chocolate chip cookie a lifetime supply of ____.",
       "truth": "chocolate",
       "decoys": ["flour", "milk", "coffee", "aprons"]
     },
     "de": {
-      "text": "Bei einem Geschäft mit Nestlé bekam die Erfinderin der Chocolate-Chip-Cookies lebenslang ____ gratis.",
+      "text": "Angeblich bekam die Erfinderin der Chocolate-Chip-Cookies von Nestlé lebenslang ____ gratis.",
       "truth": "Schokolade",
       "decoys": ["Mehl", "Milch", "Kaffee", "Schürzen"]
     },
     "pt-BR": {
-      "text": "Num acordo com a Nestlé, a criadora do cookie com gotas de chocolate ganhou ____ pelo resto da vida.",
+      "text": "Conta-se que a Nestlé deu à criadora do cookie com gotas de chocolate ____ pelo resto da vida.",
       "truth": "chocolate",
       "decoys": ["farinha", "leite", "café", "aventais"]
     }
