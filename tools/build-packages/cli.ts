@@ -42,6 +42,11 @@ const GAMES: Record<string, Game> = {
     // A name of its own, the same in every language.
     names: { en: 'Bad Answers Only', de: 'Bad Answers Only', 'pt-BR': 'Bad Answers Only' },
   },
+  'suspiciously-true': {
+    folder: 'packages/games/suspiciously-true',
+    content: 'content/suspiciously-true/facts.json',
+    names: { en: 'Suspiciously True', de: 'Suspiciously True', 'pt-BR': 'Suspiciously True' },
+  },
 };
 
 /** Never published. The tests use it to show that a new game arrives without an installation. */

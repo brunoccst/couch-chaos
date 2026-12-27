@@ -79,6 +79,7 @@ export class Session<State, Command, ScreenGame, PlayerGame> {
   constructor(module: GameModule<State, Command, ScreenGame, PlayerGame>, ports: SessionPorts) {
     this.module = module;
     this.ports = ports;
+    this.rounds = module.length?.standard ?? DEFAULT_ROUNDS;
   }
 
   // Saving
@@ -168,8 +169,13 @@ export class Session<State, Command, ScreenGame, PlayerGame> {
     return true;
   }
 
+  /** How long a game can be, for the host to pick from. */
+  roundChoices(): readonly number[] {
+    return this.module.length?.choices ?? ROUND_CHOICES;
+  }
+
   setRounds(rounds: number): boolean {
-    if (this.phase !== 'lobby' || !(ROUND_CHOICES as readonly number[]).includes(rounds)) {
+    if (this.phase !== 'lobby' || !this.roundChoices().includes(rounds)) {
       return false;
     }
     this.rounds = rounds;
@@ -179,6 +185,8 @@ export class Session<State, Command, ScreenGame, PlayerGame> {
   /** Switches to another game's rules, in the lobby only. The players stay. */
   useGame(module: GameModule<State, Command, ScreenGame, PlayerGame>): boolean {
     if (this.phase !== 'lobby') return false;
+    // Each game has lengths of its own.
+    if (module.id !== this.module.id) this.rounds = module.length?.standard ?? DEFAULT_ROUNDS;
     this.module = module;
     return true;
   }
@@ -329,6 +337,7 @@ export class Session<State, Command, ScreenGame, PlayerGame> {
     return {
       players: this.players,
       rounds: this.rounds,
+      language: this.language,
       paused: this.pause !== null,
       random: () => this.ports.random(),
     };
