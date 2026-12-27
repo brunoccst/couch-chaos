@@ -526,6 +526,8 @@ test('the parade passes on the tablet without freezing it', async ({ browserName
     release = newRelease('With a parade', keys, ['i-saw-everything']);
     await restart();
     await expect.poll(log, { timeout: 90_000 }).toContain('Looked for updates: UPDATED');
+    // The app serves the new pages only after it has switched to them.
+    await expect.poll(phonePage, { timeout: 60_000 }).toContain('With a parade');
     const screen = await sharedScreen();
     await screen.getByTestId('game').click({ timeout: 30_000 });
     await screen
