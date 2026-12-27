@@ -1,0 +1,556 @@
+{
+  "charges": [
+    {
+      "en": "stealing the neighbour’s Wednesday",
+      "de": "den Mittwoch der Nachbarn gestohlen zu haben",
+      "pt-BR": "roubar a quarta-feira do vizinho"
+    },
+    {
+      "en": "teaching a goose to forge signatures",
+      "de": "einer Gans das Fälschen von Unterschriften beigebracht zu haben",
+      "pt-BR": "ensinar um ganso a falsificar assinaturas"
+    },
+    {
+      "en": "eating the last slice and blaming the moon",
+      "de": "das letzte Stück gegessen und den Mond beschuldigt zu haben",
+      "pt-BR": "comer a última fatia e culpar a lua"
+    },
+    {
+      "en": "painting the town cat plaid",
+      "de": "die Stadtkatze kariert angemalt zu haben",
+      "pt-BR": "pintar o gato da cidade de xadrez"
+    },
+    {
+      "en": "hiding every left sock in the country",
+      "de": "alle linken Socken des Landes versteckt zu haben",
+      "pt-BR": "esconder todas as meias esquerdas do país"
+    },
+    {
+      "en": "sneezing during a moment of silence, on purpose, for an hour",
+      "de": "eine Stunde lang absichtlich in die Schweigeminute geniest zu haben",
+      "pt-BR": "espirrar de propósito por uma hora num minuto de silêncio"
+    },
+    {
+      "en": "selling tickets to the back of their own sofa",
+      "de": "Eintrittskarten für die Rückseite des eigenen Sofas verkauft zu haben",
+      "pt-BR": "vender ingressos para a parte de trás do próprio sofá"
+    },
+    {
+      "en": "impersonating a lamp at a wedding",
+      "de": "sich auf einer Hochzeit als Lampe ausgegeben zu haben",
+      "pt-BR": "fingir ser um abajur num casamento"
+    },
+    {
+      "en": "letting the Monday out early",
+      "de": "den Montag zu früh herausgelassen zu haben",
+      "pt-BR": "soltar a segunda-feira antes da hora"
+    },
+    {
+      "en": "replacing the mayor’s hat with a slightly smaller one, daily",
+      "de": "den Hut des Bürgermeisters täglich gegen einen etwas kleineren getauscht zu haben",
+      "pt-BR": "trocar todo dia o chapéu do prefeito por um um pouco menor"
+    },
+    {
+      "en": "training pigeons to ring doorbells",
+      "de": "Tauben zum Klingelstreich abgerichtet zu haben",
+      "pt-BR": "treinar pombos para tocar campainhas"
+    },
+    {
+      "en": "keeping a cloud in the basement",
+      "de": "eine Wolke im Keller gehalten zu haben",
+      "pt-BR": "manter uma nuvem presa no porão"
+    },
+    {
+      "en": "spreading rumours about a turnip",
+      "de": "Gerüchte über eine Rübe verbreitet zu haben",
+      "pt-BR": "espalhar fofocas sobre um nabo"
+    },
+    {
+      "en": "borrowing the ocean and returning it saltier",
+      "de": "das Meer geliehen und salziger zurückgegeben zu haben",
+      "pt-BR": "pegar o mar emprestado e devolver mais salgado"
+    },
+    {
+      "en": "winning a staring contest against a painting by cheating",
+      "de": "bei einem Starrduell gegen ein Gemälde geschummelt zu haben",
+      "pt-BR": "trapacear num duelo de encarar contra um quadro"
+    },
+    {
+      "en": "starting a queue that leads nowhere",
+      "de": "eine Schlange gebildet zu haben, die nirgendwohin führt",
+      "pt-BR": "começar uma fila que não leva a lugar nenhum"
+    },
+    {
+      "en": "licking all the stamps at the post office",
+      "de": "alle Briefmarken im Postamt abgeleckt zu haben",
+      "pt-BR": "lamber todos os selos do correio"
+    },
+    {
+      "en": "conducting an orchestra of kettles after midnight",
+      "de": "nach Mitternacht ein Orchester aus Wasserkesseln dirigiert zu haben",
+      "pt-BR": "reger uma orquestra de chaleiras depois da meia-noite"
+    },
+    {
+      "en": "filling the fire brigade’s boots with pudding",
+      "de": "die Stiefel der Feuerwehr mit Pudding gefüllt zu haben",
+      "pt-BR": "encher de pudim as botas dos bombeiros"
+    },
+    {
+      "en": "naming every street after themselves overnight",
+      "de": "über Nacht alle Straßen nach sich selbst benannt zu haben",
+      "pt-BR": "dar o próprio nome a todas as ruas numa noite"
+    },
+    {
+      "en": "kidnapping a garden gnome’s fishing rod",
+      "de": "die Angel eines Gartenzwergs entführt zu haben",
+      "pt-BR": "sequestrar a vara de pescar de um anão de jardim"
+    },
+    {
+      "en": "whistling inside a library in three keys at once",
+      "de": "in der Bibliothek in drei Tonarten gleichzeitig gepfiffen zu haben",
+      "pt-BR": "assobiar na biblioteca em três tons ao mesmo tempo"
+    },
+    {
+      "en": "wearing someone else’s shadow without asking",
+      "de": "ungefragt den Schatten eines anderen getragen zu haben",
+      "pt-BR": "usar a sombra de outra pessoa sem pedir"
+    },
+    {
+      "en": "turning the clock tower back to avoid bedtime",
+      "de": "die Turmuhr zurückgedreht zu haben, um nicht ins Bett zu müssen",
+      "pt-BR": "atrasar o relógio da torre para não ir dormir"
+    },
+    {
+      "en": "opening a soup stand inside an elevator",
+      "de": "im Fahrstuhl eine Suppenbude eröffnet zu haben",
+      "pt-BR": "abrir uma barraca de sopa dentro do elevador"
+    },
+    {
+      "en": "convincing the dog that it is a tax advisor",
+      "de": "dem Hund eingeredet zu haben, er sei Steuerberater",
+      "pt-BR": "convencer o cachorro de que ele é contador"
+    },
+    {
+      "en": "unscrewing one wheel from every office chair",
+      "de": "an jedem Bürostuhl eine Rolle abgeschraubt zu haben",
+      "pt-BR": "tirar uma rodinha de cada cadeira do escritório"
+    },
+    {
+      "en": "declaring the kitchen an independent country",
+      "de": "die Küche zum unabhängigen Staat erklärt zu haben",
+      "pt-BR": "declarar a cozinha um país independente"
+    },
+    {
+      "en": "smuggling an accordion into a yoga class",
+      "de": "ein Akkordeon in den Yogakurs geschmuggelt zu haben",
+      "pt-BR": "contrabandear uma sanfona para a aula de ioga"
+    },
+    {
+      "en": "eating a birthday cake from underneath",
+      "de": "eine Geburtstagstorte von unten ausgehöhlt zu haben",
+      "pt-BR": "comer um bolo de aniversário por baixo"
+    },
+    {
+      "en": "releasing four hundred rubber ducks into the town fountain",
+      "de": "vierhundert Quietscheenten in den Stadtbrunnen gesetzt zu haben",
+      "pt-BR": "soltar quatrocentos patos de borracha na fonte da praça"
+    },
+    {
+      "en": "forgetting the alphabet just to annoy the teacher",
+      "de": "das Alphabet vergessen zu haben, nur um die Lehrerin zu ärgern",
+      "pt-BR": "esquecer o alfabeto só para irritar a professora"
+    },
+    {
+      "en": "giving directions to tourists in rhyme, all of them wrong",
+      "de": "Touristen in Reimen den Weg erklärt zu haben, jedes Mal falsch",
+      "pt-BR": "dar informações erradas a turistas, sempre rimando"
+    },
+    {
+      "en": "claiming to have invented the spoon",
+      "de": "behauptet zu haben, den Löffel erfunden zu haben",
+      "pt-BR": "dizer que inventou a colher"
+    },
+    {
+      "en": "ironing the neighbour’s lawn",
+      "de": "den Rasen der Nachbarn gebügelt zu haben",
+      "pt-BR": "passar a ferro o gramado do vizinho"
+    },
+    {
+      "en": "running a secret hotel for snails",
+      "de": "heimlich ein Hotel für Schnecken betrieben zu haben",
+      "pt-BR": "manter um hotel secreto para caracóis"
+    },
+    {
+      "en": "swapping the sugar and salt of an entire city",
+      "de": "in einer ganzen Stadt Zucker und Salz vertauscht zu haben",
+      "pt-BR": "trocar o açúcar e o sal de uma cidade inteira"
+    },
+    {
+      "en": "giving a parrot the neighbours’ passwords",
+      "de": "einem Papagei die Passwörter der Nachbarn beigebracht zu haben",
+      "pt-BR": "ensinar as senhas dos vizinhos a um papagaio"
+    },
+    {
+      "en": "popping every bubble before anyone else could",
+      "de": "alle Seifenblasen zerstochen zu haben, bevor jemand anderes konnte",
+      "pt-BR": "estourar todas as bolhas antes dos outros"
+    },
+    {
+      "en": "moving the North Pole two steps to the left",
+      "de": "den Nordpol zwei Schritte nach links verschoben zu haben",
+      "pt-BR": "empurrar o Polo Norte dois passos para a esquerda"
+    },
+    {
+      "en": "dressing the museum statues in pyjamas",
+      "de": "den Statuen im Museum Schlafanzüge angezogen zu haben",
+      "pt-BR": "vestir pijamas nas estátuas do museu"
+    },
+    {
+      "en": "hoarding all the good pens",
+      "de": "alle guten Stifte gehortet zu haben",
+      "pt-BR": "acumular todas as canetas boas"
+    },
+    {
+      "en": "ringing the school bell for personal reasons",
+      "de": "die Schulglocke aus persönlichen Gründen geläutet zu haben",
+      "pt-BR": "tocar o sinal da escola por motivos pessoais"
+    },
+    {
+      "en": "adopting a traffic cone without papers",
+      "de": "einen Verkehrskegel ohne Papiere adoptiert zu haben",
+      "pt-BR": "adotar um cone de trânsito sem papelada"
+    },
+    {
+      "en": "serving invisible lemonade at full price",
+      "de": "unsichtbare Limonade zum vollen Preis verkauft zu haben",
+      "pt-BR": "vender limonada invisível a preço cheio"
+    },
+    {
+      "en": "tickling a witness before this very trial",
+      "de": "kurz vor diesem Prozess einen Zeugen gekitzelt zu haben",
+      "pt-BR": "fazer cócegas numa testemunha antes deste julgamento"
+    },
+    {
+      "en": "hiccupping the national anthem",
+      "de": "die Nationalhymne gehickst zu haben",
+      "pt-BR": "soluçar o hino nacional"
+    },
+    {
+      "en": "burying the remote and drawing no map",
+      "de": "die Fernbedienung ohne Schatzkarte vergraben zu haben",
+      "pt-BR": "enterrar o controle remoto sem fazer mapa"
+    },
+    {
+      "en": "reading the last page of everyone’s book aloud",
+      "de": "allen die letzte Seite ihres Buches vorgelesen zu haben",
+      "pt-BR": "ler em voz alta a última página do livro de todo mundo"
+    },
+    {
+      "en": "challenging a windmill to a pillow fight",
+      "de": "eine Windmühle zur Kissenschlacht herausgefordert zu haben",
+      "pt-BR": "desafiar um moinho de vento para uma guerra de travesseiros"
+    }
+  ],
+  "objects": [
+    {
+      "en": "a half-eaten sandwich",
+      "de": "ein angebissenes Brot",
+      "pt-BR": "um sanduíche mordido"
+    },
+    {
+      "en": "a rubber chicken",
+      "de": "ein Gummihuhn",
+      "pt-BR": "uma galinha de borracha"
+    },
+    {
+      "en": "one wet glove",
+      "de": "ein nasser Handschuh",
+      "pt-BR": "uma luva molhada"
+    },
+    {
+      "en": "a tiny ladder",
+      "de": "eine winzige Leiter",
+      "pt-BR": "uma escadinha"
+    },
+    {
+      "en": "a bus ticket to nowhere",
+      "de": "eine Fahrkarte ins Nirgendwo",
+      "pt-BR": "uma passagem para lugar nenhum"
+    },
+    {
+      "en": "a jar of buttons",
+      "de": "ein Glas voller Knöpfe",
+      "pt-BR": "um pote de botões"
+    },
+    {
+      "en": "a broken kazoo",
+      "de": "ein kaputtes Kazoo",
+      "pt-BR": "um kazoo quebrado"
+    },
+    {
+      "en": "a love letter to a fridge",
+      "de": "ein Liebesbrief an einen Kühlschrank",
+      "pt-BR": "uma carta de amor para a geladeira"
+    },
+    {
+      "en": "a suspicious feather",
+      "de": "eine verdächtige Feder",
+      "pt-BR": "uma pena suspeita"
+    },
+    {
+      "en": "a melted candle",
+      "de": "eine geschmolzene Kerze",
+      "pt-BR": "uma vela derretida"
+    },
+    {
+      "en": "three false moustaches",
+      "de": "drei falsche Schnurrbärte",
+      "pt-BR": "três bigodes postiços"
+    },
+    {
+      "en": "a map with a coffee stain",
+      "de": "eine Karte mit Kaffeefleck",
+      "pt-BR": "um mapa manchado de café"
+    },
+    {
+      "en": "a snow globe",
+      "de": "eine Schneekugel",
+      "pt-BR": "um globo de neve"
+    },
+    {
+      "en": "a single roller skate",
+      "de": "ein einzelner Rollschuh",
+      "pt-BR": "um patim só"
+    },
+    {
+      "en": "a very small trophy",
+      "de": "ein sehr kleiner Pokal",
+      "pt-BR": "um troféu minúsculo"
+    },
+    {
+      "en": "a pineapple wearing glasses",
+      "de": "eine Ananas mit Brille",
+      "pt-BR": "um abacaxi de óculos"
+    },
+    {
+      "en": "a dentist’s mirror",
+      "de": "ein Zahnarztspiegel",
+      "pt-BR": "um espelho de dentista"
+    },
+    {
+      "en": "a bag of confetti",
+      "de": "eine Tüte Konfetti",
+      "pt-BR": "um saco de confete"
+    },
+    {
+      "en": "a sticky spoon",
+      "de": "ein klebriger Löffel",
+      "pt-BR": "uma colher grudenta"
+    },
+    {
+      "en": "a library card from 1923",
+      "de": "ein Leseausweis von 1923",
+      "pt-BR": "uma carteirinha de biblioteca de 1923"
+    },
+    {
+      "en": "a left shoe",
+      "de": "ein linker Schuh",
+      "pt-BR": "um sapato esquerdo"
+    },
+    {
+      "en": "a plastic crown",
+      "de": "eine Plastikkrone",
+      "pt-BR": "uma coroa de plástico"
+    },
+    {
+      "en": "a whistle that only squeaks",
+      "de": "eine Pfeife, die nur quietscht",
+      "pt-BR": "um apito que só chia"
+    },
+    {
+      "en": "an empty birdcage",
+      "de": "ein leerer Vogelkäfig",
+      "pt-BR": "uma gaiola vazia"
+    },
+    {
+      "en": "a garden hose tied in a bow",
+      "de": "ein Gartenschlauch mit Schleife",
+      "pt-BR": "uma mangueira amarrada num laço"
+    },
+    {
+      "en": "a receipt for eleven cakes",
+      "de": "eine Rechnung über elf Torten",
+      "pt-BR": "um recibo de onze bolos"
+    },
+    {
+      "en": "a yo-yo",
+      "de": "ein Jo-Jo",
+      "pt-BR": "um ioiô"
+    },
+    {
+      "en": "a diary with no pages",
+      "de": "ein Tagebuch ohne Seiten",
+      "pt-BR": "um diário sem páginas"
+    },
+    {
+      "en": "a flip-flop full of sand",
+      "de": "eine Badelatsche voller Sand",
+      "pt-BR": "um chinelo cheio de areia"
+    },
+    {
+      "en": "a toy trumpet",
+      "de": "eine Spielzeugtrompete",
+      "pt-BR": "uma corneta de brinquedo"
+    },
+    {
+      "en": "a pickle in an envelope",
+      "de": "eine Gurke im Umschlag",
+      "pt-BR": "um picles num envelope"
+    },
+    {
+      "en": "a knitted tea cosy",
+      "de": "ein gestrickter Kannenwärmer",
+      "pt-BR": "uma capa de crochê para bule"
+    },
+    {
+      "en": "a torn raffle ticket",
+      "de": "ein zerrissenes Los",
+      "pt-BR": "um bilhete de rifa rasgado"
+    },
+    {
+      "en": "a bent antenna",
+      "de": "eine verbogene Antenne",
+      "pt-BR": "uma antena torta"
+    },
+    {
+      "en": "a magnifying glass",
+      "de": "eine Lupe",
+      "pt-BR": "uma lupa"
+    },
+    {
+      "en": "a cheese grater",
+      "de": "eine Käsereibe",
+      "pt-BR": "um ralador de queijo"
+    },
+    {
+      "en": "a lost wig",
+      "de": "eine verlorene Perücke",
+      "pt-BR": "uma peruca perdida"
+    },
+    {
+      "en": "a bicycle bell",
+      "de": "eine Fahrradklingel",
+      "pt-BR": "uma buzina de bicicleta"
+    },
+    {
+      "en": "a wind-up frog",
+      "de": "ein Aufziehfrosch",
+      "pt-BR": "um sapo de corda"
+    },
+    {
+      "en": "an umbrella with one spoke",
+      "de": "ein Schirm mit einer Speiche",
+      "pt-BR": "um guarda-chuva de uma vareta só"
+    },
+    {
+      "en": "a bowl of cold noodles",
+      "de": "eine Schüssel kalte Nudeln",
+      "pt-BR": "uma tigela de macarrão frio"
+    },
+    {
+      "en": "a framed photo of a potato",
+      "de": "ein gerahmtes Kartoffelfoto",
+      "pt-BR": "um retrato emoldurado de uma batata"
+    },
+    {
+      "en": "a bar of soap with teeth marks",
+      "de": "eine Seife mit Bissspuren",
+      "pt-BR": "um sabonete com marcas de dentes"
+    },
+    {
+      "en": "a kite string",
+      "de": "eine Drachenschnur",
+      "pt-BR": "uma linha de pipa"
+    },
+    {
+      "en": "a party hat",
+      "de": "ein Partyhut",
+      "pt-BR": "um chapéu de festa"
+    },
+    {
+      "en": "a key that fits nothing",
+      "de": "ein Schlüssel ohne Schloss",
+      "pt-BR": "uma chave que não abre nada"
+    },
+    {
+      "en": "a parrot’s autobiography",
+      "de": "die Memoiren eines Papageis",
+      "pt-BR": "a autobiografia de um papagaio"
+    },
+    {
+      "en": "a pocket full of peas",
+      "de": "eine Tasche voller Erbsen",
+      "pt-BR": "um bolso cheio de ervilhas"
+    },
+    {
+      "en": "an alarm clock without hands",
+      "de": "ein Wecker ohne Zeiger",
+      "pt-BR": "um despertador sem ponteiros"
+    },
+    {
+      "en": "a jelly mould",
+      "de": "eine Puddingform",
+      "pt-BR": "uma forma de gelatina"
+    },
+    {
+      "en": "a snorkel",
+      "de": "ein Schnorchel",
+      "pt-BR": "um snorkel"
+    },
+    {
+      "en": "a pair of binoculars",
+      "de": "ein Fernglas",
+      "pt-BR": "um binóculo"
+    },
+    {
+      "en": "a mop dressed as a person",
+      "de": "ein verkleideter Wischmopp",
+      "pt-BR": "um esfregão vestido de gente"
+    },
+    {
+      "en": "a chess piece covered in jam",
+      "de": "eine Schachfigur voller Marmelade",
+      "pt-BR": "uma peça de xadrez suja de geleia"
+    },
+    {
+      "en": "a fortune cookie with no fortune",
+      "de": "ein Glückskeks ohne Spruch",
+      "pt-BR": "um biscoito da sorte sem sorte"
+    },
+    {
+      "en": "a squeaky door hinge",
+      "de": "ein quietschendes Scharnier",
+      "pt-BR": "uma dobradiça que range"
+    },
+    {
+      "en": "a pillow shaped like a fish",
+      "de": "ein Kissen in Fischform",
+      "pt-BR": "uma almofada em forma de peixe"
+    },
+    {
+      "en": "a ball of red wool",
+      "de": "ein rotes Wollknäuel",
+      "pt-BR": "um novelo de lã vermelha"
+    },
+    {
+      "en": "a shopping list in code",
+      "de": "eine verschlüsselte Einkaufsliste",
+      "pt-BR": "uma lista de compras em código"
+    },
+    {
+      "en": "a golden toilet brush",
+      "de": "eine goldene Klobürste",
+      "pt-BR": "uma escova de privada dourada"
+    }
+  ]
+}
