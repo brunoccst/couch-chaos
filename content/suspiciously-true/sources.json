@@ -891,8 +891,8 @@
         "quote": "students tossing pie tins from the Frisbie Pie Company"
       },
       {
-        "url": "https://www.mentalfloss.com/fun/toys/how-empty-dessert-plate-inspired-frisbee",
-        "quote": "Morrison raided his mom's stash of pie tins"
+        "url": "https://en.wikipedia.org/wiki/Frisbie_Pie_Company",
+        "quote": "Wham-O took the same name for their toy, changing the spelling to Frisbee"
       }
     ]
   },
@@ -1231,6 +1231,19 @@
       {
         "url": "https://www.inkl.com/news/straw-flies-as-shin-kicking-champion-crowned-at-ancient-rural-games",
         "quote": "straw available for them to create a layer of padding on their shins"
+      }
+    ]
+  },
+  "lonely-ocean-point": {
+    "checked": "2026-12-27",
+    "sources": [
+      {
+        "url": "https://geographical.co.uk/news/geo-explainer-point-nemo-the-planets-most-isolated-place",
+        "quote": "The closest humans to Point Nemo are often astronauts aboard the International Space Station"
+      },
+      {
+        "url": "https://www.skyatnightmagazine.com/earth-from-space/point-nemo",
+        "quote": "the closest human beings to you would be astronauts on the International Space Station"
       }
     ]
   }
