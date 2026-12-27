@@ -934,5 +934,304 @@
         "quote": "designing a device to keep maritime instruments steady on ships"
       }
     ]
+  },
+  "no-capital": {
+    "checked": "2026-12-27",
+    "sources": [
+      {
+        "url": "https://www.worldatlas.com/articles/the-country-without-a-capital-city-nauru.html",
+        "quote": "Nauru does not have any official capital city"
+      },
+      {
+        "url": "https://cove.army.gov.au/article/kyr-nauru-information",
+        "quote": "Nauru does not have a capital city; government offices are in the Yaren District"
+      }
+    ]
+  },
+  "village-hell": {
+    "checked": "2026-12-27",
+    "sources": [
+      {
+        "url": "https://en.wikipedia.org/wiki/Hell,_Norway",
+        "quote": "is a village in Stjørdal Municipality in Trøndelag county, Norway"
+      },
+      {
+        "url": "https://www.lifeinnorway.net/hell-norway",
+        "quote": "Yes, Hell is a real place in Norway"
+      }
+    ]
+  },
+  "small-monaco": {
+    "checked": "2026-12-27",
+    "sources": [
+      {
+        "url": "https://secretnyc.co/monaco-smaller-than-nyc-central-park/",
+        "quote": "officially making it smaller than NYC's most famous green space"
+      },
+      {
+        "url": "https://metro.us/infographic-central-park-is-bigger-than-monaco",
+        "quote": "Central Park is ... bigger than the principality of Monaco"
+      }
+    ]
+  },
+  "rent-a-country": {
+    "checked": "2026-12-27",
+    "sources": [
+      {
+        "url": "https://techcrunch.com/2011/04/14/airbnb-country",
+        "quote": "Yes, you can rent the entire small country"
+      },
+      {
+        "url": "https://thenextweb.com/news/airbnb-rent-an-entire-country-for-just-70000",
+        "quote": "You can rent the country of Liechtenstein"
+      }
+    ]
+  },
+  "underground-town": {
+    "checked": "2026-12-27",
+    "sources": [
+      {
+        "url": "https://theweek.com/news/world-news/962095/coober-pedy-australian-town-people-live-underground",
+        "quote": "60% of the population live underground"
+      },
+      {
+        "url": "https://science.nasa.gov/earth/earth-observatory/keeping-it-cool-in-the-outback-152094/",
+        "quote": "About half of them live underground"
+      }
+    ]
+  },
+  "rabbit-isle": {
+    "checked": "2026-12-27",
+    "sources": [
+      {
+        "url": "https://www.smithsonianmag.com/travel/japan-rabbit-island-dark-history-180962631/",
+        "quote": "so named for the hundreds of feral rabbits that call it home"
+      },
+      {
+        "url": "https://www.nationalgeographic.com/animals/article/rabbit-island-japan-overrun-tourism-spd",
+        "quote": "This Island Is Overrun With Rabbits"
+      }
+    ]
+  },
+  "long-hill": {
+    "checked": "2026-12-27",
+    "sources": [
+      {
+        "url": "https://www.newzealand.com/nz/feature/the-longest-place-name-in-new-zealand/",
+        "quote": "holds the longest place name in the world with 85 letters"
+      },
+      {
+        "url": "https://atlasobscura.com/places/longest-place-name",
+        "quote": "At 85 characters, this place name is one of the longest in the world"
+      }
+    ]
+  },
+  "no-dying": {
+    "checked": "2026-12-27",
+    "sources": [
+      {
+        "url": "https://en.wikipedia.org/wiki/Sarpourenx",
+        "quote": "issued a municipal order forbidding death within the commune"
+      },
+      {
+        "url": "https://www.mentalfloss.com/geography/7-places-where-dying-not-allowed",
+        "quote": "the mayor of Sarpourenx ... forbid residents from dying"
+      }
+    ]
+  },
+  "dog-walks": {
+    "checked": "2026-12-27",
+    "sources": [
+      {
+        "url": "https://theweek.com/articles/524630/kind-fido",
+        "quote": "Dog owners must now walk their dogs at least three times a day"
+      },
+      {
+        "url": "https://enn.com/articles/11880",
+        "quote": "if they don't walk their pets at least three times a day"
+      }
+    ]
+  },
+  "round-bowl": {
+    "checked": "2026-12-27",
+    "sources": [
+      {
+        "url": "https://www.practicalfishkeeping.co.uk/fishkeeping-news/rome-bans-bowls-and-fairground-goldfish/",
+        "quote": "Rome has banned goldfish bowls"
+      },
+      {
+        "url": "https://www.irishtimes.com/news/dog-s-life-for-owners-as-walkies-become-obligatory-in-rome-1.511244",
+        "quote": "illegal to keep a goldfish in a round glass bowl"
+      }
+    ]
+  },
+  "name-list": {
+    "checked": "2026-12-27",
+    "sources": [
+      {
+        "url": "https://www.irishtimes.com/news/what-s-in-a-name-a-lot-if-you-live-in-denmark-1.1140427",
+        "quote": "a list of approved names is kept"
+      },
+      {
+        "url": "https://www.thelocal.dk/20261103/explained-denmarks-complicated-rules-for-naming-your-baby",
+        "quote": "names must be on the preapproved list of first names"
+      }
+    ]
+  },
+  "drunk-cow": {
+    "checked": "2026-12-27",
+    "sources": [
+      {
+        "url": "https://www.legislation.gov.uk/ukpga/Vict/35-36/94/section/12/enacted/data.pdf",
+        "quote": "drunk while in charge ... of any carriage, horse, cattle, or steam engine"
+      },
+      {
+        "url": "https://en.wikipedia.org/wiki/Licensing_Act_1872",
+        "quote": "drunk in a public place while in charge of a horse, a cow, a steam engine"
+      }
+    ]
+  },
+  "sacred-steps": {
+    "checked": "2026-12-27",
+    "sources": [
+      {
+        "url": "https://ansa.it/english/news/2019/08/06/sitting-on-romes-spanish-steps-banned_6d9d8906-4ed8-478e-9ea3-fd46f956eeb4.html",
+        "quote": "sitting or lying on them is banned"
+      },
+      {
+        "url": "https://www.travelpulse.com/news/destinations/tourists-face-potential-fines-for-sitting-on-romes-spanish-steps",
+        "quote": "fined as much as $280 for sitting on Rome's iconic Spanish Steps"
+      }
+    ]
+  },
+  "tall-astronauts": {
+    "checked": "2026-12-27",
+    "sources": [
+      {
+        "url": "https://esa.int/kids/en/learn/Life_in_Space/Living_in_space/Growing_in_space",
+        "quote": "astronauts grow several centimetres during a space mission"
+      },
+      {
+        "url": "https://scientificamerican.com/article/astronauts-get-taller-in-space",
+        "quote": "can grow up to 3 percent taller"
+      }
+    ]
+  },
+  "tube-applesauce": {
+    "checked": "2026-12-27",
+    "sources": [
+      {
+        "url": "https://airandspace.si.edu/stories/editorial/what-really-astronaut-food",
+        "quote": "Glenn ate applesauce and beef with vegetables, packed in tubes"
+      },
+      {
+        "url": "https://www.astronomy.com/space-exploration/first-food-in-space-toothpaste-tubes-of-applesauce-and-beef/",
+        "quote": "Glenn was served up a tube of applesauce"
+      }
+    ]
+  },
+  "water-bears": {
+    "checked": "2026-12-27",
+    "sources": [
+      {
+        "url": "https://www.esa.int/Our_Activities/Human_and_Robotic_Exploration/Research/Tiny_animals_survive_exposure_to_space",
+        "quote": "water bears are the first animals to survive exposure to space"
+      },
+      {
+        "url": "https://www.space.com/5817-creature-survives-naked-space.html",
+        "quote": "most of the water bears survived exposure to the vacuum of space (paraphrase)"
+      }
+    ]
+  },
+  "floating-saturn": {
+    "checked": "2026-12-27",
+    "sources": [
+      {
+        "url": "https://www.skyatnightmagazine.com/space-science/saturn-could-float-on-water",
+        "quote": "if you could find a bathtub big enough, Saturn would float in it"
+      },
+      {
+        "url": "https://starchild.gsfc.nasa.gov/docs/StarChild/teachers/densities.html",
+        "quote": "Saturn will float while all the other planets sink"
+      }
+    ]
+  },
+  "whale-record": {
+    "checked": "2026-12-27",
+    "sources": [
+      {
+        "url": "https://www.smithsonianmag.com/science-nature/what-is-on-voyagers-golden-record-73063839/",
+        "quote": "Biologist Roger Payne provided a whale song"
+      },
+      {
+        "url": "https://science.nasa.gov/mission/voyager/golden-record-contents/",
+        "quote": "such as those made by surf, wind and thunder, birds, whales"
+      }
+    ]
+  },
+  "french-space-cat": {
+    "checked": "2026-12-27",
+    "sources": [
+      {
+        "url": "https://www.guinnessworldrecords.com/news/2025/10/the-cat-who-reached-the-milky-way-anniversary-of-the-first-feline-to-fly-to-space",
+        "quote": "the French ... find a fitting feline to be the first cat in space"
+      },
+      {
+        "url": "https://www.smithsonianmag.com/smart-news/felicette-first-cat-space-finally-gets-memorial-180974062/",
+        "quote": "Félicette ... was sent into space by French researchers in 1963"
+      }
+    ]
+  },
+  "hero-pigeon": {
+    "checked": "2026-12-27",
+    "sources": [
+      {
+        "url": "https://prologue.blogs.archives.gov/2023/04/05/unsung-heroes-of-world-war-i-the-carrier-pigeons-2/",
+        "quote": "the French government awarded Cher Ami the Croix de Guerre with Palm"
+      },
+      {
+        "url": "https://www.smithsonianmag.com/smithsonian-institution/cher-ami-the-iconic-world-war-i-carrier-pigeon-makes-his-debut-at-carnegie-hall-180983212/",
+        "quote": "winning the French military award, the Croix de Guerre With Palm"
+      }
+    ]
+  },
+  "toe-wrestlers": {
+    "checked": "2026-12-27",
+    "sources": [
+      {
+        "url": "https://www.sbs.com.au/news/article/british-pride-on-show-at-annual-toe-wrestling-championship/wr1f2ayyu",
+        "quote": "The British World Toe Wrestling Championship, an annual meet"
+      },
+      {
+        "url": "https://www.cbsnews.com/philadelphia/news/toe-wrestling-championship",
+        "quote": "hosted the very British World Toe Wrestling Championship"
+      }
+    ]
+  },
+  "worm-charmers": {
+    "checked": "2026-12-27",
+    "sources": [
+      {
+        "url": "https://www.guinnessworldrecords.com/world-records/759131-longest-running-worm-charming-compeitition",
+        "quote": "how many worms they can tempt to emerge from the soil"
+      },
+      {
+        "url": "https://www.countrylife.co.uk/countryside/nature-wildlife/would-you-still-charm-me-if-i-was-a-worm",
+        "quote": "Welcome to the World Worm Charming Championships"
+      }
+    ]
+  },
+  "shin-straw": {
+    "checked": "2026-12-27",
+    "sources": [
+      {
+        "url": "https://www.guinnessworldrecords.com/world-records/83891-longest-running-shin-kicking-contest",
+        "quote": "Competitive Shin-Kicking ... since 1636"
+      },
+      {
+        "url": "https://www.inkl.com/news/straw-flies-as-shin-kicking-champion-crowned-at-ancient-rural-games",
+        "quote": "straw available for them to create a layer of padding on their shins"
+      }
+    ]
   }
 }

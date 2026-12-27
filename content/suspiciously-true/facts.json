@@ -2518,5 +2518,810 @@
         "berços"
       ]
     }
+  },
+  {
+    "id": "no-capital",
+    "topic": "places",
+    "source": "WorldAtlas",
+    "en": {
+      "text": "The Pacific island country of Nauru has no official ____.",
+      "truth": "capital city",
+      "decoys": [
+        "flag",
+        "currency",
+        "anthem",
+        "postage stamps"
+      ]
+    },
+    "de": {
+      "text": "Der Inselstaat Nauru im Pazifik hat offiziell keine ____.",
+      "truth": "Hauptstadt",
+      "decoys": [
+        "Nationalflagge",
+        "eigene Zeitzone",
+        "Nationalhymne",
+        "Briefmarke"
+      ]
+    },
+    "pt-BR": {
+      "text": "Nauru, um país insular do Pacífico, não tem ____ oficial.",
+      "truth": "capital",
+      "decoys": [
+        "bandeira",
+        "moeda",
+        "hino",
+        "língua"
+      ]
+    }
+  },
+  {
+    "id": "village-hell",
+    "topic": "places",
+    "source": "Life in Norway",
+    "en": {
+      "text": "In Norway, there is a real village called ____.",
+      "truth": "Hell",
+      "decoys": [
+        "Banana",
+        "Nowhere",
+        "Sneeze",
+        "Monday"
+      ]
+    },
+    "de": {
+      "text": "In Norwegen gibt es wirklich ein Dorf namens ____.",
+      "truth": "Hell (Hölle)",
+      "decoys": [
+        "Banana (Banane)",
+        "Nirgendwo",
+        "Hatschi",
+        "Montag"
+      ]
+    },
+    "pt-BR": {
+      "text": "Na Noruega existe de verdade um vilarejo chamado ____.",
+      "truth": "Hell (Inferno)",
+      "decoys": [
+        "Banana",
+        "Lugar Nenhum",
+        "Atchim",
+        "Segunda-feira"
+      ]
+    }
+  },
+  {
+    "id": "small-monaco",
+    "topic": "places",
+    "source": "Secret NYC",
+    "en": {
+      "text": "The whole country of Monaco is smaller than ____.",
+      "truth": "Central Park in New York",
+      "decoys": [
+        "a football pitch",
+        "a village pond",
+        "one city block",
+        "the Eiffel Tower's footprint"
+      ]
+    },
+    "de": {
+      "text": "Das ganze Land Monaco ist kleiner als ____.",
+      "truth": "der Central Park in New York",
+      "decoys": [
+        "ein Fußballfeld",
+        "ein Häuserblock",
+        "die Grundfläche des Eiffelturms",
+        "der Petersplatz"
+      ]
+    },
+    "pt-BR": {
+      "text": "O país inteiro de Mônaco é menor que ____.",
+      "truth": "o Central Park de Nova York",
+      "decoys": [
+        "um campo de futebol",
+        "um quarteirão",
+        "a base da Torre Eiffel",
+        "a Praça de São Pedro"
+      ]
+    }
+  },
+  {
+    "id": "rent-a-country",
+    "topic": "places",
+    "source": "TechCrunch",
+    "en": {
+      "text": "In 2011, you could book ____ on Airbnb.",
+      "truth": "the whole of Liechtenstein",
+      "decoys": [
+        "a night inside Big Ben",
+        "the Pope's balcony",
+        "a cloud over Switzerland",
+        "an active volcano"
+      ]
+    },
+    "de": {
+      "text": "2011 konnte man bei Airbnb ____ mieten.",
+      "truth": "ganz Liechtenstein",
+      "decoys": [
+        "eine Nacht im Big Ben",
+        "den Balkon des Papstes",
+        "eine Wolke über der Schweiz",
+        "einen aktiven Vulkan"
+      ]
+    },
+    "pt-BR": {
+      "text": "Em 2011, dava para reservar ____ no Airbnb.",
+      "truth": "o país Liechtenstein inteiro",
+      "decoys": [
+        "uma noite dentro do Big Ben",
+        "a sacada do papa",
+        "uma nuvem sobre a Suíça",
+        "um vulcão ativo"
+      ]
+    }
+  },
+  {
+    "id": "underground-town",
+    "topic": "places",
+    "source": "The Week",
+    "en": {
+      "text": "In the hot Australian town of Coober Pedy, many residents live ____.",
+      "truth": "underground",
+      "decoys": [
+        "on houseboats",
+        "in tree houses",
+        "in giant fridges",
+        "on stilts"
+      ]
+    },
+    "de": {
+      "text": "Im heißen australischen Ort Coober Pedy wohnen viele Menschen ____.",
+      "truth": "unter der Erde",
+      "decoys": [
+        "auf Hausbooten",
+        "in Baumhäusern",
+        "in Kühlhäusern",
+        "auf Stelzen"
+      ]
+    },
+    "pt-BR": {
+      "text": "Na quente cidade australiana de Coober Pedy, muitos moradores vivem ____.",
+      "truth": "debaixo da terra",
+      "decoys": [
+        "em casas-barco",
+        "em casas na árvore",
+        "em câmaras frias",
+        "em palafitas"
+      ]
+    }
+  },
+  {
+    "id": "rabbit-isle",
+    "topic": "places",
+    "source": "Smithsonian Magazine",
+    "en": {
+      "text": "The Japanese island of Okunoshima is famous for being full of ____.",
+      "truth": "rabbits",
+      "decoys": [
+        "peacocks",
+        "vending machines",
+        "tortoises",
+        "lost umbrellas"
+      ]
+    },
+    "de": {
+      "text": "Die japanische Insel Okunoshima ist dafür bekannt, voller ____ zu sein.",
+      "truth": "Kaninchen",
+      "decoys": [
+        "Pfauen",
+        "Getränkeautomaten",
+        "Schildkröten",
+        "vergessener Regenschirme"
+      ]
+    },
+    "pt-BR": {
+      "text": "A ilha japonesa de Okunoshima é famosa por estar cheia de ____.",
+      "truth": "coelhos",
+      "decoys": [
+        "pavões",
+        "máquinas de venda",
+        "jabutis",
+        "guarda-chuvas perdidos"
+      ]
+    }
+  },
+  {
+    "id": "long-hill",
+    "topic": "places",
+    "source": "New Zealand Tourism",
+    "en": {
+      "text": "A hill in New Zealand has a name that is ____ long.",
+      "truth": "85 letters",
+      "decoys": [
+        "one letter",
+        "exactly 9 letters",
+        "500 letters",
+        "exactly 26 letters"
+      ]
+    },
+    "de": {
+      "text": "Ein Hügel in Neuseeland hat einen Namen, der ____ lang ist.",
+      "truth": "85 Buchstaben",
+      "decoys": [
+        "einen Buchstaben",
+        "40 Wörter",
+        "500 Buchstaben",
+        "genau 26 Buchstaben"
+      ]
+    },
+    "pt-BR": {
+      "text": "Um morro da Nova Zelândia tem um nome com ____.",
+      "truth": "85 letras",
+      "decoys": [
+        "uma letra só",
+        "40 palavras",
+        "500 letras",
+        "exatamente 26 letras"
+      ]
+    }
+  },
+  {
+    "id": "no-dying",
+    "topic": "laws",
+    "source": "Mental Floss",
+    "en": {
+      "text": "With the cemetery full, the mayor of a French village banned residents from ____.",
+      "truth": "dying",
+      "decoys": [
+        "sneezing",
+        "getting married",
+        "growing old",
+        "snoring"
+      ]
+    },
+    "de": {
+      "text": "Weil der Friedhof voll war, verbot der Bürgermeister eines französischen Dorfs den Einwohnern ____.",
+      "truth": "das Sterben",
+      "decoys": [
+        "das Niesen",
+        "das Heiraten",
+        "das Altwerden",
+        "das Schnarchen"
+      ]
+    },
+    "pt-BR": {
+      "text": "Com o cemitério lotado, o prefeito de um vilarejo francês proibiu os moradores de ____.",
+      "truth": "morrer",
+      "decoys": [
+        "espirrar",
+        "casar",
+        "envelhecer",
+        "roncar"
+      ]
+    }
+  },
+  {
+    "id": "dog-walks",
+    "topic": "laws",
+    "source": "The Week",
+    "en": {
+      "text": "In 2005, the Italian city of Turin made it a rule to ____ at least three times a day.",
+      "truth": "walk your dog",
+      "decoys": [
+        "water your basil",
+        "greet your neighbours",
+        "sweep your doorstep",
+        "feed your grandparents"
+      ]
+    },
+    "de": {
+      "text": "2005 schrieb die italienische Stadt Turin vor, mindestens dreimal täglich ____.",
+      "truth": "mit dem Hund Gassi zu gehen",
+      "decoys": [
+        "das Basilikum zu gießen",
+        "die Nachbarn zu grüßen",
+        "die Haustür zu fegen",
+        "die Großeltern zu bekochen"
+      ]
+    },
+    "pt-BR": {
+      "text": "Em 2005, a cidade italiana de Turim tornou obrigatório ____ pelo menos três vezes por dia.",
+      "truth": "passear com o cachorro",
+      "decoys": [
+        "regar o manjericão",
+        "cumprimentar os vizinhos",
+        "varrer a porta de casa",
+        "dar comida aos avós"
+      ]
+    }
+  },
+  {
+    "id": "round-bowl",
+    "topic": "laws",
+    "source": "Practical Fishkeeping",
+    "en": {
+      "text": "The city of Rome has banned keeping goldfish in ____.",
+      "truth": "round bowls",
+      "decoys": [
+        "bedrooms",
+        "pairs of two",
+        "blue water",
+        "the dark on Sundays"
+      ]
+    },
+    "de": {
+      "text": "Die Stadt Rom hat verboten, Goldfische ____ zu halten.",
+      "truth": "in runden Gläsern",
+      "decoys": [
+        "im Schlafzimmer",
+        "zu zweit",
+        "in blauem Wasser",
+        "sonntags im Dunkeln"
+      ]
+    },
+    "pt-BR": {
+      "text": "A cidade de Roma proibiu criar peixinhos-dourados em ____.",
+      "truth": "aquários redondos",
+      "decoys": [
+        "quartos de dormir",
+        "dupla",
+        "água azul",
+        "lugares escuros aos domingos"
+      ]
+    }
+  },
+  {
+    "id": "name-list",
+    "topic": "laws",
+    "source": "The Irish Times",
+    "en": {
+      "text": "In Denmark, parents are expected to choose their baby's first name from ____.",
+      "truth": "an approved list",
+      "decoys": [
+        "the royal family tree",
+        "the phone book of 1900",
+        "a lottery drum",
+        "the grandparents' names only"
+      ]
+    },
+    "de": {
+      "text": "In Dänemark sollen Eltern den Vornamen ihres Babys aus ____ wählen.",
+      "truth": "einer genehmigten Liste",
+      "decoys": [
+        "dem Stammbaum der Königsfamilie",
+        "dem Telefonbuch von 1900",
+        "einer Lostrommel",
+        "den Namen der Großeltern"
+      ]
+    },
+    "pt-BR": {
+      "text": "Na Dinamarca, os pais devem escolher o nome do bebê ____.",
+      "truth": "numa lista aprovada",
+      "decoys": [
+        "na árvore da família real",
+        "na lista telefônica de 1900",
+        "num sorteio",
+        "entre os nomes dos avós"
+      ]
+    }
+  },
+  {
+    "id": "drunk-cow",
+    "topic": "laws",
+    "source": "legislation.gov.uk",
+    "en": {
+      "text": "An English law of 1872 makes it an offence to be drunk while in charge of ____.",
+      "truth": "a cow",
+      "decoys": [
+        "a wedding cake",
+        "a church organ",
+        "a kite",
+        "a library book"
+      ]
+    },
+    "de": {
+      "text": "Ein englisches Gesetz von 1872 verbietet, betrunken die Aufsicht über ____ zu haben.",
+      "truth": "eine Kuh",
+      "decoys": [
+        "eine Hochzeitstorte",
+        "eine Kirchenorgel",
+        "einen Drachen",
+        "ein Bibliotheksbuch"
+      ]
+    },
+    "pt-BR": {
+      "text": "Uma lei inglesa de 1872 pune quem estiver bêbado enquanto cuida de ____.",
+      "truth": "uma vaca",
+      "decoys": [
+        "um bolo de casamento",
+        "um órgão de igreja",
+        "uma pipa",
+        "um livro da biblioteca"
+      ]
+    }
+  },
+  {
+    "id": "sacred-steps",
+    "topic": "laws",
+    "source": "ANSA",
+    "en": {
+      "text": "In Rome, you can be fined for ____ on the Spanish Steps.",
+      "truth": "sitting down",
+      "decoys": [
+        "walking upwards",
+        "taking a photo",
+        "wearing sandals",
+        "talking loudly in German"
+      ]
+    },
+    "de": {
+      "text": "In Rom kann man bestraft werden, wenn man auf der Spanischen Treppe ____.",
+      "truth": "sich hinsetzt",
+      "decoys": [
+        "nach oben geht",
+        "ein Foto macht",
+        "Sandalen trägt",
+        "laut Deutsch spricht"
+      ]
+    },
+    "pt-BR": {
+      "text": "Em Roma, você pode ser multado por ____ na escadaria da Praça de Espanha.",
+      "truth": "sentar",
+      "decoys": [
+        "subir",
+        "tirar foto",
+        "usar sandália",
+        "falar alto em alemão"
+      ]
+    }
+  },
+  {
+    "id": "tall-astronauts",
+    "topic": "space",
+    "source": "European Space Agency",
+    "en": {
+      "text": "After months in space, astronauts are usually ____ than before.",
+      "truth": "taller",
+      "decoys": [
+        "hairier in the ears",
+        "shorter",
+        "left-handed more often",
+        "better at singing"
+      ]
+    },
+    "de": {
+      "text": "Nach Monaten im All sind Astronauten meist ____ als vorher.",
+      "truth": "größer",
+      "decoys": [
+        "behaarter",
+        "kleiner",
+        "linkshändiger",
+        "musikalischer"
+      ]
+    },
+    "pt-BR": {
+      "text": "Depois de meses no espaço, os astronautas costumam estar ____ do que antes.",
+      "truth": "mais altos",
+      "decoys": [
+        "mais peludos",
+        "mais baixos",
+        "mais canhotos",
+        "mais afinados"
+      ]
+    }
+  },
+  {
+    "id": "tube-applesauce",
+    "topic": "space",
+    "source": "Smithsonian Air and Space Museum",
+    "en": {
+      "text": "When John Glenn ate in orbit in 1962, he squeezed ____ out of a tube.",
+      "truth": "applesauce",
+      "decoys": [
+        "mashed bananas",
+        "chocolate pudding",
+        "mustard",
+        "porridge"
+      ]
+    },
+    "de": {
+      "text": "Als John Glenn 1962 in der Umlaufbahn aß, drückte er ____ aus einer Tube.",
+      "truth": "Apfelmus",
+      "decoys": [
+        "Bananenbrei",
+        "Schokopudding",
+        "Senf",
+        "Haferbrei"
+      ]
+    },
+    "pt-BR": {
+      "text": "Quando John Glenn comeu em órbita em 1962, espremeu ____ de um tubo.",
+      "truth": "purê de maçã",
+      "decoys": [
+        "banana amassada",
+        "pudim de chocolate",
+        "mostarda",
+        "mingau de aveia"
+      ]
+    }
+  },
+  {
+    "id": "water-bears",
+    "topic": "space",
+    "source": "European Space Agency",
+    "en": {
+      "text": "The first animals known to survive being exposed to open space were ____.",
+      "truth": "water bears",
+      "decoys": [
+        "cockroaches",
+        "goldfish",
+        "fruit flies",
+        "snails"
+      ]
+    },
+    "de": {
+      "text": "Die ersten Tiere, die nachweislich ungeschützt im Weltraum überlebten, waren ____.",
+      "truth": "Bärtierchen",
+      "decoys": [
+        "Kakerlaken",
+        "Goldfische",
+        "Fruchtfliegen",
+        "Schnecken"
+      ]
+    },
+    "pt-BR": {
+      "text": "Os primeiros animais que comprovadamente sobreviveram expostos ao espaço foram ____.",
+      "truth": "os tardígrados",
+      "decoys": [
+        "as baratas",
+        "os peixinhos-dourados",
+        "as moscas-das-frutas",
+        "os caracóis"
+      ]
+    }
+  },
+  {
+    "id": "floating-saturn",
+    "topic": "space",
+    "source": "BBC Sky at Night Magazine",
+    "en": {
+      "text": "With a big enough bathtub, the planet Saturn would ____.",
+      "truth": "float",
+      "decoys": [
+        "fizz",
+        "turn the water red",
+        "ring like a bell",
+        "dissolve"
+      ]
+    },
+    "de": {
+      "text": "In einer ausreichend großen Badewanne würde der Planet Saturn ____.",
+      "truth": "schwimmen",
+      "decoys": [
+        "sprudeln",
+        "das Wasser rot färben",
+        "wie eine Glocke klingen",
+        "sich auflösen"
+      ]
+    },
+    "pt-BR": {
+      "text": "Numa banheira grande o bastante, o planeta Saturno ____.",
+      "truth": "boiaria",
+      "decoys": [
+        "faria espuma",
+        "deixaria a água vermelha",
+        "tocaria como um sino",
+        "se dissolveria"
+      ]
+    }
+  },
+  {
+    "id": "whale-record",
+    "topic": "space",
+    "source": "Smithsonian Magazine",
+    "en": {
+      "text": "The golden records on NASA's Voyager probes include the sounds of ____.",
+      "truth": "whales",
+      "decoys": [
+        "a vacuum cleaner",
+        "a football crowd singing",
+        "a cuckoo clock shop",
+        "bagpipes at a funeral"
+      ]
+    },
+    "de": {
+      "text": "Auf den goldenen Schallplatten der Voyager-Sonden sind auch Geräusche von ____ zu hören.",
+      "truth": "Walen",
+      "decoys": [
+        "einem Staubsauger",
+        "singenden Fußballfans",
+        "einem Kuckucksuhrenladen",
+        "Dudelsäcken"
+      ]
+    },
+    "pt-BR": {
+      "text": "Os discos de ouro das sondas Voyager, da NASA, incluem sons de ____.",
+      "truth": "baleias",
+      "decoys": [
+        "um aspirador de pó",
+        "uma torcida de futebol",
+        "uma loja de relógios cuco",
+        "gaitas de foles"
+      ]
+    }
+  },
+  {
+    "id": "french-space-cat",
+    "topic": "space",
+    "source": "Guinness World Records",
+    "en": {
+      "text": "The first cat in space was launched by ____.",
+      "truth": "France",
+      "decoys": [
+        "the Soviet Union",
+        "Japan",
+        "the United States",
+        "Argentina"
+      ]
+    },
+    "de": {
+      "text": "Die erste Katze im Weltraum wurde von ____ gestartet.",
+      "truth": "Frankreich",
+      "decoys": [
+        "der Sowjetunion",
+        "Japan",
+        "den USA",
+        "Argentinien"
+      ]
+    },
+    "pt-BR": {
+      "text": "O primeiro gato no espaço foi lançado ____.",
+      "truth": "pela França",
+      "decoys": [
+        "pela União Soviética",
+        "pelo Japão",
+        "pelos Estados Unidos",
+        "pela Argentina"
+      ]
+    }
+  },
+  {
+    "id": "hero-pigeon",
+    "topic": "history",
+    "source": "US National Archives",
+    "en": {
+      "text": "In the First World War, a French military medal was awarded to ____.",
+      "truth": "a pigeon",
+      "decoys": [
+        "a goat",
+        "a bicycle",
+        "a field kitchen",
+        "a goldfish"
+      ]
+    },
+    "de": {
+      "text": "Im Ersten Weltkrieg wurde ein französischer Militärorden an ____ verliehen.",
+      "truth": "eine Taube",
+      "decoys": [
+        "eine Ziege",
+        "ein Fahrrad",
+        "eine Feldküche",
+        "einen Goldfisch"
+      ]
+    },
+    "pt-BR": {
+      "text": "Na Primeira Guerra, uma medalha militar francesa foi dada a ____.",
+      "truth": "um pombo",
+      "decoys": [
+        "uma cabra",
+        "uma bicicleta",
+        "uma cozinha de campanha",
+        "um peixinho-dourado"
+      ]
+    }
+  },
+  {
+    "id": "toe-wrestlers",
+    "topic": "culture",
+    "source": "SBS News",
+    "en": {
+      "text": "England hosts a world championship in ____ wrestling.",
+      "truth": "toe",
+      "decoys": [
+        "nose",
+        "eyebrow",
+        "elbow skin",
+        "earlobe"
+      ]
+    },
+    "de": {
+      "text": "In England gibt es eine Weltmeisterschaft im ____.",
+      "truth": "Zehenringen",
+      "decoys": [
+        "Nasenringen",
+        "Augenbrauenringen",
+        "Ellenbogenringen",
+        "Ohrläppchenringen"
+      ]
+    },
+    "pt-BR": {
+      "text": "A Inglaterra sedia um campeonato mundial de luta de ____.",
+      "truth": "dedão do pé",
+      "decoys": [
+        "nariz",
+        "sobrancelha",
+        "cotovelo",
+        "orelha"
+      ]
+    }
+  },
+  {
+    "id": "worm-charmers",
+    "topic": "culture",
+    "source": "Guinness World Records",
+    "en": {
+      "text": "At a yearly contest in England, people compete to coax ____ out of the ground.",
+      "truth": "worms",
+      "decoys": [
+        "moles",
+        "lost coins",
+        "truffles",
+        "beetles"
+      ]
+    },
+    "de": {
+      "text": "Bei einem jährlichen Wettbewerb in England versucht man, möglichst viele ____ aus dem Boden zu locken.",
+      "truth": "Regenwürmer",
+      "decoys": [
+        "Maulwürfe",
+        "verlorene Münzen",
+        "Trüffel",
+        "Käfer"
+      ]
+    },
+    "pt-BR": {
+      "text": "Num concurso anual na Inglaterra, as pessoas competem para fazer ____ saírem do chão.",
+      "truth": "minhocas",
+      "decoys": [
+        "toupeiras",
+        "moedas perdidas",
+        "trufas",
+        "besouros"
+      ]
+    }
+  },
+  {
+    "id": "shin-straw",
+    "topic": "culture",
+    "source": "Guinness World Records",
+    "en": {
+      "text": "In the old English sport of shin-kicking, players protect their legs with ____.",
+      "truth": "straw",
+      "decoys": [
+        "cheese",
+        "newspaper hats",
+        "wool from a black sheep",
+        "cabbage leaves"
+      ]
+    },
+    "de": {
+      "text": "Beim alten englischen Sport Schienbeintreten darf man die Beine mit ____ polstern.",
+      "truth": "Stroh",
+      "decoys": [
+        "Käse",
+        "Zeitungshüten",
+        "Wolle schwarzer Schafe",
+        "Kohlblättern"
+      ]
+    },
+    "pt-BR": {
+      "text": "No antigo esporte inglês de chutar canelas, os jogadores protegem as pernas com ____.",
+      "truth": "palha",
+      "decoys": [
+        "queijo",
+        "chapéus de jornal",
+        "lã de ovelha negra",
+        "folhas de repolho"
+      ]
+    }
   }
 ]
