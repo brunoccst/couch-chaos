@@ -5,6 +5,7 @@ import { render } from 'preact';
 import { useEffect, useRef, useState } from 'preact/hooks';
 import { connect, newCommandId, type Connection } from './connection.ts';
 import { LANGUAGE_NAMES } from './languages.ts';
+import { Seated } from './phone-game.tsx';
 import { load, save } from './storage.ts';
 import './style.css';
 
@@ -19,7 +20,8 @@ type State =
   | { at: 'connecting' }
   | { at: 'form'; problem?: Problem }
   | { at: 'seated'; view: PlayerView }
-  | { at: 'replaced' };
+  | { at: 'replaced' }
+  | { at: 'removed' };
 
 function initialLanguage(): Language {
   const saved = load('language');
@@ -65,6 +67,11 @@ function Phone() {
         case 'replaced':
           connection.current?.stop();
           setState({ at: 'replaced' });
+          return;
+        case 'removed':
+          connection.current?.stop();
+          save('token', null);
+          setState({ at: 'removed' });
           return;
       }
     }
@@ -117,7 +124,7 @@ function Phone() {
   return (
     <main class="phone">
       <h1>{text.appName}</h1>
-      {!online && state.at !== 'replaced' && (
+      {!online && state.at !== 'replaced' && state.at !== 'removed' && (
         <p role="status">{state.at === 'connecting' ? text.connecting : text.reconnecting}</p>
       )}
 
@@ -156,10 +163,27 @@ function Phone() {
       )}
 
       {state.at === 'seated' && (
+        <Seated
+          view={state.view}
+          language={language}
+          text={text}
+          online={online}
+          send={(message) => connection.current?.send(message)}
+        />
+      )}
+
+      {state.at === 'removed' && (
         <section>
-          <h2>{text.youAreIn}</h2>
-          <p class="name">{state.view.name}</p>
-          <p>{text.lookAtScreen}</p>
+          <p>{text.removed}</p>
+          <button
+            type="button"
+            onClick={() => {
+              setState({ at: 'connecting' });
+              connection.current?.reconnect();
+            }}
+          >
+            {text.joinAgain}
+          </button>
         </section>
       )}
 
