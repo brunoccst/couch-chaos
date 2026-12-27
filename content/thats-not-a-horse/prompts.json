@@ -1,0 +1,3602 @@
+[
+  {
+    "id": "snail-late",
+    "en": {
+      "prompt": "a snail late for work",
+      "decoys": [
+        "a turtle missing the bus",
+        "a slug in a traffic jam",
+        "a worm running a marathon",
+        "a snail on a skateboard"
+      ]
+    },
+    "de": {
+      "prompt": "eine Schnecke, die zu spät zur Arbeit kommt",
+      "decoys": [
+        "eine Schildkröte, die den Bus verpasst",
+        "eine Nacktschnecke im Stau",
+        "ein Wurm beim Marathon",
+        "eine Schnecke auf dem Skateboard"
+      ]
+    },
+    "pt-BR": {
+      "prompt": "um caracol atrasado para o trabalho",
+      "decoys": [
+        "uma tartaruga perdendo o ônibus",
+        "uma lesma no trânsito",
+        "uma minhoca correndo maratona",
+        "um caracol de skate"
+      ]
+    }
+  },
+  {
+    "id": "jealous-toaster",
+    "en": {
+      "prompt": "a jealous toaster",
+      "decoys": [
+        "an angry washing machine",
+        "a fridge with a secret",
+        "a kettle crying",
+        "a microwave in love"
+      ]
+    },
+    "de": {
+      "prompt": "ein eifersüchtiger Toaster",
+      "decoys": [
+        "eine wütende Waschmaschine",
+        "ein Kühlschrank mit einem Geheimnis",
+        "ein weinender Wasserkocher",
+        "eine verliebte Mikrowelle"
+      ]
+    },
+    "pt-BR": {
+      "prompt": "uma torradeira ciumenta",
+      "decoys": [
+        "uma máquina de lavar furiosa",
+        "uma geladeira com um segredo",
+        "uma chaleira chorando",
+        "um micro-ondas apaixonado"
+      ]
+    }
+  },
+  {
+    "id": "grandma-submarine",
+    "en": {
+      "prompt": "grandma's secret submarine",
+      "decoys": [
+        "grandpa's home-made rocket",
+        "a bathtub that dives",
+        "a knitting club under the sea",
+        "a whale with windows"
+      ]
+    },
+    "de": {
+      "prompt": "Omas geheimes U-Boot",
+      "decoys": [
+        "Opas selbstgebaute Rakete",
+        "eine Badewanne, die taucht",
+        "ein Strickclub unter Wasser",
+        "ein Wal mit Fenstern"
+      ]
+    },
+    "pt-BR": {
+      "prompt": "o submarino secreto da vovó",
+      "decoys": [
+        "o foguete caseiro do vovô",
+        "uma banheira que mergulha",
+        "um clube de tricô no fundo do mar",
+        "uma baleia com janelas"
+      ]
+    }
+  },
+  {
+    "id": "cat-president",
+    "en": {
+      "prompt": "a cat becoming president",
+      "decoys": [
+        "a dog giving a speech",
+        "a hamster wearing a crown",
+        "a cat on trial",
+        "a very important pigeon"
+      ]
+    },
+    "de": {
+      "prompt": "eine Katze wird Präsident",
+      "decoys": [
+        "ein Hund hält eine Rede",
+        "ein Hamster mit Krone",
+        "eine Katze vor Gericht",
+        "eine sehr wichtige Taube"
+      ]
+    },
+    "pt-BR": {
+      "prompt": "um gato virando presidente",
+      "decoys": [
+        "um cachorro fazendo discurso",
+        "um hamster de coroa",
+        "um gato no tribunal",
+        "um pombo muito importante"
+      ]
+    }
+  },
+  {
+    "id": "cloud-haircut",
+    "en": {
+      "prompt": "a cloud getting a haircut",
+      "decoys": [
+        "a sheep at the hairdresser",
+        "shaving a snowman",
+        "the sun visiting a barber",
+        "a tree with a new hairstyle"
+      ]
+    },
+    "de": {
+      "prompt": "eine Wolke beim Friseur",
+      "decoys": [
+        "ein Schaf beim Haareschneiden",
+        "ein Schneemann beim Rasieren",
+        "die Sonne beim Barbier",
+        "ein Baum mit neuer Frisur"
+      ]
+    },
+    "pt-BR": {
+      "prompt": "uma nuvem cortando o cabelo",
+      "decoys": [
+        "uma ovelha no cabeleireiro",
+        "um boneco de neve fazendo a barba",
+        "o sol na barbearia",
+        "uma árvore de penteado novo"
+      ]
+    }
+  },
+  {
+    "id": "shark-dentist",
+    "en": {
+      "prompt": "a shark afraid of the dentist",
+      "decoys": [
+        "a crocodile brushing its teeth",
+        "a beaver with braces",
+        "a vampire with a toothache",
+        "a piranha eating soup"
+      ]
+    },
+    "de": {
+      "prompt": "ein Hai mit Angst vorm Zahnarzt",
+      "decoys": [
+        "ein Krokodil beim Zähneputzen",
+        "ein Biber mit Zahnspange",
+        "ein Vampir mit Zahnschmerzen",
+        "ein Piranha, der Suppe isst"
+      ]
+    },
+    "pt-BR": {
+      "prompt": "um tubarão com medo de dentista",
+      "decoys": [
+        "um jacaré escovando os dentes",
+        "um castor de aparelho",
+        "um vampiro com dor de dente",
+        "uma piranha tomando sopa"
+      ]
+    }
+  },
+  {
+    "id": "sofa-island",
+    "en": {
+      "prompt": "a desert island made of sofas",
+      "decoys": [
+        "a volcano of pillows",
+        "a raft made of chairs",
+        "a castle of mattresses",
+        "a man lost in his living room"
+      ]
+    },
+    "de": {
+      "prompt": "eine einsame Insel aus Sofas",
+      "decoys": [
+        "ein Vulkan aus Kissen",
+        "ein Floß aus Stühlen",
+        "eine Burg aus Matratzen",
+        "ein Mann, verirrt im Wohnzimmer"
+      ]
+    },
+    "pt-BR": {
+      "prompt": "uma ilha deserta feita de sofás",
+      "decoys": [
+        "um vulcão de travesseiros",
+        "uma jangada de cadeiras",
+        "um castelo de colchões",
+        "um homem perdido na própria sala"
+      ]
+    }
+  },
+  {
+    "id": "giraffe-lift",
+    "en": {
+      "prompt": "a giraffe in a lift",
+      "decoys": [
+        "a camel in a phone box",
+        "an elephant on a ladder",
+        "an ostrich in a car",
+        "a llama stuck in a chimney"
+      ]
+    },
+    "de": {
+      "prompt": "eine Giraffe im Aufzug",
+      "decoys": [
+        "ein Kamel in der Telefonzelle",
+        "ein Elefant auf der Leiter",
+        "ein Strauß im Auto",
+        "ein Lama im Schornstein"
+      ]
+    },
+    "pt-BR": {
+      "prompt": "uma girafa no elevador",
+      "decoys": [
+        "um camelo numa cabine telefônica",
+        "um elefante na escada",
+        "um avestruz dentro do carro",
+        "uma lhama entalada na chaminé"
+      ]
+    }
+  },
+  {
+    "id": "ghost-laundry",
+    "en": {
+      "prompt": "a ghost doing laundry",
+      "decoys": [
+        "a mummy wrapping presents",
+        "a skeleton hanging up socks",
+        "a bedsheet running away",
+        "a witch ironing her hat"
+      ]
+    },
+    "de": {
+      "prompt": "ein Gespenst beim Wäschewaschen",
+      "decoys": [
+        "eine Mumie, die Geschenke einpackt",
+        "ein Skelett hängt Socken auf",
+        "ein Bettlaken auf der Flucht",
+        "eine Hexe bügelt ihren Hut"
+      ]
+    },
+    "pt-BR": {
+      "prompt": "um fantasma lavando roupa",
+      "decoys": [
+        "uma múmia embrulhando presentes",
+        "um esqueleto pendurando meias",
+        "um lençol fugindo",
+        "uma bruxa passando o chapéu"
+      ]
+    }
+  },
+  {
+    "id": "moon-mice",
+    "en": {
+      "prompt": "mice stealing the moon",
+      "decoys": [
+        "rats building a rocket",
+        "a cheese with a flag on it",
+        "astronauts having a picnic",
+        "a mouse catching a star"
+      ]
+    },
+    "de": {
+      "prompt": "Mäuse stehlen den Mond",
+      "decoys": [
+        "Ratten bauen eine Rakete",
+        "ein Käse mit Fahne drauf",
+        "Astronauten beim Picknick",
+        "eine Maus fängt einen Stern"
+      ]
+    },
+    "pt-BR": {
+      "prompt": "ratos roubando a lua",
+      "decoys": [
+        "ratazanas construindo um foguete",
+        "um queijo com uma bandeira",
+        "astronautas fazendo piquenique",
+        "um camundongo pegando uma estrela"
+      ]
+    }
+  },
+  {
+    "id": "penguin-beach",
+    "en": {
+      "prompt": "a penguin on a beach holiday",
+      "decoys": [
+        "a polar bear with sunburn",
+        "a snowman buying sunscreen",
+        "a walrus surfing",
+        "a seal selling ice cream"
+      ]
+    },
+    "de": {
+      "prompt": "ein Pinguin im Strandurlaub",
+      "decoys": [
+        "ein Eisbär mit Sonnenbrand",
+        "ein Schneemann kauft Sonnencreme",
+        "ein surfendes Walross",
+        "eine Robbe verkauft Eis"
+      ]
+    },
+    "pt-BR": {
+      "prompt": "um pinguim de férias na praia",
+      "decoys": [
+        "um urso-polar queimado de sol",
+        "um boneco de neve comprando protetor",
+        "uma morsa surfando",
+        "uma foca vendendo sorvete"
+      ]
+    }
+  },
+  {
+    "id": "spaghetti-storm",
+    "en": {
+      "prompt": "a spaghetti storm",
+      "decoys": [
+        "an octopus tornado",
+        "raining shoelaces",
+        "a haunted bowl of noodles",
+        "a wig in the wind"
+      ]
+    },
+    "de": {
+      "prompt": "ein Spaghetti-Sturm",
+      "decoys": [
+        "ein Tintenfisch-Tornado",
+        "es regnet Schnürsenkel",
+        "eine verfluchte Nudelschüssel",
+        "eine Perücke im Wind"
+      ]
+    },
+    "pt-BR": {
+      "prompt": "uma tempestade de espaguete",
+      "decoys": [
+        "um tornado de polvos",
+        "chuva de cadarços",
+        "uma tigela de macarrão assombrada",
+        "uma peruca ao vento"
+      ]
+    }
+  },
+  {
+    "id": "wizard-queue",
+    "en": {
+      "prompt": "a wizard waiting in a queue",
+      "decoys": [
+        "a king at the supermarket",
+        "a knight paying a parking ticket",
+        "a gnome at the bank",
+        "an old man selling hats"
+      ]
+    },
+    "de": {
+      "prompt": "ein Zauberer in der Warteschlange",
+      "decoys": [
+        "ein König im Supermarkt",
+        "ein Ritter zahlt einen Strafzettel",
+        "ein Zwerg am Bankschalter",
+        "ein alter Mann verkauft Hüte"
+      ]
+    },
+    "pt-BR": {
+      "prompt": "um mago esperando na fila",
+      "decoys": [
+        "um rei no supermercado",
+        "um cavaleiro pagando uma multa",
+        "um gnomo no banco",
+        "um velho vendendo chapéus"
+      ]
+    }
+  },
+  {
+    "id": "cactus-hug",
+    "en": {
+      "prompt": "a cactus asking for a hug",
+      "decoys": [
+        "a porcupine at a balloon party",
+        "a lonely hedgehog",
+        "a pineapple's first date",
+        "a tree waving goodbye"
+      ]
+    },
+    "de": {
+      "prompt": "ein Kaktus, der umarmt werden will",
+      "decoys": [
+        "ein Stachelschwein auf der Ballonparty",
+        "ein einsamer Igel",
+        "das erste Date einer Ananas",
+        "ein winkender Baum"
+      ]
+    },
+    "pt-BR": {
+      "prompt": "um cacto pedindo um abraço",
+      "decoys": [
+        "um porco-espinho numa festa de balões",
+        "um ouriço solitário",
+        "o primeiro encontro de um abacaxi",
+        "uma árvore dando tchau"
+      ]
+    }
+  },
+  {
+    "id": "fish-bicycle",
+    "en": {
+      "prompt": "a fish learning to ride a bike",
+      "decoys": [
+        "a frog on a unicycle",
+        "a duck taking driving lessons",
+        "a crab pushing a pram",
+        "a mermaid on a treadmill"
+      ]
+    },
+    "de": {
+      "prompt": "ein Fisch lernt Fahrradfahren",
+      "decoys": [
+        "ein Frosch auf dem Einrad",
+        "eine Ente in der Fahrschule",
+        "eine Krabbe schiebt einen Kinderwagen",
+        "eine Meerjungfrau auf dem Laufband"
+      ]
+    },
+    "pt-BR": {
+      "prompt": "um peixe aprendendo a pedalar",
+      "decoys": [
+        "um sapo num monociclo",
+        "um pato na autoescola",
+        "um caranguejo empurrando um carrinho",
+        "uma sereia na esteira"
+      ]
+    }
+  },
+  {
+    "id": "sandwich-escape",
+    "en": {
+      "prompt": "a sandwich escaping the lunchbox",
+      "decoys": [
+        "a sausage jumping off the grill",
+        "an egg running from a pan",
+        "a banana on the run",
+        "a burger losing its lettuce"
+      ]
+    },
+    "de": {
+      "prompt": "ein Butterbrot flieht aus der Brotdose",
+      "decoys": [
+        "eine Wurst springt vom Grill",
+        "ein Ei flüchtet vor der Pfanne",
+        "eine Banane auf der Flucht",
+        "ein Burger verliert seinen Salat"
+      ]
+    },
+    "pt-BR": {
+      "prompt": "um sanduíche fugindo da lancheira",
+      "decoys": [
+        "uma salsicha pulando da grelha",
+        "um ovo fugindo da frigideira",
+        "uma banana foragida",
+        "um hambúrguer perdendo a alface"
+      ]
+    }
+  },
+  {
+    "id": "dragon-birthday",
+    "en": {
+      "prompt": "a dragon blowing out birthday candles",
+      "decoys": [
+        "a dinosaur baking a cake",
+        "a dragon with hiccups",
+        "a lizard roasting marshmallows",
+        "a birthday party on fire"
+      ]
+    },
+    "de": {
+      "prompt": "ein Drache pustet Geburtstagskerzen aus",
+      "decoys": [
+        "ein Dinosaurier backt Kuchen",
+        "ein Drache mit Schluckauf",
+        "eine Echse röstet Marshmallows",
+        "eine brennende Geburtstagsparty"
+      ]
+    },
+    "pt-BR": {
+      "prompt": "um dragão apagando as velinhas",
+      "decoys": [
+        "um dinossauro fazendo bolo",
+        "um dragão com soluço",
+        "um lagarto assando marshmallow",
+        "uma festa de aniversário pegando fogo"
+      ]
+    }
+  },
+  {
+    "id": "robot-yoga",
+    "en": {
+      "prompt": "a robot doing yoga",
+      "decoys": [
+        "a scarecrow dancing ballet",
+        "a broken washing robot",
+        "a tin man touching his toes",
+        "a robot tied in a knot"
+      ]
+    },
+    "de": {
+      "prompt": "ein Roboter beim Yoga",
+      "decoys": [
+        "eine Vogelscheuche tanzt Ballett",
+        "ein kaputter Waschroboter",
+        "ein Blechmann berührt seine Zehen",
+        "ein verknoteter Roboter"
+      ]
+    },
+    "pt-BR": {
+      "prompt": "um robô fazendo ioga",
+      "decoys": [
+        "um espantalho dançando balé",
+        "um robô de lavar quebrado",
+        "um homem de lata tocando os pés",
+        "um robô com um nó no corpo"
+      ]
+    }
+  },
+  {
+    "id": "bee-allergic",
+    "en": {
+      "prompt": "a bee allergic to flowers",
+      "decoys": [
+        "a butterfly with a cold",
+        "a wasp wearing a mask",
+        "a ladybird sneezing",
+        "a gardener chased by bees"
+      ]
+    },
+    "de": {
+      "prompt": "eine Biene mit Blumenallergie",
+      "decoys": [
+        "ein erkälteter Schmetterling",
+        "eine Wespe mit Maske",
+        "ein niesender Marienkäfer",
+        "ein Gärtner auf der Flucht vor Bienen"
+      ]
+    },
+    "pt-BR": {
+      "prompt": "uma abelha alérgica a flores",
+      "decoys": [
+        "uma borboleta resfriada",
+        "uma vespa de máscara",
+        "uma joaninha espirrando",
+        "um jardineiro fugindo das abelhas"
+      ]
+    }
+  },
+  {
+    "id": "pirate-office",
+    "en": {
+      "prompt": "pirates in an office meeting",
+      "decoys": [
+        "sailors at school",
+        "a parrot giving a presentation",
+        "a captain at the printer",
+        "bankers on a ship"
+      ]
+    },
+    "de": {
+      "prompt": "Piraten in der Bürobesprechung",
+      "decoys": [
+        "Matrosen in der Schule",
+        "ein Papagei hält einen Vortrag",
+        "ein Kapitän am Drucker",
+        "Banker auf einem Schiff"
+      ]
+    },
+    "pt-BR": {
+      "prompt": "piratas numa reunião de escritório",
+      "decoys": [
+        "marinheiros na escola",
+        "um papagaio fazendo uma apresentação",
+        "um capitão na impressora",
+        "bancários num navio"
+      ]
+    }
+  },
+  {
+    "id": "volcano-cold",
+    "en": {
+      "prompt": "a volcano with a cold",
+      "decoys": [
+        "a mountain sneezing",
+        "a chimney coughing",
+        "a grumpy iceberg",
+        "a hill with a headache"
+      ]
+    },
+    "de": {
+      "prompt": "ein erkälteter Vulkan",
+      "decoys": [
+        "ein niesender Berg",
+        "ein hustender Schornstein",
+        "ein mürrischer Eisberg",
+        "ein Hügel mit Kopfschmerzen"
+      ]
+    },
+    "pt-BR": {
+      "prompt": "um vulcão resfriado",
+      "decoys": [
+        "uma montanha espirrando",
+        "uma chaminé tossindo",
+        "um iceberg mal-humorado",
+        "um morro com dor de cabeça"
+      ]
+    }
+  },
+  {
+    "id": "sock-wedding",
+    "en": {
+      "prompt": "two socks getting married",
+      "decoys": [
+        "a pair of shoes on honeymoon",
+        "gloves holding hands",
+        "a fork proposing to a spoon",
+        "underpants at the altar"
+      ]
+    },
+    "de": {
+      "prompt": "zwei Socken heiraten",
+      "decoys": [
+        "ein Paar Schuhe in den Flitterwochen",
+        "Handschuhe halten Händchen",
+        "eine Gabel macht einem Löffel einen Antrag",
+        "eine Unterhose vor dem Altar"
+      ]
+    },
+    "pt-BR": {
+      "prompt": "duas meias se casando",
+      "decoys": [
+        "um par de sapatos em lua de mel",
+        "luvas de mãos dadas",
+        "um garfo pedindo a colher em casamento",
+        "uma cueca no altar"
+      ]
+    }
+  },
+  {
+    "id": "cow-astronaut",
+    "en": {
+      "prompt": "a cow floating in space",
+      "decoys": [
+        "a pig on the moon",
+        "a flying milk bottle",
+        "a sheep in a diving suit",
+        "an alien milking a cow"
+      ]
+    },
+    "de": {
+      "prompt": "eine Kuh schwebt im All",
+      "decoys": [
+        "ein Schwein auf dem Mond",
+        "eine fliegende Milchflasche",
+        "ein Schaf im Taucheranzug",
+        "ein Alien melkt eine Kuh"
+      ]
+    },
+    "pt-BR": {
+      "prompt": "uma vaca flutuando no espaço",
+      "decoys": [
+        "um porco na lua",
+        "uma garrafa de leite voadora",
+        "uma ovelha de escafandro",
+        "um alienígena ordenhando uma vaca"
+      ]
+    }
+  },
+  {
+    "id": "clock-overslept",
+    "en": {
+      "prompt": "an alarm clock that overslept",
+      "decoys": [
+        "a rooster wearing earplugs",
+        "a clock running away",
+        "a bed with an engine",
+        "a watch taking a nap"
+      ]
+    },
+    "de": {
+      "prompt": "ein Wecker, der verschlafen hat",
+      "decoys": [
+        "ein Hahn mit Ohrstöpseln",
+        "eine Uhr läuft davon",
+        "ein Bett mit Motor",
+        "eine Armbanduhr beim Nickerchen"
+      ]
+    },
+    "pt-BR": {
+      "prompt": "um despertador que dormiu demais",
+      "decoys": [
+        "um galo de tampão no ouvido",
+        "um relógio fugindo",
+        "uma cama com motor",
+        "um relógio de pulso cochilando"
+      ]
+    }
+  },
+  {
+    "id": "monster-under-bed",
+    "en": {
+      "prompt": "a monster scared of a child",
+      "decoys": [
+        "a bear hiding under a bed",
+        "a shadow with a torch",
+        "a dragon afraid of the dark",
+        "a child adopting a monster"
+      ]
+    },
+    "de": {
+      "prompt": "ein Monster hat Angst vor einem Kind",
+      "decoys": [
+        "ein Bär versteckt sich unterm Bett",
+        "ein Schatten mit Taschenlampe",
+        "ein Drache mit Angst im Dunkeln",
+        "ein Kind adoptiert ein Monster"
+      ]
+    },
+    "pt-BR": {
+      "prompt": "um monstro com medo de criança",
+      "decoys": [
+        "um urso escondido embaixo da cama",
+        "uma sombra com lanterna",
+        "um dragão com medo do escuro",
+        "uma criança adotando um monstro"
+      ]
+    }
+  },
+  {
+    "id": "moon-pizza",
+    "en": {
+      "prompt": "a pizza delivery to the moon",
+      "decoys": [
+        "a postman on a rocket",
+        "a flying saucer full of pies",
+        "an astronaut ordering food",
+        "a comet made of pepperoni"
+      ]
+    },
+    "de": {
+      "prompt": "eine Pizzalieferung zum Mond",
+      "decoys": [
+        "ein Briefträger auf einer Rakete",
+        "eine Untertasse voller Kuchen",
+        "ein Astronaut bestellt Essen",
+        "ein Komet aus Salami"
+      ]
+    },
+    "pt-BR": {
+      "prompt": "uma entrega de pizza na lua",
+      "decoys": [
+        "um carteiro num foguete",
+        "um disco voador cheio de tortas",
+        "um astronauta pedindo comida",
+        "um cometa de calabresa"
+      ]
+    }
+  },
+  {
+    "id": "octopus-drummer",
+    "en": {
+      "prompt": "an octopus playing all the drums",
+      "decoys": [
+        "a spider running an orchestra",
+        "a squid with too many phones",
+        "a crab playing castanets",
+        "a centipede buying shoes"
+      ]
+    },
+    "de": {
+      "prompt": "ein Tintenfisch am Schlagzeug",
+      "decoys": [
+        "eine Spinne dirigiert ein Orchester",
+        "ein Kalmar mit zu vielen Handys",
+        "eine Krabbe spielt Kastagnetten",
+        "ein Tausendfüßer kauft Schuhe"
+      ]
+    },
+    "pt-BR": {
+      "prompt": "um polvo tocando bateria",
+      "decoys": [
+        "uma aranha regendo uma orquestra",
+        "uma lula com celulares demais",
+        "um caranguejo tocando castanholas",
+        "uma centopeia comprando sapatos"
+      ]
+    }
+  },
+  {
+    "id": "vampire-mirror",
+    "en": {
+      "prompt": "a vampire taking a selfie",
+      "decoys": [
+        "a ghost looking for its reflection",
+        "a bat posing for a photo",
+        "an invisible man at a photo booth",
+        "a werewolf trimming its eyebrows"
+      ]
+    },
+    "de": {
+      "prompt": "ein Vampir macht ein Selfie",
+      "decoys": [
+        "ein Geist sucht sein Spiegelbild",
+        "eine Fledermaus posiert fürs Foto",
+        "ein Unsichtbarer im Fotoautomaten",
+        "ein Werwolf zupft seine Augenbrauen"
+      ]
+    },
+    "pt-BR": {
+      "prompt": "um vampiro tirando selfie",
+      "decoys": [
+        "um fantasma procurando o reflexo",
+        "um morcego posando para foto",
+        "um homem invisível na cabine de fotos",
+        "um lobisomem fazendo a sobrancelha"
+      ]
+    }
+  },
+  {
+    "id": "potato-superhero",
+    "en": {
+      "prompt": "a potato superhero",
+      "decoys": [
+        "a carrot wearing a cape",
+        "a flying onion",
+        "a masked turnip",
+        "a muscular pumpkin"
+      ]
+    },
+    "de": {
+      "prompt": "eine Superhelden-Kartoffel",
+      "decoys": [
+        "eine Karotte mit Umhang",
+        "eine fliegende Zwiebel",
+        "eine maskierte Rübe",
+        "ein muskulöser Kürbis"
+      ]
+    },
+    "pt-BR": {
+      "prompt": "uma batata super-heroína",
+      "decoys": [
+        "uma cenoura de capa",
+        "uma cebola voadora",
+        "um nabo mascarado",
+        "uma abóbora musculosa"
+      ]
+    }
+  },
+  {
+    "id": "traffic-ducks",
+    "en": {
+      "prompt": "a duck directing traffic",
+      "decoys": [
+        "a goose with a whistle",
+        "a chicken crossing guard",
+        "a swan driving a bus",
+        "a police officer feeding birds"
+      ]
+    },
+    "de": {
+      "prompt": "eine Ente regelt den Verkehr",
+      "decoys": [
+        "eine Gans mit Trillerpfeife",
+        "ein Huhn als Schülerlotse",
+        "ein Schwan fährt Bus",
+        "ein Polizist füttert Vögel"
+      ]
+    },
+    "pt-BR": {
+      "prompt": "um pato controlando o trânsito",
+      "decoys": [
+        "um ganso com apito",
+        "uma galinha guarda de trânsito",
+        "um cisne dirigindo ônibus",
+        "um policial dando comida aos pássaros"
+      ]
+    }
+  },
+  {
+    "id": "umbrella-inside",
+    "en": {
+      "prompt": "rain inside an umbrella",
+      "decoys": [
+        "a shower in a tent",
+        "a cloud under a table",
+        "a leaking hat",
+        "a fountain in a handbag"
+      ]
+    },
+    "de": {
+      "prompt": "Regen unter dem Regenschirm",
+      "decoys": [
+        "eine Dusche im Zelt",
+        "eine Wolke unterm Tisch",
+        "ein undichter Hut",
+        "ein Springbrunnen in der Handtasche"
+      ]
+    },
+    "pt-BR": {
+      "prompt": "chuva dentro do guarda-chuva",
+      "decoys": [
+        "um chuveiro na barraca",
+        "uma nuvem embaixo da mesa",
+        "um chapéu com goteira",
+        "um chafariz dentro da bolsa"
+      ]
+    }
+  },
+  {
+    "id": "bear-picnic-thief",
+    "en": {
+      "prompt": "a bear returning a picnic basket",
+      "decoys": [
+        "a raccoon paying for snacks",
+        "a fox delivering groceries",
+        "a badger with a shopping bag",
+        "a bear selling honey"
+      ]
+    },
+    "de": {
+      "prompt": "ein Bär bringt einen Picknickkorb zurück",
+      "decoys": [
+        "ein Waschbär bezahlt seine Snacks",
+        "ein Fuchs liefert Einkäufe aus",
+        "ein Dachs mit Einkaufstasche",
+        "ein Bär verkauft Honig"
+      ]
+    },
+    "pt-BR": {
+      "prompt": "um urso devolvendo a cesta de piquenique",
+      "decoys": [
+        "um guaxinim pagando o lanche",
+        "uma raposa entregando compras",
+        "um texugo com sacola de feira",
+        "um urso vendendo mel"
+      ]
+    }
+  },
+  {
+    "id": "pillow-fight-kings",
+    "en": {
+      "prompt": "two kings having a pillow fight",
+      "decoys": [
+        "queens arm wrestling",
+        "knights throwing cakes",
+        "emperors jumping on a bed",
+        "princes fighting with baguettes"
+      ]
+    },
+    "de": {
+      "prompt": "zwei Könige in der Kissenschlacht",
+      "decoys": [
+        "Königinnen beim Armdrücken",
+        "Ritter werfen mit Torten",
+        "Kaiser hüpfen auf dem Bett",
+        "Prinzen fechten mit Baguettes"
+      ]
+    },
+    "pt-BR": {
+      "prompt": "dois reis em guerra de travesseiros",
+      "decoys": [
+        "rainhas disputando queda de braço",
+        "cavaleiros jogando bolo",
+        "imperadores pulando na cama",
+        "príncipes duelando com baguetes"
+      ]
+    }
+  },
+  {
+    "id": "skiing-camel",
+    "en": {
+      "prompt": "a camel skiing",
+      "decoys": [
+        "a kangaroo ice skating",
+        "a horse on a sledge",
+        "a camel throwing snowballs",
+        "a goat snowboarding"
+      ]
+    },
+    "de": {
+      "prompt": "ein Kamel beim Skifahren",
+      "decoys": [
+        "ein Känguru beim Schlittschuhlaufen",
+        "ein Pferd auf dem Schlitten",
+        "ein Kamel macht eine Schneeballschlacht",
+        "eine Ziege auf dem Snowboard"
+      ]
+    },
+    "pt-BR": {
+      "prompt": "um camelo esquiando",
+      "decoys": [
+        "um canguru patinando no gelo",
+        "um cavalo num trenó",
+        "um camelo jogando bolas de neve",
+        "uma cabra no snowboard"
+      ]
+    }
+  },
+  {
+    "id": "teapot-elephant",
+    "en": {
+      "prompt": "an elephant hiding in a teapot",
+      "decoys": [
+        "a mouse bathing in a cup",
+        "a genie with a cold",
+        "a pot with a trunk",
+        "a tiny whale in a mug"
+      ]
+    },
+    "de": {
+      "prompt": "ein Elefant versteckt sich in der Teekanne",
+      "decoys": [
+        "eine Maus badet in der Tasse",
+        "ein Flaschengeist mit Schnupfen",
+        "ein Topf mit Rüssel",
+        "ein winziger Wal im Becher"
+      ]
+    },
+    "pt-BR": {
+      "prompt": "um elefante escondido no bule",
+      "decoys": [
+        "um ratinho tomando banho na xícara",
+        "um gênio resfriado",
+        "uma panela com tromba",
+        "uma baleia minúscula na caneca"
+      ]
+    }
+  },
+  {
+    "id": "mermaid-shoes",
+    "en": {
+      "prompt": "a mermaid shopping for shoes",
+      "decoys": [
+        "a snake buying trousers",
+        "a fish trying on socks",
+        "a centaur in a fitting room",
+        "a seal in high heels"
+      ]
+    },
+    "de": {
+      "prompt": "eine Meerjungfrau kauft Schuhe",
+      "decoys": [
+        "eine Schlange kauft eine Hose",
+        "ein Fisch probiert Socken an",
+        "ein Zentaur in der Umkleide",
+        "eine Robbe in Stöckelschuhen"
+      ]
+    },
+    "pt-BR": {
+      "prompt": "uma sereia comprando sapatos",
+      "decoys": [
+        "uma cobra comprando calça",
+        "um peixe experimentando meias",
+        "um centauro no provador",
+        "uma foca de salto alto"
+      ]
+    }
+  },
+  {
+    "id": "lighthouse-disco",
+    "en": {
+      "prompt": "a lighthouse disco",
+      "decoys": [
+        "a party on a chimney",
+        "a giant lamp dancing",
+        "a rocket concert",
+        "a tower full of dancers"
+      ]
+    },
+    "de": {
+      "prompt": "eine Disco im Leuchtturm",
+      "decoys": [
+        "eine Party auf dem Schornstein",
+        "eine tanzende Riesenlampe",
+        "ein Raketenkonzert",
+        "ein Turm voller Tänzer"
+      ]
+    },
+    "pt-BR": {
+      "prompt": "uma balada no farol",
+      "decoys": [
+        "uma festa na chaminé",
+        "um abajur gigante dançando",
+        "um show num foguete",
+        "uma torre cheia de dançarinos"
+      ]
+    }
+  },
+  {
+    "id": "frog-prince-refuses",
+    "en": {
+      "prompt": "a frog refusing to be kissed",
+      "decoys": [
+        "a princess chasing a toad",
+        "a frog with lipstick marks",
+        "a prince turning into a frog",
+        "a toad wearing armour"
+      ]
+    },
+    "de": {
+      "prompt": "ein Frosch, der nicht geküsst werden will",
+      "decoys": [
+        "eine Prinzessin jagt eine Kröte",
+        "ein Frosch voller Lippenstift",
+        "ein Prinz wird zum Frosch",
+        "eine Kröte in Rüstung"
+      ]
+    },
+    "pt-BR": {
+      "prompt": "um sapo recusando um beijo",
+      "decoys": [
+        "uma princesa perseguindo um sapo",
+        "um sapo cheio de marcas de batom",
+        "um príncipe virando sapo",
+        "um sapo de armadura"
+      ]
+    }
+  },
+  {
+    "id": "tree-phone",
+    "en": {
+      "prompt": "a tree talking on the phone",
+      "decoys": [
+        "an owl with a mobile",
+        "a bush taking a photo",
+        "a woodpecker calling home",
+        "a log watching television"
+      ]
+    },
+    "de": {
+      "prompt": "ein Baum telefoniert",
+      "decoys": [
+        "eine Eule mit Handy",
+        "ein Busch macht ein Foto",
+        "ein Specht ruft zu Hause an",
+        "ein Baumstamm sieht fern"
+      ]
+    },
+    "pt-BR": {
+      "prompt": "uma árvore falando ao telefone",
+      "decoys": [
+        "uma coruja com celular",
+        "um arbusto tirando foto",
+        "um pica-pau ligando para casa",
+        "um tronco vendo televisão"
+      ]
+    }
+  },
+  {
+    "id": "hamster-gym",
+    "en": {
+      "prompt": "a hamster lifting weights",
+      "decoys": [
+        "a mouse boxing a cheese",
+        "a guinea pig on a trampoline",
+        "a squirrel doing push-ups",
+        "a rabbit pulling a truck"
+      ]
+    },
+    "de": {
+      "prompt": "ein Hamster beim Gewichtheben",
+      "decoys": [
+        "eine Maus boxt gegen Käse",
+        "ein Meerschweinchen auf dem Trampolin",
+        "ein Eichhörnchen macht Liegestütze",
+        "ein Hase zieht einen Lastwagen"
+      ]
+    },
+    "pt-BR": {
+      "prompt": "um hamster levantando peso",
+      "decoys": [
+        "um camundongo boxeando um queijo",
+        "um porquinho-da-índia no trampolim",
+        "um esquilo fazendo flexões",
+        "um coelho puxando um caminhão"
+      ]
+    }
+  },
+  {
+    "id": "invisible-dog",
+    "en": {
+      "prompt": "walking an invisible dog",
+      "decoys": [
+        "a leash pulling a man",
+        "flying a kite without a string",
+        "a kennel with nobody home",
+        "a man losing a tug of war"
+      ]
+    },
+    "de": {
+      "prompt": "Gassi gehen mit einem unsichtbaren Hund",
+      "decoys": [
+        "eine Leine zieht einen Mann",
+        "ein Drachen ohne Schnur",
+        "eine leere Hundehütte",
+        "ein Mann verliert beim Tauziehen"
+      ]
+    },
+    "pt-BR": {
+      "prompt": "passeando com um cachorro invisível",
+      "decoys": [
+        "uma coleira arrastando um homem",
+        "uma pipa sem linha",
+        "uma casinha de cachorro vazia",
+        "um homem perdendo no cabo de guerra"
+      ]
+    }
+  },
+  {
+    "id": "chef-explosion",
+    "en": {
+      "prompt": "a soup that exploded",
+      "decoys": [
+        "a volcano in a saucepan",
+        "a chef with no eyebrows",
+        "a kitchen painted with tomato",
+        "a pressure cooker rocket"
+      ]
+    },
+    "de": {
+      "prompt": "eine explodierte Suppe",
+      "decoys": [
+        "ein Vulkan im Kochtopf",
+        "ein Koch ohne Augenbrauen",
+        "eine Küche voller Tomatensoße",
+        "eine Rakete aus dem Schnellkochtopf"
+      ]
+    },
+    "pt-BR": {
+      "prompt": "uma sopa que explodiu",
+      "decoys": [
+        "um vulcão na panela",
+        "um cozinheiro sem sobrancelhas",
+        "uma cozinha pintada de tomate",
+        "uma panela de pressão foguete"
+      ]
+    }
+  },
+  {
+    "id": "snowman-summer",
+    "en": {
+      "prompt": "a snowman hiding in the fridge",
+      "decoys": [
+        "ice cream with a fan",
+        "a melting wizard",
+        "a penguin in the freezer",
+        "a candle afraid of summer"
+      ]
+    },
+    "de": {
+      "prompt": "ein Schneemann versteckt sich im Kühlschrank",
+      "decoys": [
+        "ein Eis mit Ventilator",
+        "ein schmelzender Zauberer",
+        "ein Pinguin im Gefrierfach",
+        "eine Kerze mit Angst vor dem Sommer"
+      ]
+    },
+    "pt-BR": {
+      "prompt": "um boneco de neve escondido na geladeira",
+      "decoys": [
+        "um sorvete com ventilador",
+        "um mago derretendo",
+        "um pinguim no congelador",
+        "uma vela com medo do verão"
+      ]
+    }
+  },
+  {
+    "id": "parrot-secret",
+    "en": {
+      "prompt": "a parrot telling your secret",
+      "decoys": [
+        "a gossiping goldfish",
+        "a crow with a megaphone",
+        "a bird reading a diary",
+        "a budgie on the phone"
+      ]
+    },
+    "de": {
+      "prompt": "ein Papagei verrät dein Geheimnis",
+      "decoys": [
+        "ein tratschender Goldfisch",
+        "eine Krähe mit Megafon",
+        "ein Vogel liest ein Tagebuch",
+        "ein Wellensittich am Telefon"
+      ]
+    },
+    "pt-BR": {
+      "prompt": "um papagaio contando seu segredo",
+      "decoys": [
+        "um peixinho-dourado fofoqueiro",
+        "um corvo com megafone",
+        "um passarinho lendo um diário",
+        "um periquito no telefone"
+      ]
+    }
+  },
+  {
+    "id": "caveman-laptop",
+    "en": {
+      "prompt": "a caveman using a laptop",
+      "decoys": [
+        "a viking sending a text",
+        "a pharaoh playing video games",
+        "an ape reading the manual",
+        "a stone wheel with a screen"
+      ]
+    },
+    "de": {
+      "prompt": "ein Höhlenmensch am Laptop",
+      "decoys": [
+        "ein Wikinger schreibt eine SMS",
+        "ein Pharao beim Videospielen",
+        "ein Affe liest die Anleitung",
+        "ein Steinrad mit Bildschirm"
+      ]
+    },
+    "pt-BR": {
+      "prompt": "um homem das cavernas no notebook",
+      "decoys": [
+        "um viking mandando mensagem",
+        "um faraó jogando videogame",
+        "um macaco lendo o manual",
+        "uma roda de pedra com tela"
+      ]
+    }
+  },
+  {
+    "id": "kite-fishing",
+    "en": {
+      "prompt": "fishing for birds with a kite",
+      "decoys": [
+        "a fish flying a kite",
+        "catching clouds with a net",
+        "a fisherman hooking the sun",
+        "an angler in a tree"
+      ]
+    },
+    "de": {
+      "prompt": "Vogelangeln mit einem Drachen",
+      "decoys": [
+        "ein Fisch lässt Drachen steigen",
+        "Wolken mit dem Kescher fangen",
+        "ein Angler hat die Sonne am Haken",
+        "ein Angler im Baum"
+      ]
+    },
+    "pt-BR": {
+      "prompt": "pescando pássaros com uma pipa",
+      "decoys": [
+        "um peixe soltando pipa",
+        "pegando nuvens com uma rede",
+        "um pescador fisgando o sol",
+        "um pescador em cima da árvore"
+      ]
+    }
+  },
+  {
+    "id": "tiny-giant",
+    "en": {
+      "prompt": "a giant afraid of a mouse",
+      "decoys": [
+        "a troll on a tiny chair",
+        "an ogre holding a kitten",
+        "a huge man in a little car",
+        "a giant stepping on a toy brick"
+      ]
+    },
+    "de": {
+      "prompt": "ein Riese mit Angst vor einer Maus",
+      "decoys": [
+        "ein Troll auf einem Stühlchen",
+        "ein Oger hält ein Kätzchen",
+        "ein Hüne im Kleinwagen",
+        "ein Riese tritt auf einen Bauklotz"
+      ]
+    },
+    "pt-BR": {
+      "prompt": "um gigante com medo de um rato",
+      "decoys": [
+        "um troll numa cadeirinha",
+        "um ogro segurando um gatinho",
+        "um grandalhão num carrinho",
+        "um gigante pisando num bloquinho"
+      ]
+    }
+  },
+  {
+    "id": "banana-phone-call",
+    "en": {
+      "prompt": "an important call on a banana",
+      "decoys": [
+        "a businessman eating his phone",
+        "a monkey working at a call centre",
+        "a cucumber telescope",
+        "a chef shouting into a carrot"
+      ]
+    },
+    "de": {
+      "prompt": "ein wichtiger Anruf per Banane",
+      "decoys": [
+        "ein Geschäftsmann isst sein Handy",
+        "ein Affe im Callcenter",
+        "ein Fernrohr aus einer Gurke",
+        "ein Koch brüllt in eine Karotte"
+      ]
+    },
+    "pt-BR": {
+      "prompt": "uma ligação importante numa banana",
+      "decoys": [
+        "um executivo comendo o celular",
+        "um macaco no telemarketing",
+        "uma luneta de pepino",
+        "um chef gritando numa cenoura"
+      ]
+    }
+  },
+  {
+    "id": "witch-vacuum",
+    "en": {
+      "prompt": "a witch riding a vacuum cleaner",
+      "decoys": [
+        "a wizard on a flying mop",
+        "a granny on a lawnmower",
+        "a flying carpet cleaner",
+        "a hoover eating a hat"
+      ]
+    },
+    "de": {
+      "prompt": "eine Hexe auf dem Staubsauger",
+      "decoys": [
+        "ein Zauberer auf fliegendem Wischmopp",
+        "eine Oma auf dem Rasenmäher",
+        "ein fliegender Teppichreiniger",
+        "ein Staubsauger frisst einen Hut"
+      ]
+    },
+    "pt-BR": {
+      "prompt": "uma bruxa voando num aspirador",
+      "decoys": [
+        "um mago num esfregão voador",
+        "uma vovó no cortador de grama",
+        "um tapete voador sendo lavado",
+        "um aspirador engolindo um chapéu"
+      ]
+    }
+  },
+  {
+    "id": "lion-bath",
+    "en": {
+      "prompt": "a lion that hates bath time",
+      "decoys": [
+        "a tiger losing its stripes",
+        "a wet cat taking revenge",
+        "a bear stuck in a bathtub",
+        "washing a very angry dog"
+      ]
+    },
+    "de": {
+      "prompt": "ein Löwe, der Baden hasst",
+      "decoys": [
+        "ein Tiger verliert seine Streifen",
+        "die Rache einer nassen Katze",
+        "ein Bär steckt in der Wanne fest",
+        "ein sehr wütender Hund beim Baden"
+      ]
+    },
+    "pt-BR": {
+      "prompt": "um leão que odeia banho",
+      "decoys": [
+        "um tigre perdendo as listras",
+        "a vingança de um gato molhado",
+        "um urso preso na banheira",
+        "dando banho num cachorro furioso"
+      ]
+    }
+  },
+  {
+    "id": "cheese-castle",
+    "en": {
+      "prompt": "a castle made of cheese",
+      "decoys": [
+        "a house made of bread",
+        "a fortress of jelly",
+        "a mouse kingdom",
+        "a palace with many holes"
+      ]
+    },
+    "de": {
+      "prompt": "eine Burg aus Käse",
+      "decoys": [
+        "ein Haus aus Brot",
+        "eine Festung aus Wackelpudding",
+        "ein Mäusekönigreich",
+        "ein Palast voller Löcher"
+      ]
+    },
+    "pt-BR": {
+      "prompt": "um castelo de queijo",
+      "decoys": [
+        "uma casa de pão",
+        "uma fortaleza de gelatina",
+        "um reino de ratos",
+        "um palácio cheio de buracos"
+      ]
+    }
+  },
+  {
+    "id": "sleepwalking-chef",
+    "en": {
+      "prompt": "a chef cooking while asleep",
+      "decoys": [
+        "a sleepwalker at the fridge",
+        "a baker hugging dough",
+        "a waiter dreaming of soup",
+        "a pyjama party in a restaurant"
+      ]
+    },
+    "de": {
+      "prompt": "ein Koch kocht im Schlaf",
+      "decoys": [
+        "ein Schlafwandler am Kühlschrank",
+        "ein Bäcker umarmt den Teig",
+        "ein Kellner träumt von Suppe",
+        "eine Pyjamaparty im Restaurant"
+      ]
+    },
+    "pt-BR": {
+      "prompt": "um chef cozinhando dormindo",
+      "decoys": [
+        "um sonâmbulo na geladeira",
+        "um padeiro abraçando a massa",
+        "um garçom sonhando com sopa",
+        "uma festa do pijama no restaurante"
+      ]
+    }
+  },
+  {
+    "id": "dinosaur-bus",
+    "en": {
+      "prompt": "a dinosaur driving a school bus",
+      "decoys": [
+        "a crocodile taxi driver",
+        "a T. rex trying to steer",
+        "a school trip into a volcano",
+        "children riding a dinosaur"
+      ]
+    },
+    "de": {
+      "prompt": "ein Dinosaurier fährt den Schulbus",
+      "decoys": [
+        "ein Krokodil als Taxifahrer",
+        "ein T-Rex versucht zu lenken",
+        "ein Schulausflug in den Vulkan",
+        "Kinder reiten auf einem Dinosaurier"
+      ]
+    },
+    "pt-BR": {
+      "prompt": "um dinossauro dirigindo o ônibus escolar",
+      "decoys": [
+        "um jacaré taxista",
+        "um tiranossauro tentando virar o volante",
+        "um passeio escolar no vulcão",
+        "crianças montadas num dinossauro"
+      ]
+    }
+  },
+  {
+    "id": "upside-down-house",
+    "en": {
+      "prompt": "a house built upside down",
+      "decoys": [
+        "a family living on the ceiling",
+        "a tree with roots in the sky",
+        "a bat's living room",
+        "a car parked on the roof"
+      ]
+    },
+    "de": {
+      "prompt": "ein Haus, das kopfsteht",
+      "decoys": [
+        "eine Familie wohnt an der Decke",
+        "ein Baum mit Wurzeln im Himmel",
+        "das Wohnzimmer einer Fledermaus",
+        "ein Auto parkt auf dem Dach"
+      ]
+    },
+    "pt-BR": {
+      "prompt": "uma casa de cabeça para baixo",
+      "decoys": [
+        "uma família morando no teto",
+        "uma árvore com raízes no céu",
+        "a sala de um morcego",
+        "um carro estacionado no telhado"
+      ]
+    }
+  },
+  {
+    "id": "knight-can-opener",
+    "en": {
+      "prompt": "a knight stuck in his armour",
+      "decoys": [
+        "a robot needing a tin opener",
+        "a man wearing a saucepan",
+        "a turtle that lost its key",
+        "a soldier in a sardine tin"
+      ]
+    },
+    "de": {
+      "prompt": "ein Ritter klemmt in seiner Rüstung",
+      "decoys": [
+        "ein Roboter braucht einen Dosenöffner",
+        "ein Mann mit Kochtopf auf dem Kopf",
+        "eine Schildkröte ohne Schlüssel",
+        "ein Soldat in der Sardinenbüchse"
+      ]
+    },
+    "pt-BR": {
+      "prompt": "um cavaleiro preso na armadura",
+      "decoys": [
+        "um robô precisando de abridor de latas",
+        "um homem vestindo uma panela",
+        "uma tartaruga que perdeu a chave",
+        "um soldado numa lata de sardinha"
+      ]
+    }
+  },
+  {
+    "id": "flamingo-tired",
+    "en": {
+      "prompt": "a flamingo with tired legs",
+      "decoys": [
+        "a stork on crutches",
+        "a heron in a wheelchair",
+        "a pink bird lying down",
+        "a chicken on stilts"
+      ]
+    },
+    "de": {
+      "prompt": "ein Flamingo mit müden Beinen",
+      "decoys": [
+        "ein Storch auf Krücken",
+        "ein Reiher im Rollstuhl",
+        "ein rosa Vogel legt sich hin",
+        "ein Huhn auf Stelzen"
+      ]
+    },
+    "pt-BR": {
+      "prompt": "um flamingo de pernas cansadas",
+      "decoys": [
+        "uma cegonha de muletas",
+        "uma garça de cadeira de rodas",
+        "um pássaro rosa deitado",
+        "uma galinha de pernas de pau"
+      ]
+    }
+  },
+  {
+    "id": "sun-sunglasses",
+    "en": {
+      "prompt": "the sun hiding from the rain",
+      "decoys": [
+        "the moon wearing sunglasses",
+        "a star with sunburn",
+        "the sun going to bed early",
+        "a planet with an umbrella"
+      ]
+    },
+    "de": {
+      "prompt": "die Sonne versteckt sich vor dem Regen",
+      "decoys": [
+        "der Mond mit Sonnenbrille",
+        "ein Stern mit Sonnenbrand",
+        "die Sonne geht früh ins Bett",
+        "ein Planet mit Regenschirm"
+      ]
+    },
+    "pt-BR": {
+      "prompt": "o sol se escondendo da chuva",
+      "decoys": [
+        "a lua de óculos escuros",
+        "uma estrela queimada de sol",
+        "o sol indo dormir cedo",
+        "um planeta de guarda-chuva"
+      ]
+    }
+  },
+  {
+    "id": "worm-apartment",
+    "en": {
+      "prompt": "a worm's dream apartment",
+      "decoys": [
+        "an apple with a balcony",
+        "a mole's swimming pool",
+        "a snail selling its house",
+        "a pear with a front door"
+      ]
+    },
+    "de": {
+      "prompt": "die Traumwohnung eines Wurms",
+      "decoys": [
+        "ein Apfel mit Balkon",
+        "das Schwimmbad eines Maulwurfs",
+        "eine Schnecke verkauft ihr Haus",
+        "eine Birne mit Haustür"
+      ]
+    },
+    "pt-BR": {
+      "prompt": "o apartamento dos sonhos de uma minhoca",
+      "decoys": [
+        "uma maçã com varanda",
+        "a piscina de uma toupeira",
+        "um caracol vendendo a casa",
+        "uma pera com porta de entrada"
+      ]
+    }
+  },
+  {
+    "id": "balloon-commute",
+    "en": {
+      "prompt": "going to work by balloon",
+      "decoys": [
+        "a man carried off by party balloons",
+        "an office in the sky",
+        "a flying briefcase",
+        "a cow tied to balloons"
+      ]
+    },
+    "de": {
+      "prompt": "mit dem Ballon zur Arbeit",
+      "decoys": [
+        "ein Mann fliegt mit Luftballons davon",
+        "ein Büro im Himmel",
+        "ein fliegender Aktenkoffer",
+        "eine Kuh an Luftballons"
+      ]
+    },
+    "pt-BR": {
+      "prompt": "indo trabalhar de balão",
+      "decoys": [
+        "um homem levado por balões de festa",
+        "um escritório no céu",
+        "uma maleta voadora",
+        "uma vaca amarrada em balões"
+      ]
+    }
+  },
+  {
+    "id": "zombie-gardener",
+    "en": {
+      "prompt": "a zombie watering flowers",
+      "decoys": [
+        "a skeleton planting itself",
+        "a mummy mowing the lawn",
+        "a hand growing in a flower pot",
+        "a gardener buried up to the neck"
+      ]
+    },
+    "de": {
+      "prompt": "ein Zombie gießt Blumen",
+      "decoys": [
+        "ein Skelett pflanzt sich selbst ein",
+        "eine Mumie mäht den Rasen",
+        "eine Hand wächst im Blumentopf",
+        "ein Gärtner, bis zum Hals eingegraben"
+      ]
+    },
+    "pt-BR": {
+      "prompt": "um zumbi regando flores",
+      "decoys": [
+        "um esqueleto se plantando",
+        "uma múmia cortando a grama",
+        "uma mão crescendo num vaso",
+        "um jardineiro enterrado até o pescoço"
+      ]
+    }
+  },
+  {
+    "id": "whale-bathtub",
+    "en": {
+      "prompt": "a whale in a paddling pool",
+      "decoys": [
+        "a dolphin in the sink",
+        "a shark in a washing basket",
+        "a hippo in a bucket",
+        "a kraken in the toilet"
+      ]
+    },
+    "de": {
+      "prompt": "ein Wal im Planschbecken",
+      "decoys": [
+        "ein Delfin im Waschbecken",
+        "ein Hai im Wäschekorb",
+        "ein Nilpferd im Eimer",
+        "ein Krake im Klo"
+      ]
+    },
+    "pt-BR": {
+      "prompt": "uma baleia na piscina de plástico",
+      "decoys": [
+        "um golfinho na pia",
+        "um tubarão no cesto de roupa",
+        "um hipopótamo num balde",
+        "um polvo gigante na privada"
+      ]
+    }
+  },
+  {
+    "id": "alien-tourist",
+    "en": {
+      "prompt": "an alien asking for directions",
+      "decoys": [
+        "a Martian holding a map upside down",
+        "a green tourist with a camera",
+        "a spaceship in a car park",
+        "an alien hitchhiking"
+      ]
+    },
+    "de": {
+      "prompt": "ein Alien fragt nach dem Weg",
+      "decoys": [
+        "ein Marsmensch hält die Karte falsch herum",
+        "ein grüner Tourist mit Kamera",
+        "ein Raumschiff auf dem Parkplatz",
+        "ein Alien fährt per Anhalter"
+      ]
+    },
+    "pt-BR": {
+      "prompt": "um alienígena pedindo informação",
+      "decoys": [
+        "um marciano com o mapa de ponta-cabeça",
+        "um turista verde com câmera",
+        "uma nave no estacionamento",
+        "um alienígena pedindo carona"
+      ]
+    }
+  },
+  {
+    "id": "cake-hostage",
+    "en": {
+      "prompt": "a cake being held hostage",
+      "decoys": [
+        "a biscuit behind bars",
+        "a cupcake calling the police",
+        "a pie tied to a chair",
+        "a birthday cake with bodyguards"
+      ]
+    },
+    "de": {
+      "prompt": "eine Torte als Geisel",
+      "decoys": [
+        "ein Keks hinter Gittern",
+        "ein Muffin ruft die Polizei",
+        "ein Kuchen, an einen Stuhl gefesselt",
+        "eine Geburtstagstorte mit Leibwächtern"
+      ]
+    },
+    "pt-BR": {
+      "prompt": "um bolo feito refém",
+      "decoys": [
+        "um biscoito atrás das grades",
+        "um bolinho chamando a polícia",
+        "uma torta amarrada na cadeira",
+        "um bolo de aniversário com seguranças"
+      ]
+    }
+  },
+  {
+    "id": "spider-barber",
+    "en": {
+      "prompt": "a spider knitting a sweater",
+      "decoys": [
+        "a granny caught in a web",
+        "a sheep knitting itself",
+        "a silkworm running a shop",
+        "a spider with eight mittens"
+      ]
+    },
+    "de": {
+      "prompt": "eine Spinne strickt einen Pulli",
+      "decoys": [
+        "eine Oma im Spinnennetz",
+        "ein Schaf strickt sich selbst",
+        "eine Seidenraupe mit eigenem Laden",
+        "eine Spinne mit acht Fäustlingen"
+      ]
+    },
+    "pt-BR": {
+      "prompt": "uma aranha tricotando um suéter",
+      "decoys": [
+        "uma vovó presa na teia",
+        "uma ovelha tricotando a si mesma",
+        "um bicho-da-seda dono de loja",
+        "uma aranha com oito luvas"
+      ]
+    }
+  },
+  {
+    "id": "magnet-man",
+    "en": {
+      "prompt": "a man who attracts spoons",
+      "decoys": [
+        "a fridge wearing medals",
+        "a magician losing his cutlery",
+        "a knight stuck to a magnet",
+        "a shower of forks"
+      ]
+    },
+    "de": {
+      "prompt": "ein Mann, der Löffel anzieht",
+      "decoys": [
+        "ein Kühlschrank mit Orden",
+        "ein Zauberer verliert sein Besteck",
+        "ein Ritter klebt am Magneten",
+        "eine Dusche aus Gabeln"
+      ]
+    },
+    "pt-BR": {
+      "prompt": "um homem que atrai colheres",
+      "decoys": [
+        "uma geladeira cheia de medalhas",
+        "um mágico perdendo os talheres",
+        "um cavaleiro grudado num ímã",
+        "uma chuva de garfos"
+      ]
+    }
+  },
+  {
+    "id": "owl-night-shift",
+    "en": {
+      "prompt": "an owl asleep on the night shift",
+      "decoys": [
+        "a bat drinking coffee",
+        "a guard dog in pyjamas",
+        "a sleepy security camera",
+        "a sheep counting people"
+      ]
+    },
+    "de": {
+      "prompt": "eine Eule schläft in der Nachtschicht",
+      "decoys": [
+        "eine Fledermaus trinkt Kaffee",
+        "ein Wachhund im Schlafanzug",
+        "eine müde Überwachungskamera",
+        "ein Schaf zählt Menschen"
+      ]
+    },
+    "pt-BR": {
+      "prompt": "uma coruja dormindo no turno da noite",
+      "decoys": [
+        "um morcego tomando café",
+        "um cão de guarda de pijama",
+        "uma câmera de segurança sonolenta",
+        "uma ovelha contando pessoas"
+      ]
+    }
+  },
+  {
+    "id": "hot-dog-walk",
+    "en": {
+      "prompt": "a hot dog taking a dog for a walk",
+      "decoys": [
+        "a sausage dog in a bun",
+        "a dog selling sausages",
+        "a puppy chasing a butcher",
+        "a pretzel on a leash"
+      ]
+    },
+    "de": {
+      "prompt": "ein Hotdog geht mit einem Hund Gassi",
+      "decoys": [
+        "ein Dackel im Brötchen",
+        "ein Hund verkauft Würstchen",
+        "ein Welpe jagt den Metzger",
+        "eine Brezel an der Leine"
+      ]
+    },
+    "pt-BR": {
+      "prompt": "um cachorro-quente passeando com um cão",
+      "decoys": [
+        "um salsicha dentro de um pão",
+        "um cachorro vendendo linguiça",
+        "um filhote perseguindo o açougueiro",
+        "um pretzel de coleira"
+      ]
+    }
+  },
+  {
+    "id": "cannon-commute",
+    "en": {
+      "prompt": "a man leaving home by cannon",
+      "decoys": [
+        "a circus act through a window",
+        "a postman with a catapult",
+        "a granny on a rocket chair",
+        "jumping to work on a pogo stick"
+      ]
+    },
+    "de": {
+      "prompt": "ein Mann verlässt das Haus per Kanone",
+      "decoys": [
+        "eine Zirkusnummer durchs Fenster",
+        "ein Postbote mit Katapult",
+        "eine Oma auf dem Raketenstuhl",
+        "mit dem Hüpfstab zur Arbeit"
+      ]
+    },
+    "pt-BR": {
+      "prompt": "um homem saindo de casa num canhão",
+      "decoys": [
+        "um número de circo pela janela",
+        "um carteiro com catapulta",
+        "uma vovó numa cadeira-foguete",
+        "indo trabalhar de pula-pula"
+      ]
+    }
+  },
+  {
+    "id": "book-monster",
+    "en": {
+      "prompt": "a book eating its reader",
+      "decoys": [
+        "a library with teeth",
+        "a student swallowed by homework",
+        "a dictionary with a tongue",
+        "a bookworm with a napkin"
+      ]
+    },
+    "de": {
+      "prompt": "ein Buch frisst seinen Leser",
+      "decoys": [
+        "eine Bibliothek mit Zähnen",
+        "ein Schüler, von Hausaufgaben verschluckt",
+        "ein Wörterbuch mit Zunge",
+        "ein Bücherwurm mit Serviette"
+      ]
+    },
+    "pt-BR": {
+      "prompt": "um livro devorando o leitor",
+      "decoys": [
+        "uma biblioteca com dentes",
+        "um aluno engolido pela lição de casa",
+        "um dicionário com língua",
+        "uma traça de guardanapo"
+      ]
+    }
+  },
+  {
+    "id": "goat-on-car",
+    "en": {
+      "prompt": "a goat eating a car",
+      "decoys": [
+        "a cow sitting on a van",
+        "a billy goat chewing a tyre",
+        "a donkey in the driver's seat",
+        "a sheep washing a tractor"
+      ]
+    },
+    "de": {
+      "prompt": "eine Ziege frisst ein Auto",
+      "decoys": [
+        "eine Kuh sitzt auf einem Lieferwagen",
+        "ein Ziegenbock kaut auf einem Reifen",
+        "ein Esel am Steuer",
+        "ein Schaf wäscht einen Traktor"
+      ]
+    },
+    "pt-BR": {
+      "prompt": "uma cabra comendo um carro",
+      "decoys": [
+        "uma vaca sentada numa van",
+        "um bode mastigando um pneu",
+        "um burro ao volante",
+        "uma ovelha lavando um trator"
+      ]
+    }
+  },
+  {
+    "id": "dentist-dragon",
+    "en": {
+      "prompt": "a knight working as a dragon's dentist",
+      "decoys": [
+        "a mouse pulling a lion's tooth",
+        "a fireman inside a dragon's mouth",
+        "a dwarf polishing giant teeth",
+        "a dragon with a gold tooth"
+      ]
+    },
+    "de": {
+      "prompt": "ein Ritter als Zahnarzt eines Drachen",
+      "decoys": [
+        "eine Maus zieht einem Löwen einen Zahn",
+        "ein Feuerwehrmann im Drachenmaul",
+        "ein Zwerg poliert Riesenzähne",
+        "ein Drache mit Goldzahn"
+      ]
+    },
+    "pt-BR": {
+      "prompt": "um cavaleiro dentista de dragão",
+      "decoys": [
+        "um rato arrancando o dente de um leão",
+        "um bombeiro dentro da boca do dragão",
+        "um anão polindo dentes gigantes",
+        "um dragão com dente de ouro"
+      ]
+    }
+  },
+  {
+    "id": "scarecrow-friends",
+    "en": {
+      "prompt": "a scarecrow making friends with crows",
+      "decoys": [
+        "a snowman hugging a fireman",
+        "a mouse trap having tea with mice",
+        "a lonely statue feeding pigeons",
+        "a farmer dancing with birds"
+      ]
+    },
+    "de": {
+      "prompt": "eine Vogelscheuche freundet sich mit Krähen an",
+      "decoys": [
+        "ein Schneemann umarmt einen Feuerwehrmann",
+        "eine Mausefalle trinkt Tee mit Mäusen",
+        "eine einsame Statue füttert Tauben",
+        "ein Bauer tanzt mit Vögeln"
+      ]
+    },
+    "pt-BR": {
+      "prompt": "um espantalho fazendo amizade com corvos",
+      "decoys": [
+        "um boneco de neve abraçando um bombeiro",
+        "uma ratoeira tomando chá com ratos",
+        "uma estátua solitária dando milho aos pombos",
+        "um fazendeiro dançando com pássaros"
+      ]
+    }
+  },
+  {
+    "id": "statue-itch",
+    "en": {
+      "prompt": "a statue with an itch",
+      "decoys": [
+        "a mannequin trying not to sneeze",
+        "a frozen dancer with a fly on its nose",
+        "a monument scratching its back",
+        "a wax figure melting"
+      ]
+    },
+    "de": {
+      "prompt": "eine Statue, die es juckt",
+      "decoys": [
+        "eine Schaufensterpuppe unterdrückt ein Niesen",
+        "ein erstarrter Tänzer mit Fliege auf der Nase",
+        "ein Denkmal kratzt sich den Rücken",
+        "eine schmelzende Wachsfigur"
+      ]
+    },
+    "pt-BR": {
+      "prompt": "uma estátua com coceira",
+      "decoys": [
+        "um manequim segurando o espirro",
+        "um dançarino parado com uma mosca no nariz",
+        "um monumento coçando as costas",
+        "uma figura de cera derretendo"
+      ]
+    }
+  },
+  {
+    "id": "piano-picnic",
+    "en": {
+      "prompt": "a picnic on a falling piano",
+      "decoys": [
+        "a piano on a parachute",
+        "a concert down a waterfall",
+        "a pianist chased by a piano",
+        "sandwiches on a grand piano"
+      ]
+    },
+    "de": {
+      "prompt": "ein Picknick auf einem fallenden Klavier",
+      "decoys": [
+        "ein Klavier am Fallschirm",
+        "ein Konzert im Wasserfall",
+        "ein Klavier verfolgt den Pianisten",
+        "Butterbrote auf dem Flügel"
+      ]
+    },
+    "pt-BR": {
+      "prompt": "um piquenique num piano em queda",
+      "decoys": [
+        "um piano de paraquedas",
+        "um concerto descendo a cachoeira",
+        "um pianista fugindo do piano",
+        "sanduíches em cima do piano de cauda"
+      ]
+    }
+  },
+  {
+    "id": "toothbrush-sword",
+    "en": {
+      "prompt": "a duel with toothbrushes",
+      "decoys": [
+        "a knight fighting plaque",
+        "a musketeer with a feather duster",
+        "children fencing with leeks",
+        "a toilet brush knighting a cat"
+      ]
+    },
+    "de": {
+      "prompt": "ein Duell mit Zahnbürsten",
+      "decoys": [
+        "ein Ritter im Kampf gegen Zahnbelag",
+        "ein Musketier mit Staubwedel",
+        "Kinder fechten mit Lauchstangen",
+        "eine Katze wird mit der Klobürste zum Ritter"
+      ]
+    },
+    "pt-BR": {
+      "prompt": "um duelo de escovas de dente",
+      "decoys": [
+        "um cavaleiro lutando contra a placa",
+        "um mosqueteiro com um espanador",
+        "crianças duelando com alho-poró",
+        "um gato sendo nomeado com a escova sanitária"
+      ]
+    }
+  },
+  {
+    "id": "mole-sunbathing",
+    "en": {
+      "prompt": "a mole on a sunbed",
+      "decoys": [
+        "a bat at the beach",
+        "an earthworm with sunglasses",
+        "a miner seeing the sun",
+        "a cave fish on holiday"
+      ]
+    },
+    "de": {
+      "prompt": "ein Maulwurf auf der Sonnenbank",
+      "decoys": [
+        "eine Fledermaus am Strand",
+        "ein Regenwurm mit Sonnenbrille",
+        "ein Bergmann sieht die Sonne",
+        "ein Höhlenfisch im Urlaub"
+      ]
+    },
+    "pt-BR": {
+      "prompt": "uma toupeira no bronzeamento",
+      "decoys": [
+        "um morcego na praia",
+        "uma minhoca de óculos escuros",
+        "um mineiro vendo o sol",
+        "um peixe de caverna de férias"
+      ]
+    }
+  },
+  {
+    "id": "jellyfish-lamp",
+    "en": {
+      "prompt": "a jellyfish as a bedside lamp",
+      "decoys": [
+        "a firefly in a chandelier",
+        "an octopus lampshade",
+        "a glowing umbrella",
+        "a ghost holding a light bulb"
+      ]
+    },
+    "de": {
+      "prompt": "eine Qualle als Nachttischlampe",
+      "decoys": [
+        "ein Glühwürmchen im Kronleuchter",
+        "ein Tintenfisch als Lampenschirm",
+        "ein leuchtender Schirm",
+        "ein Geist mit Glühbirne"
+      ]
+    },
+    "pt-BR": {
+      "prompt": "uma água-viva de abajur",
+      "decoys": [
+        "um vaga-lume no lustre",
+        "um polvo de cúpula de luminária",
+        "um guarda-chuva que brilha",
+        "um fantasma segurando uma lâmpada"
+      ]
+    }
+  },
+  {
+    "id": "pirate-duck",
+    "en": {
+      "prompt": "a rubber duck commanding pirates",
+      "decoys": [
+        "a toy boat attacking a sailor",
+        "a duck with an eye patch",
+        "a bath full of treasure",
+        "a pirate afraid of bubbles"
+      ]
+    },
+    "de": {
+      "prompt": "eine Quietscheente befehligt Piraten",
+      "decoys": [
+        "ein Spielzeugboot greift einen Matrosen an",
+        "eine Ente mit Augenklappe",
+        "eine Wanne voller Schätze",
+        "ein Pirat mit Angst vor Seifenblasen"
+      ]
+    },
+    "pt-BR": {
+      "prompt": "um patinho de borracha comandando piratas",
+      "decoys": [
+        "um barquinho atacando um marinheiro",
+        "um pato de tapa-olho",
+        "uma banheira cheia de tesouro",
+        "um pirata com medo de bolhas"
+      ]
+    }
+  },
+  {
+    "id": "clown-funeral",
+    "en": {
+      "prompt": "a clown being very serious",
+      "decoys": [
+        "a mime shouting",
+        "a jester doing taxes",
+        "a circus bear in a suit",
+        "a balloon animal at a job interview"
+      ]
+    },
+    "de": {
+      "prompt": "ein todernster Clown",
+      "decoys": [
+        "ein schreiender Pantomime",
+        "ein Hofnarr macht die Steuererklärung",
+        "ein Zirkusbär im Anzug",
+        "ein Ballontier beim Vorstellungsgespräch"
+      ]
+    },
+    "pt-BR": {
+      "prompt": "um palhaço muito sério",
+      "decoys": [
+        "um mímico gritando",
+        "um bobo da corte declarando imposto",
+        "um urso de circo de terno",
+        "um bicho de balão numa entrevista de emprego"
+      ]
+    }
+  },
+  {
+    "id": "igloo-sauna",
+    "en": {
+      "prompt": "a sauna inside an igloo",
+      "decoys": [
+        "a campfire on an iceberg",
+        "a polar bear with a hot water bottle",
+        "an oven made of ice",
+        "a penguin boiling a kettle"
+      ]
+    },
+    "de": {
+      "prompt": "eine Sauna im Iglu",
+      "decoys": [
+        "ein Lagerfeuer auf dem Eisberg",
+        "ein Eisbär mit Wärmflasche",
+        "ein Backofen aus Eis",
+        "ein Pinguin kocht Teewasser"
+      ]
+    },
+    "pt-BR": {
+      "prompt": "uma sauna dentro de um iglu",
+      "decoys": [
+        "uma fogueira num iceberg",
+        "um urso-polar com bolsa de água quente",
+        "um forno feito de gelo",
+        "um pinguim fervendo água"
+      ]
+    }
+  },
+  {
+    "id": "ant-furniture",
+    "en": {
+      "prompt": "ants carrying off a sofa",
+      "decoys": [
+        "beetles moving house",
+        "a line of ants with a television",
+        "insects stealing a shoe",
+        "tiny removal men with a giant cherry"
+      ]
+    },
+    "de": {
+      "prompt": "Ameisen schleppen ein Sofa weg",
+      "decoys": [
+        "Käfer beim Umzug",
+        "eine Ameisenstraße mit Fernseher",
+        "Insekten klauen einen Schuh",
+        "winzige Möbelpacker mit Riesenkirsche"
+      ]
+    },
+    "pt-BR": {
+      "prompt": "formigas carregando um sofá",
+      "decoys": [
+        "besouros fazendo mudança",
+        "uma fila de formigas com uma televisão",
+        "insetos roubando um sapato",
+        "carregadores minúsculos com uma cereja gigante"
+      ]
+    }
+  },
+  {
+    "id": "horse-glasses",
+    "en": {
+      "prompt": "a horse getting its first glasses",
+      "decoys": [
+        "a mole at the optician",
+        "a zebra reading an eye chart",
+        "a unicorn with a monocle",
+        "a donkey wearing three pairs of glasses"
+      ]
+    },
+    "de": {
+      "prompt": "ein Pferd bekommt seine erste Brille",
+      "decoys": [
+        "ein Maulwurf beim Optiker",
+        "ein Zebra beim Sehtest",
+        "ein Einhorn mit Monokel",
+        "ein Esel mit drei Brillen"
+      ]
+    },
+    "pt-BR": {
+      "prompt": "um cavalo com seus primeiros óculos",
+      "decoys": [
+        "uma toupeira no oculista",
+        "uma zebra fazendo exame de vista",
+        "um unicórnio de monóculo",
+        "um burro usando três óculos"
+      ]
+    }
+  },
+  {
+    "id": "rocket-shed",
+    "en": {
+      "prompt": "a garden shed launching into space",
+      "decoys": [
+        "an outhouse with wings",
+        "a caravan on a rocket",
+        "a neighbour building a spaceship",
+        "a lawnmower orbiting the earth"
+      ]
+    },
+    "de": {
+      "prompt": "ein Gartenschuppen startet ins All",
+      "decoys": [
+        "ein Plumpsklo mit Flügeln",
+        "ein Wohnwagen auf einer Rakete",
+        "der Nachbar baut ein Raumschiff",
+        "ein Rasenmäher umkreist die Erde"
+      ]
+    },
+    "pt-BR": {
+      "prompt": "um barracão de jardim decolando",
+      "decoys": [
+        "uma casinha de banheiro com asas",
+        "um trailer num foguete",
+        "o vizinho construindo uma nave",
+        "um cortador de grama em órbita"
+      ]
+    }
+  },
+  {
+    "id": "turtle-racer",
+    "en": {
+      "prompt": "a turtle winning a car race",
+      "decoys": [
+        "a sloth with a speeding ticket",
+        "a tortoise with a jet pack",
+        "a snail on the winners' podium",
+        "a sloth running from the police"
+      ]
+    },
+    "de": {
+      "prompt": "eine Schildkröte gewinnt ein Autorennen",
+      "decoys": [
+        "ein Faultier mit Strafzettel",
+        "eine Schildkröte mit Raketenrucksack",
+        "eine Schnecke auf dem Siegertreppchen",
+        "ein Faultier auf der Flucht vor der Polizei"
+      ]
+    },
+    "pt-BR": {
+      "prompt": "uma tartaruga ganhando uma corrida de carros",
+      "decoys": [
+        "um bicho-preguiça multado por excesso de velocidade",
+        "um jabuti com mochila a jato",
+        "um caracol no pódio",
+        "um bicho-preguiça fugindo da polícia"
+      ]
+    }
+  },
+  {
+    "id": "ghost-scared",
+    "en": {
+      "prompt": "a ghost scared of a vacuum cleaner",
+      "decoys": [
+        "a skeleton afraid of a dog",
+        "a witch running from a bucket of water",
+        "a monster hiding from a toddler",
+        "a phantom stuck in a fan"
+      ]
+    },
+    "de": {
+      "prompt": "ein Gespenst mit Angst vorm Staubsauger",
+      "decoys": [
+        "ein Skelett mit Angst vor einem Hund",
+        "eine Hexe flieht vor einem Wassereimer",
+        "ein Monster versteckt sich vor einem Kleinkind",
+        "ein Phantom hängt im Ventilator"
+      ]
+    },
+    "pt-BR": {
+      "prompt": "um fantasma com medo de aspirador",
+      "decoys": [
+        "um esqueleto com medo de cachorro",
+        "uma bruxa fugindo de um balde d'água",
+        "um monstro se escondendo de um bebê",
+        "uma assombração presa no ventilador"
+      ]
+    }
+  },
+  {
+    "id": "yeti-hairdryer",
+    "en": {
+      "prompt": "a yeti with a hairdryer",
+      "decoys": [
+        "a gorilla having a blow-dry",
+        "a fluffy monster after the wash",
+        "a mammoth with curlers",
+        "an abominable barber"
+      ]
+    },
+    "de": {
+      "prompt": "ein Yeti mit Föhn",
+      "decoys": [
+        "ein Gorilla beim Haareföhnen",
+        "ein flauschiges Monster nach der Wäsche",
+        "ein Mammut mit Lockenwicklern",
+        "ein Schneemensch als Friseur"
+      ]
+    },
+    "pt-BR": {
+      "prompt": "um abominável homem das neves com secador",
+      "decoys": [
+        "um gorila fazendo escova",
+        "um monstro fofinho depois do banho",
+        "um mamute de bobes",
+        "um pé-grande cabeleireiro"
+      ]
+    }
+  },
+  {
+    "id": "pumpkin-driver",
+    "en": {
+      "prompt": "a pumpkin taxi at midnight",
+      "decoys": [
+        "a melon on wheels",
+        "a princess pushing a vegetable",
+        "a car shaped like a fruit",
+        "mice stuck in traffic"
+      ]
+    },
+    "de": {
+      "prompt": "ein Kürbistaxi um Mitternacht",
+      "decoys": [
+        "eine Melone auf Rädern",
+        "eine Prinzessin schiebt ein Gemüse",
+        "ein Auto in Obstform",
+        "Mäuse im Stau"
+      ]
+    },
+    "pt-BR": {
+      "prompt": "um táxi de abóbora à meia-noite",
+      "decoys": [
+        "uma melancia sobre rodas",
+        "uma princesa empurrando um legume",
+        "um carro em forma de fruta",
+        "ratinhos presos no trânsito"
+      ]
+    }
+  },
+  {
+    "id": "kangaroo-post",
+    "en": {
+      "prompt": "a kangaroo delivering parcels",
+      "decoys": [
+        "a pelican with the mail",
+        "a rabbit posting a carrot",
+        "a parcel with legs",
+        "a postbox eating a postman"
+      ]
+    },
+    "de": {
+      "prompt": "ein Känguru liefert Pakete aus",
+      "decoys": [
+        "ein Pelikan mit der Post",
+        "ein Hase verschickt eine Karotte",
+        "ein Paket mit Beinen",
+        "ein Briefkasten frisst den Briefträger"
+      ]
+    },
+    "pt-BR": {
+      "prompt": "um canguru entregando encomendas",
+      "decoys": [
+        "um pelicano com as cartas",
+        "um coelho mandando uma cenoura pelo correio",
+        "um pacote com pernas",
+        "uma caixa de correio comendo o carteiro"
+      ]
+    }
+  },
+  {
+    "id": "chair-revolt",
+    "en": {
+      "prompt": "chairs going on strike",
+      "decoys": [
+        "a table riot",
+        "furniture leaving the house",
+        "a stool with a protest sign",
+        "a sofa refusing to be sat on"
+      ]
+    },
+    "de": {
+      "prompt": "Stühle streiken",
+      "decoys": [
+        "ein Aufstand der Tische",
+        "die Möbel ziehen aus",
+        "ein Hocker mit Protestschild",
+        "ein Sofa, auf dem keiner sitzen darf"
+      ]
+    },
+    "pt-BR": {
+      "prompt": "cadeiras em greve",
+      "decoys": [
+        "uma revolta das mesas",
+        "os móveis saindo de casa",
+        "um banquinho com um cartaz de protesto",
+        "um sofá que não deixa ninguém sentar"
+      ]
+    }
+  },
+  {
+    "id": "duck-umbrella",
+    "en": {
+      "prompt": "a duck that is afraid of water",
+      "decoys": [
+        "a fish wearing a raincoat",
+        "a frog with armbands",
+        "a swan in a rubber ring",
+        "a sailor who cannot swim"
+      ]
+    },
+    "de": {
+      "prompt": "eine wasserscheue Ente",
+      "decoys": [
+        "ein Fisch im Regenmantel",
+        "ein Frosch mit Schwimmflügeln",
+        "ein Schwan im Schwimmring",
+        "ein Matrose, der nicht schwimmen kann"
+      ]
+    },
+    "pt-BR": {
+      "prompt": "um pato com medo de água",
+      "decoys": [
+        "um peixe de capa de chuva",
+        "um sapo de boias de braço",
+        "um cisne numa boia",
+        "um marinheiro que não sabe nadar"
+      ]
+    }
+  },
+  {
+    "id": "cat-fishbowl",
+    "en": {
+      "prompt": "a cat stuck in a fishbowl",
+      "decoys": [
+        "a fish keeping a pet cat",
+        "a kitten in an astronaut helmet",
+        "a goldfish guarding its house",
+        "a cat diving for dinner"
+      ]
+    },
+    "de": {
+      "prompt": "eine Katze steckt im Goldfischglas",
+      "decoys": [
+        "ein Fisch hält sich eine Katze",
+        "ein Kätzchen mit Astronautenhelm",
+        "ein Goldfisch bewacht sein Haus",
+        "eine Katze taucht nach dem Abendessen"
+      ]
+    },
+    "pt-BR": {
+      "prompt": "um gato entalado no aquário",
+      "decoys": [
+        "um peixe com um gato de estimação",
+        "um filhote com capacete de astronauta",
+        "um peixinho vigiando a casa",
+        "um gato mergulhando atrás do jantar"
+      ]
+    }
+  },
+  {
+    "id": "mosquito-blood-bank",
+    "en": {
+      "prompt": "a mosquito at the blood bank",
+      "decoys": [
+        "a vampire ordering tomato juice",
+        "a flea opening a savings account",
+        "a leech in a restaurant",
+        "a bat with a drinking straw"
+      ]
+    },
+    "de": {
+      "prompt": "eine Mücke bei der Blutbank",
+      "decoys": [
+        "ein Vampir bestellt Tomatensaft",
+        "ein Floh eröffnet ein Sparkonto",
+        "ein Blutegel im Restaurant",
+        "eine Fledermaus mit Strohhalm"
+      ]
+    },
+    "pt-BR": {
+      "prompt": "um mosquito no banco de sangue",
+      "decoys": [
+        "um vampiro pedindo suco de tomate",
+        "uma pulga abrindo uma poupança",
+        "uma sanguessuga no restaurante",
+        "um morcego de canudinho"
+      ]
+    }
+  },
+  {
+    "id": "jelly-diver",
+    "en": {
+      "prompt": "a diver jumping into jelly",
+      "decoys": [
+        "a swimmer in a bowl of pudding",
+        "a bungee jump into soup",
+        "an elephant bouncing on a cake",
+        "a pool full of porridge"
+      ]
+    },
+    "de": {
+      "prompt": "ein Taucher springt in Wackelpudding",
+      "decoys": [
+        "ein Schwimmer in der Puddingschüssel",
+        "ein Bungeesprung in die Suppe",
+        "ein Elefant hüpft auf einer Torte",
+        "ein Schwimmbecken voller Brei"
+      ]
+    },
+    "pt-BR": {
+      "prompt": "um mergulhador pulando na gelatina",
+      "decoys": [
+        "um nadador numa tigela de pudim",
+        "um bungee jump dentro da sopa",
+        "um elefante quicando num bolo",
+        "uma piscina cheia de mingau"
+      ]
+    }
+  },
+  {
+    "id": "mummy-toilet-paper",
+    "en": {
+      "prompt": "a mummy running out of bandages",
+      "decoys": [
+        "a toddler wrapped in toilet paper",
+        "a sausage in a scarf",
+        "a mummy at the pharmacy",
+        "a knitted person unravelling"
+      ]
+    },
+    "de": {
+      "prompt": "einer Mumie gehen die Binden aus",
+      "decoys": [
+        "ein Kleinkind in Klopapier gewickelt",
+        "eine Wurst mit Schal",
+        "eine Mumie in der Apotheke",
+        "ein gestrickter Mensch ribbelt sich auf"
+      ]
+    },
+    "pt-BR": {
+      "prompt": "uma múmia ficando sem ataduras",
+      "decoys": [
+        "uma criança enrolada em papel higiênico",
+        "uma salsicha de cachecol",
+        "uma múmia na farmácia",
+        "uma pessoa de tricô se desfazendo"
+      ]
+    }
+  },
+  {
+    "id": "peacock-shy",
+    "en": {
+      "prompt": "a shy peacock",
+      "decoys": [
+        "a turkey hiding its tail",
+        "a bird behind a fan",
+        "a lion wearing a wig",
+        "a chicken dressed as a rainbow"
+      ]
+    },
+    "de": {
+      "prompt": "ein schüchterner Pfau",
+      "decoys": [
+        "ein Truthahn versteckt seinen Schwanz",
+        "ein Vogel hinter einem Fächer",
+        "ein Löwe mit Perücke",
+        "ein Huhn als Regenbogen verkleidet"
+      ]
+    },
+    "pt-BR": {
+      "prompt": "um pavão tímido",
+      "decoys": [
+        "um peru escondendo o rabo",
+        "um pássaro atrás de um leque",
+        "um leão de peruca",
+        "uma galinha fantasiada de arco-íris"
+      ]
+    }
+  },
+  {
+    "id": "bed-on-wheels",
+    "en": {
+      "prompt": "a race between two beds",
+      "decoys": [
+        "a sofa on a motorway",
+        "grandpa driving his armchair",
+        "a bathtub with a sail",
+        "a shopping trolley derby"
+      ]
+    },
+    "de": {
+      "prompt": "ein Wettrennen zwischen zwei Betten",
+      "decoys": [
+        "ein Sofa auf der Autobahn",
+        "Opa fährt seinen Sessel",
+        "eine Badewanne mit Segel",
+        "ein Einkaufswagenrennen"
+      ]
+    },
+    "pt-BR": {
+      "prompt": "uma corrida entre duas camas",
+      "decoys": [
+        "um sofá na rodovia",
+        "o vovô dirigindo a poltrona",
+        "uma banheira com vela",
+        "um racha de carrinhos de mercado"
+      ]
+    }
+  },
+  {
+    "id": "snake-knot",
+    "en": {
+      "prompt": "a snake tied in a shoelace knot",
+      "decoys": [
+        "two worms arm in arm",
+        "a garden hose in love",
+        "an eel wearing a bow tie",
+        "spaghetti doing gymnastics"
+      ]
+    },
+    "de": {
+      "prompt": "eine Schlange mit Schleife im Körper",
+      "decoys": [
+        "zwei Würmer Arm in Arm",
+        "ein verliebter Gartenschlauch",
+        "ein Aal mit Fliege",
+        "Spaghetti beim Turnen"
+      ]
+    },
+    "pt-BR": {
+      "prompt": "uma cobra amarrada feito cadarço",
+      "decoys": [
+        "duas minhocas de braços dados",
+        "uma mangueira apaixonada",
+        "uma enguia de gravata-borboleta",
+        "um espaguete fazendo ginástica"
+      ]
+    }
+  },
+  {
+    "id": "hedgehog-balloons",
+    "en": {
+      "prompt": "a hedgehog selling balloons",
+      "decoys": [
+        "a cactus blowing bubble gum",
+        "a porcupine as a pin cushion",
+        "a pufferfish at a birthday party",
+        "a tailor riding a hedgehog"
+      ]
+    },
+    "de": {
+      "prompt": "ein Igel verkauft Luftballons",
+      "decoys": [
+        "ein Kaktus macht Kaugummiblasen",
+        "ein Stachelschwein als Nadelkissen",
+        "ein Kugelfisch auf dem Kindergeburtstag",
+        "ein Schneider reitet auf einem Igel"
+      ]
+    },
+    "pt-BR": {
+      "prompt": "um ouriço vendendo balões",
+      "decoys": [
+        "um cacto fazendo bola de chiclete",
+        "um porco-espinho de alfineteiro",
+        "um baiacu numa festa de aniversário",
+        "um alfaiate montado num ouriço"
+      ]
+    }
+  },
+  {
+    "id": "museum-nap",
+    "en": {
+      "prompt": "a guard asleep in a museum",
+      "decoys": [
+        "a painting yawning",
+        "a visitor hanging on the wall",
+        "a dinosaur skeleton waking up",
+        "a statue using a pillow"
+      ]
+    },
+    "de": {
+      "prompt": "ein schlafender Wärter im Museum",
+      "decoys": [
+        "ein gähnendes Gemälde",
+        "ein Besucher hängt an der Wand",
+        "ein Dinosaurierskelett wacht auf",
+        "eine Statue mit Kopfkissen"
+      ]
+    },
+    "pt-BR": {
+      "prompt": "um vigia dormindo no museu",
+      "decoys": [
+        "um quadro bocejando",
+        "um visitante pendurado na parede",
+        "um esqueleto de dinossauro acordando",
+        "uma estátua com travesseiro"
+      ]
+    }
+  },
+  {
+    "id": "chicken-bridge",
+    "en": {
+      "prompt": "a chicken building its own bridge",
+      "decoys": [
+        "a hen with a hard hat",
+        "a beaver hiring ducks",
+        "an egg driving a digger",
+        "a rooster reading a map"
+      ]
+    },
+    "de": {
+      "prompt": "ein Huhn baut seine eigene Brücke",
+      "decoys": [
+        "eine Henne mit Bauhelm",
+        "ein Biber stellt Enten ein",
+        "ein Ei fährt einen Bagger",
+        "ein Hahn liest eine Landkarte"
+      ]
+    },
+    "pt-BR": {
+      "prompt": "uma galinha construindo a própria ponte",
+      "decoys": [
+        "uma galinha de capacete de obra",
+        "um castor contratando patos",
+        "um ovo dirigindo uma escavadeira",
+        "um galo lendo um mapa"
+      ]
+    }
+  },
+  {
+    "id": "lost-keys-ocean",
+    "en": {
+      "prompt": "looking for keys at the bottom of the sea",
+      "decoys": [
+        "a diver finding a sofa",
+        "a crab with a house key",
+        "a metal detector underwater",
+        "an octopus locked out"
+      ]
+    },
+    "de": {
+      "prompt": "Schlüsselsuche auf dem Meeresgrund",
+      "decoys": [
+        "ein Taucher findet ein Sofa",
+        "eine Krabbe mit Haustürschlüssel",
+        "ein Metalldetektor unter Wasser",
+        "ein ausgesperrter Tintenfisch"
+      ]
+    },
+    "pt-BR": {
+      "prompt": "procurando as chaves no fundo do mar",
+      "decoys": [
+        "um mergulhador achando um sofá",
+        "um caranguejo com a chave de casa",
+        "um detector de metais debaixo d'água",
+        "um polvo trancado para fora"
+      ]
+    }
+  },
+  {
+    "id": "angry-salad",
+    "en": {
+      "prompt": "an angry salad",
+      "decoys": [
+        "a broccoli losing its temper",
+        "a tree shouting in a bowl",
+        "a tomato starting a fight",
+        "a vegetarian lion"
+      ]
+    },
+    "de": {
+      "prompt": "ein wütender Salat",
+      "decoys": [
+        "ein Brokkoli dreht durch",
+        "ein Baum brüllt in der Schüssel",
+        "eine Tomate sucht Streit",
+        "ein vegetarischer Löwe"
+      ]
+    },
+    "pt-BR": {
+      "prompt": "uma salada furiosa",
+      "decoys": [
+        "um brócolis perdendo a paciência",
+        "uma árvore gritando na tigela",
+        "um tomate puxando briga",
+        "um leão vegetariano"
+      ]
+    }
+  },
+  {
+    "id": "wizard-broken-wand",
+    "en": {
+      "prompt": "a wizard with a bent wand",
+      "decoys": [
+        "a rabbit stuck halfway in a hat",
+        "a magician who turned himself into a chair",
+        "a spell that made too many frogs",
+        "a fairy with a flat battery"
+      ]
+    },
+    "de": {
+      "prompt": "ein Zauberer mit verbogenem Zauberstab",
+      "decoys": [
+        "ein Hase klemmt halb im Hut",
+        "ein Magier hat sich in einen Stuhl verwandelt",
+        "ein Zauber mit viel zu vielen Fröschen",
+        "eine Fee mit leerem Akku"
+      ]
+    },
+    "pt-BR": {
+      "prompt": "um mago com a varinha torta",
+      "decoys": [
+        "um coelho entalado na cartola",
+        "um mágico que se transformou em cadeira",
+        "um feitiço que fez sapos demais",
+        "uma fada sem bateria"
+      ]
+    }
+  },
+  {
+    "id": "sneezing-librarian",
+    "en": {
+      "prompt": "a sneeze in a library",
+      "decoys": [
+        "a whisper that knocks over shelves",
+        "a trumpet in the reading room",
+        "a librarian wearing a muzzle",
+        "books flying like birds"
+      ]
+    },
+    "de": {
+      "prompt": "ein Nieser in der Bibliothek",
+      "decoys": [
+        "ein Flüstern wirft Regale um",
+        "eine Trompete im Lesesaal",
+        "eine Bibliothekarin mit Maulkorb",
+        "Bücher fliegen wie Vögel"
+      ]
+    },
+    "pt-BR": {
+      "prompt": "um espirro na biblioteca",
+      "decoys": [
+        "um sussurro derrubando as estantes",
+        "um trompete na sala de leitura",
+        "uma bibliotecária de focinheira",
+        "livros voando feito pássaros"
+      ]
+    }
+  },
+  {
+    "id": "penguin-waiter",
+    "en": {
+      "prompt": "a penguin mistaken for a waiter",
+      "decoys": [
+        "a butler on an iceberg",
+        "a zebra at a prison",
+        "a magpie in a tuxedo",
+        "a waiter swimming with trays"
+      ]
+    },
+    "de": {
+      "prompt": "ein Pinguin wird für den Kellner gehalten",
+      "decoys": [
+        "ein Butler auf dem Eisberg",
+        "ein Zebra im Gefängnis",
+        "eine Elster im Smoking",
+        "ein Kellner schwimmt mit Tablett"
+      ]
+    },
+    "pt-BR": {
+      "prompt": "um pinguim confundido com um garçom",
+      "decoys": [
+        "um mordomo num iceberg",
+        "uma zebra na cadeia",
+        "uma pega de smoking",
+        "um garçom nadando com a bandeja"
+      ]
+    }
+  },
+  {
+    "id": "snail-firefighter",
+    "en": {
+      "prompt": "a slow fire brigade",
+      "decoys": [
+        "a snail with a fire hose",
+        "a turtle climbing a fire ladder",
+        "a fireman riding a sloth",
+        "an elephant putting out a candle"
+      ]
+    },
+    "de": {
+      "prompt": "eine langsame Feuerwehr",
+      "decoys": [
+        "eine Schnecke mit Löschschlauch",
+        "eine Schildkröte auf der Drehleiter",
+        "ein Feuerwehrmann reitet ein Faultier",
+        "ein Elefant löscht eine Kerze"
+      ]
+    },
+    "pt-BR": {
+      "prompt": "um corpo de bombeiros lento",
+      "decoys": [
+        "um caracol com a mangueira de incêndio",
+        "uma tartaruga subindo a escada dos bombeiros",
+        "um bombeiro montado num bicho-preguiça",
+        "um elefante apagando uma vela"
+      ]
+    }
+  },
+  {
+    "id": "giant-baby-city",
+    "en": {
+      "prompt": "a giant baby in a city",
+      "decoys": [
+        "a toddler playing with real trains",
+        "a huge dummy blocking the road",
+        "a nappy the size of a house",
+        "a crane feeding a baby"
+      ]
+    },
+    "de": {
+      "prompt": "ein Riesenbaby in der Stadt",
+      "decoys": [
+        "ein Kleinkind spielt mit echten Zügen",
+        "ein riesiger Schnuller versperrt die Straße",
+        "eine Windel so groß wie ein Haus",
+        "ein Kran füttert ein Baby"
+      ]
+    },
+    "pt-BR": {
+      "prompt": "um bebê gigante na cidade",
+      "decoys": [
+        "uma criança brincando com trens de verdade",
+        "uma chupeta gigante bloqueando a rua",
+        "uma fralda do tamanho de uma casa",
+        "um guindaste dando papinha"
+      ]
+    }
+  },
+  {
+    "id": "fox-in-henhouse",
+    "en": {
+      "prompt": "a fox reading bedtime stories to hens",
+      "decoys": [
+        "a wolf knitting with sheep",
+        "a cat babysitting mice",
+        "a shark at a fish school",
+        "a crocodile teaching swimming"
+      ]
+    },
+    "de": {
+      "prompt": "ein Fuchs liest Hühnern Gutenachtgeschichten vor",
+      "decoys": [
+        "ein Wolf strickt mit Schafen",
+        "eine Katze passt auf Mäuse auf",
+        "ein Hai in der Fischschule",
+        "ein Krokodil als Schwimmlehrer"
+      ]
+    },
+    "pt-BR": {
+      "prompt": "uma raposa contando histórias para as galinhas",
+      "decoys": [
+        "um lobo tricotando com ovelhas",
+        "um gato de babá dos ratos",
+        "um tubarão na escola de peixes",
+        "um jacaré professor de natação"
+      ]
+    }
+  },
+  {
+    "id": "dancing-fridge",
+    "en": {
+      "prompt": "a fridge dancing at night",
+      "decoys": [
+        "a freezer doing the splits",
+        "a cupboard at a ball",
+        "the food partying behind the door",
+        "a washing machine walking off"
+      ]
+    },
+    "de": {
+      "prompt": "ein nachts tanzender Kühlschrank",
+      "decoys": [
+        "ein Gefrierschrank macht Spagat",
+        "ein Schrank auf dem Ball",
+        "das Essen feiert hinter der Tür",
+        "eine Waschmaschine läuft davon"
+      ]
+    },
+    "pt-BR": {
+      "prompt": "uma geladeira dançando de madrugada",
+      "decoys": [
+        "um freezer fazendo espacate",
+        "um armário num baile",
+        "a comida dando festa atrás da porta",
+        "uma máquina de lavar indo embora"
+      ]
+    }
+  },
+  {
+    "id": "tooth-fairy-truck",
+    "en": {
+      "prompt": "the tooth fairy driving a lorry",
+      "decoys": [
+        "a fairy carrying a huge tooth",
+        "a mouse collecting teeth",
+        "a delivery of false teeth",
+        "a dentist with tiny wings"
+      ]
+    },
+    "de": {
+      "prompt": "die Zahnfee fährt Lastwagen",
+      "decoys": [
+        "eine Fee schleppt einen Riesenzahn",
+        "eine Maus sammelt Zähne",
+        "eine Lieferung falscher Gebisse",
+        "ein Zahnarzt mit Flügelchen"
+      ]
+    },
+    "pt-BR": {
+      "prompt": "a fada do dente dirigindo um caminhão",
+      "decoys": [
+        "uma fada carregando um dente enorme",
+        "um ratinho colecionando dentes",
+        "uma entrega de dentaduras",
+        "um dentista de asinhas"
+      ]
+    }
+  },
+  {
+    "id": "mountain-goat-office",
+    "en": {
+      "prompt": "a goat climbing the office shelves",
+      "decoys": [
+        "a sheep in the filing cabinet",
+        "a ram using the photocopier",
+        "a goat eating important papers",
+        "a mountaineer in a cubicle"
+      ]
+    },
+    "de": {
+      "prompt": "eine Ziege klettert auf die Büroregale",
+      "decoys": [
+        "ein Schaf im Aktenschrank",
+        "ein Widder am Kopierer",
+        "eine Ziege frisst wichtige Unterlagen",
+        "ein Bergsteiger im Großraumbüro"
+      ]
+    },
+    "pt-BR": {
+      "prompt": "uma cabra escalando as estantes do escritório",
+      "decoys": [
+        "uma ovelha no arquivo",
+        "um carneiro usando a copiadora",
+        "um bode comendo documentos importantes",
+        "um alpinista na baia do escritório"
+      ]
+    }
+  },
+  {
+    "id": "bubble-bath-overflow",
+    "en": {
+      "prompt": "a bath foam avalanche",
+      "decoys": [
+        "a man lost in a cloud of bubbles",
+        "a sheep in the bathroom",
+        "snow falling from a shower",
+        "a house filling with foam"
+      ]
+    },
+    "de": {
+      "prompt": "eine Lawine aus Badeschaum",
+      "decoys": [
+        "ein Mann verschwindet in Seifenblasen",
+        "ein Schaf im Badezimmer",
+        "Schnee aus der Dusche",
+        "ein Haus läuft voll Schaum"
+      ]
+    },
+    "pt-BR": {
+      "prompt": "uma avalanche de espuma de banho",
+      "decoys": [
+        "um homem perdido numa nuvem de bolhas",
+        "uma ovelha no banheiro",
+        "neve saindo do chuveiro",
+        "uma casa se enchendo de espuma"
+      ]
+    }
+  },
+  {
+    "id": "sword-swallower-diet",
+    "en": {
+      "prompt": "a sword swallower on a diet",
+      "decoys": [
+        "a fire breather eating salad",
+        "a juggler dropping dinner",
+        "an acrobat hanging from a sausage",
+        "a knife thrower cutting bread"
+      ]
+    },
+    "de": {
+      "prompt": "ein Schwertschlucker auf Diät",
+      "decoys": [
+        "ein Feuerspucker isst Salat",
+        "ein Jongleur lässt das Essen fallen",
+        "ein Akrobat hängt an einer Wurst",
+        "ein Messerwerfer schneidet Brot"
+      ]
+    },
+    "pt-BR": {
+      "prompt": "um engolidor de espadas de dieta",
+      "decoys": [
+        "um cuspidor de fogo comendo salada",
+        "um malabarista derrubando o jantar",
+        "um acrobata pendurado numa linguiça",
+        "um atirador de facas cortando pão"
+      ]
+    }
+  },
+  {
+    "id": "cow-scales",
+    "en": {
+      "prompt": "a cow standing on bathroom scales",
+      "decoys": [
+        "a hippo at a weigh-in",
+        "an elephant reading a diet book",
+        "a pig with a tape measure",
+        "a whale stepping on a ladder"
+      ]
+    },
+    "de": {
+      "prompt": "eine Kuh auf der Personenwaage",
+      "decoys": [
+        "ein Nilpferd beim Wiegen",
+        "ein Elefant liest ein Diätbuch",
+        "ein Schwein mit Maßband",
+        "ein Wal steigt auf eine Leiter"
+      ]
+    },
+    "pt-BR": {
+      "prompt": "uma vaca em cima da balança",
+      "decoys": [
+        "um hipopótamo se pesando",
+        "um elefante lendo um livro de dieta",
+        "um porco com fita métrica",
+        "uma baleia subindo numa escada"
+      ]
+    }
+  },
+  {
+    "id": "secret-agent-bush",
+    "en": {
+      "prompt": "a spy disguised as a bush",
+      "decoys": [
+        "a detective inside a bin",
+        "a flowerpot with binoculars",
+        "a man wearing a lampshade",
+        "a tree with shoes"
+      ]
+    },
+    "de": {
+      "prompt": "ein Spion, als Busch getarnt",
+      "decoys": [
+        "ein Detektiv in der Mülltonne",
+        "ein Blumentopf mit Fernglas",
+        "ein Mann mit Lampenschirm auf dem Kopf",
+        "ein Baum mit Schuhen"
+      ]
+    },
+    "pt-BR": {
+      "prompt": "um espião disfarçado de arbusto",
+      "decoys": [
+        "um detetive dentro da lixeira",
+        "um vaso de flores com binóculo",
+        "um homem de abajur na cabeça",
+        "uma árvore de sapatos"
+      ]
+    }
+  },
+  {
+    "id": "rain-dance-mistake",
+    "en": {
+      "prompt": "a rain dance that brought fish",
+      "decoys": [
+        "frogs falling from the sky",
+        "a cloud dropping cats",
+        "a farmer with a net in a storm",
+        "an umbrella full of sardines"
+      ]
+    },
+    "de": {
+      "prompt": "ein Regentanz, der Fische bringt",
+      "decoys": [
+        "Frösche fallen vom Himmel",
+        "eine Wolke wirft Katzen ab",
+        "ein Bauer mit Netz im Sturm",
+        "ein Schirm voller Sardinen"
+      ]
+    },
+    "pt-BR": {
+      "prompt": "uma dança da chuva que trouxe peixes",
+      "decoys": [
+        "sapos caindo do céu",
+        "uma nuvem soltando gatos",
+        "um fazendeiro com rede na tempestade",
+        "um guarda-chuva cheio de sardinhas"
+      ]
+    }
+  },
+  {
+    "id": "tall-throne",
+    "en": {
+      "prompt": "a king on a very tall throne",
+      "decoys": [
+        "a queen who cannot get down",
+        "a judge on stilts",
+        "a crown too big to wear",
+        "a ladder to a golden chair"
+      ]
+    },
+    "de": {
+      "prompt": "ein König auf einem viel zu hohen Thron",
+      "decoys": [
+        "eine Königin kommt nicht mehr runter",
+        "ein Richter auf Stelzen",
+        "eine viel zu große Krone",
+        "eine Leiter zum goldenen Stuhl"
+      ]
+    },
+    "pt-BR": {
+      "prompt": "um rei num trono alto demais",
+      "decoys": [
+        "uma rainha que não consegue descer",
+        "um juiz de pernas de pau",
+        "uma coroa grande demais",
+        "uma escada até a cadeira de ouro"
+      ]
+    }
+  },
+  {
+    "id": "hippo-bird",
+    "en": {
+      "prompt": "a bird living in a hippo's mouth",
+      "decoys": [
+        "a tent inside a yawn",
+        "a family dining on a tongue",
+        "a man rowing into a whale",
+        "a mouse exploring a big nose"
+      ]
+    },
+    "de": {
+      "prompt": "ein Vogel wohnt im Nilpferdmaul",
+      "decoys": [
+        "ein Zelt mitten im Gähnen",
+        "eine Familie isst auf einer Zunge",
+        "ein Mann rudert in einen Wal",
+        "eine Maus erkundet eine große Nase"
+      ]
+    },
+    "pt-BR": {
+      "prompt": "um passarinho morando na boca do hipopótamo",
+      "decoys": [
+        "uma barraca dentro de um bocejo",
+        "uma família jantando em cima de uma língua",
+        "um homem remando para dentro da baleia",
+        "um ratinho explorando um narigão"
+      ]
+    }
+  },
+  {
+    "id": "old-egg-party",
+    "en": {
+      "prompt": "a birthday party for a very old egg",
+      "decoys": [
+        "a candle on a fossil",
+        "a cake for a dinosaur bone",
+        "a chick with a walking stick",
+        "a museum throwing confetti"
+      ]
+    },
+    "de": {
+      "prompt": "eine Geburtstagsfeier für ein uraltes Ei",
+      "decoys": [
+        "eine Kerze auf einem Fossil",
+        "eine Torte für einen Dinoknochen",
+        "ein Küken mit Gehstock",
+        "ein Museum wirft Konfetti"
+      ]
+    },
+    "pt-BR": {
+      "prompt": "uma festa de aniversário para um ovo muito velho",
+      "decoys": [
+        "uma vela num fóssil",
+        "um bolo para um osso de dinossauro",
+        "um pintinho de bengala",
+        "um museu jogando confete"
+      ]
+    }
+  },
+  {
+    "id": "goldfish-lifeguard",
+    "en": {
+      "prompt": "a goldfish working as a lifeguard",
+      "decoys": [
+        "a crab with a whistle",
+        "a seahorse on a watchtower",
+        "a fish pulling out a swimmer",
+        "a lobster giving first aid"
+      ]
+    },
+    "de": {
+      "prompt": "ein Goldfisch als Rettungsschwimmer",
+      "decoys": [
+        "eine Krabbe mit Trillerpfeife",
+        "ein Seepferdchen auf dem Wachturm",
+        "ein Fisch zieht einen Schwimmer raus",
+        "ein Hummer leistet Erste Hilfe"
+      ]
+    },
+    "pt-BR": {
+      "prompt": "um peixinho salva-vidas",
+      "decoys": [
+        "um caranguejo com apito",
+        "um cavalo-marinho na guarita",
+        "um peixe resgatando um nadador",
+        "uma lagosta prestando primeiros socorros"
+      ]
+    }
+  }
+]
