@@ -72,6 +72,19 @@ export function brush(points: Point[], width: number, colour = INK): string {
   return `<path d="${smooth([...left, ...right])}" fill="${colour}"/>`;
 }
 
+/**
+ * An inked shape for full-screen scenery. It clips nothing: large clipped areas are slow
+ * enough on a weak graphics chip to freeze the tablet app.
+ */
+export function painted(d: string, fill: string, inside = '', width = 7): string {
+  return (
+    `<path d="${d}" fill="${INK}" stroke="${INK}" stroke-width="${width}" stroke-linejoin="round" transform="translate(3 4)"/>` +
+    `<path d="${d}" fill="${fill}" stroke="${INK}" stroke-width="${width}" stroke-linejoin="round"/>` +
+    inside +
+    `<path d="${d}" fill="none" stroke="${INK}" stroke-width="${width * 0.7}"/>`
+  );
+}
+
 export interface Inking {
   /** Width of the outline. */
   width?: number;

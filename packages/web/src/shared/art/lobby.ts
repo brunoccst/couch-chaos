@@ -1,5 +1,5 @@
 /** The lobby backdrop: a painted living room in the evening, with the big couch. */
-import { brush, inked, INK, line, oval, smooth } from './ink.ts';
+import { brush, INK, line, oval, painted, smooth } from './ink.ts';
 import { ellipse, type Point } from './paper.ts';
 
 const box = (x: number, y: number, w: number, h: number): string =>
@@ -7,13 +7,6 @@ const box = (x: number, y: number, w: number, h: number): string =>
 
 /** A soft lumpy shape through the points. */
 const soft = (points: Point[]): string => smooth(points, true, 7);
-
-const shape = (name: string, d: string, fill: string, inside = ''): string =>
-  inked(`room-${name}`, d, fill, inside, {
-    width: 7,
-    drop: [3, 4],
-    shadow: { offset: [-18, -16], opacity: 0.22 },
-  });
 
 const repeat = (count: number, make: (i: number) => string): string =>
   Array.from({ length: count }, (_, i) => make(i)).join('');
@@ -29,9 +22,8 @@ export function lobbySvg(): string {
     oval(150, 250, 260, 250, 'rgba(255,200,87,0.13)');
 
   const window =
-    shape('frame', box(924, 76, 252, 236), '#e9c58c') +
-    shape(
-      'night',
+    painted(box(924, 76, 252, 236), '#e9c58c') +
+    painted(
       box(946, 98, 208, 192),
       '#1d1733',
       oval(1094, 158, 34, 34, '#ffe9ad') +
@@ -58,8 +50,7 @@ export function lobbySvg(): string {
   const lamp =
     line('M134 270C128 400 144 520 132 650', INK, 18) +
     line('M134 270C128 400 144 520 132 650', '#b98a55', 8) +
-    shape(
-      'foot',
+    painted(
       soft([
         [92, 656],
         [134, 640],
@@ -68,21 +59,19 @@ export function lobbySvg(): string {
       ]),
       '#b98a55',
     ) +
-    shape('shade', 'M92 170Q134 156 176 170L214 272Q134 296 52 270Z', '#ffc857');
+    painted('M92 170Q134 156 176 170L214 272Q134 296 52 270Z', '#ffc857');
 
   const floor =
-    shape('floor', box(-30, 640, 1340, 190), '#9a6a40') +
+    painted(box(-30, 640, 1340, 190), '#9a6a40') +
     line('M0 700H1280M0 762H1280', '#7d5231', 5) +
-    shape(
-      'rug',
+    painted(
       soft(ellipse(640, 726, 480, 60, 16)),
       '#1f7a78',
       `<ellipse cx="640" cy="726" rx="400" ry="42" fill="none" stroke="#ffc857" stroke-width="10"/>`,
     );
 
   const couch =
-    shape(
-      'back',
+    painted(
       soft([
         [262, 392],
         [450, 366],
@@ -105,8 +94,7 @@ export function lobbySvg(): string {
       ],
       9,
     ) +
-    shape(
-      'seat',
+    painted(
       soft([
         [232, 542],
         [440, 528],
@@ -122,9 +110,8 @@ export function lobbySvg(): string {
       '#c04a5c',
     ) +
     [190, 1002]
-      .map((x, i) =>
-        shape(
-          `arm${i}`,
+      .map((x) =>
+        painted(
           soft([
             [x - 14, 478],
             [x + 44, 450],
@@ -139,7 +126,7 @@ export function lobbySvg(): string {
         ),
       )
       .join('') +
-    [262, 990].map((x, i) => shape(`leg${i}`, `M${x} 672h34l-8 40h-18Z`, '#3a2a20')).join('');
+    [262, 990].map((x) => painted(`M${x} 672h34l-8 40h-18Z`, '#3a2a20')).join('');
 
   return (
     `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 800" preserveAspectRatio="xMidYMid slice" aria-hidden="true">` +
