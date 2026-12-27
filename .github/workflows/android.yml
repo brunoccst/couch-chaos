@@ -153,6 +153,8 @@ jobs:
           target: google_apis
           arch: x86_64
           profile: pixel_c
+          # Unset, the emulator gives an app 16 MB, which no tablet or TV box does.
+          heap-size: 256M
           script: |
             adb install couch-chaos.apk
             npx playwright test --project=android --reporter=list,github
@@ -203,6 +205,8 @@ jobs:
           target: google_apis
           arch: x86_64
           profile: pixel_c
+          # Unset, the emulator gives an app 16 MB, which no tablet or TV box does.
+          heap-size: 256M
           script: |
             adb install couch-chaos.apk
             npx playwright test --project=android --reporter=list,github
