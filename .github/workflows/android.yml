@@ -180,6 +180,10 @@ jobs:
         with:
           name: dist-packages
           path: dist-packages
+      - uses: actions/download-artifact@v8
+        with:
+          name: dist-test-packages
+          path: dist-test-packages
       - name: Let the emulator use hardware acceleration
         run: |
           echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' |

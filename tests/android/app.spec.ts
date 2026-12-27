@@ -482,7 +482,7 @@ test('updates itself, keeps the update offline and refuses what is not ours', as
   } finally {
     release = null;
     adb('shell', 'am', 'force-stop', APP);
-    adb('shell', 'run-as', APP, 'rm', '-r', 'files/packages');
+    adb('shell', 'run-as', APP, 'rm', '-rf', 'files/packages');
   }
 });
 
