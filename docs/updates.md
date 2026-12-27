@@ -29,6 +29,8 @@ A newer version of the app is announced at the top of the lobby's shared screen.
 
 Play Protect may warn about an unknown developer, and Samsung's Auto Blocker stops installs from outside the stores until you turn it off.
 
+Each build from `main` that passes its checks also appears as the latest release on the repository's front page (`tools/release/publish.sh`).
+
 Every tested build from `main` is offered until version 1 is released. After that, only releases should be: change when `publish-updates` and `publish-app` run.
 
 ## Publishing
