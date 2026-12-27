@@ -1,0 +1,345 @@
+import type { Effect, GameContext, GameEvent, GameModule } from './game.ts';
+import type { Language } from './language.ts';
+import {
+  claim,
+  findByToken,
+  join,
+  MIN_PLAYERS,
+  setConnected,
+  type JoinResult,
+  type Player,
+  type PlayerId,
+} from './lobby.ts';
+
+export const ROUND_CHOICES = [3, 5, 7] as const;
+export const DEFAULT_ROUNDS = 5;
+
+export type Phase = 'lobby' | 'intro' | 'playing' | 'final';
+/** Why the clock is stopped. */
+export type Pause = 'host' | 'too-few';
+
+export interface SessionPorts {
+  /** Milliseconds. Only differences matter. */
+  now(): number;
+  random(): number;
+  newSecret(): string;
+}
+
+export interface Standing {
+  id: PlayerId;
+  name: string;
+  seat: number;
+  score: number;
+  /** 1 is first. Tied players share a rank. */
+  rank: number;
+}
+
+/**
+ * Players, scores, timers and the order of phases, for any game.
+ * Methods that return a boolean return true if something visible changed.
+ */
+export class Session<State, Command, ScreenGame, PlayerGame> {
+  phase: Phase = 'lobby';
+  players: Player[] = [];
+  language: Language = 'en';
+  rounds: number = DEFAULT_ROUNDS;
+  /** Counts stages, so that one "skip" sent twice cannot skip twice. */
+  turn = 0;
+  pause: Pause | null = null;
+  introStep = 0;
+  readonly ready = new Set<PlayerId>();
+
+  private readonly scores = new Map<PlayerId, number>();
+  private game: State | null = null;
+  private timer: { endsAt: number; durationMs: number } | null = null;
+  private pausedRemainingMs = 0;
+  private introShown = false;
+
+  private readonly module: GameModule<State, Command, ScreenGame, PlayerGame>;
+  private readonly ports: SessionPorts;
+
+  constructor(module: GameModule<State, Command, ScreenGame, PlayerGame>, ports: SessionPorts) {
+    this.module = module;
+    this.ports = ports;
+  }
+
+  // Players
+
+  join(name: string): JoinResult {
+    const result = join(this.players, name, () => this.ports.newSecret());
+    if (result.ok) {
+      this.players = result.players;
+      this.rosterChanged();
+    }
+    return result;
+  }
+
+  claim(name: string): Player | null {
+    const result = claim(this.players, name, () => this.ports.newSecret());
+    if (!result) return null;
+    this.players = result.players;
+    this.rosterChanged();
+    return result.player;
+  }
+
+  findByToken(token: string): Player | undefined {
+    return findByToken(this.players, token);
+  }
+
+  setConnected(id: PlayerId, connected: boolean): void {
+    this.players = setConnected(this.players, id, connected);
+    this.rosterChanged();
+  }
+
+  remove(id: PlayerId): boolean {
+    if (!this.players.some((player) => player.id === id)) return false;
+    this.players = this.players.filter((player) => player.id !== id);
+    this.scores.delete(id);
+    this.ready.delete(id);
+    this.rosterChanged();
+    return true;
+  }
+
+  // The host's controls
+
+  setLanguage(language: Language): boolean {
+    this.language = language;
+    return true;
+  }
+
+  setRounds(rounds: number): boolean {
+    if (this.phase !== 'lobby' || !(ROUND_CHOICES as readonly number[]).includes(rounds)) {
+      return false;
+    }
+    this.rounds = rounds;
+    return true;
+  }
+
+  canStart(): boolean {
+    return this.players.filter((player) => player.connected).length >= MIN_PLAYERS;
+  }
+
+  /** From the lobby. The introduction is shown once, until the host app closes. */
+  start(): boolean {
+    if (this.phase !== 'lobby' || !this.canStart()) return false;
+    this.scores.clear();
+    if (this.introShown || this.module.introSteps.length === 0) {
+      this.startGame();
+    } else {
+      this.phase = 'intro';
+      this.showIntroStep(0);
+    }
+    return true;
+  }
+
+  playAgain(): boolean {
+    if (this.phase !== 'final' || !this.canStart()) return false;
+    this.scores.clear();
+    this.startGame();
+    return true;
+  }
+
+  /** Ends the introduction, or moves the game on. `turn` is the stage the sender saw. */
+  skip(turn: number): boolean {
+    if (turn !== this.turn || this.pause) return false;
+    if (this.phase === 'intro') this.startGame();
+    else if (this.phase === 'playing') this.dispatch({ type: 'skip' });
+    else return false;
+    return true;
+  }
+
+  setPaused(paused: boolean): boolean {
+    if (this.phase !== 'intro' && this.phase !== 'playing') return false;
+    if (paused) {
+      if (this.pause === 'host') return false;
+      this.stopClock('host');
+    } else {
+      if (this.pause !== 'host') return false;
+      if (this.canStart()) this.restartClock();
+      else this.pause = 'too-few';
+    }
+    return true;
+  }
+
+  /** Back to the lobby, from the middle of a game or from the final scoreboard. */
+  toLobby(): boolean {
+    if (this.phase === 'lobby') return false;
+    this.phase = 'lobby';
+    this.game = null;
+    this.timer = null;
+    this.pause = null;
+    this.scores.clear();
+    this.ready.clear();
+    this.turn += 1;
+    return true;
+  }
+
+  // Players' actions
+
+  /** "Got it" during the introduction. */
+  markReady(id: PlayerId): boolean {
+    if (this.phase !== 'intro' || this.ready.has(id)) return false;
+    if (!this.players.some((player) => player.id === id)) return false;
+    this.ready.add(id);
+    this.startIfEveryoneReady();
+    return true;
+  }
+
+  command(playerId: PlayerId, data: unknown): boolean {
+    if (this.phase !== 'playing') return false;
+    const command = this.module.parseCommand(data);
+    if (command === null) return false;
+    return this.dispatch({ type: 'command', playerId, command });
+  }
+
+  // Time
+
+  /** When wake() should next be called, or null. */
+  wakeAt(): number | null {
+    return this.pause === null && this.timer ? this.timer.endsAt : null;
+  }
+
+  wake(): boolean {
+    const due = this.wakeAt();
+    if (due === null || this.ports.now() < due) return false;
+    this.timer = null;
+    if (this.phase === 'intro') {
+      if (this.introStep + 1 < this.module.introSteps.length) {
+        this.showIntroStep(this.introStep + 1);
+      } else {
+        this.startGame();
+      }
+    } else if (this.phase === 'playing') {
+      this.dispatch({ type: 'timeout' });
+    }
+    return true;
+  }
+
+  // What to show
+
+  clock(): { remainingMs: number; totalMs: number } | null {
+    if (!this.timer) return null;
+    const remaining = this.pause ? this.pausedRemainingMs : this.timer.endsAt - this.ports.now();
+    return { remainingMs: Math.max(0, remaining), totalMs: this.timer.durationMs };
+  }
+
+  standings(): Standing[] {
+    const standings = this.players.map(({ id, name, seat }) => ({
+      id,
+      name,
+      seat,
+      score: this.scores.get(id) ?? 0,
+      rank: 0,
+    }));
+    standings.sort((a, b) => b.score - a.score || a.seat - b.seat);
+    standings.forEach((standing, i) => {
+      const previous = standings[i - 1];
+      standing.rank = previous?.score === standing.score ? previous.rank : i + 1;
+    });
+    return standings;
+  }
+
+  introStepId(): string {
+    return this.module.introSteps[this.introStep]?.id ?? '';
+  }
+
+  introSteps(): number {
+    return this.module.introSteps.length;
+  }
+
+  screenGame(): ScreenGame | null {
+    return this.game === null ? null : this.module.screenView(this.game, this.context());
+  }
+
+  playerGame(id: PlayerId): PlayerGame | null {
+    return this.game === null ? null : this.module.playerView(this.game, id, this.context());
+  }
+
+  // Inside
+
+  private context(): GameContext {
+    return {
+      players: this.players,
+      rounds: this.rounds,
+      paused: this.pause !== null,
+      random: () => this.ports.random(),
+    };
+  }
+
+  private showIntroStep(step: number): void {
+    this.introStep = step;
+    this.startClock(this.module.introSteps[step]!.durationMs);
+  }
+
+  private startGame(): void {
+    this.introShown = true;
+    this.ready.clear();
+    this.phase = 'playing';
+    this.pause = null;
+    const step = this.module.start(this.context());
+    this.game = step.state;
+    this.apply(step.effects);
+    if (!this.canStart()) this.stopClock('too-few');
+  }
+
+  private dispatch(event: GameEvent<Command>): boolean {
+    if (this.game === null) return false;
+    const before = this.turn;
+    const step = this.module.handle(this.game, event, this.context());
+    this.game = step.state;
+    this.apply(step.effects);
+    return this.turn !== before || !step.quiet;
+  }
+
+  private apply(effects: readonly Effect[]): void {
+    for (const effect of effects) {
+      if (effect.type === 'timer') {
+        this.startClock(effect.durationMs);
+      } else if (effect.type === 'award') {
+        this.scores.set(effect.playerId, (this.scores.get(effect.playerId) ?? 0) + effect.points);
+      } else {
+        this.phase = 'final';
+        this.game = null;
+        this.timer = null;
+        this.turn += 1;
+      }
+    }
+  }
+
+  private startClock(durationMs: number): void {
+    this.turn += 1;
+    this.timer = { endsAt: this.ports.now() + durationMs, durationMs };
+  }
+
+  private stopClock(reason: Pause): void {
+    if (!this.pause && this.timer) {
+      this.pausedRemainingMs = Math.max(0, this.timer.endsAt - this.ports.now());
+    }
+    this.pause = reason;
+  }
+
+  private restartClock(): void {
+    this.pause = null;
+    if (this.timer) this.timer.endsAt = this.ports.now() + this.pausedRemainingMs;
+    this.rosterChanged();
+  }
+
+  private startIfEveryoneReady(): void {
+    if (this.phase !== 'intro' || this.pause) return;
+    const connected = this.players.filter((player) => player.connected);
+    if (connected.every((player) => this.ready.has(player.id))) this.startGame();
+  }
+
+  private rosterChanged(): void {
+    if (this.phase !== 'intro' && this.phase !== 'playing') return;
+    if (this.pause === null && !this.canStart()) {
+      this.stopClock('too-few');
+    } else if (this.pause === 'too-few' && this.canStart()) {
+      this.restartClock();
+      return;
+    }
+    if (this.phase === 'intro') this.startIfEveryoneReady();
+    // Also while paused, so that a removed player's answer and votes go.
+    else this.dispatch({ type: 'roster' });
+  }
+}

@@ -15,6 +15,8 @@ beforeEach(() => {
     newSecret: () => `secret-${(counter += 1)}`,
     send: (id, message) => inbox.get(id)!.push(message),
     close: (id) => closed.push(id),
+    now: () => 0,
+    wakeAt: () => {},
   });
   host.setAddresses(['192.168.1.20', '172.20.0.1']);
 });
@@ -53,7 +55,12 @@ describe('lobby', () => {
     phone('a', 'Ana');
     phone('b', 'Ben');
     expect(lobby().players.map((player) => player.name)).toEqual(['Ana', 'Ben']);
-    expect(last('a', 'player-view')!.view).toEqual({ phase: 'lobby', name: 'Ana', playerCount: 2 });
+    expect(last('a', 'player-view')!.view).toMatchObject({
+      phase: 'lobby',
+      name: 'Ana',
+      seat: 0,
+      playerCount: 2,
+    });
   });
 
   it('never sends one phone another phone’s secrets', () => {

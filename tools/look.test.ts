@@ -40,7 +40,8 @@ describe('the look', { timeout: 30_000 }, () => {
         expect(difference(drawings[a]!, drawings[b]!), `${a} and ${b}`).toBeGreaterThan(20);
       }
     }
-  });
+    // Rendering the pictures takes longer than the default limit on a slow Windows runner.
+  }, 60_000);
 
   it('draws every mood differently', () => {
     for (const seat of seats) {

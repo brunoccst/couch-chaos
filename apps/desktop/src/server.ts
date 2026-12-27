@@ -107,8 +107,14 @@ export async function startServer(options: ServerOptions): Promise<GameServer> {
   const sockets = new Map<string, WebSocket>();
   const alive = new WeakSet<WebSocket>();
 
-  const host = createHost({
+  let wakeTimer: NodeJS.Timeout | undefined;
+  const host: Host = createHost({
     port: address.port,
+    now: () => performance.now(),
+    wakeAt(time) {
+      clearTimeout(wakeTimer);
+      if (time !== null) wakeTimer = setTimeout(() => host.wake(), time - performance.now());
+    },
     newSecret: () => randomBytes(16).toString('hex'),
     send(id, message) {
       const socket = sockets.get(id);
@@ -154,6 +160,7 @@ export async function startServer(options: ServerOptions): Promise<GameServer> {
     port: address.port,
     close() {
       clearInterval(heartbeat);
+      clearTimeout(wakeTimer);
       for (const socket of sockets.values()) socket.terminate();
       webSockets.close();
       server.closeAllConnections();

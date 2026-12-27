@@ -1,0 +1,51 @@
+import type { Player, PlayerId } from './lobby.ts';
+
+/** What the session tells a game. A game owns only its own rules. */
+export interface GameContext {
+  /** Everyone currently in the session, including disconnected players. */
+  readonly players: readonly Player[];
+  readonly rounds: number;
+  /** While true, a game must not move to another stage or accept final answers. */
+  readonly paused: boolean;
+  /** A number from 0 up to but not including 1. */
+  random(): number;
+}
+
+export type GameEvent<Command> =
+  | { type: 'command'; playerId: PlayerId; command: Command }
+  /** The timer the game asked for ran out. */
+  | { type: 'timeout' }
+  /** The host asked to move on. */
+  | { type: 'skip' }
+  /** Someone joined, left, connected or disconnected. */
+  | { type: 'roster' };
+
+export type Effect =
+  /** Replaces the running timer. Every new stage starts one. */
+  | { type: 'timer'; durationMs: number }
+  | { type: 'award'; playerId: PlayerId; points: number }
+  | { type: 'finish' };
+
+export interface GameStep<State> {
+  state: State;
+  effects: Effect[];
+  /** True if nothing that anyone sees has changed. */
+  quiet?: boolean;
+}
+
+export interface IntroStep {
+  id: string;
+  durationMs: number;
+}
+
+export interface GameModule<State, Command, ScreenGame, PlayerGame> {
+  id: string;
+  introSteps: readonly IntroStep[];
+  /** Returns null for anything that is not a command of this game. */
+  parseCommand(data: unknown): Command | null;
+  start(context: GameContext): GameStep<State>;
+  handle(state: State, event: GameEvent<Command>, context: GameContext): GameStep<State>;
+  /** Must not contain anything that players may not see yet. */
+  screenView(state: State, context: GameContext): ScreenGame;
+  playerView(state: State, playerId: PlayerId, context: GameContext): PlayerGame;
+}
