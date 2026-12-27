@@ -1,0 +1,122 @@
+[
+  {
+    "id": "cherry-tart",
+    "en": "Cherry tart",
+    "de": "Kirschtörtchen",
+    "pt-BR": "Tortinha de cereja"
+  },
+  {
+    "id": "cream-puff",
+    "en": "Cream puff",
+    "de": "Windbeutel",
+    "pt-BR": "Carolina de creme"
+  },
+  {
+    "id": "chocolate-cake",
+    "en": "Chocolate cake",
+    "de": "Schokoladenkuchen",
+    "pt-BR": "Bolo de chocolate"
+  },
+  {
+    "id": "lemon-slice",
+    "en": "Lemon slice",
+    "de": "Zitronenschnitte",
+    "pt-BR": "Fatia de limão"
+  },
+  {
+    "id": "donut",
+    "en": "Jam doughnut",
+    "de": "Berliner",
+    "pt-BR": "Sonho de geleia"
+  },
+  {
+    "id": "pretzel",
+    "en": "Sugar pretzel",
+    "de": "Zuckerbrezel",
+    "pt-BR": "Pretzel doce"
+  },
+  {
+    "id": "waffle",
+    "en": "Waffle",
+    "de": "Waffel",
+    "pt-BR": "Waffle"
+  },
+  {
+    "id": "pudding",
+    "en": "Wobbly pudding",
+    "de": "Wackelpudding",
+    "pt-BR": "Pudim bamboleante"
+  },
+  {
+    "id": "macaron",
+    "en": "Pink macaron",
+    "de": "Rosa Macaron",
+    "pt-BR": "Macaron rosa"
+  },
+  {
+    "id": "cupcake",
+    "en": "Cupcake",
+    "de": "Cupcake",
+    "pt-BR": "Cupcake"
+  },
+  {
+    "id": "cinnamon-bun",
+    "en": "Cinnamon bun",
+    "de": "Zimtschnecke",
+    "pt-BR": "Rolinho de canela"
+  },
+  {
+    "id": "cheesecake",
+    "en": "Cheesecake",
+    "de": "Käsekuchen",
+    "pt-BR": "Cheesecake"
+  },
+  {
+    "id": "eclair",
+    "en": "Éclair",
+    "de": "Eclair",
+    "pt-BR": "Bomba de chocolate"
+  },
+  {
+    "id": "brigadeiro",
+    "en": "Brigadeiro",
+    "de": "Brigadeiro",
+    "pt-BR": "Brigadeiro"
+  },
+  {
+    "id": "strudel",
+    "en": "Apple strudel",
+    "de": "Apfelstrudel",
+    "pt-BR": "Strudel de maçã"
+  },
+  {
+    "id": "ice-cream",
+    "en": "Melting ice cream",
+    "de": "Schmelzendes Eis",
+    "pt-BR": "Sorvete derretendo"
+  },
+  {
+    "id": "meringue",
+    "en": "Giant meringue",
+    "de": "Riesenbaiser",
+    "pt-BR": "Suspiro gigante"
+  },
+  {
+    "id": "cookie",
+    "en": "Oat cookie",
+    "de": "Haferkeks",
+    "pt-BR": "Biscoito de aveia"
+  },
+  {
+    "id": "pancakes",
+    "en": "Pancake tower",
+    "de": "Pfannkuchenturm",
+    "pt-BR": "Torre de panquecas"
+  },
+  {
+    "id": "honey-cake",
+    "en": "Honey cake",
+    "de": "Honigkuchen",
+    "pt-BR": "Bolo de mel"
+  }
+]
