@@ -542,6 +542,23 @@ textarea {
   font-size: 1.8em;
 }
 
+/* A row of time, instruction and count, for screens that do not use the side layout yet. */
+.screen .status {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-items: center;
+  gap: 0.6em 1.2em;
+}
+
+.screen .status > p {
+  padding: 0.2em 0.9em;
+  border-radius: 0.8em;
+  background: var(--strip);
+  color: var(--strip-text);
+  font-size: 1.2em;
+}
+
 /*
  * A running game: the main thing in the middle, and the time, the instruction and who is done in
  * the room at its sides, where lines wrap and can be large.
