@@ -9,5 +9,11 @@ export { Standings } from './shared/standings.tsx';
 export { load, save } from './storage.ts';
 export type { GameColours } from './shared/theme.ts';
 export type { GameSound, GameUi, PhoneProps, ScreenProps } from './game-ui.ts';
-export { AnswerCards, AnswerForm, ChoiceList, playerNames } from './shared/guessing.tsx';
+export {
+  AnswerCards,
+  AnswerForm,
+  cardsClass,
+  ChoiceList,
+  playerNames,
+} from './shared/guessing.tsx';
 export { guessingSound, type GuessingCues } from './shared/guessing-sound.ts';

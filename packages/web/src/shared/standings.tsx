@@ -13,7 +13,10 @@ function mood(rank: number, finalists: number): Expression {
 
 export function Standings({ view, ranking = false }: { view: ScreenView; ranking?: boolean }) {
   return (
-    <ol class={ranking ? 'standings ranking' : 'standings'} data-testid="standings">
+    <ol
+      class={`standings ${ranking ? 'ranking' : ''} ${view.standings.length > 4 ? 'long' : ''}`}
+      data-testid="standings"
+    >
       {view.standings.map((standing) => (
         <li key={standing.id} value={standing.rank}>
           <Cushion

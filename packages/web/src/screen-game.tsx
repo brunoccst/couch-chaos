@@ -1,11 +1,14 @@
 import { MIN_PLAYERS } from '@couch-chaos/core';
 import { fill, type Messages } from '@couch-chaos/i18n';
 import type { ClientMessage, ScreenView } from '@couch-chaos/protocol';
+import type { ComponentChildren } from 'preact';
 import { useEffect, useState } from 'preact/hooks';
 import { newCommandId } from './connection.ts';
 import type { GameUi } from './game-ui.ts';
+import { Card } from './lobby/card.tsx';
 import { Confetti } from './motion/motion.tsx';
 import { Art, Cushion } from './shared/art/art.tsx';
+import { Fit } from './shared/fit.tsx';
 import { GameSlot } from './shared/game-slot.tsx';
 import { HowToList } from './shared/how-to.tsx';
 import { Standings } from './shared/standings.tsx';
@@ -110,101 +113,129 @@ export function Game({
   text,
   game,
   send,
+  settings,
 }: {
   view: ScreenView;
   text: Messages;
   game: GameUi;
   send: Send;
+  /** Sound and motion, which join the host's controls behind one button. */
+  settings: ComponentChildren;
 }) {
+  const [open, setOpen] = useState(false);
   const intro = view.intro && game.intro(view.intro.stepId, view.language);
   const control = (type: 'pause' | 'resume' | 'to-lobby' | 'play-again') => () =>
     send({ type, id: newCommandId() });
-
-  if (view.phase === 'final') {
-    return (
-      <>
-        <h2>{game.finalTitle?.(view.language) ?? text.finalScores}</h2>
-        <Standings view={view} ranking />
-        <Confetti />
-        {view.canControl && (
-          <p class="controls">
-            <button type="button" disabled={!view.canStart} onClick={control('play-again')}>
-              {text.playAgain}
-            </button>
-            <button type="button" onClick={control('to-lobby')}>
-              {text.backToLobby}
-            </button>
-          </p>
-        )}
-      </>
-    );
-  }
+  const over = view.phase === 'final';
 
   return (
     <>
-      {view.pause && (
-        <p class="banner" role="status">
-          <Cushion seat={0} mood="asleep" class="small-cushion" />
-          {view.pause === 'host' ? text.paused : fill(text.tooFew, { min: String(MIN_PLAYERS) })}
-        </p>
-      )}
-      {view.intro && intro && (
-        // A new key turns the page for each step.
-        <div class="intro-page" key={view.intro.stepId}>
-          <h2>{text.howToPlay}</h2>
-          <Art class="intro-art" svg={intro.art} />
-          <p class="prompt" data-testid="intro-step">
-            {intro.text}
-          </p>
-          <p>
-            {view.intro.step + 1} / {view.intro.totalSteps}
-          </p>
-          <p data-testid="done">
-            {fill(text.doneCount, {
-              done: String(view.intro.ready.length),
-              total: String(view.players.filter((player) => player.connected).length),
-            })}
-          </p>
-        </div>
-      )}
-      {view.game !== null && (
-        <GameSlot draw={(element, empty) => game.drawScreen(element, empty ? null : { view })} />
-      )}
+      <Fit>
+        {over ? (
+          <>
+            <h2>{game.finalTitle?.(view.language) ?? text.finalScores}</h2>
+            <Standings view={view} ranking />
+          </>
+        ) : (
+          <>
+            {view.pause && (
+              <p class="banner" role="status">
+                <Cushion seat={0} mood="asleep" class="small-cushion" />
+                {view.pause === 'host'
+                  ? text.paused
+                  : fill(text.tooFew, { min: String(MIN_PLAYERS) })}
+              </p>
+            )}
+            {view.intro && intro && (
+              // A new key turns the page for each step.
+              <div class="intro-page" key={view.intro.stepId}>
+                <h2>{text.howToPlay}</h2>
+                <Art class="intro-art" svg={intro.art} />
+                <p class="prompt" data-testid="intro-step">
+                  {intro.text}
+                </p>
+                <p>
+                  {view.intro.step + 1} / {view.intro.totalSteps}
+                </p>
+                <p data-testid="done">
+                  {fill(text.doneCount, {
+                    done: String(view.intro.ready.length),
+                    total: String(view.players.filter((player) => player.connected).length),
+                  })}
+                </p>
+              </div>
+            )}
+            {view.game !== null && (
+              <GameSlot
+                draw={(element, empty) => game.drawScreen(element, empty ? null : { view })}
+              />
+            )}
+            {view.canControl && view.pause && <HowToList steps={game.howToPlay(view.language)} />}
+          </>
+        )}
+      </Fit>
+      {over && <Confetti />}
 
       <div class="toolbar">
         {view.canControl && (
-          <>
-            <p class="controls">
-              <button
-                type="button"
-                disabled={view.pause !== null}
-                onClick={() => send({ type: 'skip', id: newCommandId(), turn: view.turn })}
-              >
-                {text.skip}
-              </button>
-              {view.pause === 'host' ? (
-                <button type="button" onClick={control('resume')}>
-                  {text.resume}
+          <p class="controls">
+            {over ? (
+              <>
+                <button type="button" disabled={!view.canStart} onClick={control('play-again')}>
+                  {text.playAgain}
                 </button>
-              ) : (
-                <button type="button" onClick={control('pause')}>
-                  {text.pauseGame}
+                <button type="button" onClick={control('to-lobby')}>
+                  {text.backToLobby}
                 </button>
-              )}
-              <ConfirmButton
-                label={text.endGame}
-                confirm={text.confirmEndGame}
-                action={control('to-lobby')}
-              />
-            </p>
-            {view.pause && <HowToList steps={game.howToPlay(view.language)} />}
-            <ManagePlayers view={view} text={text} send={send} />
-            <OtherScreens view={view} text={text} send={send} />
-          </>
+              </>
+            ) : (
+              <>
+                <button
+                  type="button"
+                  disabled={view.pause !== null}
+                  onClick={() => send({ type: 'skip', id: newCommandId(), turn: view.turn })}
+                >
+                  {text.skip}
+                </button>
+                {view.pause === 'host' ? (
+                  <button type="button" onClick={control('resume')}>
+                    {text.resume}
+                  </button>
+                ) : (
+                  <button type="button" onClick={control('pause')}>
+                    {text.pauseGame}
+                  </button>
+                )}
+              </>
+            )}
+          </p>
         )}
+        <button type="button" class="plain" onClick={() => setOpen(true)}>
+          <span aria-hidden="true">⚙</span> {text.settings}
+          {view.otherScreens.length > 0 && <span class="dot" />}
+        </button>
         {/* Anyone joining mid-game needs the address. */}
-        {view.joinUrl && <p class="small">{view.joinUrl}</p>}
+        {!over && view.joinUrl && <p class="small">{view.joinUrl}</p>}
       </div>
+
+      {open && (
+        <Card title={text.settings} text={text} close={() => setOpen(false)}>
+          {view.canControl && !over && (
+            <>
+              <p class="controls">
+                <ConfirmButton
+                  label={text.endGame}
+                  confirm={text.confirmEndGame}
+                  action={control('to-lobby')}
+                />
+              </p>
+              <ManagePlayers view={view} text={text} send={send} />
+              <OtherScreens view={view} text={text} send={send} />
+            </>
+          )}
+          {settings}
+        </Card>
+      )}
     </>
   );
 }

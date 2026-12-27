@@ -334,30 +334,17 @@ textarea {
 }
 
 /* Text on the stage sits on paper or on a dark strip, so it stays readable. */
-:is(.screen.stage, .screen.stage > .game-slot) > p,
-.toolbar > details,
+.screen.stage > p,
+:is(.fit-content, .fit-content > .game-slot) > p,
 .toolbar > .small,
-.toolbar > .how-to,
-:is(.screen.stage, .screen.stage > .game-slot) > h2,
+:is(.fit-content, .fit-content > .game-slot) > h2,
 .intro-page > p,
 .intro-page > h2,
-:is(.screen.stage, .screen.stage > .game-slot) > ol,
-.screen.stage > details {
+:is(.fit-content, .fit-content > .game-slot) > ol {
   padding: 0.3rem 1.2rem;
   border-radius: 1rem;
   background: var(--strip);
   color: var(--strip-text);
-}
-
-:is(.screen.stage, .screen.stage > .game-slot) > .prompt,
-.intro-page > .prompt {
-  padding: 1.5rem 2rem;
-  border: 0.25rem solid var(--ink);
-  border-radius: var(--wonky);
-  background: var(--panel);
-  color: var(--panel-text);
-  box-shadow: var(--shadow);
-  rotate: -0.8deg;
 }
 
 .prompt {
@@ -378,7 +365,7 @@ textarea {
   gap: 1rem;
 }
 
-.screen.stage > .banner,
+.fit-content > .banner,
 .banner {
   padding: 0.5rem 1rem;
   border-radius: 0.8rem;
@@ -441,7 +428,7 @@ textarea {
   font-size: 1.5em;
 }
 
-:is(.screen.stage, .screen.stage > .game-slot) > .standings {
+:is(.fit-content, .fit-content > .game-slot) > .standings {
   padding: 0.5rem 1.5rem 0.5rem 3rem;
 }
 
@@ -509,13 +496,50 @@ textarea {
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: 0.7em;
-  padding-block: 2vh;
+  gap: 0.5em;
+  height: 100vh;
+  height: 100dvh;
+  overflow: hidden;
+  padding: 1.5vh 2vw;
 }
 
-:is(.screen.stage, .screen.stage > .game-slot) > .prompt {
-  padding: 0.6em 1em;
-  font-size: 1.7em;
+/* The game takes all the room above the controls, and its text grows to fill it. */
+.fit {
+  flex: 1;
+  width: 100%;
+  min-height: 0;
+  overflow: hidden;
+}
+
+.fit-content {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: space-evenly;
+  gap: 0.5em;
+  min-height: 100%;
+  /* Room for shadows and for cards that are turned a little. */
+  padding: 0.2em 0.3em 0.4em;
+}
+
+.screen .fit :is(.prompt, .answer, .name) {
+  overflow-wrap: normal;
+}
+
+.screen .fit.break-words :is(.prompt, .answer, .name) {
+  overflow-wrap: anywhere;
+}
+
+:is(.fit-content, .fit-content > .game-slot) > .prompt,
+.intro-page > .prompt {
+  padding: 0.5em 0.8em;
+  border: 0.15em solid var(--ink);
+  border-radius: var(--wonky);
+  background: var(--panel);
+  color: var(--panel-text);
+  box-shadow: var(--shadow);
+  rotate: -0.8deg;
+  font-size: 1.8em;
 }
 
 .screen .status {
@@ -531,51 +555,87 @@ textarea {
   border-radius: 0.8em;
   background: var(--strip);
   color: var(--strip-text);
+  font-size: 1.2em;
 }
 
-.screen .countdown {
-  font-size: 2em;
+.screen .status > .countdown {
+  font-size: 2.6em;
+  min-width: 2.4em;
 }
 
 .screen .ballot {
-  width: 3.5em;
-  height: 3.5em;
+  width: 4.5em;
+  height: 4.5em;
 }
 
 .screen .done {
   width: 100%;
-  gap: 0.5em;
+  gap: 0.6em;
 }
 
+/* The players who are done, large enough to recognise from the couch. */
 .screen .done li {
-  flex-direction: row;
-  gap: 0.3em;
-  padding: 0.1em 0.6em;
+  font-size: 1.3em;
+  padding: 0.2em 0.8em;
 }
 
 .screen .cushion.small-cushion {
+  width: 3.4em;
+  height: 3.4em;
+}
+
+.screen .cushion.tiny {
   width: 2.2em;
   height: 2.2em;
 }
 
-.screen .cushion.tiny {
-  width: 1.8em;
-  height: 1.8em;
+/* Cards share the free room between them. */
+.screen .cards {
+  flex: 1 1 auto;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  grid-auto-rows: 1fr;
+  align-content: stretch;
+  gap: 0.6em;
 }
 
-.screen .cards {
+/* Five or six answers stand in three columns, seven to nine too. */
+.screen .cards.several {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
+/* Two rows for up to eight answers, so that each stays tall enough to read. */
+.screen .cards.many {
   grid-template-columns: repeat(4, minmax(0, 1fr));
-  gap: 0.7em;
 }
 
 .screen .cards li {
-  padding: 0.6em;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 0.3em;
+  min-width: 0;
+  padding: 0.5em 0.6em;
+}
+
+.screen .cards .answer {
+  font-size: 1.45em;
+  line-height: 1.2;
 }
 
 .screen.stage .standings {
   columns: 2;
   column-gap: 3em;
-  font-size: 1.15em;
+  margin: 0;
+  font-size: 1.35em;
+}
+
+.screen.stage .standings.long {
+  columns: 4;
+  column-gap: 2em;
+}
+
+.screen .cards .result {
+  font-size: 1.1em;
 }
 
 .screen.stage .standings.ranking {
@@ -583,21 +643,39 @@ textarea {
   font-size: 1.5em;
 }
 
-.screen.stage .intro-art {
-  width: min(24em, 44vh);
+.screen.stage .standings.ranking.long {
+  columns: 2;
+  column-gap: 4em;
 }
 
+.screen.stage .intro-art {
+  width: 22em;
+}
+
+.screen .fit .how-to {
+  padding: 0.5em 1em 0.5em 2.2em;
+  border-radius: 1rem;
+  background: var(--strip);
+  color: var(--strip-text);
+}
+
+/* The host's buttons stay small, out of the way of the game. */
 .screen .toolbar {
   display: flex;
   flex-wrap: wrap;
   justify-content: center;
   align-items: center;
-  gap: 0.5em 1.5em;
+  gap: 0.4em 1em;
+  font-size: max(0.8rem, 0.8em);
 }
 
-/* The settings line up under the game. */
-.screen.stage .sound {
-  margin-top: auto;
+.screen .toolbar button {
+  min-height: 2.2em;
+}
+
+.card .sound {
+  background: none;
+  color: inherit;
 }
 
 /* Animation. Only position, scale, rotation and opacity change. */
@@ -1021,20 +1099,14 @@ textarea {
   text-transform: uppercase;
 }
 
-/* Nine answers, their results and eight scores still have to leave room for the controls. */
-.screen .cards.many {
-  grid-template-columns: repeat(5, minmax(0, 1fr));
-  font-size: 0.9em;
-}
 
 .screen.stage .scores .standings {
   columns: 4;
-  margin: 0;
   padding: 0.3em 1.5em 0.3em 3em;
   border-radius: 1rem;
   background: var(--strip);
   color: var(--strip-text);
-  font-size: 1em;
+  font-size: 1.1em;
 }
 
 /* Drawing */
@@ -1071,81 +1143,26 @@ textarea {
 
 .picture {
   flex: none;
-  width: min(52vh, 42vw);
+  width: min(15em, 42vw);
   aspect-ratio: 1;
   border-radius: 0.8em;
   box-shadow: var(--shadow);
 }
 
+/* The titles stand beside the drawing. */
+.screen .showing {
+  flex: 1 1 auto;
+  align-items: stretch;
+}
+
+.showing > .picture {
+  align-self: center;
+}
+
 .screen .showing .cards {
   grid-template-columns: repeat(2, minmax(0, 1fr));
-  align-content: start;
   width: auto;
   flex: 1;
   font-size: 0.85em;
   gap: 0.5em;
-}
-
-/* A game's own colours on its phones, over whatever its stylesheet draws behind. */
-.phone[data-game] {
-  color: var(--phone-text, var(--paper));
-}
-
-.phone-backdrop {
-  position: fixed;
-  inset: 0;
-  z-index: -1;
-  background: var(--phone, transparent);
-}
-
-/* Drawn and moved by a game's stylesheet, which also gives it `display: block`. */
-.scene-change {
-  display: none;
-  position: fixed;
-  inset: 0;
-  z-index: 2;
-  overflow: hidden;
-  pointer-events: none;
-  /* Gone once the change is over, whatever the game draws. */
-  animation: scene-gone 1s step-end forwards;
-}
-
-.scene-change i {
-  position: absolute;
-}
-
-@keyframes scene-gone {
-  to {
-    visibility: hidden;
-  }
-}
-
-:root:is([data-motion='calm'], [data-motion='simple']) .screen .scene-change {
-  display: none;
-}
-
-/* A game's place in the lobby. */
-.game-icon {
-  display: block;
-  width: min(7em, 14vh);
-  height: min(7em, 14vh);
-}
-
-.game-icon.placeholder {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  border: 0.15rem dashed var(--ink);
-  border-radius: 1em;
-  font-size: 2em;
-  width: min(3.5em, 7vh);
-  height: min(3.5em, 7vh);
-}
-
-[data-testid='game'] .game-icon {
-  display: inline-block;
-  width: 1.8em;
-  height: 1.8em;
-  margin-right: 0.4em;
-  vertical-align: middle;
 }

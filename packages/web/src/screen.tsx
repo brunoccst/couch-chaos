@@ -75,9 +75,14 @@ function Screen() {
       <main class="screen stage" {...gameLook(game)}>
         <Backdrop svg={game.backdrop()} />
         {!online && <p role="status">{text.reconnecting}</p>}
-        <Game view={view} text={text} game={game} send={send} />
         <ViewOnly view={view} text={text} />
-        <SoundControls sound={sound} motion={motion} text={text} />
+        <Game
+          view={view}
+          text={text}
+          game={game}
+          send={send}
+          settings={<SoundControls sound={sound} motion={motion} text={text} />}
+        />
         {game.scene && (
           <SceneChange scene={`${view.phase} ${view.intro?.stepId} ${game.scene(view)}`} />
         )}

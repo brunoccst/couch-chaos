@@ -88,17 +88,20 @@ test('reloads, a late joiner, pause and remove in the middle of a round', async 
   await press(screen, 'Resume');
   await expect(ben.getByText('Paused')).toBeHidden();
 
+  await press(screen, 'Settings');
   await screen.getByText('Players', { exact: true }).click();
   const dansRow = screen.getByRole('listitem').filter({ hasText: 'Dan' });
   await dansRow.getByRole('button', { name: 'Remove' }).click();
   await dansRow.getByRole('button', { name: 'Press again to remove' }).click();
   await expect(dan.getByText('The host removed you from the game.')).toBeVisible();
+  await press(screen, '← Back');
 
   await answer(ben, 'banana');
   await answer(cleo, 'cherry');
   await press(ana, 'Send');
   await expect(screen.getByTestId('cards')).toContainText('half a thought');
 
+  await press(screen, 'Settings');
   await press(screen, 'End game');
   await press(screen, 'Press again to end the game');
   await expect(screen.getByTestId('join-url')).toBeVisible();
