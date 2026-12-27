@@ -1,11 +1,12 @@
-import { isLanguage, LANGUAGES, MAX_PLAYERS } from '@couch-chaos/core';
+import { isLanguage, LANGUAGES, MAX_PLAYERS, MIN_PLAYERS, ROUND_CHOICES } from '@couch-chaos/core';
 import { fill, MESSAGES, pickLanguage } from '@couch-chaos/i18n';
-import type { ScreenView } from '@couch-chaos/protocol';
+import type { ClientMessage, ScreenView } from '@couch-chaos/protocol';
 import { render } from 'preact';
 import { useEffect, useRef, useState } from 'preact/hooks';
 import { connect, newCommandId, type Connection } from './connection.ts';
 import { LANGUAGE_NAMES } from './languages.ts';
 import { qrPath } from './qr.ts';
+import { Game, HowToPlay, ManagePlayers } from './screen-game.tsx';
 import './style.css';
 
 function Screen() {
@@ -38,6 +39,17 @@ function Screen() {
     return (
       <main class="screen">
         <p role="status">{text.connecting}</p>
+      </main>
+    );
+  }
+
+  const send = (message: ClientMessage) => connection.current?.send(message);
+
+  if (view.phase !== 'lobby') {
+    return (
+      <main class="screen stage">
+        {!online && <p role="status">{text.reconnecting}</p>}
+        <Game view={view} text={text} send={send} />
       </main>
     );
   }
@@ -114,6 +126,43 @@ function Screen() {
           ))}
         </ul>
       </section>
+
+      {view.canControl && (
+        <section class="start">
+          <label>
+            {text.rounds}
+            <select
+              value={view.rounds}
+              onChange={(event) =>
+                send({
+                  type: 'set-rounds',
+                  id: newCommandId(),
+                  rounds: Number(event.currentTarget.value),
+                })
+              }
+            >
+              {ROUND_CHOICES.map((rounds) => (
+                <option key={rounds} value={rounds}>
+                  {rounds}
+                </option>
+              ))}
+            </select>
+          </label>
+          <button
+            type="button"
+            disabled={!view.canStart}
+            onClick={() => send({ type: 'start', id: newCommandId() })}
+          >
+            {text.start}
+          </button>
+          {!view.canStart && <p>{fill(text.needPlayers, { min: String(MIN_PLAYERS) })}</p>}
+          <ManagePlayers view={view} text={text} send={send} />
+          <details>
+            <summary>{text.howToPlay}</summary>
+            <HowToPlay text={text} />
+          </details>
+        </section>
+      )}
 
       {view.canControl && (
         <label class="language">
