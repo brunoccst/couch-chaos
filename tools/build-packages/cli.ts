@@ -47,6 +47,11 @@ const GAMES: Record<string, Game> = {
     content: 'content/suspiciously-true/facts.json',
     names: { en: 'Suspiciously True', de: 'Suspiciously True', 'pt-BR': 'Suspiciously True' },
   },
+  'thats-not-a-horse': {
+    folder: 'packages/games/thats-not-a-horse',
+    content: 'content/thats-not-a-horse/prompts.json',
+    names: { en: 'That’s Not a Horse', de: 'That’s Not a Horse', 'pt-BR': 'That’s Not a Horse' },
+  },
 };
 
 /** Never published. The tests use it to show that a new game arrives without an installation. */
