@@ -36,7 +36,7 @@ export function Stage({ view }: ScreenProps) {
               {fill(text.lawyer, { side: text[side], name: name(game.lawyers[side]) })}
             </p>
             {game.desk[side].map((object) => (
-              <p key={object.id} lang={game.language}>
+              <p key={object.id} class="answer" lang={game.language}>
                 {object.text}
               </p>
             ))}
