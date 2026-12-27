@@ -6,6 +6,7 @@ import { useEffect, useRef, useState } from 'preact/hooks';
 import { connect, newCommandId, type Connection } from './connection.ts';
 import { LANGUAGE_NAMES } from './languages.ts';
 import { Seated } from './phone-game.tsx';
+import { gameLook } from './shared/game-look.tsx';
 import { useGame } from './shared/use-game.ts';
 import { load, save } from './storage.ts';
 import './style.css';
@@ -126,8 +127,12 @@ function Phone() {
     return text.badName;
   }
 
+  // The lobby keeps its own look; a game's begins with the game.
+  const playing = state.at === 'seated' && state.view.phase !== 'lobby' && game;
+
   return (
-    <main class="phone">
+    <main class="phone" {...(playing ? gameLook(playing) : {})}>
+      {playing && <div class="phone-backdrop" aria-hidden="true" />}
       <h1>{text.appName}</h1>
       {!online && state.at !== 'replaced' && state.at !== 'removed' && (
         <p role="status">{state.at === 'connecting' ? text.connecting : text.reconnecting}</p>
