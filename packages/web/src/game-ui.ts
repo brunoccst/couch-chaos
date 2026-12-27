@@ -47,6 +47,8 @@ export interface GameUi {
   howToPlay(language: Language): string[];
   /** What the host picks in the lobby, if not "Rounds". */
   lengthLabel?(language: Language): string;
+  /** How one of the lengths is written, if not as its number. */
+  lengthName?(choice: number, language: Language): string;
   /** Changes whenever something new starts to move in the running game. */
   moment(view: ScreenView): string;
   /** One step of the introduction. */
@@ -56,3 +58,14 @@ export interface GameUi {
   drawPhone(element: Element, props: PhoneProps | null): void;
   sound: GameSound;
 }
+
+/** For a game that has no sounds of its own yet. */
+export const SILENT: GameSound = {
+  cues: {},
+  introStepSeconds: 0,
+  layers: {},
+  echoes: {},
+  music: () => null,
+  effects: () => [],
+  timed: () => null,
+};
