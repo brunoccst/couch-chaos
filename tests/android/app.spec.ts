@@ -220,6 +220,8 @@ test('a full round, with the host’s own prompt file', async () => {
     await press(screen, 'Skip');
     await expect(ben.getByText('You got 200 points.')).toBeVisible({ timeout: 30_000 });
     // The tablet's own screen follows the same game.
+    // Paused, so that the next round does not start while Android reads the screen.
+    await press(screen, 'Pause');
     await shows('banana');
   } finally {
     adb('shell', 'run-as', APP, 'rm', 'files/prompts.json');
