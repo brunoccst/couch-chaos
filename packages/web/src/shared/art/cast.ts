@@ -230,6 +230,10 @@ interface Pose {
   lean: number;
   left: Arm;
   right: Arm;
+  /** The left hand rests on the hip, wherever this body's side is. */
+  onHip?: boolean;
+  /** Arms that hang or rest across the body are drawn over it, so no shape can hide them. */
+  inFront?: ('left' | 'right')[];
   /** The two feet, from where the legs leave the body. */
   feet: [Point, Point];
   /** Turn of the slippers. */
@@ -246,6 +250,8 @@ const POSES: Record<Expression, Pose> = {
     up: 0,
     left: [[-34, 34], [4, 62], 150, 'fist'],
     right: [[42, 2], [66, -46], -70, 'open'],
+    onHip: true,
+    inFront: ['left'],
     feet: [
       [-4, 60],
       [8, 60],
@@ -258,6 +264,8 @@ const POSES: Record<Expression, Pose> = {
     up: 0,
     left: [[-40, 26], [2, 48], 20, 'fist'],
     right: [[44, 26], [70, -4], -85, 'point'],
+    onHip: true,
+    inFront: ['left'],
     feet: [
       [4, 60],
       [22, 58],
@@ -283,6 +291,7 @@ const POSES: Record<Expression, Pose> = {
     up: 0,
     left: [[-22, 44], [-20, 92], 96, 'mitt'],
     right: [[22, 44], [20, 92], 84, 'mitt'],
+    inFront: ['left', 'right'],
     feet: [
       [-10, 52],
       [10, 52],
@@ -295,6 +304,7 @@ const POSES: Record<Expression, Pose> = {
     up: 0,
     left: [[-26, 40], [-30, 86], 100, 'mitt'],
     right: [[16, 46], [-34, 60], 180, 'mitt'],
+    inFront: ['left', 'right'],
     feet: [
       [-26, 50],
       [34, 50],
@@ -348,6 +358,19 @@ const FLOOR = 254;
 const CLOSE_VIEW_BOX = '-52 -46 304 312';
 const BASE = 178;
 
+/** Where the body's outline crosses this height. */
+function crossings(outline: Point[], y: number): number[] {
+  return outline.flatMap(([x1, y1], i) => {
+    const [x2, y2] = outline[(i + 1) % outline.length]!;
+    return y1 !== y2 && y >= Math.min(y1, y2) && y <= Math.max(y1, y2)
+      ? [x1 + ((x2 - x1) * (y - y1)) / (y2 - y1)]
+      : [];
+  });
+}
+
+const leftEdge = (outline: Point[], y: number): number => Math.min(...crossings(outline, y));
+const rightEdge = (outline: Point[], y: number): number => Math.max(...crossings(outline, y));
+
 function character(seat: number): Character {
   const found = CAST[seat];
   if (!found) throw new Error(`No cushion for seat ${seat}`);
@@ -382,11 +405,11 @@ export function castSvg(
   const outline = who.outline.map(posed);
   const middle = posed([100, 100]);
 
-  // The arms leave from the sides of the body at about half its height.
-  const beside = outline.filter(([, y]) => Math.abs(y - middle[1]) < 44 * tall + 4).map(([x]) => x);
-  const leftSide = Math.min(...beside) + 12;
-  const rightSide = Math.max(...beside) - 12;
-  const shoulder = middle[1] + 14;
+  // Each arm starts where the body's side is at arm height, so it never crosses the face.
+  const bottom = Math.max(...outline.map(([, y]) => y));
+  const shoulder = Math.min(middle[1] + 14, bottom - 8);
+  const leftSide = leftEdge(outline, shoulder) + 7;
+  const rightSide = rightEdge(outline, shoulder) - 7;
   const arm = ([elbow, end, turn, shape]: Arm, x: number): string =>
     limb(
       [
@@ -397,6 +420,20 @@ export function castSvg(
       8,
       who.body,
     ) + hand(x + end[0], shoulder + end[1], turn, shape, who.gloves);
+
+  /** The hand rests just on the body's side, with the elbow well clear of it. */
+  const armOnHip = (): string => {
+    const y = Math.min(shoulder + 44 * tall, bottom - 14);
+    const edge = leftEdge(outline, y) - 3;
+    const elbow: Point = [Math.min(edge, leftSide) - 26, shoulder + 16 * tall];
+    return (
+      limb([[leftSide, shoulder], elbow, [edge, y]], 8, who.body) +
+      hand(edge, y, 40, 'fist', who.gloves)
+    );
+  };
+  const inFront = (side: 'left' | 'right'): boolean => pose.inFront?.includes(side) ?? false;
+  const left = `<g class="arm left">${pose.onHip ? armOnHip() : arm(pose.left, leftSide)}</g>`;
+  const right = `<g class="arm right">${arm(pose.right, rightSide)}</g>`;
 
   const hip = BASE - up - 14 * tall;
   const leg = (i: 0 | 1): string => {
@@ -454,19 +491,17 @@ export function castSvg(
     '</g>';
 
   const shadow = oval(100, FLOOR, expression === 'cheer' ? 58 : 84, 10, 'rgba(20,8,30,0.32)');
-  // A sleeper's left arm lies across its front.
-  const asleep = expression === 'asleep';
-
   return (
     `<svg xmlns="http://www.w3.org/2000/svg" viewBox="${frame === 'close' ? CLOSE_VIEW_BOX : CAST_VIEW_BOX}" role="img" aria-label="${who.name}">` +
     shadow +
     `<g class="character">` +
     tassels +
     `<g class="legs">${leg(0)}${leg(1)}</g>` +
-    (asleep ? '' : `<g class="arm left">${arm(pose.left, leftSide)}</g>`) +
+    (inFront('left') ? '' : left) +
+    (inFront('right') ? '' : right) +
     `<g class="body">${body}</g>` +
-    `<g class="arm right">${arm(pose.right, rightSide)}</g>` +
-    (asleep ? `<g class="arm left">${arm(pose.left, leftSide)}</g>` : '') +
+    (inFront('left') ? left : '') +
+    (inFront('right') ? right : '') +
     face +
     '</g>' +
     extras(expression) +

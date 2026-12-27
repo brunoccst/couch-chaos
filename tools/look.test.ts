@@ -41,7 +41,8 @@ describe('the look', { timeout: 30_000 }, () => {
 
   it('tells the whole cast apart without colour', () => {
     expect(CAST_SIZE).toBe(MAX_PLAYERS);
-    const drawings = seats.map((seat) => grey(castSvg(seat)));
+    // The close frame, which is how small places show them.
+    const drawings = seats.map((seat) => grey(castSvg(seat, 'idle', 'c', 'close')));
     for (const a of seats) {
       for (const b of seats.slice(a + 1)) {
         expect(difference(drawings[a]!, drawings[b]!), `${a} and ${b}`).toBeGreaterThan(7);
@@ -79,6 +80,33 @@ describe('the look', { timeout: 30_000 }, () => {
           }
         }
         expect(outside, `seat ${seat} ${name}`).toBe(0);
+      }
+    }
+  }, 120_000);
+
+  it('never hides an arm behind a body', () => {
+    const count = (svg: string) => new Resvg(svg, { fitTo: { mode: 'original' } }).render().pixels;
+    for (const seat of seats) {
+      // A flattened character is meant to be under its own stuffing.
+      for (const name of EXPRESSIONS.filter((expression) => expression !== 'flat')) {
+        const svg = castSvg(seat, name);
+        for (const side of ['left', 'right']) {
+          const group = new RegExp(
+            `<g class="arm ${side}">.*?(?=<g class="|</g><g class="extras|</g></svg>)`,
+          );
+          const arm = svg.match(group)![0];
+          const full = count(svg);
+          const without = count(svg.replace(arm, ''));
+          const alone = count(svg.replace(/>.*<\/svg>$/s, `>${arm}</svg>`));
+          let drawn = 0;
+          let seen = 0;
+          for (let at = 0; at < alone.length; at += 4) {
+            if (alone[at + 3]! < 200) continue;
+            drawn++;
+            if ([0, 1, 2].some((c) => Math.abs(full[at + c]! - without[at + c]!) > 8)) seen++;
+          }
+          expect(seen / drawn, `seat ${seat} ${name} ${side}`).toBeGreaterThan(0.6);
+        }
       }
     }
   }, 120_000);
