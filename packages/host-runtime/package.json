@@ -4,8 +4,10 @@
   "type": "module",
   "exports": "./src/index.ts",
   "dependencies": {
-    "@couch-chaos/bad-answers": "*",
     "@couch-chaos/core": "*",
     "@couch-chaos/protocol": "*"
+  },
+  "devDependencies": {
+    "@couch-chaos/bad-answers": "*"
   }
 }

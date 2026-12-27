@@ -1,4 +1,5 @@
 import { isLanguage, LANGUAGES, MAX_NAME_LENGTH, type Language } from '@couch-chaos/core';
+import { badAnswersUi } from '@couch-chaos/bad-answers/ui';
 import { fill, MESSAGES, pickLanguage } from '@couch-chaos/i18n';
 import type { ClientMessage, ErrorCode, HostMessage, PlayerView } from '@couch-chaos/protocol';
 import { render } from 'preact';
@@ -168,6 +169,7 @@ function Phone() {
           language={language}
           text={text}
           online={online}
+          game={badAnswersUi}
           send={(message) => connection.current?.send(message)}
         />
       )}

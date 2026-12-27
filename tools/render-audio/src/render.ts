@@ -12,7 +12,7 @@ export const LOOP_PAD = 1;
 export interface Cue {
   /** Stable id, used by the presentation packs. */
   id: string;
-  /** Folder under packages/web/src that owns the file. */
+  /** Who owns the file: the shared pages or one game. */
   pack: 'shared' | 'games/bad-answers';
   channels: Float32Array[];
   /** Loop points in seconds, for cues that repeat. */
@@ -104,26 +104,32 @@ export interface RenderedFile {
   data: Uint8Array;
 }
 
-export const MANIFEST = 'packages/web/src/shared/audio/cues.json';
+/** Where each owner's audio and cue list live, from the repository root. */
+export const FOLDERS: Record<Cue['pack'], string> = {
+  shared: 'packages/web/src/shared/audio',
+  'games/bad-answers': 'packages/games/bad-answers/ui/audio',
+};
 
-/** Every file the tool owns, including the cue list the sound player will read. */
+/** Every file the tool owns, including the cue lists the sound player reads. */
 export async function renderFiles(cues = buildCues()): Promise<RenderedFile[]> {
   const files: RenderedFile[] = [];
-  const list: Record<string, { file: string; loop?: { start: number; end: number } }> = {};
-  for (const cue of cues) {
-    const file = `${cue.pack}/audio/${cue.id}.mp3`;
-    files.push({ path: `packages/web/src/${file}`, data: await encode(cue.channels) });
-    list[cue.id] = { file, ...(cue.loop ? { loop: cue.loop } : {}) };
+  for (const [pack, folder] of Object.entries(FOLDERS)) {
+    const list: Record<string, { file: string; loop?: { start: number; end: number } }> = {};
+    for (const cue of cues.filter((candidate) => candidate.pack === pack)) {
+      const file = `${cue.id}.mp3`;
+      files.push({ path: `${folder}/${file}`, data: await encode(cue.channels) });
+      list[cue.id] = { file, ...(cue.loop ? { loop: cue.loop } : {}) };
+    }
+    const manifest = {
+      bpm: 60 / music.BEAT,
+      barSeconds: music.BAR,
+      introStepSeconds: music.INTRO_STEP,
+      cues: list,
+    };
+    files.push({
+      path: `${folder}/cues.json`,
+      data: new TextEncoder().encode(`${JSON.stringify(manifest, null, 2)}\n`),
+    });
   }
-  const manifest = {
-    bpm: 60 / music.BEAT,
-    barSeconds: music.BAR,
-    introStepSeconds: music.INTRO_STEP,
-    cues: list,
-  };
-  files.push({
-    path: MANIFEST,
-    data: new TextEncoder().encode(`${JSON.stringify(manifest, null, 2)}\n`),
-  });
   return files;
 }

@@ -1,7 +1,12 @@
-import type { ScreenGame, ScreenView } from '@couch-chaos/protocol';
+import type { ScreenView } from '@couch-chaos/protocol';
+import { effectsFor as allEffects, musicFor as anyMusic } from '../../../web/src/sound/cues.ts';
 import { describe, expect, it } from 'vitest';
+import type { ScreenGame } from '../src/index.ts';
+import { sound } from './sound.ts';
 
-import { effectsFor, musicFor } from './cues.ts';
+const musicFor = (view: ScreenView) => anyMusic(view, sound);
+const effectsFor = (previous: ScreenView | null, next: ScreenView) =>
+  allEffects(previous, next, sound);
 
 const view = (over: Partial<ScreenView> = {}): ScreenView => ({
   phase: 'lobby',

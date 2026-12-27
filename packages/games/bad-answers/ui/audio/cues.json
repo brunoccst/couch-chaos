@@ -1,0 +1,77 @@
+{
+  "bpm": 104.00125776275449,
+  "barSeconds": 2.3076643990929706,
+  "introStepSeconds": 5.769160997732427,
+  "cues": {
+    "intro": {
+      "file": "intro.mp3"
+    },
+    "answer": {
+      "file": "answer.mp3",
+      "loop": {
+        "start": 1,
+        "end": 37.92263038548753
+      }
+    },
+    "answer-snare": {
+      "file": "answer-snare.mp3",
+      "loop": {
+        "start": 1,
+        "end": 37.92263038548753
+      }
+    },
+    "vote": {
+      "file": "vote.mp3",
+      "loop": {
+        "start": 1,
+        "end": 37.92263038548753
+      }
+    },
+    "final": {
+      "file": "final.mp3",
+      "loop": {
+        "start": 1,
+        "end": 37.92263038548753
+      }
+    },
+    "card-slap": {
+      "file": "card-slap.mp3"
+    },
+    "player-done": {
+      "file": "player-done.mp3"
+    },
+    "countdown": {
+      "file": "countdown.mp3"
+    },
+    "ballot-drop": {
+      "file": "ballot-drop.mp3"
+    },
+    "card-deal": {
+      "file": "card-deal.mp3"
+    },
+    "card-turn": {
+      "file": "card-turn.mp3"
+    },
+    "vote-land": {
+      "file": "vote-land.mp3"
+    },
+    "point-tick": {
+      "file": "point-tick.mp3"
+    },
+    "drum-roll": {
+      "file": "drum-roll.mp3"
+    },
+    "sad-trombone": {
+      "file": "sad-trombone.mp3"
+    },
+    "fanfare": {
+      "file": "fanfare.mp3"
+    },
+    "win-sting": {
+      "file": "win-sting.mp3"
+    },
+    "tie-sting": {
+      "file": "tie-sting.mp3"
+    }
+  }
+}

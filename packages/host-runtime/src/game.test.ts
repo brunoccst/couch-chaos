@@ -1,9 +1,12 @@
 import {
   ANSWER_MS,
+  createBadAnswers,
   PROMPT_MS,
   RESULTS_MS,
   REVEAL_START_MS,
   VOTE_MS,
+  type PlayerGame,
+  type ScreenGame,
 } from '@couch-chaos/bad-answers';
 import type { ClientMessage, HostMessage } from '@couch-chaos/protocol';
 import { beforeEach, describe, expect, it } from 'vitest';
@@ -39,7 +42,7 @@ beforeEach(() => {
       now: () => now,
       wakeAt: (time) => (due = time),
     },
-    { prompts },
+    { game: createBadAnswers(prompts) },
   );
   open('screen', true);
   host.receive('screen', JSON.stringify({ type: 'watch' }));
@@ -69,7 +72,7 @@ function last<T extends HostMessage['type']>(id: string, type: T) {
 }
 
 const screen = () => last('screen', 'screen-view')!.view;
-const game = () => screen().game!;
+const game = () => screen().game as ScreenGame;
 const phone = (name: string) => last(name, 'player-view')!.view;
 const scores = () => Object.fromEntries(screen().standings.map((s) => [s.name, s.score]));
 
@@ -97,7 +100,9 @@ function draft(name: string, text: string): void {
 }
 
 function vote(voter: string, author: string): void {
-  const choice = phone(voter).game!.choices.find((c) => c.text === `${author} says no`)!;
+  const choice = (phone(voter).game as PlayerGame).choices.find(
+    (c) => c.text === `${author} says no`,
+  )!;
   send(voter, {
     type: 'game',
     command: { kind: 'vote', round: game().round, answerId: choice.id },
@@ -182,7 +187,11 @@ describe('a round', () => {
     expect(game().stage).toBe('results');
     revealAll();
     expect(scores()).toEqual({ Ben: 200, Cleo: 100, Ana: 0 });
-    expect(phone('Ben').game!.result).toEqual({ votes: 2, points: 200, winner: true });
+    expect((phone('Ben').game as PlayerGame).result).toEqual({
+      votes: 2,
+      points: 200,
+      winner: true,
+    });
     expect(game().cards.find((card) => card.result!.winner)!.result!.author).toBe('Ben');
     pass(RESULTS_MS);
     expect(game()).toMatchObject({ stage: 'prompt', round: 2 });
@@ -238,14 +247,16 @@ describe('a round', () => {
   it('refuses a vote for your own answer, and a second vote', () => {
     startRound('Ana', 'Ben', 'Cleo');
     for (const name of ['Ana', 'Ben', 'Cleo']) answer(name);
-    const own = phone('Ana').game!.choices.find((choice) => choice.own)!;
+    const own = (phone('Ana').game as PlayerGame).choices.find((choice) => choice.own)!;
     send('Ana', { type: 'game', command: { kind: 'vote', round: 1, answerId: own.id } });
-    expect(phone('Ana').game!.vote).toBeNull();
+    expect((phone('Ana').game as PlayerGame).vote).toBeNull();
     vote('Ana', 'Ben');
     vote('Ana', 'Cleo');
-    expect(phone('Ana').game!.choices.find((c) => c.id === phone('Ana').game!.vote)!.text).toBe(
-      'Ben says no',
-    );
+    expect(
+      (phone('Ana').game as PlayerGame).choices.find(
+        (c) => c.id === (phone('Ana').game as PlayerGame).vote,
+      )!.text,
+    ).toBe('Ben says no');
   });
 
   it('uses what was typed when time runs out, and lets a player without answer vote', () => {
@@ -350,11 +361,11 @@ describe('players coming and going', () => {
     expect(phone('Dan')).toMatchObject({ score: 0, game: { waiting: true } });
     for (const name of ['Ana', 'Ben', 'Cleo']) answer(name);
     expect(game().stage).toBe('vote');
-    expect(phone('Dan').game!.choices).toEqual([]);
+    expect((phone('Dan').game as PlayerGame).choices).toEqual([]);
     skip();
     revealAll();
     pass();
-    expect(phone('Dan').game!.waiting).toBe(false);
+    expect((phone('Dan').game as PlayerGame).waiting).toBe(false);
   });
 
   it('pauses below three players and resumes by itself', () => {
@@ -381,7 +392,7 @@ describe('players coming and going', () => {
     expect(game().cards).toHaveLength(3);
     expect(screen().players).toHaveLength(3);
     // Ana's vote went with Dan's answer, so Ana can vote again.
-    expect(phone('Ana').game!.vote).toBeNull();
+    expect((phone('Ana').game as PlayerGame).vote).toBeNull();
   });
 
   it('gives a new player the free seat of a removed one', () => {

@@ -1,5 +1,5 @@
 /** Bad Answers Only is played on a game-show stage built from cardboard boxes. */
-import { cut, ellipse, wobble, type Point } from '../../../shared/art/paper.ts';
+import { cut, ellipse, wobble, type Point } from '@couch-chaos/web/art/paper';
 
 const shape = (points: Point[], fill: string, seed: number, jitter = 3): string =>
   `<path d="${cut(points, seed, jitter, 50)}" fill="${fill}"/>`;

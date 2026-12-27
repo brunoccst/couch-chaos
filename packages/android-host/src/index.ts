@@ -1,8 +1,7 @@
+import { createBadAnswers, parsePrompts, STARTER_PROMPTS } from '@couch-chaos/bad-answers';
 import {
   createHost,
-  parsePrompts,
   rankAddresses,
-  STARTER_PROMPTS,
   type HostPorts,
   type NetworkAddress,
 } from '@couch-chaos/host-runtime';
@@ -107,7 +106,7 @@ export function createBridge(): (input: string) => string {
       actions.push({ id });
     },
   };
-  const host = createHost(ports, { prompts });
+  const host = createHost(ports, { game: createBadAnswers(prompts) });
 
   function apply(event: ShellEvent): void {
     switch (event.type) {

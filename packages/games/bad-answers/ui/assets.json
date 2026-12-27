@@ -1,0 +1,26 @@
+[
+  {
+    "source": "Composed and synthesised for Couch Chaos by tools/render-audio",
+    "licence": "Original work, part of this project",
+    "files": [
+      "audio/answer-snare.mp3",
+      "audio/answer.mp3",
+      "audio/ballot-drop.mp3",
+      "audio/card-deal.mp3",
+      "audio/card-slap.mp3",
+      "audio/card-turn.mp3",
+      "audio/countdown.mp3",
+      "audio/drum-roll.mp3",
+      "audio/fanfare.mp3",
+      "audio/final.mp3",
+      "audio/intro.mp3",
+      "audio/player-done.mp3",
+      "audio/point-tick.mp3",
+      "audio/sad-trombone.mp3",
+      "audio/tie-sting.mp3",
+      "audio/vote-land.mp3",
+      "audio/vote.mp3",
+      "audio/win-sting.mp3"
+    ]
+  }
+]

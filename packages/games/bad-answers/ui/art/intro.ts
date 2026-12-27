@@ -1,6 +1,6 @@
 /** One picture for each step of the introduction. */
-import { cushionSvg } from '../../../shared/art/cushion.ts';
-import { cut, ellipse, type Point } from '../../../shared/art/paper.ts';
+import { cushionSvg } from '@couch-chaos/web/art/cushion';
+import { cut, ellipse, type Point } from '@couch-chaos/web/art/paper';
 import { ballotBoxSvg } from './stage.ts';
 
 const shape = (points: Point[], fill: string, seed: number, jitter = 3): string =>
