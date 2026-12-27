@@ -3,6 +3,7 @@ import { fill, MESSAGES } from '@couch-chaos/i18n';
 import { Countdown, playerNames, Standings, type ScreenProps } from '@couch-chaos/web/kit';
 import type { ScreenGame, TreatResult } from '../src/index.ts';
 import { TEXTS, type GameTexts } from '../src/texts.ts';
+import { treatSvg } from './art/treats.ts';
 
 function Result({ view, result, text }: ScreenProps & { result: TreatResult; text: GameTexts }) {
   const { grabbers, forks, winner, points } = result;
@@ -61,6 +62,12 @@ export function Stage({ view }: ScreenProps) {
           const result = game.results?.find((candidate) => candidate.treat === treat.id);
           return (
             <li key={treat.id} class={result && result.winner !== null ? 'winner' : ''}>
+              <span
+                class="treat"
+                aria-hidden="true"
+                // Our own drawing, never anything a player typed.
+                dangerouslySetInnerHTML={{ __html: treatSvg(treat.id) }}
+              />
               <p class="answer">{treat[view.language]}</p>
               <p>{fill(text.worth, { points: String(treat.value) })}</p>
               {result && <Result view={view} result={result} text={text} />}
