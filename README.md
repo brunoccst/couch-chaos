@@ -11,6 +11,7 @@ The first game is **Bad Answers Only**: get a prompt, write a funny answer, then
 In early development. There is a lobby that phones can join, and no game yet.
 
 - [Hosting on Windows](docs/windows.md)
+- [Hosting on Android](docs/android.md)
 
 ## Development
 
