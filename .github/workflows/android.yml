@@ -154,6 +154,7 @@ jobs:
           script: |
             adb install couch-chaos.apk
             npx playwright test --project=android --reporter=list,github
+            npx playwright test --project=android -g "next version" --repeat-each=5 --reporter=list,github
       - uses: actions/upload-artifact@v7
         if: always()
         with:

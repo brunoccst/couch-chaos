@@ -514,8 +514,22 @@ test('installs its own next version from the lobby', async () => {
     await expect.poll(installedBuild, { timeout: 120_000 }).toBe(before + 1);
 
     release = null;
-    open();
-    await expect.poll(appAnswers, { timeout: 60_000 }).toBe(true);
+    // The new version's number shows a moment before Android has finished the install, and a
+    // start in that moment can be lost. So open it until it answers, as a host would tap again.
+    const starts: string[] = [];
+    await expect(async () => {
+      starts.push(open().toString().replaceAll('\n', ' '));
+      await expect.poll(appAnswers, { timeout: 15_000 }).toBe(true);
+    }).toPass({ timeout: 120_000 });
+    const around = adb('logcat', '-d')
+      .toString()
+      .split('\n')
+      .filter((line) => /ActivityTaskManager|ActivityManager|CouchChaos/.test(line))
+      .filter((line) => /couchchaos|CouchChaos/.test(line));
+    console.log(
+      `::notice title=Opened after the update, API ${api}::` +
+        [`starts: ${starts.length}`, ...starts, ...around.slice(-40)].join('%0A'),
+    );
     // What was downloaded before is still there.
     expect(await phonePage()).toContain('Updated from outside');
   } finally {
