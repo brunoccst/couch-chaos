@@ -9,7 +9,8 @@
     "packages/core/src",
     "packages/games/*/src",
     "packages/protocol/src",
-    "packages/host-runtime/src"
+    "packages/host-runtime/src",
+    "packages/i18n/src"
   ],
   "exclude": ["**/*.test.ts"]
 }
