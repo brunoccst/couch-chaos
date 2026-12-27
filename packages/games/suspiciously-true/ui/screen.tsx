@@ -124,7 +124,7 @@ export function Stage({ view }: ScreenProps) {
         </div>
       )}
       {game.cards.length > 0 && (
-        <ul class="cards" data-testid="cards">
+        <ul class={game.cards.length > 8 ? 'cards many' : 'cards'} data-testid="cards">
           {game.cards.map((card) => (
             <li key={card.id} class={card.result?.kind === 'truth' ? 'winner' : ''}>
               <p class="answer caps" lang={game.language}>
@@ -138,7 +138,11 @@ export function Stage({ view }: ScreenProps) {
       {game.source !== null && (
         <p data-testid="source">{fill(text.source, { source: game.source })}</p>
       )}
-      {complete && <Standings view={view} />}
+      {complete && (
+        <div class="scores">
+          <Standings view={view} />
+        </div>
+      )}
     </>
   );
 }

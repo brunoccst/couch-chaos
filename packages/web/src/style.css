@@ -875,3 +875,18 @@ textarea {
 .caps {
   text-transform: uppercase;
 }
+
+/* Nine answers, their results and eight scores still have to leave room for the controls. */
+.screen .cards.many {
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  font-size: 0.9em;
+}
+
+.screen.stage .scores .standings {
+  columns: 4;
+  margin: 0;
+  padding: 0.3em 1.5em 0.3em 3em;
+  border-radius: 1rem;
+  background: #2f2545e6;
+  font-size: 1em;
+}
