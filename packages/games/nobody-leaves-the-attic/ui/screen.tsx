@@ -1,6 +1,7 @@
 /** The attic on the shared screen. */
 import { fill, MESSAGES } from '@couch-chaos/i18n';
 import {
+  cardsClass,
   Countdown,
   Cushion,
   LANGUAGE_NAMES,
@@ -81,7 +82,7 @@ export function Stage({ view }: ScreenProps) {
         </div>
       )}
       {game.lines.length > 0 && (
-        <ul class="cards" data-testid="cards">
+        <ul class={cardsClass(game.lines.length)} data-testid="cards">
           {game.lines.map((line) => (
             <li key={line.id} class={line.id === game.winner ? 'winner' : ''}>
               <p class="answer" lang={game.language}>

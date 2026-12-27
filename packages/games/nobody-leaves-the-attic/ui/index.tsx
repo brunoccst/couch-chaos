@@ -3,15 +3,23 @@ import type { GameUi } from '@couch-chaos/web/kit';
 import { render } from 'preact';
 import type { ScreenGame } from '../src/index.ts';
 import { TEXTS } from '../src/texts.ts';
-import { backdrop, introSvg } from './art.ts';
+import { backdrop, icon, introSvg } from './art.ts';
+import { colours } from './colours.ts';
 import { howToPlay, introText } from './how-to.ts';
 import { Turn } from './phone.tsx';
 import { Stage } from './screen.tsx';
 import { sound } from './sound.ts';
+import './look.css';
 
 export const atticUi: GameUi = {
   id: 'nobody-leaves-the-attic',
   backdrop,
+  icon,
+  colours,
+  scene(view) {
+    const game = view.game as ScreenGame | null;
+    return `${game?.chapter}`;
+  },
   howToPlay,
   lengthLabel: (language) => TEXTS[language].length,
   moment(view) {

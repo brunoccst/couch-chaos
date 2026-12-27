@@ -1,6 +1,6 @@
 /** The parade and the questions about it, on the shared screen. */
 import { fill, MESSAGES } from '@couch-chaos/i18n';
-import { Art, Countdown, playerNames, Standings, type ScreenProps } from '@couch-chaos/web/kit';
+import { Art, cardsClass, Countdown, playerNames, type ScreenProps } from '@couch-chaos/web/kit';
 import type { ScreenGame } from '../src/index.ts';
 import { TEXTS } from '../src/texts.ts';
 import { walkerSvg } from './art/walkers.ts';
@@ -56,7 +56,7 @@ export function Stage({ view }: ScreenProps) {
             : fill(text.claims, { name: witness, x: nameOf(game.claim) })}
         </h2>
       )}
-      <ul class="cards" data-testid="cards">
+      <ul class={cardsClass(game.answers.length)} data-testid="cards">
         {game.answers.map((answer) => (
           <li key={answer.id} class={result?.truth === answer.id ? 'winner' : ''}>
             <p class="answer" lang={game.language}>
@@ -78,7 +78,7 @@ export function Stage({ view }: ScreenProps) {
       )}
       {result && (
         <>
-          <div style={{ width: '10rem', margin: '0 auto' }}>
+          <div style={{ width: '10em', margin: '0 auto' }}>
             <Art
               class="intro-art"
               svg={walkerSvg(result.walker.figure, result.walker.hat, result.walker.object)}
@@ -92,7 +92,6 @@ export function Stage({ view }: ScreenProps) {
           {witness !== '' && (
             <p>{fill(text.witnessGets, { name: witness, points: String(result.witnessPoints) })}</p>
           )}
-          <Standings view={view} />
         </>
       )}
     </>

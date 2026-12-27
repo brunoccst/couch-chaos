@@ -33,7 +33,7 @@ test.describe('the attic', () => {
     }
     await expect(screen.getByTestId('cards').getByRole('listitem')).toHaveCount(4);
     for (const phone of phones) await phone.locator('.choices button:enabled').first().click();
-    await expect(screen.getByTestId('cards')).toContainText('votes');
+    await expect(screen.getByTestId('cards')).toContainText('Votes: ');
     await press(screen, 'Skip');
     await expect(screen.getByText('is choosing who gets caught')).toBeVisible();
   });

@@ -1,0 +1,37 @@
+@font-face {
+  font-family: 'Attic Scratch';
+  font-weight: 400;
+  src: url('./fonts/creepster-latin-400-normal.woff2') format('woff2');
+}
+
+[data-game='nobody-leaves-the-attic'] :is(h2, .prompt, .countdown, .standings strong) {
+  font-family: 'Attic Scratch', system-ui, sans-serif;
+}
+
+[data-game='nobody-leaves-the-attic'] .scene-change {
+  display: block;
+}
+
+/* A candle goes out and is lit again. */
+[data-game='nobody-leaves-the-attic'] .scene-change i {
+  position: fixed;
+  inset: 0;
+  background: #0d0918;
+  opacity: 0;
+  animation: attic-candle 0.9s ease-out;
+}
+
+@keyframes attic-candle {
+  0% {
+    opacity: 1;
+  }
+  45% {
+    opacity: 0.9;
+  }
+  60% {
+    opacity: 0.3;
+  }
+  75% {
+    opacity: 0.7;
+  }
+}

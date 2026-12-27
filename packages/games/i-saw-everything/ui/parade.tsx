@@ -76,7 +76,7 @@ export function Parade({
       ref={canvas}
       data-testid="parade"
       data-walkers={pictures.length}
-      style={{ width: '100%', maxHeight: '65vh', objectFit: 'contain' }}
+      style={{ width: '100%', height: '18em', objectFit: 'contain' }}
       {...SIZE}
     />
   );
