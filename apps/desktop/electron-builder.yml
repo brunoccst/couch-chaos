@@ -1,0 +1,23 @@
+appId: io.github.brunoccst.couchchaos
+productName: Couch Chaos
+directories:
+  output: release
+files:
+  - dist/**
+  - '!dist/headless.cjs'
+  - package.json
+linux:
+  executableName: couch-chaos
+win:
+  target:
+    - nsis
+    - portable
+nsis:
+  artifactName: CouchChaos-Setup-${version}.${ext}
+portable:
+  artifactName: CouchChaos-Portable-${version}.${ext}
+  # A fixed folder, so that Windows Firewall only has to ask once.
+  unpackDirName: CouchChaos
+# Plain names for folders and files, without the workspace scope.
+extraMetadata:
+  name: couch-chaos

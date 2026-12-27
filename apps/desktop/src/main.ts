@@ -1,0 +1,84 @@
+import { join } from 'node:path';
+import { MESSAGES } from '@couch-chaos/i18n';
+import { app, BrowserWindow, dialog, session } from 'electron';
+import type { GameServer } from './server.ts';
+import { startGame } from './shell.ts';
+
+function openWindow(server: GameServer): void {
+  const home = `http://localhost:${server.port}`;
+
+  // Turning spellchecking off for the window alone still downloads a dictionary.
+  session.defaultSession.setSpellCheckerEnabled(false);
+  session.defaultSession.setSpellCheckerLanguages([]);
+
+  // The app talks only to its own server.
+  session.defaultSession.webRequest.onBeforeRequest((details, callback) => {
+    const { protocol, host } = new URL(details.url);
+    const own = host === `localhost:${server.port}`;
+    callback({
+      cancel:
+        (protocol === 'http:' ||
+          protocol === 'ws:' ||
+          protocol === 'https:' ||
+          protocol === 'wss:') &&
+        !own,
+    });
+  });
+
+  const window = new BrowserWindow({
+    width: 1280,
+    height: 800,
+    autoHideMenuBar: true,
+    backgroundColor: '#15171c',
+    webPreferences: {
+      contextIsolation: true,
+      nodeIntegration: false,
+      sandbox: true,
+      // Spellchecking would download dictionaries from the internet.
+      spellcheck: false,
+    },
+  });
+  window.webContents.setWindowOpenHandler(() => ({ action: 'deny' }));
+  window.webContents.on('will-navigate', (event) => event.preventDefault());
+
+  let confirmed = false;
+  window.on('close', (event) => {
+    const { playerCount, language } = server.host.status();
+    if (confirmed || playerCount === 0) return;
+    event.preventDefault();
+    const text = MESSAGES[language];
+    const choice = dialog.showMessageBoxSync(window, {
+      type: 'question',
+      message: text.closeQuestion,
+      detail: text.closeWarning,
+      buttons: [text.keepOpen, text.close],
+      defaultId: 0,
+      cancelId: 0,
+    });
+    if (choice === 1) {
+      confirmed = true;
+      window.close();
+    }
+  });
+
+  void window.loadURL(`${home}/screen.html`);
+}
+
+if (!app.requestSingleInstanceLock()) {
+  app.quit();
+} else {
+  void app.whenReady().then(async () => {
+    try {
+      openWindow(await startGame(join(__dirname, 'web')));
+    } catch (error) {
+      dialog.showErrorBox('Couch Chaos', String(error));
+      app.quit();
+    }
+  });
+  app.on('second-instance', () => {
+    const [window] = BrowserWindow.getAllWindows();
+    if (window?.isMinimized()) window.restore();
+    window?.focus();
+  });
+  app.on('window-all-closed', () => app.quit());
+}

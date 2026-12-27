@@ -12,21 +12,35 @@
     "tools/*"
   ],
   "scripts": {
-    "typecheck": "tsc -p tsconfig.portable.json && tsc -p tsconfig.json",
+    "typecheck": "tsc -p tsconfig.portable.json && tsc -p tsconfig.web.json && tsc -p tsconfig.json",
     "lint": "eslint . && prettier --check .",
     "format": "prettier --write .",
     "test": "vitest run",
     "check": "npm run typecheck && npm run lint && npm test",
+    "build": "npm run build -w @couch-chaos/web && npm run build -w @couch-chaos/desktop",
+    "check:offline": "node tools/check-offline/cli.ts apps/desktop/dist",
+    "test:e2e": "playwright test --project=pages",
+    "start": "npm run build && npm run start -w @couch-chaos/desktop",
+    "package": "npm run build && npm run package -w @couch-chaos/desktop",
+    "test:desktop": "playwright test --project=desktop",
     "render-audio": "node tools/render-audio/cli.ts",
     "preview-look": "node tools/preview-look/cli.ts"
   },
   "devDependencies": {
     "@eslint/js": "^10.0.1",
+    "@playwright/test": "~1.63.0",
+    "@preact/preset-vite": "^2.10.6",
     "@types/node": "^22.20.8",
+    "@types/ws": "^8.18.2",
+    "electron": "45.8.2",
+    "electron-builder": "^26.18.0",
+    "esbuild": "^0.28.2",
     "eslint": "^10.17.0",
+    "jsqr": "^1.4.0",
     "prettier": "^3.10.3",
     "typescript": "~6.0.3",
     "typescript-eslint": "^8.77.0",
+    "vite": "^8.4.6",
     "vitest": "^5.1.2"
   }
 }
