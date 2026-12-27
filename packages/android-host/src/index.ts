@@ -8,10 +8,13 @@ export type ShellEvent =
   | { type: 'connect'; id: string; local: boolean }
   | { type: 'receive'; id: string; raw: string }
   | { type: 'disconnect'; id: string }
-  | { type: 'interfaces'; found: NetworkAddress[] };
+  | { type: 'interfaces'; found: NetworkAddress[] }
+  | { type: 'wake' };
 
 export interface ShellInput {
   event: ShellEvent;
+  /** Milliseconds from any fixed point. The engine has no clock that the shell can rely on. */
+  now: number;
   /** Unguessable random strings. The engine has no source of randomness of its own. */
   secrets: string[];
 }
@@ -24,6 +27,11 @@ export interface ShellAction {
 
 export interface ShellOutput {
   actions: ShellAction[];
+  /**
+   * Send a `wake` event once the clock reaches this time. Null means that none is needed.
+   * Missing means that the last answer still holds.
+   */
+  wakeAt?: number | null;
   playerCount: number;
   /** The longest WebSocket message the shell should accept, in bytes. */
   maxFrameSize: number;
@@ -39,10 +47,16 @@ export function createBridge(): (input: string) => string {
   let secrets: string[] = [];
   const actions: ShellAction[] = [];
   let port = 0;
+  let now = 0;
+  let wakeAt: number | null | undefined;
 
   const host = createHost({
     get port() {
       return port;
+    },
+    now: () => now,
+    wakeAt(time) {
+      wakeAt = time;
     },
     newSecret() {
       const secret = secrets.pop();
@@ -71,6 +85,9 @@ export function createBridge(): (input: string) => string {
       case 'disconnect':
         host.disconnect(event.id);
         return;
+      case 'wake':
+        host.wake();
+        return;
       case 'interfaces':
         host.setAddresses(rankAddresses(event.found));
         return;
@@ -78,8 +95,10 @@ export function createBridge(): (input: string) => string {
   }
 
   return (input) => {
-    const { event, secrets: fresh } = JSON.parse(input) as ShellInput;
+    const { event, secrets: fresh, now: time } = JSON.parse(input) as ShellInput;
     secrets = [...fresh];
+    now = time;
+    wakeAt = undefined;
     apply(event);
     const { playerCount, language } = host.status();
     const { closeQuestion, closeWarning, close, keepOpen } = MESSAGES[language];
@@ -89,6 +108,7 @@ export function createBridge(): (input: string) => string {
       maxFrameSize: MAX_MESSAGE_LENGTH * 4,
       texts: { closeQuestion, closeWarning, close, keepOpen },
     };
+    if (wakeAt !== undefined) output.wakeAt = wakeAt;
     return JSON.stringify(output);
   };
 }

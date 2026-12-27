@@ -1,19 +1,22 @@
 package party.couchchaos.host
 
 import android.content.Context
+import android.os.SystemClock
 import android.util.Log
 import java.net.Inet4Address
 import java.net.NetworkInterface
 import java.security.SecureRandom
 import java.util.concurrent.ConcurrentHashMap
 import java.util.concurrent.Executors
+import java.util.concurrent.ScheduledFuture
 import java.util.concurrent.TimeUnit
 import kotlinx.coroutines.channels.Channel
 import org.json.JSONArray
 import org.json.JSONObject
 
 private const val ADDRESS_CHECK_SECONDS = 3L
-private const val SECRETS_PER_CALL = 4
+/** The most a single event can use: new seats, the prompt draw and the shuffled answers. */
+private const val SECRETS_PER_CALL = 64
 
 /** Texts for the close confirmation, in the game's language. */
 data class CloseTexts(
@@ -33,6 +36,7 @@ class GameHost(private val context: Context) {
     private val outgoing = ConcurrentHashMap<String, Channel<String>>()
     private var engine: ScriptEngine? = null
     private var server: GameServer? = null
+    private var alarm: ScheduledFuture<*>? = null
 
     @Volatile var playerCount = 0
         private set
@@ -101,7 +105,12 @@ class GameHost(private val context: Context) {
     private fun call(event: JSONObject): JSONObject {
         val secrets = JSONArray()
         repeat(SECRETS_PER_CALL) { secrets.put(newSecret()) }
-        val input = JSONObject().put("event", event).put("secrets", secrets).toString()
+        val input =
+            JSONObject()
+                .put("event", event)
+                .put("now", SystemClock.elapsedRealtime())
+                .put("secrets", secrets)
+                .toString()
         val output = JSONObject(checkNotNull(engine).evaluate("couchChaos(${JSONObject.quote(input)})"))
 
         playerCount = output.getInt("playerCount")
@@ -114,6 +123,8 @@ class GameHost(private val context: Context) {
                 texts.getString("keepOpen"),
             )
 
+        if (output.has("wakeAt")) setAlarm(output)
+
         val actions = output.getJSONArray("actions")
         for (index in 0 until actions.length()) {
             val action = actions.getJSONObject(index)
@@ -121,6 +132,21 @@ class GameHost(private val context: Context) {
             if (action.has("message")) messages.trySend(action.getString("message")) else messages.close()
         }
         return output
+    }
+
+    /** Replaces the pending wake-up with the one the game asks for. */
+    private fun setAlarm(output: JSONObject) {
+        alarm?.cancel(false)
+        alarm = null
+        if (output.isNull("wakeAt")) return
+        // One millisecond late rather than early, so that the deadline has passed.
+        val delay = (output.getDouble("wakeAt") - SystemClock.elapsedRealtime()).toLong() + 1
+        alarm =
+            thread.schedule(
+                { dispatch(JSONObject().put("type", "wake")) },
+                delay.coerceAtLeast(0),
+                TimeUnit.MILLISECONDS,
+            )
     }
 
     private fun newSecret(): String {

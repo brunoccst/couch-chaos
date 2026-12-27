@@ -11,6 +11,8 @@ export interface Player {
   /** Secret that lets one phone take this seat again. Sent only to that phone. */
   readonly rejoinToken: string;
   readonly connected: boolean;
+  /** Which couch cushion this player is, 0 to 7. Unique among current players. */
+  readonly seat: number;
 }
 
 export type JoinRefusal =
@@ -42,7 +44,13 @@ export function join(
   }
   if (players.length >= MAX_PLAYERS) return { ok: false, code: 'game-full' };
 
-  const player: Player = { id: newSecret(), name, rejoinToken: newSecret(), connected: true };
+  const player: Player = {
+    id: newSecret(),
+    name,
+    rejoinToken: newSecret(),
+    connected: true,
+    seat: freeSeat(players),
+  };
   return { ok: true, players: [...players, player], player };
 }
 
@@ -78,4 +86,10 @@ export function setConnected(
 
 function replace(players: readonly Player[], next: Player): Player[] {
   return players.map((player) => (player.id === next.id ? next : player));
+}
+
+function freeSeat(players: readonly Player[]): number {
+  let seat = 0;
+  while (players.some((player) => player.seat === seat)) seat += 1;
+  return seat;
 }

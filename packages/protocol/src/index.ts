@@ -1,4 +1,15 @@
-import { isLanguage, type JoinRefusal, type Language, type PlayerId } from '@couch-chaos/core';
+import type { PlayerGame, PromptText, ScreenGame } from '@couch-chaos/bad-answers';
+import {
+  isLanguage,
+  type JoinRefusal,
+  type Language,
+  type Pause,
+  type Phase,
+  type PlayerId,
+  type Standing,
+} from '@couch-chaos/core';
+
+export type { PlayerGame, PromptText, ScreenGame };
 
 /** Longer messages are dropped before they are read. */
 export const MAX_MESSAGE_LENGTH = 4096;
@@ -12,20 +23,66 @@ export type ClientMessage =
   | { type: 'claim'; id: string; name: string }
   | { type: 'rejoin'; id: string; token: string }
   | { type: 'set-language'; id: string; language: Language }
-  | { type: 'select-address'; id: string; address: string };
+  | { type: 'select-address'; id: string; address: string }
+  | { type: 'set-rounds'; id: string; rounds: number }
+  | { type: 'start' | 'pause' | 'resume' | 'play-again' | 'to-lobby'; id: string }
+  /** `turn` is the stage the sender saw, so that one press skips one stage. */
+  | { type: 'skip'; id: string; turn: number }
+  | { type: 'remove-player'; id: string; playerId: PlayerId }
+  /** A player has read the introduction. */
+  | { type: 'ready'; id: string }
+  /** A command of the running game, which the game checks itself. */
+  | { type: 'game'; id: string; command: unknown };
+
+/** Messages only a shared screen that may control the game can send. */
+export type ControlMessage = Exclude<
+  ClientMessage,
+  { type: 'watch' | 'join' | 'claim' | 'rejoin' | 'ready' | 'game' }
+>;
+
+export interface Clock {
+  remainingMs: number;
+  totalMs: number;
+}
+
+/** What a shared screen and every phone are told about the moment the game is in. */
+interface SessionView {
+  phase: Phase;
+  turn: number;
+  /** Null in the lobby and on the final scoreboard. */
+  clock: Clock | null;
+  pause: Pause | null;
+  intro: { step: number; stepId: string; totalSteps: number; ready: PlayerId[] } | null;
+}
 
 export type ErrorCode = JoinRefusal['code'] | 'unknown-player' | 'not-allowed';
 
-export interface PlayerView {
-  phase: 'lobby';
+export interface PlayerView extends SessionView {
+  playerId: PlayerId;
   name: string;
+  seat: number;
   playerCount: number;
+  score: number;
+  /** Only on the final scoreboard. */
+  rank: number | null;
+  game: PlayerGame | null;
 }
 
-export interface ScreenView {
-  phase: 'lobby';
+export interface ScreenPlayer {
+  id: PlayerId;
+  name: string;
+  seat: number;
+  connected: boolean;
+}
+
+export interface ScreenView extends SessionView {
   language: Language;
-  players: { id: PlayerId; name: string; connected: boolean }[];
+  players: ScreenPlayer[];
+  rounds: number;
+  /** Best first. */
+  standings: Standing[];
+  canStart: boolean;
+  game: ScreenGame | null;
   /** Null while the host has no local network address. */
   joinUrl: string | null;
   /** Only filled for a screen that may control the game. */
@@ -40,7 +97,9 @@ export type HostMessage =
   | { type: 'screen-view'; view: ScreenView }
   | { type: 'error'; id: string; code: ErrorCode; suggestion?: string }
   /** The same player or seat connected again elsewhere, so this connection ends. */
-  | { type: 'replaced' };
+  | { type: 'replaced' }
+  /** The host removed this player. */
+  | { type: 'removed' };
 
 const MAX_ID_LENGTH = 64;
 
@@ -59,7 +118,8 @@ export function parseClientMessage(raw: string): ClientMessage | null {
   }
   if (typeof data !== 'object' || data === null) return null;
 
-  const { type, id, name, token, language, address } = data as Record<string, unknown>;
+  const { type, id, name, token, language, address, rounds, turn, playerId, command } =
+    data as Record<string, unknown>;
   if (type === 'watch') return { type };
   if (!isText(id, MAX_ID_LENGTH)) return null;
 
@@ -73,6 +133,21 @@ export function parseClientMessage(raw: string): ClientMessage | null {
       return isLanguage(language) ? { type, id, language } : null;
     case 'select-address':
       return isText(address, MAX_ID_LENGTH) ? { type, id, address } : null;
+    case 'set-rounds':
+      return typeof rounds === 'number' ? { type, id, rounds } : null;
+    case 'start':
+    case 'pause':
+    case 'resume':
+    case 'play-again':
+    case 'to-lobby':
+    case 'ready':
+      return { type, id };
+    case 'skip':
+      return typeof turn === 'number' ? { type, id, turn } : null;
+    case 'remove-player':
+      return isText(playerId, MAX_ID_LENGTH) ? { type, id, playerId } : null;
+    case 'game':
+      return { type, id, command };
     default:
       return null;
   }

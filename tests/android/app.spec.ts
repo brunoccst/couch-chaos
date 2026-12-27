@@ -103,7 +103,8 @@ test.afterEach(async ({}, info) => {
   await info.attach('logcat', { body: log, contentType: 'text/plain' });
   if (info.status !== info.expectedStatus) {
     const lines = log.split('\n').filter((line) => /CouchChaos|AndroidRuntime|chromium/.test(line));
-    console.log(lines.slice(-30).join('\n'));
+    // A notice shows on the run's summary, where the log itself may be out of reach.
+    console.log(`::notice title=Log of "${info.title}"::${lines.slice(-30).join('%0A')}`);
   }
 });
 

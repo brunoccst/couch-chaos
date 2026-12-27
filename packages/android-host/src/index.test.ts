@@ -6,7 +6,13 @@ function start() {
   let next = 0;
   const call = (event: ShellEvent) =>
     JSON.parse(
-      bridge(JSON.stringify({ event, secrets: [`s${(next += 1)}`, `t${next}`] })),
+      bridge(
+        JSON.stringify({
+          event,
+          now: 1000,
+          secrets: Array.from({ length: 64 }, () => `s${(next += 1)}`),
+        }),
+      ),
     ) as ShellOutput;
   call({ type: 'start', port: 8321 });
   return call;
@@ -42,5 +48,22 @@ describe('Android bridge', () => {
     call({ type: 'connect', id: 'screen', local: true });
     call({ type: 'receive', id: 'screen', raw: '{"type":"watch"}' });
     expect(call({ type: 'disconnect', id: 'nobody' }).actions).toEqual([]);
+  });
+
+  it('asks to be woken when a game has a deadline', () => {
+    const call = start();
+    call({ type: 'connect', id: 'screen', local: true });
+    call({ type: 'receive', id: 'screen', raw: '{"type":"watch"}' });
+    for (const name of ['Ana', 'Ben', 'Cleo']) {
+      call({ type: 'connect', id: name, local: false });
+      call({ type: 'receive', id: name, raw: JSON.stringify({ type: 'join', id: name, name }) });
+    }
+    const started = call({
+      type: 'receive',
+      id: 'screen',
+      raw: JSON.stringify({ type: 'start', id: 'go' }),
+    });
+    expect(started.wakeAt).toBeGreaterThan(1000);
+    expect(call({ type: 'disconnect', id: 'nobody' }).wakeAt).toBeUndefined();
   });
 });
