@@ -80,4 +80,9 @@ export const ptBR: Messages = {
   introAnonymous: 'As respostas de todos aparecem sem nomes.',
   introVote: 'Vote na sua favorita. Na sua não vale.',
   introScore: 'Cada voto vale 100 pontos. Vence quem tiver mais no fim da última rodada.',
+
+  soundOn: 'Ligar o som',
+  mute: 'Silenciar',
+  music: 'Música',
+  effects: 'Efeitos',
 };

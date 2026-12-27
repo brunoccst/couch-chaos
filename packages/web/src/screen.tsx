@@ -7,6 +7,7 @@ import { connect, newCommandId, type Connection } from './connection.ts';
 import { LANGUAGE_NAMES } from './languages.ts';
 import { qrPath } from './qr.ts';
 import { Game, HowToPlay, ManagePlayers } from './screen-game.tsx';
+import { SoundControls, useSound } from './sound/sound.tsx';
 import './style.css';
 
 function Screen() {
@@ -15,6 +16,7 @@ function Screen() {
   const connection = useRef<Connection | null>(null);
   const language = view?.language ?? pickLanguage(navigator.languages);
   const text = MESSAGES[language];
+  const sound = useSound(view);
 
   useEffect(() => {
     const current = connect({
@@ -50,6 +52,7 @@ function Screen() {
       <main class="screen stage">
         {!online && <p role="status">{text.reconnecting}</p>}
         <Game view={view} text={text} send={send} />
+        <SoundControls sound={sound} text={text} />
       </main>
     );
   }
@@ -163,6 +166,8 @@ function Screen() {
           </details>
         </section>
       )}
+
+      <SoundControls sound={sound} text={text} />
 
       {view.canControl && (
         <label class="language">
