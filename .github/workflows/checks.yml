@@ -77,3 +77,68 @@ jobs:
           name: couch-chaos-windows
           path: apps/desktop/release/*.exe
           if-no-files-found: error
+
+  linux-app:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 24
+          cache: npm
+      - run: npm ci
+      - run: npx playwright install --with-deps chromium
+      - run: sudo apt-get install -y libfuse2t64
+      - run: npm run package
+      - name: Test the unpacked tar.gz
+        run: |
+          mkdir "$RUNNER_TEMP/unpacked"
+          tar -xzf apps/desktop/release/CouchChaos-*-linux-x64.tar.gz -C "$RUNNER_TEMP/unpacked"
+          app=$(find "$RUNNER_TEMP/unpacked" -type f -name couch-chaos)
+          COUCH_CHAOS_EXECUTABLE="$app" xvfb-run -a npm run test:desktop
+      - name: Start the AppImage as a player would
+        run: |
+          # SteamOS lets apps sandbox themselves; this Ubuntu image needs to be told to.
+          sudo sysctl -w kernel.apparmor_restrict_unprivileged_userns=0
+          image=$(ls apps/desktop/release/CouchChaos-*-linux-x64.AppImage)
+          chmod +x "$image"
+          xvfb-run -a "$image" &
+          curl --retry 60 --retry-delay 2 --retry-connrefused --fail --silent --output /dev/null http://localhost:8321/screen.html
+          pkill -f couch-chaos
+      - uses: actions/upload-artifact@v7
+        with:
+          name: couch-chaos-linux
+          path: |
+            apps/desktop/release/*.AppImage
+            apps/desktop/release/*.tar.gz
+          if-no-files-found: error
+
+  mac-app:
+    # An Apple chip runner.
+    runs-on: macos-latest
+    env:
+      # Without this, pull request builds are not signed at all. No secret is involved.
+      CSC_FOR_PULL_REQUEST: true
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 24
+          cache: npm
+      - run: npm ci
+      - run: npx playwright install chromium
+      - run: npm run package
+      - name: Install from the disk image
+        run: |
+          hdiutil attach apps/desktop/release/CouchChaos-*.dmg -mountpoint "$RUNNER_TEMP/dmg" -nobrowse
+          cp -R "$RUNNER_TEMP/dmg/Couch Chaos.app" /Applications/
+          hdiutil detach "$RUNNER_TEMP/dmg"
+          codesign --verify --deep --strict "/Applications/Couch Chaos.app"
+          echo "COUCH_CHAOS_EXECUTABLE=/Applications/Couch Chaos.app/Contents/MacOS/Couch Chaos" >> "$GITHUB_ENV"
+      - name: Test the installed app
+        run: npm run test:desktop
+      - uses: actions/upload-artifact@v7
+        with:
+          name: couch-chaos-mac
+          path: apps/desktop/release/*.dmg
+          if-no-files-found: error
