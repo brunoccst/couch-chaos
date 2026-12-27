@@ -22,7 +22,9 @@
     "test:e2e": "playwright test --project=pages",
     "start": "npm run build && npm run start -w @couch-chaos/desktop",
     "package": "npm run build && npm run package -w @couch-chaos/desktop",
-    "test:desktop": "playwright test --project=desktop"
+    "test:desktop": "playwright test --project=desktop",
+    "render-audio": "node tools/render-audio/cli.ts",
+    "preview-look": "node tools/preview-look/cli.ts"
   },
   "devDependencies": {
     "@eslint/js": "^10.0.1",

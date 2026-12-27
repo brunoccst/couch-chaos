@@ -1,0 +1,114 @@
+{
+  "bpm": 104.00125776275449,
+  "barSeconds": 2.3076643990929706,
+  "introStepSeconds": 5.769160997732427,
+  "cues": {
+    "lobby": {
+      "file": "shared/audio/lobby.mp3",
+      "loop": {
+        "start": 1,
+        "end": 37.92263038548753
+      }
+    },
+    "intro": {
+      "file": "games/bad-answers/audio/intro.mp3"
+    },
+    "answer": {
+      "file": "games/bad-answers/audio/answer.mp3",
+      "loop": {
+        "start": 1,
+        "end": 37.92263038548753
+      }
+    },
+    "answer-snare": {
+      "file": "games/bad-answers/audio/answer-snare.mp3",
+      "loop": {
+        "start": 1,
+        "end": 37.92263038548753
+      }
+    },
+    "vote": {
+      "file": "games/bad-answers/audio/vote.mp3",
+      "loop": {
+        "start": 1,
+        "end": 37.92263038548753
+      }
+    },
+    "final": {
+      "file": "games/bad-answers/audio/final.mp3",
+      "loop": {
+        "start": 1,
+        "end": 37.92263038548753
+      }
+    },
+    "pop-1": {
+      "file": "shared/audio/pop-1.mp3"
+    },
+    "pop-2": {
+      "file": "shared/audio/pop-2.mp3"
+    },
+    "pop-3": {
+      "file": "shared/audio/pop-3.mp3"
+    },
+    "pop-4": {
+      "file": "shared/audio/pop-4.mp3"
+    },
+    "pop-5": {
+      "file": "shared/audio/pop-5.mp3"
+    },
+    "pop-6": {
+      "file": "shared/audio/pop-6.mp3"
+    },
+    "pop-7": {
+      "file": "shared/audio/pop-7.mp3"
+    },
+    "pop-8": {
+      "file": "shared/audio/pop-8.mp3"
+    },
+    "page-flip": {
+      "file": "shared/audio/page-flip.mp3"
+    },
+    "card-slap": {
+      "file": "games/bad-answers/audio/card-slap.mp3"
+    },
+    "player-done": {
+      "file": "games/bad-answers/audio/player-done.mp3"
+    },
+    "countdown": {
+      "file": "games/bad-answers/audio/countdown.mp3"
+    },
+    "ballot-drop": {
+      "file": "games/bad-answers/audio/ballot-drop.mp3"
+    },
+    "card-deal": {
+      "file": "games/bad-answers/audio/card-deal.mp3"
+    },
+    "card-turn": {
+      "file": "games/bad-answers/audio/card-turn.mp3"
+    },
+    "vote-land": {
+      "file": "games/bad-answers/audio/vote-land.mp3"
+    },
+    "point-tick": {
+      "file": "games/bad-answers/audio/point-tick.mp3"
+    },
+    "drum-roll": {
+      "file": "games/bad-answers/audio/drum-roll.mp3"
+    },
+    "sad-trombone": {
+      "file": "games/bad-answers/audio/sad-trombone.mp3"
+    },
+    "fanfare": {
+      "file": "games/bad-answers/audio/fanfare.mp3"
+    },
+    "win-sting": {
+      "file": "games/bad-answers/audio/win-sting.mp3"
+    },
+    "tie-sting": {
+      "file": "games/bad-answers/audio/tie-sting.mp3"
+    },
+    "cheer": {
+      "file": "shared/audio/cheer.mp3"
+    }
+  }
+}
