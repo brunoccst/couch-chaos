@@ -87,4 +87,9 @@ export const ptBR: Messages = {
   otherScreen: 'Tela {code}',
   allowControl: 'Permitir controle',
   stopControl: 'Tirar controle',
+  soundOn: 'Ligar o som',
+  mute: 'Silenciar',
+  music: 'Música',
+  effects: 'Efeitos',
+  calm: 'Animações suaves',
 };

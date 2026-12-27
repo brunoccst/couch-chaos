@@ -5,6 +5,8 @@ import type { ClientMessage, PlayerGame, PlayerView } from '@couch-chaos/protoco
 import { useEffect, useRef, useState } from 'preact/hooks';
 import { Countdown } from './clock.tsx';
 import { newCommandId } from './connection.ts';
+import { Art, Cushion } from './shared/art/art.tsx';
+import { introSvg } from './games/bad-answers/art/intro.ts';
 import { HowToPlay, introText } from './screen-game.tsx';
 import { load, save } from './storage.ts';
 
@@ -152,6 +154,7 @@ export function Seated(props: Props) {
     return (
       <section>
         <h2>{text.youAreIn}</h2>
+        <Cushion seat={view.seat} class="mine" />
         <p class="name">{view.name}</p>
         <p>{text.lookAtScreen}</p>
       </section>
@@ -160,6 +163,11 @@ export function Seated(props: Props) {
 
   return (
     <section>
+      <Cushion
+        seat={view.seat}
+        mood={view.pause ? 'asleep' : view.rank === 1 ? 'cheer' : 'idle'}
+        class="mine"
+      />
       <p class="name">{view.name}</p>
       {view.pause && (
         <p class="banner" role="status">
@@ -168,6 +176,7 @@ export function Seated(props: Props) {
       )}
       {view.intro && (
         <>
+          <Art class="intro-art" svg={introSvg(view.intro.stepId)} />
           <p data-testid="intro-step">{introText(text, view.intro.stepId)}</p>
           <button
             type="button"

@@ -4,6 +4,10 @@ import type { ClientMessage, ScreenGame, ScreenView } from '@couch-chaos/protoco
 import { useEffect, useState } from 'preact/hooks';
 import { Countdown } from './clock.tsx';
 import { newCommandId } from './connection.ts';
+import { Confetti, CountUp } from './motion/motion.tsx';
+import { introSvg } from './games/bad-answers/art/intro.ts';
+import { ballotBoxSvg } from './games/bad-answers/art/stage.ts';
+import { Art, Cushion } from './shared/art/art.tsx';
 
 type Send = (message: ClientMessage) => void;
 
@@ -104,6 +108,7 @@ export function ManagePlayers({
       <ul class="manage">
         {view.players.map((player) => (
           <li key={player.id}>
+            <Cushion seat={player.seat} class="tiny" />
             <span class="name">{player.name}</span>{' '}
             <ConfirmButton
               label={text.remove}
@@ -119,19 +124,40 @@ export function ManagePlayers({
   );
 }
 
-function Standings({ view }: { view: ScreenView }) {
+function Standings({ view, ranking = false }: { view: ScreenView; ranking?: boolean }) {
   return (
-    <ol class="standings" data-testid="standings">
+    <ol class={ranking ? 'standings ranking' : 'standings'} data-testid="standings">
       {view.standings.map((standing) => (
         <li key={standing.id} value={standing.rank}>
-          <span class="name">{standing.name}</span> <strong>{standing.score}</strong>
+          <Cushion
+            seat={standing.seat}
+            mood={standing.rank === 1 ? 'cheer' : 'idle'}
+            class="tiny"
+          />{' '}
+          <span class="name">{standing.name}</span>{' '}
+          <strong>
+            <CountUp value={standing.score} />
+          </strong>
         </li>
       ))}
     </ol>
   );
 }
 
-function Cards({ game, text }: { game: ScreenGame; text: Messages }) {
+/** "+{points}" with the number counting up. */
+function Points({ template, value }: { template: string; value: number }) {
+  const [before, after] = template.split('{points}');
+  return (
+    <>
+      {before}
+      <CountUp value={value} />
+      {after}
+    </>
+  );
+}
+
+function Cards({ view, game, text }: { view: ScreenView; game: ScreenGame; text: Messages }) {
+  const seatOf = (id: string) => view.players.find((player) => player.id === id)?.seat;
   if (game.cards.length === 0) return <p>{text.noAnswers}</p>;
   return (
     <ul class="cards" data-testid="cards">
@@ -139,12 +165,22 @@ function Cards({ game, text }: { game: ScreenGame; text: Messages }) {
         <li key={card.id} class={card.result?.winner ? 'winner' : ''}>
           <p class="answer">{card.text}</p>
           {card.result && (
-            <p>
+            <p class="result">
+              {seatOf(card.result.playerId) !== undefined && (
+                <Cushion
+                  seat={seatOf(card.result.playerId)!}
+                  mood={card.result.winner ? 'cheer' : card.result.votes === 0 ? 'sad' : 'idle'}
+                  class="tiny"
+                />
+              )}
               <span class="name">{card.result.author}</span>
               {' · '}
               {fill(text.votes, { votes: String(card.result.votes) })}
               {card.result.votes > 0 && (
-                <strong> {fill(text.points, { points: String(card.result.votes * 100) })}</strong>
+                <strong>
+                  {' '}
+                  <Points template={text.points} value={card.result.votes * 100} />
+                </strong>
               )}
               {card.result.winner && <strong> · {text.winner}</strong>}
             </p>
@@ -165,7 +201,7 @@ function Stage({ view, game, text }: { view: ScreenView; game: ScreenGame; text:
         {game.prompt[view.language]}
       </h2>
       {acting && (
-        <>
+        <div class="status">
           <Countdown clock={view.clock} paused={view.pause !== null} />
           <p>{game.stage === 'answer' ? text.answerNow : text.voteNow}</p>
           <p data-testid="done">
@@ -174,16 +210,22 @@ function Stage({ view, game, text }: { view: ScreenView; game: ScreenGame; text:
               total: String(game.participants.length),
             })}
           </p>
+          {game.stage === 'vote' && <Art class="ballot" svg={ballotBoxSvg()} />}
           <ul class="done">
             {view.players
               .filter((player) => game.done.includes(player.id))
               .map((player) => (
-                <li key={player.id}>{player.name} ✓</li>
+                <li key={player.id}>
+                  <Cushion seat={player.seat} mood="done" class="small-cushion" />
+                  {player.name} ✓
+                </li>
               ))}
           </ul>
-        </>
+        </div>
       )}
-      {(game.stage === 'vote' || game.stage === 'results') && <Cards game={game} text={text} />}
+      {(game.stage === 'vote' || game.stage === 'results') && (
+        <Cards view={view} game={game} text={text} />
+      )}
       {game.stage === 'results' && complete && <Standings view={view} />}
     </>
   );
@@ -198,7 +240,8 @@ export function Game({ view, text, send }: { view: ScreenView; text: Messages; s
     return (
       <>
         <h2>{text.finalScores}</h2>
-        <Standings view={view} />
+        <Standings view={view} ranking />
+        <Confetti />
         {view.canControl && (
           <p class="controls">
             <button type="button" disabled={!view.canStart} onClick={control('play-again')}>
@@ -217,12 +260,15 @@ export function Game({ view, text, send }: { view: ScreenView; text: Messages; s
     <>
       {view.pause && (
         <p class="banner" role="status">
+          <Cushion seat={0} mood="asleep" class="small-cushion" />
           {view.pause === 'host' ? text.paused : fill(text.tooFew, { min: String(MIN_PLAYERS) })}
         </p>
       )}
       {view.intro && (
-        <>
+        // A new key turns the page for each step.
+        <div class="intro-page" key={view.intro.stepId}>
           <h2>{text.howToPlay}</h2>
+          <Art class="intro-art" svg={introSvg(view.intro.stepId)} />
           <p class="prompt" data-testid="intro-step">
             {introText(text, view.intro.stepId)}
           </p>
@@ -235,42 +281,44 @@ export function Game({ view, text, send }: { view: ScreenView; text: Messages; s
               total: String(view.players.filter((player) => player.connected).length),
             })}
           </p>
-        </>
+        </div>
       )}
       {view.game && <Stage view={view} game={view.game} text={text} />}
 
-      {view.canControl && (
-        <>
-          <p class="controls">
-            <button
-              type="button"
-              disabled={view.pause !== null}
-              onClick={() => send({ type: 'skip', id: newCommandId(), turn: view.turn })}
-            >
-              {text.skip}
-            </button>
-            {view.pause === 'host' ? (
-              <button type="button" onClick={control('resume')}>
-                {text.resume}
+      <div class="toolbar">
+        {view.canControl && (
+          <>
+            <p class="controls">
+              <button
+                type="button"
+                disabled={view.pause !== null}
+                onClick={() => send({ type: 'skip', id: newCommandId(), turn: view.turn })}
+              >
+                {text.skip}
               </button>
-            ) : (
-              <button type="button" onClick={control('pause')}>
-                {text.pauseGame}
-              </button>
-            )}
-            <ConfirmButton
-              label={text.endGame}
-              confirm={text.confirmEndGame}
-              action={control('to-lobby')}
-            />
-          </p>
-          {view.pause && <HowToPlay text={text} />}
-          <ManagePlayers view={view} text={text} send={send} />
-          <OtherScreens view={view} text={text} send={send} />
-        </>
-      )}
-      {/* Anyone joining mid-game needs the address. */}
-      {view.joinUrl && <p class="small">{view.joinUrl}</p>}
+              {view.pause === 'host' ? (
+                <button type="button" onClick={control('resume')}>
+                  {text.resume}
+                </button>
+              ) : (
+                <button type="button" onClick={control('pause')}>
+                  {text.pauseGame}
+                </button>
+              )}
+              <ConfirmButton
+                label={text.endGame}
+                confirm={text.confirmEndGame}
+                action={control('to-lobby')}
+              />
+            </p>
+            {view.pause && <HowToPlay text={text} />}
+            <ManagePlayers view={view} text={text} send={send} />
+            <OtherScreens view={view} text={text} send={send} />
+          </>
+        )}
+        {/* Anyone joining mid-game needs the address. */}
+        {view.joinUrl && <p class="small">{view.joinUrl}</p>}
+      </div>
     </>
   );
 }

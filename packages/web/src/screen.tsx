@@ -5,8 +5,14 @@ import { render } from 'preact';
 import { useEffect, useRef, useState } from 'preact/hooks';
 import { connect, newCommandId, type Connection } from './connection.ts';
 import { LANGUAGE_NAMES } from './languages.ts';
+import { startNavigation } from './input/navigation.ts';
+import { useMotion } from './motion/motion.tsx';
 import { qrPath } from './qr.ts';
+import { stageSvg } from './games/bad-answers/art/stage.ts';
+import { Art, Cushion } from './shared/art/art.tsx';
+import { lobbySvg } from './shared/art/lobby.ts';
 import { Game, HowToPlay, ManagePlayers, OtherScreens, ViewOnly } from './screen-game.tsx';
+import { SoundControls, useSound } from './sound/sound.tsx';
 import { load, save } from './storage.ts';
 import './style.css';
 
@@ -23,6 +29,10 @@ function Screen() {
   const connection = useRef<Connection | null>(null);
   const language = view?.language ?? pickLanguage(navigator.languages);
   const text = MESSAGES[language];
+  const sound = useSound(view);
+  const motion = useMotion(
+    `${view?.phase} ${view?.game?.stage} ${view?.game?.reveal.step} ${view?.players.length}`,
+  );
 
   useEffect(() => {
     const current = connect({
@@ -38,6 +48,8 @@ function Screen() {
     connection.current = current;
     return () => current.stop();
   }, []);
+
+  useEffect(startNavigation, []);
 
   useEffect(() => {
     document.documentElement.lang = language;
@@ -56,9 +68,11 @@ function Screen() {
   if (view.phase !== 'lobby') {
     return (
       <main class="screen stage">
+        <Art class="backdrop" svg={stageSvg()} />
         {!online && <p role="status">{text.reconnecting}</p>}
         <Game view={view} text={text} send={send} />
         <ViewOnly view={view} text={text} />
+        <SoundControls sound={sound} motion={motion} text={text} />
       </main>
     );
   }
@@ -66,7 +80,8 @@ function Screen() {
   const qr = view.joinUrl === null ? null : qrPath(view.joinUrl);
 
   return (
-    <main class="screen">
+    <main class="screen lobby">
+      <Art class="backdrop" svg={lobbySvg()} />
       <h1>{text.appName}</h1>
       {!online && <p role="status">{text.reconnecting}</p>}
 
@@ -129,6 +144,7 @@ function Screen() {
         <ul data-testid="players">
           {view.players.map((player) => (
             <li key={player.id} class={player.connected ? '' : 'away'}>
+              <Cushion seat={player.seat} mood={player.connected ? 'idle' : 'asleep'} />
               <span class="name">{player.name}</span>
               {!player.connected && <small> ({text.away})</small>}
             </li>
@@ -175,6 +191,8 @@ function Screen() {
           </details>
         </section>
       )}
+
+      <SoundControls sound={sound} motion={motion} text={text} />
 
       {view.canControl && (
         <label class="language">

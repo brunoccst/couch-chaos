@@ -86,6 +86,11 @@ export const en = {
   otherScreen: 'Screen {code}',
   allowControl: 'Allow control',
   stopControl: 'Stop control',
+  soundOn: 'Turn sound on',
+  mute: 'Mute',
+  music: 'Music',
+  effects: 'Effects',
+  calm: 'Calm animations',
 };
 
 export type Messages = typeof en;

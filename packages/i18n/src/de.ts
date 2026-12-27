@@ -87,4 +87,9 @@ export const de: Messages = {
   otherScreen: 'Bildschirm {code}',
   allowControl: 'Steuern erlauben',
   stopControl: 'Steuern beenden',
+  soundOn: 'Ton an',
+  mute: 'Stumm',
+  music: 'Musik',
+  effects: 'Effekte',
+  calm: 'Ruhige Animationen',
 };
