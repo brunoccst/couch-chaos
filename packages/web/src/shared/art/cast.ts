@@ -344,6 +344,8 @@ export const CAST_VIEW_BOX = '-112 -120 424 392';
 
 /** The floor the feet stand on, and the bottom of an unsquashed body. */
 const FLOOR = 254;
+/** A tighter frame for small places. Jumps and stretches reach outside it. */
+const CLOSE_VIEW_BOX = '-52 -46 304 312';
 const BASE = 178;
 
 function character(seat: number): Character {
@@ -364,6 +366,7 @@ export function castSvg(
   seat: number,
   expression: Expression = 'idle',
   id = `cast-${seat}-${expression}`,
+  frame: 'full' | 'close' = 'full',
 ): string {
   const who = character(seat);
   const pose = POSES[expression];
@@ -455,7 +458,7 @@ export function castSvg(
   const asleep = expression === 'asleep';
 
   return (
-    `<svg xmlns="http://www.w3.org/2000/svg" viewBox="${CAST_VIEW_BOX}" role="img" aria-label="${who.name}">` +
+    `<svg xmlns="http://www.w3.org/2000/svg" viewBox="${frame === 'close' ? CLOSE_VIEW_BOX : CAST_VIEW_BOX}" role="img" aria-label="${who.name}">` +
     shadow +
     `<g class="character">` +
     tassels +

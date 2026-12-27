@@ -1,4 +1,10 @@
-/* The cut-paper look. Colours match shared/theme.ts. */
+/* The cartoon look: thick ink, heavy shadows and squash and stretch. Colours match shared/theme.ts. */
+@font-face {
+  font-family: 'Chango';
+  font-weight: 400;
+  src: url('./shared/fonts/chango-latin-400-normal.woff2') format('woff2');
+}
+
 @font-face {
   font-family: 'Fredoka';
   font-weight: 600;
@@ -18,12 +24,14 @@
 }
 
 :root {
-  --ink: #2a1e33;
+  --ink: #21162b;
   --paper: #fff6e5;
   --night: #2f2545;
   --mustard: #f2b134;
   --cardboard: #c89b6d;
-  --shadow: 0.3rem 0.4rem 0 #2a1e3366;
+  --shadow: 0.35rem 0.45rem 0 #21162b80;
+  /* Corners that are a little off, as if drawn by hand. */
+  --wonky: 1.3rem 0.9rem 1.5rem 0.8rem;
   color-scheme: dark;
   font-family: 'Nunito', system-ui, sans-serif;
   background: var(--night);
@@ -38,21 +46,32 @@ body {
   margin: 0;
 }
 
-h1,
-h2,
 summary,
 button,
-.name,
-.prompt,
-.countdown {
+.name {
   font-family: 'Fredoka', system-ui, sans-serif;
   font-weight: 600;
+}
+
+h1,
+h2,
+.prompt,
+.countdown,
+.standings strong {
+  font-family: 'Chango', system-ui, sans-serif;
+  font-weight: 400;
 }
 
 h1 {
   color: var(--mustard);
   text-align: center;
-  text-shadow: var(--shadow);
+  /* An inked edge and a drop under it. */
+  text-shadow:
+    -0.06em -0.06em 0 var(--ink),
+    0.06em -0.06em 0 var(--ink),
+    -0.06em 0.06em 0 var(--ink),
+    0.06em 0.06em 0 var(--ink),
+    0.12em 0.15em 0 var(--ink);
 }
 
 input,
@@ -62,8 +81,8 @@ textarea {
   font-size: inherit;
   min-height: 3rem;
   padding: 0.5rem 0.9rem;
-  border: 0.15rem solid var(--ink);
-  border-radius: 0.8rem;
+  border: 0.2rem solid var(--ink);
+  border-radius: var(--wonky);
   background: var(--paper);
   color: var(--ink);
 }
@@ -76,7 +95,12 @@ textarea {
 
 button {
   background: var(--mustard);
-  box-shadow: 0.15rem 0.2rem 0 var(--ink);
+  box-shadow: 0.2rem 0.3rem 0 var(--ink);
+}
+
+button:active:not(:disabled) {
+  translate: 0.15rem 0.2rem;
+  box-shadow: 0.05rem 0.1rem 0 var(--ink);
 }
 
 button:disabled {
@@ -119,6 +143,11 @@ input[type='range'] {
   display: block;
 }
 
+.cushion svg {
+  /* A jump or a stretch reaches out of its box. */
+  overflow: visible;
+}
+
 .cushion svg,
 .intro-art svg,
 .ballot svg,
@@ -136,8 +165,8 @@ input[type='range'] {
 
 .cushion.tiny {
   display: inline-block;
-  width: 2.4rem;
-  height: 2.4rem;
+  width: 3rem;
+  height: 3rem;
   vertical-align: middle;
 }
 
@@ -147,8 +176,8 @@ input[type='range'] {
 }
 
 .cushion.mine {
-  width: 8rem;
-  height: 8rem;
+  width: 11rem;
+  height: 11rem;
   margin: 0 auto;
 }
 
@@ -225,8 +254,9 @@ input[type='range'] {
 .start {
   background: var(--paper);
   color: var(--ink);
-  border-radius: 1.2rem;
-  padding: 2vh 2vw;
+  border: 0.25rem solid var(--ink);
+  border-radius: var(--wonky);
+  padding: 1.4vh 2vw;
   box-shadow: var(--shadow);
 }
 
@@ -338,6 +368,8 @@ textarea {
 .screen.stage > .prompt,
 .intro-page > .prompt {
   padding: 1.5rem 2rem;
+  border: 0.25rem solid var(--ink);
+  border-radius: var(--wonky);
   background: var(--paper);
   color: var(--ink);
   box-shadow: var(--shadow);
@@ -381,8 +413,8 @@ textarea {
 
 .cards li {
   padding: 1rem;
-  border: 0.25rem solid transparent;
-  border-radius: 0.75rem;
+  border: 0.25rem solid var(--ink);
+  border-radius: var(--wonky);
   background: var(--paper);
   color: var(--ink);
   box-shadow: var(--shadow);
@@ -458,6 +490,7 @@ textarea {
 .screen {
   font-size: clamp(0.9rem, min(1.3vw, 2.1vh), 2.6rem);
   row-gap: 0.8em;
+  padding-block: 2vh;
 }
 
 .screen input,
@@ -489,12 +522,12 @@ textarea {
 }
 
 .screen .qr {
-  width: min(100%, 30vh);
+  width: min(100%, 28.5vh);
 }
 
 .screen .players .cushion {
-  width: 4.4em;
-  height: 4.4em;
+  width: 5.4em;
+  height: 5.4em;
 }
 
 .screen .players ul {
@@ -512,7 +545,7 @@ textarea {
   justify-content: center;
   align-items: center;
   gap: 0.5em 1.5em;
-  padding-block: 0.8em;
+  padding-block: 0.5em;
 }
 
 .screen .start > label {
@@ -653,6 +686,24 @@ textarea {
   }
 }
 
+/* A character lands, squashes, springs up and settles. */
+@keyframes plop {
+  from {
+    translate: 0 -5rem;
+    scale: 0.8 1.25;
+    opacity: 0;
+  }
+  55% {
+    translate: 0 0;
+    scale: 1.3 0.7;
+    opacity: 1;
+  }
+  75% {
+    translate: 0 -0.8rem;
+    scale: 0.9 1.12;
+  }
+}
+
 @keyframes flip {
   from {
     transform: scaleX(0.05);
@@ -707,7 +758,8 @@ textarea {
 
 .players .cushion,
 .phone .cushion.mine {
-  animation: drop 0.6s ease-out backwards;
+  transform-origin: 50% 100%;
+  animation: plop 0.7s ease-out backwards;
 }
 
 .screen .prompt {

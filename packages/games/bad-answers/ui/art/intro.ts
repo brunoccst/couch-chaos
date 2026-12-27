@@ -1,5 +1,5 @@
 /** One picture for each step of the introduction. */
-import { cushionSvg } from '@couch-chaos/web/art/cushion';
+import { castSvg } from '@couch-chaos/web/art/cast';
 import { cut, ellipse, type Point } from '@couch-chaos/web/art/paper';
 import { ballotBoxSvg } from './stage.ts';
 
@@ -25,9 +25,9 @@ const card = (x: number, y: number, seed: number, lines = 2): string =>
 
 /** A cushion placed inside a bigger drawing. */
 const cushion = (seat: number, x: number, y: number, size: number, mood: 'idle' | 'cheer') =>
-  cushionSvg(seat, mood, `intro-${seat}-${mood}-${x}`).replace(
+  castSvg(seat, mood, `intro-${seat}-${mood}-${x}`, 'close').replace(
     '<svg ',
-    `<svg x="${x}" y="${y}" width="${size}" height="${size}" `,
+    `<svg overflow="visible" x="${x}" y="${y}" width="${size}" height="${size}" `,
   );
 
 const picture = (content: string): string =>

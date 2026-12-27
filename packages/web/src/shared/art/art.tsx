@@ -1,8 +1,8 @@
 /** The drawings as page elements. They are decoration, so screen readers skip them. */
 import { useId } from 'preact/hooks';
-import { cushionSvg, type Mood } from './cushion.ts';
+import { castSvg, type Expression } from './cast.ts';
 
-export function Art({ svg, class: name, mood }: { svg: string; class: string; mood?: Mood }) {
+export function Art({ svg, class: name, mood }: { svg: string; class: string; mood?: Expression }) {
   // Our own drawings from this folder, never anything a player typed.
   return (
     <span
@@ -20,9 +20,9 @@ export function Cushion({
   class: name = '',
 }: {
   seat: number;
-  mood?: Mood;
+  mood?: Expression;
   class?: string;
 }) {
   const id = `cushion${useId()}`;
-  return <Art class={`cushion ${name}`} mood={mood} svg={cushionSvg(seat, mood, id)} />;
+  return <Art class={`cushion ${name}`} mood={mood} svg={castSvg(seat, mood, id, 'close')} />;
 }

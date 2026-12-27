@@ -8,8 +8,8 @@ import {
   castSvg,
   EXPRESSIONS,
 } from '../packages/web/src/shared/art/cast.ts';
-import { cushionSvg, MOODS, SEATS } from '../packages/web/src/shared/art/cushion.ts';
 import { lobbySvg } from '../packages/web/src/shared/art/lobby.ts';
+import { MAX_PLAYERS } from '../packages/core/src/index.ts';
 import { COLOURS, TEXT_PAIRS } from '../packages/web/src/shared/theme.ts';
 
 const SIZE = 64;
@@ -37,27 +37,10 @@ function luminance(hex: string): number {
 
 // Rendering takes several seconds on a busy Windows runner.
 describe('the look', { timeout: 30_000 }, () => {
-  const seats = Array.from({ length: SEATS }, (_, seat) => seat);
-
-  it('tells all eight cushions apart without colour', () => {
-    const drawings = seats.map((seat) => grey(cushionSvg(seat)));
-    for (const a of seats) {
-      for (const b of seats.slice(a + 1)) {
-        expect(difference(drawings[a]!, drawings[b]!), `${a} and ${b}`).toBeGreaterThan(20);
-      }
-    }
-    // Rendering the pictures takes longer than the default limit on a slow Windows runner.
-  }, 60_000);
-
-  it('draws every mood differently', () => {
-    for (const seat of seats) {
-      const drawings = new Set(MOODS.map((mood) => grey(cushionSvg(seat, mood)).join()));
-      expect(drawings.size, `seat ${seat}`).toBe(MOODS.length);
-    }
-  });
+  const seats = Array.from({ length: CAST_SIZE }, (_, seat) => seat);
 
   it('tells the whole cast apart without colour', () => {
-    expect(CAST_SIZE).toBe(SEATS);
+    expect(CAST_SIZE).toBe(MAX_PLAYERS);
     const drawings = seats.map((seat) => grey(castSvg(seat)));
     for (const a of seats) {
       for (const b of seats.slice(a + 1)) {
