@@ -6,6 +6,7 @@
     "build": "vite build"
   },
   "dependencies": {
+    "@couch-chaos/bad-answers": "*",
     "@couch-chaos/core": "*",
     "@couch-chaos/i18n": "*",
     "@couch-chaos/protocol": "*",

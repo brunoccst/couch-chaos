@@ -1,9 +1,33 @@
-/* Plain layout until the visual direction is agreed. System fonts only. */
+/* The cut-paper look. Colours match shared/theme.ts. */
+@font-face {
+  font-family: 'Fredoka';
+  font-weight: 600;
+  src: url('./shared/fonts/fredoka-latin-600-normal.woff2') format('woff2');
+}
+
+@font-face {
+  font-family: 'Nunito';
+  font-weight: 400;
+  src: url('./shared/fonts/nunito-latin-400-normal.woff2') format('woff2');
+}
+
+@font-face {
+  font-family: 'Nunito';
+  font-weight: 700;
+  src: url('./shared/fonts/nunito-latin-700-normal.woff2') format('woff2');
+}
+
 :root {
+  --ink: #2a1e33;
+  --paper: #fff6e5;
+  --night: #2f2545;
+  --mustard: #f2b134;
+  --cardboard: #c89b6d;
+  --shadow: 0.3rem 0.4rem 0 #2a1e3366;
   color-scheme: dark;
-  font-family: system-ui, sans-serif;
-  background: #15171c;
-  color: #f2f2f2;
+  font-family: 'Nunito', system-ui, sans-serif;
+  background: var(--night);
+  color: var(--paper);
 }
 
 * {
@@ -14,23 +38,133 @@ body {
   margin: 0;
 }
 
+h1,
+h2,
+summary,
+button,
+.name,
+.prompt,
+.countdown {
+  font-family: 'Fredoka', system-ui, sans-serif;
+  font-weight: 600;
+}
+
+h1 {
+  color: var(--mustard);
+  text-align: center;
+  text-shadow: var(--shadow);
+}
+
 input,
 button,
-select {
-  font: inherit;
+select,
+textarea {
+  font-size: inherit;
   min-height: 3rem;
-  padding: 0.5rem 0.75rem;
-  border-radius: 0.5rem;
+  padding: 0.5rem 0.9rem;
+  border: 0.15rem solid var(--ink);
+  border-radius: 0.8rem;
+  background: var(--paper);
+  color: var(--ink);
+}
+
+input,
+select,
+textarea {
+  font-family: inherit;
+}
+
+button {
+  background: var(--mustard);
+  box-shadow: 0.15rem 0.2rem 0 var(--ink);
+}
+
+button:disabled {
+  opacity: 0.55;
+}
+
+button[aria-pressed='true'] {
+  background: var(--cardboard);
+  opacity: 1;
+}
+
+input[type='range'] {
+  padding: 0;
+  border: 0;
+  background: none;
+  accent-color: var(--mustard);
 }
 
 :focus-visible {
-  outline: 0.2rem solid #ffd166;
-  outline-offset: 0.15rem;
+  outline: 0.25rem solid var(--mustard);
+  outline-offset: 0.2rem;
 }
 
 .name {
   overflow-wrap: anywhere;
 }
+
+.cushion,
+.intro-art,
+.ballot,
+.backdrop {
+  display: block;
+}
+
+.cushion svg,
+.intro-art svg,
+.ballot svg,
+.backdrop svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.cushion {
+  flex: none;
+  width: 4rem;
+  height: 4rem;
+}
+
+.cushion.tiny {
+  display: inline-block;
+  width: 2.4rem;
+  height: 2.4rem;
+  vertical-align: middle;
+}
+
+.cushion.small-cushion {
+  width: 3.2rem;
+  height: 3.2rem;
+}
+
+.cushion.mine {
+  width: 8rem;
+  height: 8rem;
+  margin: 0 auto;
+}
+
+.intro-art {
+  width: min(100%, 24rem);
+  aspect-ratio: 2 / 1;
+  margin: 0 auto;
+}
+
+.ballot {
+  width: 6rem;
+  height: 6rem;
+  padding: 0.3rem;
+  border-radius: 1rem;
+  background: #2f2545e6;
+}
+
+.backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+}
+
+/* Phones */
 
 .phone {
   display: flex;
@@ -51,12 +185,14 @@ select {
 
 .phone .name {
   font-size: 2rem;
-  font-weight: bold;
+  margin: 0;
 }
+
+/* Shared screen */
 
 .screen {
   display: grid;
-  grid-template-columns: 1fr 1fr;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
   align-content: start;
   gap: 1rem 3rem;
   min-height: 100vh;
@@ -71,17 +207,27 @@ select {
   margin: 0;
 }
 
-.join {
-  text-align: center;
-}
-
 .screen h2,
 .screen p {
   margin: 0 0 2vh;
 }
 
+.join,
+.players,
+.start {
+  background: var(--paper);
+  color: var(--ink);
+  border-radius: 1.2rem;
+  padding: 2vh 2vw;
+  box-shadow: var(--shadow);
+}
+
+.join {
+  text-align: center;
+}
+
 .qr {
-  width: min(100%, 42vh);
+  width: min(100%, 38vh);
 }
 
 .address {
@@ -92,17 +238,204 @@ select {
 
 .screen label {
   display: flex;
+  flex-wrap: wrap;
   align-items: center;
   justify-content: center;
   gap: 1rem;
 }
 
 .players ul {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(8rem, 1fr));
+  gap: 1rem;
   padding: 0;
+  margin: 0;
   list-style: none;
-  font-size: 1.5em;
+  text-align: center;
+}
+
+.players .cushion {
+  width: 6rem;
+  height: 6rem;
+  margin: 0 auto;
+}
+
+.players .name {
+  display: block;
+  font-size: 1.3em;
 }
 
 .away {
-  opacity: 0.5;
+  opacity: 0.6;
+}
+
+textarea {
+  width: 100%;
+}
+
+.start,
+.screen details,
+.sound {
+  grid-column: 1 / -1;
+  text-align: center;
+}
+
+.sound {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-items: center;
+  gap: 1rem;
+}
+
+.language,
+.sound {
+  grid-column: 1 / -1;
+  justify-self: center;
+  padding: 0.5rem 1rem;
+  border-radius: 1rem;
+  background: #2f2545e6;
+  color: var(--paper);
+}
+
+.controls {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 1rem;
+}
+
+.screen.stage {
+  grid-template-columns: minmax(0, 1fr);
+  justify-items: center;
+  text-align: center;
+}
+
+/* Text on the stage sits on paper or on a dark strip, so it stays readable. */
+.screen.stage > p,
+.screen.stage > h2,
+.screen.stage > ol,
+.screen.stage > details {
+  padding: 0.3rem 1.2rem;
+  border-radius: 1rem;
+  background: #2f2545e6;
+  color: var(--paper);
+}
+
+.screen.stage > .prompt {
+  padding: 1.5rem 2rem;
+  background: var(--paper);
+  color: var(--ink);
+  box-shadow: var(--shadow);
+  rotate: -0.8deg;
+}
+
+.prompt {
+  font-size: 2em;
+  max-width: 30ch;
+  overflow-wrap: anywhere;
+}
+
+.countdown {
+  font-size: 2.5rem;
+  margin: 0;
+}
+
+.banner {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 1rem;
+}
+
+.screen.stage > .banner,
+.banner {
+  padding: 0.5rem 1rem;
+  border-radius: 0.8rem;
+  background: var(--mustard);
+  color: var(--ink);
+}
+
+.cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(18rem, 100%), 1fr));
+  gap: 1rem;
+  width: 100%;
+  padding: 0;
+  list-style: none;
+}
+
+.cards li {
+  padding: 1rem;
+  border: 0.25rem solid transparent;
+  border-radius: 0.75rem;
+  background: var(--paper);
+  color: var(--ink);
+  box-shadow: var(--shadow);
+}
+
+.cards li.winner {
+  border-color: var(--mustard);
+}
+
+.answer {
+  overflow-wrap: anywhere;
+}
+
+.done {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 1rem;
+  padding: 0;
+  list-style: none;
+}
+
+.done li {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 0.4rem 0.8rem;
+  border-radius: 0.8rem;
+  background: var(--paper);
+  color: var(--ink);
+}
+
+.standings,
+.how-to {
+  display: inline-block;
+  text-align: left;
+}
+
+.standings {
+  font-size: 1.5em;
+}
+
+.screen.stage > .standings {
+  padding: 0.5rem 1.5rem 0.5rem 3rem;
+}
+
+.choices,
+.manage {
+  padding: 0;
+  list-style: none;
+}
+
+.choices li,
+.manage li {
+  margin-bottom: 0.6rem;
+}
+
+.choices button {
+  width: 100%;
+  background: var(--paper);
+  overflow-wrap: anywhere;
+}
+
+.choices button[aria-pressed='true'] {
+  background: var(--mustard);
+}
+
+.small {
+  font-size: 0.85em;
 }
