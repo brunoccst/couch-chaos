@@ -338,8 +338,8 @@ textarea {
 :is(.fit-content, .fit-content > .game-slot) > p,
 .toolbar > .small,
 :is(.fit-content, .fit-content > .game-slot) > h2,
-.intro-page > p,
-.intro-page > h2,
+.intro-counts > p,
+.intro-main > h2,
 :is(.fit-content, .fit-content > .game-slot) > ol {
   padding: 0.3rem 1.2rem;
   border-radius: 1rem;
@@ -531,7 +531,7 @@ textarea {
 }
 
 :is(.fit-content, .fit-content > .game-slot) > .prompt,
-.intro-page > .prompt {
+.intro-main > .prompt {
   padding: 0.5em 0.8em;
   border: 0.15em solid var(--ink);
   border-radius: var(--wonky);
@@ -649,7 +649,41 @@ textarea {
 }
 
 .screen.stage .intro-art {
-  width: 22em;
+  width: 30em;
+}
+
+/*
+ * The counts stand large at the left, so that the picture and the words have the height. A game
+ * whose scenery fills the sides moves them in with --intro-inset.
+ */
+.screen .intro-page {
+  display: grid;
+  flex: 1;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 3.4fr) minmax(0, 0.5fr);
+  align-items: center;
+  gap: 0.8em;
+  width: 100%;
+  padding-left: var(--intro-inset, 1vw);
+}
+
+.screen .intro-counts {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.5em;
+  font-size: 1.9em;
+}
+
+.screen .intro-counts > p:first-child {
+  font-size: 1.6em;
+}
+
+.screen .intro-main {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: space-evenly;
+  gap: 0.5em;
 }
 
 .screen .fit .how-to {
@@ -770,12 +804,8 @@ textarea {
   animation: flip 0.45s ease-out backwards;
 }
 
-/* The wrapper itself has no box, so its children sit in the screen's grid. */
-.intro-page {
-  display: contents;
-}
-
-.intro-page > * {
+.intro-counts > p,
+.intro-main > * {
   animation: flip 0.45s ease-out backwards;
 }
 

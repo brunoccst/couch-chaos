@@ -93,8 +93,14 @@ describe('rendered audio', () => {
     }
   });
 
-  it('stays under 12 MB in total', () => {
-    const total = files.reduce((sum, file) => sum + file.data.length, 0);
-    expect(total).toBeLessThan(12 * 1024 * 1024);
+  it('keeps each package under 4 MB', () => {
+    // A downloadable game carries its own sounds.
+    for (const folder of Object.values(FOLDERS)) {
+      const own = files.filter((file) => file.path.startsWith(`${folder}/`));
+      expect(
+        own.reduce((sum, file) => sum + file.data.length, 0),
+        folder,
+      ).toBeLessThan(4 * 1024 * 1024);
+    }
   });
 });

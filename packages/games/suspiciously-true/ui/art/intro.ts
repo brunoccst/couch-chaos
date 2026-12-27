@@ -2,7 +2,7 @@
 import { castSvg, type Expression } from '@couch-chaos/web/art/cast';
 import { inked, smooth } from '@couch-chaos/web/art/ink';
 import { ellipse } from '@couch-chaos/web/art/paper';
-import { glassSvgPart } from './stage.ts';
+import { lens } from './props.ts';
 
 const piece = (id: string, d: string, fill: string): string =>
   inked(`case-intro-${id}`, d, fill, '', { width: 5 });
@@ -35,7 +35,7 @@ const STEPS: Record<string, () => string> = {
       card(60, 70, 'one') +
         card(180, 55, 'two') +
         card(260, 110, 'three') +
-        `<g class="pop">${glassSvgPart('intro', 205, 85, 40)}</g>`,
+        `<g class="pop">${lens(205, 85, 40)}</g>`,
     ),
   score: () =>
     picture(

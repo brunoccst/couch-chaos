@@ -49,9 +49,8 @@ export function stageSvg(): string {
   const floor =
     shape('floor', box(-30, 690, 1340, 140), '#e2a35c') +
     line('M0 728H1280M0 772H1280M210 692V728M560 728V772M900 692V728M1130 728V772', '#bd7c39', 5) +
-    splat(430, 752, 24, '#7a4bc2', 2) +
-    splat(820, 770, 20, '#e5463b') +
-    splat(640, 730, 14, '#22a06b', 3);
+    splat(280, 750, 22, '#7a4bc2', 2) +
+    splat(1020, 768, 20, '#e5463b');
   const brushes = [
     [-22, -28, '#e5463b'],
     [2, 4, '#2a6fdb'],

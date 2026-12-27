@@ -65,3 +65,20 @@ export function song(bpm: number, beatsPerBar: number) {
 
   return { beat, bar, at, tune, bars };
 }
+
+/** One note of an effect, at a time in seconds. */
+export const note = (
+  instrument: Instrument,
+  at: number,
+  name: string,
+  length: number,
+  volume = 1,
+  from?: string,
+): Note => ({
+  instrument,
+  at,
+  length,
+  volume,
+  midi: pitch(name),
+  ...(from ? { from: pitch(from) } : {}),
+});

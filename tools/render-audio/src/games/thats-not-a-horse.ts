@@ -4,8 +4,7 @@
  */
 import { effectCues, loopCue, onceCue, type GameScore } from '../cue.ts';
 import type { Effect } from '../effects.ts';
-import { pitch } from '../music.ts';
-import { song } from '../song.ts';
+import { note, song } from '../song.ts';
 import type { Instrument, Note } from '../synth.ts';
 
 const pack = 'games/thats-not-a-horse';
@@ -220,22 +219,6 @@ const intro = (): Note[] => {
     ...from(3, W.tune('accordion', [...TUNE_A, ...TUNE_A.slice(0, 8)], 0.24, { gap: 0.92 })),
   ];
 };
-
-const note = (
-  instrument: Instrument,
-  at: number,
-  name: string,
-  length: number,
-  volume = 1,
-  from?: string,
-): Note => ({
-  instrument,
-  at,
-  length,
-  volume,
-  midi: pitch(name),
-  ...(from ? { from: pitch(from) } : {}),
-});
 
 /** Coconut hooves that break into a gallop. */
 function gallop(): Note[] {

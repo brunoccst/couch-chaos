@@ -64,7 +64,7 @@ test('a full game of five questions', async ({ screen, openPhone }) => {
 
   await expect(screen.getByTestId('funniest')).toHaveText('Ben. Laughs: 5');
   await press(screen, 'Skip');
-  await expect(screen.getByRole('heading', { name: 'Final scores' })).toBeVisible();
+  await expect(screen.getByRole('heading', { name: 'Case closed' })).toBeVisible();
   // Two fooled on each question for Ben and one for Cleo: 50 x (1+1+2+2+3) per player fooled.
   await expect(screen.getByTestId('standings').getByRole('listitem')).toHaveText([
     'Ben 900',
@@ -108,7 +108,7 @@ test('eight players fit one screen, and a lie survives a reload', async ({ scree
   await press(screen, 'Skip');
   await expect(screen.getByTestId('source')).toBeVisible();
   // The fact keeps its paper card, so that it stands out from the rest.
-  await expect(screen.getByTestId('prompt')).toHaveCSS('background-color', 'rgb(255, 246, 229)');
+  await expect(screen.getByTestId('prompt')).toHaveCSS('background-color', 'rgb(247, 236, 201)');
   // Cards are dealt and scores counted up before the picture and the measurement.
   await screen.waitForTimeout(2000);
   await screen.screenshot({ path: 'test-results/bluffing-results.png' });
