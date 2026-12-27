@@ -1,0 +1,68 @@
+{
+  "bpm": 116,
+  "barSeconds": 1.034467120181406,
+  "introStepSeconds": 6.206802721088436,
+  "sectionSeconds": 16.551473922902495,
+  "cues": {
+    "masks-intro": {
+      "file": "masks-intro.mp3"
+    },
+    "masks-write": {
+      "file": "masks-write.mp3",
+      "loop": {
+        "start": 1,
+        "end": 67.20589569160998
+      }
+    },
+    "masks-guess": {
+      "file": "masks-guess.mp3",
+      "loop": {
+        "start": 1,
+        "end": 67.20589569160998
+      }
+    },
+    "masks-final": {
+      "file": "masks-final.mp3",
+      "loop": {
+        "start": 1,
+        "end": 34.10294784580499
+      }
+    },
+    "card-slap": {
+      "file": "card-slap.mp3"
+    },
+    "card-deal": {
+      "file": "card-deal.mp3"
+    },
+    "card-turn": {
+      "file": "card-turn.mp3"
+    },
+    "player-done": {
+      "file": "player-done.mp3"
+    },
+    "ballot-drop": {
+      "file": "ballot-drop.mp3"
+    },
+    "vote-land": {
+      "file": "vote-land.mp3"
+    },
+    "point-tick": {
+      "file": "point-tick.mp3"
+    },
+    "drum-roll": {
+      "file": "drum-roll.mp3"
+    },
+    "win-sting": {
+      "file": "win-sting.mp3"
+    },
+    "fanfare": {
+      "file": "fanfare.mp3"
+    },
+    "countdown": {
+      "file": "countdown.mp3"
+    },
+    "page-flip": {
+      "file": "page-flip.mp3"
+    }
+  }
+}

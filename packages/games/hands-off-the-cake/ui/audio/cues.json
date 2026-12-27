@@ -1,0 +1,68 @@
+{
+  "bpm": 100,
+  "barSeconds": 2.4,
+  "introStepSeconds": 4.8,
+  "sectionSeconds": 19.2,
+  "cues": {
+    "cake-intro": {
+      "file": "cake-intro.mp3"
+    },
+    "cake-write": {
+      "file": "cake-write.mp3",
+      "loop": {
+        "start": 1,
+        "end": 58.6
+      }
+    },
+    "cake-guess": {
+      "file": "cake-guess.mp3",
+      "loop": {
+        "start": 1,
+        "end": 23.588662131519275
+      }
+    },
+    "cake-final": {
+      "file": "cake-final.mp3",
+      "loop": {
+        "start": 1,
+        "end": 39.4
+      }
+    },
+    "card-slap": {
+      "file": "card-slap.mp3"
+    },
+    "card-deal": {
+      "file": "card-deal.mp3"
+    },
+    "card-turn": {
+      "file": "card-turn.mp3"
+    },
+    "player-done": {
+      "file": "player-done.mp3"
+    },
+    "ballot-drop": {
+      "file": "ballot-drop.mp3"
+    },
+    "vote-land": {
+      "file": "vote-land.mp3"
+    },
+    "point-tick": {
+      "file": "point-tick.mp3"
+    },
+    "drum-roll": {
+      "file": "drum-roll.mp3"
+    },
+    "win-sting": {
+      "file": "win-sting.mp3"
+    },
+    "fanfare": {
+      "file": "fanfare.mp3"
+    },
+    "countdown": {
+      "file": "countdown.mp3"
+    },
+    "page-flip": {
+      "file": "page-flip.mp3"
+    }
+  }
+}

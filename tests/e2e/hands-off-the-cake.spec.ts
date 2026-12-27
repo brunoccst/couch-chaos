@@ -49,3 +49,30 @@ test('a full game of six rounds', async ({ screen, openPhone }) => {
   }
   await expect(screen.getByRole('heading', { name: 'Final scores' })).toBeVisible();
 });
+
+test('eight players fit one screen', async ({ screen, openPhone }) => {
+  await screen.setViewportSize({ width: 1280, height: 720 });
+  await screen.getByTestId('game').click();
+  await screen.getByRole('button', { name: 'Hands Off the Cake' }).click();
+  await screen.getByRole('button', { name: 'Save' }).click();
+  const phones: Page[] = [];
+  for (const name of ['Ana', 'Ben', 'Cleo', 'Dan', 'Eva', 'Fil', 'Gil', 'Maximiliane Sofi']) {
+    const phone = await openPhone();
+    await join(phone, name);
+    await expect(phone.getByText('You’re in!')).toBeVisible();
+    phones.push(phone);
+  }
+  await press(screen, 'Start');
+  await press(screen, 'Skip');
+  for (const phone of phones) await treat(phone, 0).click();
+  const fits = () => screen.evaluate(() => document.documentElement.scrollHeight <= innerHeight);
+  await screen.waitForTimeout(1500);
+  await screen.screenshot({ path: 'test-results/cake-talk.png' });
+  expect(await fits(), 'talk fits').toBe(true);
+  await press(screen, 'Skip');
+  for (const [i, phone] of phones.entries()) await treat(phone, i).click();
+  await expect(screen.getByTestId('table')).toContainText('gets it');
+  await screen.waitForTimeout(2000);
+  await screen.screenshot({ path: 'test-results/cake-full.png' });
+  expect(await fits(), 'reveal fits').toBe(true);
+});

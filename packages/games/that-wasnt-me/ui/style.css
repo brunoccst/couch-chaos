@@ -1,0 +1,49 @@
+@font-face {
+  font-family: 'Masks Invitation';
+  font-weight: 700;
+  src: url('./fonts/dancing-script-latin-700-normal.woff2') format('woff2');
+  font-display: block;
+}
+
+[data-game='that-wasnt-me'] h2,
+[data-game='that-wasnt-me'] .intro-page > .prompt {
+  font-family: 'Masks Invitation', cursive;
+  font-weight: 700;
+}
+
+/* The question sits on an invitation. */
+[data-game='that-wasnt-me'] h2.prompt {
+  border-style: double;
+  border-width: 0.3em;
+}
+
+/* Answers on folding fans. */
+[data-game='that-wasnt-me'] .cards li {
+  border-radius: 3em 3em 0.6em 0.6em;
+}
+
+/* Two fans close over the screen and open. */
+[data-game='that-wasnt-me'] .scene-change {
+  display: block;
+}
+
+[data-game='that-wasnt-me'] .scene-change i {
+  background: repeating-linear-gradient(90deg, #3b4f9a 0 4vw, #2c3f7a 4vw 8vw);
+  animation: masks-fan 0.8s ease-in forwards;
+}
+
+[data-game='that-wasnt-me'] .scene-change i + i {
+  animation-name: masks-fan-right;
+}
+
+@keyframes masks-fan {
+  to {
+    transform: translateX(-105%);
+  }
+}
+
+@keyframes masks-fan-right {
+  to {
+    transform: translateX(105%);
+  }
+}

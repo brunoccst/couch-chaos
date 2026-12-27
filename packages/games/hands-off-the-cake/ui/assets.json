@@ -1,1 +1,29 @@
-[]
+[
+  {
+    "source": "@fontsource/pacifico 6.0.1, the font's Latin file",
+    "licence": "SIL Open Font License 1.1, ui/fonts/LICENSE-pacifico.md",
+    "files": ["fonts/pacifico-latin-400-normal.woff2"]
+  },
+  {
+    "source": "Composed and synthesised for Couch Chaos by tools/render-audio",
+    "licence": "Original work, part of this project",
+    "files": [
+      "audio/ballot-drop.mp3",
+      "audio/cake-final.mp3",
+      "audio/cake-guess.mp3",
+      "audio/cake-intro.mp3",
+      "audio/cake-write.mp3",
+      "audio/card-deal.mp3",
+      "audio/card-slap.mp3",
+      "audio/card-turn.mp3",
+      "audio/countdown.mp3",
+      "audio/drum-roll.mp3",
+      "audio/fanfare.mp3",
+      "audio/page-flip.mp3",
+      "audio/player-done.mp3",
+      "audio/point-tick.mp3",
+      "audio/vote-land.mp3",
+      "audio/win-sting.mp3"
+    ]
+  }
+]
