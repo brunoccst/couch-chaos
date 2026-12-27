@@ -5,7 +5,14 @@ import { beforeAll, describe, expect, it } from 'vitest';
 
 import { EFFECTS } from './src/effects.ts';
 import { loudness, peak } from './src/loudness.ts';
-import { buildCues, LOOP_PAD, renderFiles, type Cue, type RenderedFile } from './src/render.ts';
+import {
+  buildCues,
+  FOLDERS,
+  LOOP_PAD,
+  renderFiles,
+  type Cue,
+  type RenderedFile,
+} from './src/render.ts';
 import { SAMPLE_RATE } from './src/synth.ts';
 
 const root = join(import.meta.dirname, '../..');
@@ -19,7 +26,7 @@ beforeAll(async () => {
   const decoder = new MPEGDecoder();
   await decoder.ready;
   for (const cue of cues) {
-    const data = readFileSync(join(root, `packages/web/src/${cue.pack}/audio/${cue.id}.mp3`));
+    const data = readFileSync(join(root, `${FOLDERS[cue.pack]}/${cue.id}.mp3`));
     const { channelData, samplesDecoded, sampleRate } = decoder.decode(data);
     expect(sampleRate).toBe(SAMPLE_RATE);
     decoded.set(

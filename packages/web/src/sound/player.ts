@@ -1,17 +1,6 @@
 /** Plays the bundled audio with Web Audio. If a file cannot be played, the game stays silent. */
-import manifest from '../shared/audio/cues.json';
-import type { Music, SoundLog } from './cues.ts';
-
-const URLS = import.meta.glob<string>(['../shared/audio/*.mp3', '../games/*/audio/*.mp3'], {
-  eager: true,
-  query: '?url',
-  import: 'default',
-});
-
-const CUES: Record<string, { file: string; loop?: { start: number; end: number } }> = manifest.cues;
-
-/** `../games/bad-answers/audio/vote.mp3` is the file `games/bad-answers/audio/vote.mp3`. */
-const url = (id: string): string | undefined => URLS[`../${CUES[id]?.file}`];
+import type { Cue } from '../game-ui.ts';
+import type { SoundLog } from './cues.ts';
 
 const FADE_SECONDS = 0.25;
 /** How far the music drops while a voice speaks. No voices are recorded yet. */
@@ -24,7 +13,7 @@ export interface Volumes {
 }
 
 interface Playing {
-  id: Music;
+  id: string;
   source: AudioBufferSourceNode;
   gain: GainNode;
   layer?: GainNode;
@@ -43,7 +32,16 @@ export class SoundPlayer {
   private playing: Playing | null = null;
   private musicOffset = 0;
 
-  constructor(onState: (running: boolean) => void) {
+  private readonly cues: Record<string, Cue>;
+  private readonly layers: Record<string, string>;
+
+  constructor(
+    cues: Record<string, Cue>,
+    layers: Record<string, string>,
+    onState: (running: boolean) => void,
+  ) {
+    this.cues = cues;
+    this.layers = layers;
     this.master.connect(this.context.destination);
     this.duck.connect(this.master);
     this.music.connect(this.duck);
@@ -72,7 +70,7 @@ export class SoundPlayer {
   }
 
   /** `offset` is how far into the piece the game already is. */
-  setMusic(id: Music | null, offset = 0): void {
+  setMusic(id: string | null, offset = 0): void {
     if (this.log.music === id) return;
     this.log.music = id;
     this.log.snare = false;
@@ -115,7 +113,7 @@ export class SoundPlayer {
   private load(id: string): Promise<AudioBuffer | null> {
     let buffer = this.buffers.get(id);
     if (!buffer) {
-      const address = url(id);
+      const address = this.cues[id]?.url;
       buffer = !address
         ? Promise.resolve(null)
         : fetch(address)
@@ -127,19 +125,16 @@ export class SoundPlayer {
     return buffer;
   }
 
-  private async startMusic(id: Music): Promise<void> {
-    const layered = id === 'answer';
-    const [buffer, snare] = await Promise.all([
-      this.load(id),
-      layered ? this.load('answer-snare') : null,
-    ]);
+  private async startMusic(id: string): Promise<void> {
+    const layerId = this.layers[id];
+    const [buffer, snare] = await Promise.all([this.load(id), layerId ? this.load(layerId) : null]);
     // Only the current piece stays decoded, because a loop takes about 14 MB.
     for (const key of this.buffers.keys()) {
-      if (CUES[key]?.loop && key !== id && key !== 'answer-snare') this.buffers.delete(key);
+      if (this.cues[key]?.loop && key !== id && key !== layerId) this.buffers.delete(key);
     }
     if (!buffer || this.log.music !== id || this.playing) return;
 
-    const loop = CUES[id]?.loop;
+    const loop = this.cues[id]?.loop;
     const start = this.context.currentTime + 0.05;
     const offset = loop ? loop.start : Math.min(this.musicOffset, buffer.duration);
     const gain = this.context.createGain();

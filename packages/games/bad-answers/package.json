@@ -2,8 +2,15 @@
   "name": "@couch-chaos/bad-answers",
   "private": true,
   "type": "module",
-  "exports": "./src/index.ts",
+  "exports": {
+    ".": "./src/index.ts",
+    "./texts": "./src/texts.ts",
+    "./ui": "./ui/index.tsx"
+  },
   "dependencies": {
-    "@couch-chaos/core": "*"
+    "@couch-chaos/core": "*",
+    "@couch-chaos/protocol": "*",
+    "@couch-chaos/web": "*",
+    "preact": "^11.3.0"
   }
 }
