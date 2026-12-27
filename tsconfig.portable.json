@@ -11,7 +11,8 @@
     "packages/protocol/src",
     "packages/host-runtime/src",
     "packages/i18n/src",
-    "packages/android-host/src"
+    "packages/android-host/src",
+    "packages/packs/src"
   ],
   "exclude": ["**/*.test.ts"]
 }

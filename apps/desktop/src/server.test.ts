@@ -2,6 +2,8 @@ import { mkdtempSync, rmSync, writeFileSync } from 'node:fs';
 import { request } from 'node:http';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
+import { createBadAnswers, STARTER_PROMPTS } from '@couch-chaos/bad-answers';
+import { createHost } from '@couch-chaos/host-runtime';
 import { afterAll, beforeAll, describe, expect, it } from 'vitest';
 import { WebSocket } from 'ws';
 import { startServer, type GameServer } from './server.ts';
@@ -12,7 +14,23 @@ let server: GameServer;
 beforeAll(async () => {
   webRoot = mkdtempSync(join(tmpdir(), 'couch-chaos-web-'));
   writeFileSync(join(webRoot, 'index.html'), '<title>phone</title>');
-  server = await startServer({ webRoot, ports: [0], heartbeatMs: 50 });
+  server = await startServer({
+    webRoot,
+    ports: [0],
+    heartbeatMs: 50,
+    createHost: (ports) =>
+      createHost(
+        {
+          port: ports.port,
+          send: (id, message) => ports.send(id, JSON.stringify(message)),
+          close: (id) => ports.close(id),
+          newSecret: () => String(Math.random()),
+          now: () => performance.now(),
+          wakeAt: () => {},
+        },
+        { game: createBadAnswers(STARTER_PROMPTS) },
+      ),
+  });
 });
 
 afterAll(async () => {

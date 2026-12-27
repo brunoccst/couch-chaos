@@ -35,13 +35,14 @@ export interface Sound {
   change(next: Partial<Volumes>): void;
 }
 
-export function useSound(view: ScreenView | null, game: GameSound): Sound {
+export function useSound(view: ScreenView | null, game: GameSound | null): Sound {
   const player = useRef<SoundPlayer | null>(null);
   const previous = useRef<ScreenView | null>(null);
   const [blocked, setBlocked] = useState(false);
   const [volumes, setVolumes] = useState(savedVolumes);
 
   useEffect(() => {
+    if (!game) return;
     let current: SoundPlayer;
     try {
       current = new SoundPlayer({ ...SHARED_CUES, ...game.cues }, game.layers, (running) =>
@@ -61,16 +62,17 @@ export function useSound(view: ScreenView | null, game: GameSound): Sound {
       window.removeEventListener('pointerdown', unlock);
       window.removeEventListener('keydown', unlock);
       current.close();
+      player.current = null;
     };
-  }, []);
+  }, [game]);
 
   useEffect(() => {
     player.current?.setVolumes(volumes);
-  }, [volumes]);
+  }, [volumes, game]);
 
   useEffect(() => {
     const current = player.current;
-    if (!view || !current) return;
+    if (!view || !current || !game) return;
     const intro = view.intro;
     const offset =
       intro && view.clock

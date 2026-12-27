@@ -50,6 +50,9 @@ class GameHost(private val context: Context) {
     private var alarm: ScheduledFuture<*>? = null
     private var port = 0
 
+    /** The packages the game runs from, chosen at the start and kept until the app closes. */
+    private var packages: Selection? = null
+
     /** The game as of the last event that worked. */
     private var snapshot: String? = null
 
@@ -67,8 +70,9 @@ class GameHost(private val context: Context) {
         thread.execute {
             try {
                 port = freePort()
-                val output = launchEngine()
-                server = GameServer(context.assets, this, port, output.getLong("maxFrameSize"))
+                val (chosen, output) = Pack.loadNewest(Pack.findAll(context), ::launchEngine)
+                packages = chosen
+                server = GameServer(chosen, this, port, output.getLong("maxFrameSize"))
                 thread.scheduleWithFixedDelay(::checkAddresses, 0, ADDRESS_CHECK_SECONDS, TimeUnit.SECONDS)
                 Log.i("CouchChaos", "Hosting on port $port with $engineName")
                 ready(port)
@@ -80,21 +84,36 @@ class GameHost(private val context: Context) {
     }
 
     /** Starts an engine with the game in it, from the kept state if there is one. */
-    private fun launchEngine(): JSONObject {
+    private fun launchEngine(chosen: Selection): JSONObject {
         val started = startEngine(context)
-        engine = started
-        engineName = started.name
-        started.evaluate(readAsset("host.js") + ";'loaded'")
-        loadPrompts()
-        val start = JSONObject().put("type", "start").put("port", port)
-        snapshot?.let { start.put("snapshot", it) }
-        return send(start)
+        try {
+            engine = started
+            engineName = started.name
+            started.evaluate(chosen.content.text("host.js") + ";'loaded'")
+            val games = JSONArray()
+            for (game in chosen.games) {
+                started.evaluate(game.text("rules.js") + ";'loaded'")
+                games.put(
+                    JSONObject().put("id", game.id).put("path", game.path).put("content", game.text("content.json")),
+                )
+            }
+            val start = JSONObject().put("type", "start").put("port", port).put("games", games)
+            snapshot?.let { start.put("snapshot", it) }
+            // The prompts of the host's own go in after the start, which creates the game.
+            val output = send(start)
+            loadPrompts()
+            return output
+        } catch (error: Exception) {
+            engine = null
+            runCatching { started.close() }
+            throw error
+        }
     }
 
     private fun restartEngine() {
         runCatching { engine?.close() }
         engine = null
-        launchEngine()
+        launchEngine(checkNotNull(packages))
         Log.i("CouchChaos", "The game goes on in a new $engineName engine")
     }
 
@@ -259,6 +278,4 @@ class GameHost(private val context: Context) {
         }
     }
 
-    private fun readAsset(path: String): String =
-        context.assets.open(path).bufferedReader().use { it.readText() }
 }

@@ -8,11 +8,12 @@ export const PORTABLE_FILES = [
   'packages/protocol/**/*.ts',
   'packages/host-runtime/**/*.ts',
   'packages/android-host/**/*.ts',
+  'packages/packs/**/*.ts',
   'packages/i18n/**/*.ts',
 ];
 
 export default tseslint.config(
-  { ignores: ['**/dist/**', '**/release/**', 'coverage/**'] },
+  { ignores: ['**/dist/**', 'dist-packages/**', '**/release/**', 'coverage/**'] },
   js.configs.recommended,
   tseslint.configs.recommended,
   {

@@ -1,10 +1,8 @@
 import { join } from 'node:path';
-import { MESSAGES } from '@couch-chaos/i18n';
 import { app, BrowserWindow, dialog, session } from 'electron';
-import type { GameServer } from './server.ts';
-import { startGame } from './shell.ts';
+import { startGame, type Game } from './shell.ts';
 
-function openWindow(server: GameServer): void {
+function openWindow(server: Game): void {
   const home = `http://localhost:${server.port}`;
 
   // Turning spellchecking off for the window alone still downloads a dictionary.
@@ -43,10 +41,10 @@ function openWindow(server: GameServer): void {
 
   let confirmed = false;
   window.on('close', (event) => {
-    const { playerCount, language } = server.host.status();
+    const { playerCount } = server.host.status();
     if (confirmed || playerCount === 0) return;
     event.preventDefault();
-    const text = MESSAGES[language];
+    const text = server.host.texts();
     const choice = dialog.showMessageBoxSync(window, {
       type: 'question',
       message: text.closeQuestion,
@@ -69,7 +67,12 @@ if (!app.requestSingleInstanceLock()) {
 } else {
   void app.whenReady().then(async () => {
     try {
-      const server = await startGame(join(__dirname, 'web'), app.getPath('userData'));
+      const data = app.getPath('userData');
+      const server = await startGame({
+        builtIn: join(__dirname, 'packages'),
+        downloaded: join(data, 'packages'),
+        data,
+      });
       openWindow(server);
       if (server.promptProblem) {
         void dialog.showMessageBox({ type: 'warning', message: server.promptProblem });

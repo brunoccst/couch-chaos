@@ -1,22 +1,33 @@
 import { existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
-import { parsePrompts, STARTER_PROMPTS, type Prompt } from '@couch-chaos/bad-answers';
 
 export const PROMPTS_FILE = 'prompts.json';
+/** What was written there last, to tell an untouched file from an edited one. */
+const WRITTEN_FILE = 'prompts.built-in.json';
 
 /**
- * The host's own copy of the prompts, which they may edit. It is written on the first start
- * and never overwritten. If it cannot be used, the built-in prompts are, and `problem` says why.
+ * The host's own copy of the prompts, which they may edit. It is written on the first start.
+ * A later update of the built-in prompts replaces it only while it is still untouched.
+ * Returns its text, or `problem` if it cannot be read.
  */
-export function loadPrompts(folder: string): { prompts?: Prompt[]; problem?: string } {
+export function loadPrompts(folder: string, builtIn: string): { json?: string; problem?: string } {
   const file = join(folder, PROMPTS_FILE);
+  const written = join(folder, WRITTEN_FILE);
   try {
-    if (!existsSync(file)) {
+    const read = (path: string) => (existsSync(path) ? readFileSync(path, 'utf8') : null);
+    const current = read(file);
+    if (current === null || current === read(written)) {
       mkdirSync(folder, { recursive: true });
-      writeFileSync(file, `${JSON.stringify(STARTER_PROMPTS, null, 2)}\n`);
+      writeFileSync(file, builtIn);
+      writeFileSync(written, builtIn);
+      return {};
     }
-    return { prompts: parsePrompts(readFileSync(file, 'utf8')) };
+    return { json: current };
   } catch (error) {
-    return { problem: `${file}\n${(error as Error).message}\nThe built-in prompts are used.` };
+    return { problem: promptProblem(folder, (error as Error).message) };
   }
+}
+
+export function promptProblem(folder: string, message: string): string {
+  return `${join(folder, PROMPTS_FILE)}\n${message}\nThe built-in prompts are used.`;
 }

@@ -1,5 +1,4 @@
 import { isLanguage, LANGUAGES, MAX_NAME_LENGTH, type Language } from '@couch-chaos/core';
-import { badAnswersUi } from '@couch-chaos/bad-answers/ui';
 import { fill, MESSAGES, pickLanguage } from '@couch-chaos/i18n';
 import type { ClientMessage, ErrorCode, HostMessage, PlayerView } from '@couch-chaos/protocol';
 import { render } from 'preact';
@@ -7,6 +6,7 @@ import { useEffect, useRef, useState } from 'preact/hooks';
 import { connect, newCommandId, type Connection } from './connection.ts';
 import { LANGUAGE_NAMES } from './languages.ts';
 import { Seated } from './phone-game.tsx';
+import { useGame } from './shared/use-game.ts';
 import { load, save } from './storage.ts';
 import './style.css';
 
@@ -38,6 +38,7 @@ function Phone() {
   /** A join or claim that has no answer yet. It is sent again after reconnecting. */
   const pending = useRef<Command | null>(null);
   const text = MESSAGES[language];
+  const game = useGame(state.at === 'seated' ? state.view.gamePath : undefined);
 
   useEffect(() => {
     function receive(message: HostMessage): void {
@@ -163,13 +164,13 @@ function Phone() {
         </form>
       )}
 
-      {state.at === 'seated' && (
+      {state.at === 'seated' && game && (
         <Seated
           view={state.view}
           language={language}
           text={text}
           online={online}
-          game={badAnswersUi}
+          game={game}
           send={(message) => connection.current?.send(message)}
         />
       )}

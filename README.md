@@ -45,11 +45,11 @@ All sound is our own, composed as code in `tools/render-audio`. After changing i
 npm run render-audio
 ```
 
-Every audio, art and font file under `packages/web/src` is listed with its source and licence in `packages/web/src/assets.json`.
+Every audio, art and font file is listed with its source and licence, in `packages/web/src/assets.json` for the shared pages and in `packages/games/<game>/ui/assets.json` for a game.
 
 ## Look
 
-The cut-paper art lives in `packages/web/src` as code that draws SVG. To see it and hear all the audio on one page, build the preview and open it in a browser:
+The cut-paper art lives in `packages/web/src` and each game's `ui` folder as code that draws SVG. To see it and hear all the audio on one page, build the preview and open it in a browser:
 
 ```powershell
 npm run preview-look
