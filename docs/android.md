@@ -10,7 +10,7 @@ So far this has been tested only on Android emulators (Android 10, 12, 14 and 15
 
 ## Install
 
-1. On the tablet, open the [releases page](https://github.com/brunoccst/couch-chaos/releases) and download `couch-chaos.apk` from the newest **Android test build**.
+1. On the tablet, open the [releases page](https://github.com/brunoccst/couch-chaos/releases) and download the `.apk` from the **Latest** release.
 2. Open the downloaded file. When Android asks, allow installs from your browser, then tap **Install**. If Play Protect warns about an unknown developer, choose to install anyway.
 
 Each build is signed with a new test key, so uninstall the old app before you install a newer one.

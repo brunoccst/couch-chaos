@@ -5,11 +5,17 @@ on:
     branches: [main]
   pull_request:
 
+# A newer push to a pull request stops the run for the older one. Runs on main all finish.
+concurrency:
+  group: ${{ github.workflow }}-${{ github.event_name == 'pull_request' && github.ref || github.run_id }}
+  cancel-in-progress: true
+
 permissions:
   contents: read
 
 jobs:
   checks:
+    timeout-minutes: 20
     strategy:
       fail-fast: false
       matrix:
@@ -29,6 +35,7 @@ jobs:
       - run: npm run check:offline
 
   browser-tests:
+    timeout-minutes: 20
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v7
@@ -42,6 +49,7 @@ jobs:
       - run: npm run test:e2e
 
   windows-app:
+    timeout-minutes: 20
     runs-on: windows-latest
     steps:
       - uses: actions/checkout@v7
@@ -94,6 +102,7 @@ jobs:
           if-no-files-found: error
 
   linux-app:
+    timeout-minutes: 20
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v7
@@ -149,6 +158,7 @@ jobs:
           if-no-files-found: error
 
   mac-app:
+    timeout-minutes: 20
     # An Apple chip runner.
     runs-on: macos-latest
     env:
@@ -183,7 +193,10 @@ jobs:
 
   # What installed desktop apps update themselves to. See docs/updates.md.
   publish-app:
-    needs: [checks, browser-tests, windows-app, linux-app, mac-app]
+    timeout-minutes: 20
+    # Not mac-app: nothing for Mac is published from here, and waiting for a Mac runner held up
+    # Windows and Linux. A failed Mac build still fails the run.
+    needs: [checks, browser-tests, windows-app, linux-app]
     if: github.event_name == 'push' && github.ref == 'refs/heads/main'
     runs-on: ubuntu-latest
     permissions:

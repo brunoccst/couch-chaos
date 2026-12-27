@@ -16,7 +16,13 @@ gradle -p apps/android :app:assembleDebug
 
 ## Emulator tests
 
-Each pull request installs the APK on emulators with Android 10, 12, 14 and 15 and runs `tests/android`: phones join from outside the emulator while the app runs, leaves the screen and closes. An emulator has its own processor, Wi-Fi and WebView, so it does not replace a test on a real tablet.
+Each build from `main` installs the APK on emulators with Android 10, 12, 14 and 15, and each pull request on 10 and 15. They run `tests/android`: phones join from outside the emulator while the app runs, leaves the screen and closes. An emulator has its own processor, Wi-Fi and WebView, so it does not replace a test on a real tablet.
+
+The half-hour test, with eight phones connected, runs every night. To run it now, open the repository's **Actions** page, choose **Android** and press **Run workflow**, or in PowerShell:
+
+```powershell
+gh workflow run android.yml --repo brunoccst/couch-chaos
+```
 
 ## If the engine stops
 
