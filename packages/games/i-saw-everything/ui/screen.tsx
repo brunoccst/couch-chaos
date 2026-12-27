@@ -5,7 +5,6 @@ import {
   cardsClass,
   Countdown,
   playerNames,
-  Standings,
   type ScreenProps,
 } from '@couch-chaos/web/kit';
 import type { ScreenGame } from '../src/index.ts';
