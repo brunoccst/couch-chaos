@@ -143,7 +143,8 @@ class MainActivity : Activity() {
 
     /** "Back" closes an open card of the page. With none open it offers to close the app. */
     private fun goBack() {
-        web.evaluateJavascript("window.CouchChaosBack?.() === true") { handled ->
+        // Written for the old WebView of Android 10, which does not know `?.`.
+        web.evaluateJavascript("!!window.CouchChaosBack && window.CouchChaosBack()") { handled ->
             if (handled != "true" && !isDestroyed) confirmClose()
         }
     }
