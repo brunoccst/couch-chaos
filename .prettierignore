@@ -1,0 +1,5 @@
+package-lock.json
+dist/
+release/
+coverage/
+CLAUDE.md

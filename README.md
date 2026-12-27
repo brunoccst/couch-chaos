@@ -9,3 +9,16 @@ The first game is **Bad Answers Only**: get a prompt, write a funny answer, then
 ## Status
 
 In early development. There is nothing to play yet.
+
+## Development
+
+You need [Node.js](https://nodejs.org/) 22.18 or later.
+
+```powershell
+npm ci
+npm run check
+```
+
+`npm run check` runs the type checks, linting and tests. `npm run format` fixes formatting.
+
+`node tools/check-offline/cli.ts <build folder>` fails if a build references an external URL.
