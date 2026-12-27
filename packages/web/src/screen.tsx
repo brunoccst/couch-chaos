@@ -6,6 +6,9 @@ import { useEffect, useRef, useState } from 'preact/hooks';
 import { connect, newCommandId, type Connection } from './connection.ts';
 import { LANGUAGE_NAMES } from './languages.ts';
 import { qrPath } from './qr.ts';
+import { stageSvg } from './games/bad-answers/art/stage.ts';
+import { Art, Cushion } from './shared/art/art.tsx';
+import { lobbySvg } from './shared/art/lobby.ts';
 import { Game, HowToPlay, ManagePlayers } from './screen-game.tsx';
 import { SoundControls, useSound } from './sound/sound.tsx';
 import './style.css';
@@ -50,6 +53,7 @@ function Screen() {
   if (view.phase !== 'lobby') {
     return (
       <main class="screen stage">
+        <Art class="backdrop" svg={stageSvg()} />
         {!online && <p role="status">{text.reconnecting}</p>}
         <Game view={view} text={text} send={send} />
         <SoundControls sound={sound} text={text} />
@@ -60,7 +64,8 @@ function Screen() {
   const qr = view.joinUrl === null ? null : qrPath(view.joinUrl);
 
   return (
-    <main class="screen">
+    <main class="screen lobby">
+      <Art class="backdrop" svg={lobbySvg()} />
       <h1>{text.appName}</h1>
       {!online && <p role="status">{text.reconnecting}</p>}
 
@@ -123,6 +128,7 @@ function Screen() {
         <ul data-testid="players">
           {view.players.map((player) => (
             <li key={player.id} class={player.connected ? '' : 'away'}>
+              <Cushion seat={player.seat} mood={player.connected ? 'idle' : 'asleep'} />
               <span class="name">{player.name}</span>
               {!player.connected && <small> ({text.away})</small>}
             </li>
