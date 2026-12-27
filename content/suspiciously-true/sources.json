@@ -120,8 +120,8 @@
     "checked": "2026-12-27",
     "sources": [
       {
-        "url": "https://www.bl.uk/stories/blogs/posts/wojtek-the-soldier-bear-from-the-polish-army",
-        "quote": "carried the large boxes of ammunition from the supply lorries to the artillery positions"
+        "url": "https://en.wikipedia.org/wiki/Wojtek_(bear)",
+        "quote": "a depiction of a bear carrying an artillery shell was adopted as the official emblem of the 22nd Company"
       },
       {
         "url": "https://blog.historicenvironment.scot/2018/05/wojtek-the-bear-that-went-to-war",
@@ -272,29 +272,29 @@
       }
     ]
   },
-  "ketchup-medicine": {
+  "tomato-pills": {
     "checked": "2026-12-27",
     "sources": [
       {
-        "url": "https://www.popsci.com/science/ketchup-history-medicine/",
-        "quote": "long before ketchup became a dip, doctors prescribed it for indigestion and diarrhea (paraphrase)"
+        "url": "https://www.atlasobscura.com/articles/tomato-pill",
+        "quote": "In the 1830s, two hucksters promised that tomato pills could cure anything."
       },
       {
-        "url": "https://blog.newspapers.library.in.gov/tag/ohio-river/",
-        "quote": "ketchup compounds sold as medicine"
+        "url": "https://www.mentalfloss.com/food/when-tomatoes-were-marketed-medicine",
+        "quote": "extract of tomato"
       }
     ]
   },
-  "rented-pineapple": {
+  "iceland-beer": {
     "checked": "2026-12-27",
     "sources": [
       {
-        "url": "https://www.ianvisits.co.uk/articles/when-lononders-would-rent-pineapples-instead-of-eating-them-36529",
-        "quote": "would rent them for display only and send them back the next day"
+        "url": "https://www.sbs.com.au/news/article/iceland-marks-30-years-of-lifting-beer-ban/ctpjgfz7q",
+        "quote": "The alcoholic anomaly finally ended on March 1, 1989."
       },
       {
-        "url": "https://theweek.com/articles/785763/how-pineapples-became-status-symbol",
-        "quote": "a bevy of pineapple-rental shops sprang up"
+        "url": "https://learningenglish.voanews.com/a/happy-beer-day-iceland-marks-30th-anniversary-of-end-of-ban/4809730.html",
+        "quote": "The beer ban finally ended on March 1, 1989."
       }
     ]
   },
@@ -311,16 +311,16 @@
       }
     ]
   },
-  "child-popsicle": {
+  "banana-berry": {
     "checked": "2026-12-27",
     "sources": [
       {
-        "url": "https://lemelson.mit.edu/resources/frank-epperson",
-        "quote": "The Popsicle was invented by Frank Epperson when he was just eleven years old"
+        "url": "https://www.livescience.com/57477-why-are-bananas-considered-berries.html",
+        "quote": "the banana is a berry, scientifically speaking"
       },
       {
-        "url": "https://www.npr.org/sections/thesalt/2015/07/22/425294957/how-an-11-year-old-boy-invented-the-popsicle",
-        "quote": "the fruits of an 11-year-old entrepreneur's labor"
+        "url": "https://ucanr.edu/blog/napa-master-gardener-column/article/what-makes-berry-berry",
+        "quote": "Bananas, tomatoes, kiwis, and eggplants are also botanically berries."
       }
     ]
   },
@@ -475,8 +475,8 @@
         "quote": "The border between Belgium and the Netherlands runs straight through the front door"
       },
       {
-        "url": "https://www.wanderlust.co.uk/content/the-town-that-straddles-belgium-and-the-netherlands",
-        "quote": "the position of the front door decides which municipality the owner pays taxes to"
+        "url": "https://en.wikipedia.org/wiki/Baarle",
+        "quote": "their address lies in the country that contains their front door"
       }
     ]
   },
@@ -597,16 +597,16 @@
       }
     ]
   },
-  "rabbit-ambush": {
+  "pig-war": {
     "checked": "2026-12-27",
     "sources": [
       {
-        "url": "https://www.mentalfloss.com/history/military/time-napoleon-was-attacked-rabbits",
-        "quote": "The sea of long-ears was storming Napoleon"
+        "url": "https://nps.gov/sajh/learn/historyculture/the-pig-war.htm",
+        "quote": "Lyman Cutlar, an American, shot and killed a company pig rooting in his garden"
       },
       {
-        "url": "https://www.historyanswers.co.uk/people-politics/napoleons-battle-against-rabbits/",
-        "quote": "they all bounded straight toward Napoleon"
+        "url": "https://www.historylink.org/File/5037",
+        "quote": "shoots and kills a pig belonging to the British Hudson's Bay Company"
       }
     ]
   },
@@ -900,8 +900,8 @@
     "checked": "2026-12-27",
     "sources": [
       {
-        "url": "https://www.energy.gov/articles/five-fast-facts-about-actress-and-inventor-hedy-lamarr",
-        "quote": "also invented \"frequency hopping\", the basis for wireless technology today"
+        "url": "https://www.invent.org/inductees/hedy-lamarr",
+        "quote": "reduced the risk of detection or jamming of radio-controlled torpedoes"
       },
       {
         "url": "https://www.womenshistory.org/stories/biographies/hedy-lamarr",
@@ -1039,16 +1039,16 @@
       }
     ]
   },
-  "dog-walks": {
+  "saucer-ban": {
     "checked": "2026-12-27",
     "sources": [
       {
-        "url": "https://theweek.com/articles/524630/kind-fido",
-        "quote": "Dog owners must now walk their dogs at least three times a day"
+        "url": "https://www.thelocal.fr/20161027/southern-french-town-upholds-ban-on-ufos",
+        "quote": "Any aircraft, known as flying saucer or flying cigar, which should land on the territory"
       },
       {
-        "url": "https://enn.com/articles/11880",
-        "quote": "if they don't walk their pets at least three times a day"
+        "url": "https://vinepair.com/wine-blog/chateauneuf-du-pape-ufo-wine-law",
+        "quote": "The overflight, the landing and the takeoff of aircraft known as flying saucers or flying cigars"
       }
     ]
   },
@@ -1143,16 +1143,16 @@
       }
     ]
   },
-  "floating-saturn": {
+  "first-earth-photo": {
     "checked": "2026-12-27",
     "sources": [
       {
-        "url": "https://www.skyatnightmagazine.com/space-science/saturn-could-float-on-water",
-        "quote": "if you could find a bathtub big enough, Saturn would float in it"
+        "url": "https://www.universetoday.com/articles/this-is-the-very-first-photo-of-earth-from-space",
+        "quote": "the first photo captured of Earth from space, taken by a camera mounted to a V-2 rocket"
       },
       {
-        "url": "https://starchild.gsfc.nasa.gov/docs/StarChild/teachers/densities.html",
-        "quote": "Saturn will float while all the other planets sink"
+        "url": "https://www.smithsonianmag.com/smart-news/70-years-ago-today-nazi-rockets-and-american-scientists-took-first-photo-earth-space-180960890/",
+        "quote": "strapped a Devry 35-millimeter movie camera into the nose of a V2 rocket"
       }
     ]
   },
