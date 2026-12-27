@@ -32,6 +32,28 @@ export const GAMES: Record<string, Game> = {
     names: { en: 'That’s Not a Horse', de: 'Das ist kein Pferd', 'pt-BR': 'Isso não é um cavalo' },
     ships: 'app',
   },
+  'nobody-leaves-the-attic': {
+    folder: 'packages/games/nobody-leaves-the-attic',
+    content: 'content/nobody-leaves-the-attic/stories.json',
+    names: {
+      en: 'Nobody Leaves the Attic',
+      de: 'Niemand verlässt den Dachboden',
+      'pt-BR': 'Ninguém sai do sótão',
+    },
+    ships: 'later',
+  },
+  'couch-court': {
+    folder: 'packages/games/couch-court',
+    content: 'content/couch-court/cases.json',
+    names: { en: 'Couch Court', de: 'Das Sofagericht', 'pt-BR': 'Tribunal do Sofá' },
+    ships: 'later',
+  },
+  'i-saw-everything': {
+    folder: 'packages/games/i-saw-everything',
+    content: 'content/i-saw-everything/parade.json',
+    names: { en: 'I Saw Everything', de: 'Ich hab alles gesehen', 'pt-BR': 'Eu vi tudo' },
+    ships: 'later',
+  },
 };
 
 /** The ids of the games that the apps carry. */
