@@ -502,16 +502,25 @@ test('installs its own next version from the lobby', async () => {
   release = source;
   try {
     await restart();
+    // The app restarts its server once it has the new pages.
+    await expect.poll(phonePage, { timeout: 90_000 }).toContain('Updated from outside');
     const screen = await sharedScreen();
     await screen.getByRole('button', { name: /^Update the app/ }).click({ timeout: 90_000 });
-    // Android 12 and later take an app's own update without a question. Older ones ask.
-    if (api < 31) {
-      await shows('Do you want');
-      await expect(() => tap(onScreen().includes('text="Install"') ? 'Install' : 'Update')).toPass({
-        timeout: 30_000,
-      });
-    }
-    await expect.poll(installedBuild, { timeout: 120_000 }).toBe(before + 1);
+    // Android asks first on versions before 12, and on later ones if the app was updated
+    // moments before, as happens when this test is repeated.
+    await expect
+      .poll(
+        () => {
+          const shown = onScreen();
+          const confirm = shown.includes('packageinstaller')
+            ? middleOf(shown, 'resource-id="android:id/button1"')
+            : null;
+          if (confirm) adb('shell', 'input', 'tap', ...confirm);
+          return installedBuild();
+        },
+        { timeout: 120_000 },
+      )
+      .toBe(before + 1);
 
     release = null;
     // The new version's number shows a moment before Android has finished the install, and a
