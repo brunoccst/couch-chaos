@@ -17,7 +17,8 @@
     "format": "prettier --write .",
     "test": "vitest run",
     "check": "npm run typecheck && npm run lint && npm test",
-    "render-audio": "node tools/render-audio/cli.ts"
+    "render-audio": "node tools/render-audio/cli.ts",
+    "preview-look": "node tools/preview-look/cli.ts"
   },
   "devDependencies": {
     "@eslint/js": "^10.0.1",

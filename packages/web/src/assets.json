@@ -33,5 +33,18 @@
       "shared/audio/pop-7.mp3",
       "shared/audio/pop-8.mp3"
     ]
+  },
+  {
+    "source": "Fredoka by The Fredoka Project Authors, latin subset from the @fontsource/fredoka 6.0.0 package",
+    "licence": "SIL Open Font License 1.1, see shared/fonts/LICENSE-fredoka.md",
+    "files": ["shared/fonts/fredoka-latin-600-normal.woff2"]
+  },
+  {
+    "source": "Nunito by The Nunito Project Authors, latin subset from the @fontsource/nunito 6.0.0 package",
+    "licence": "SIL Open Font License 1.1, see shared/fonts/LICENSE-nunito.md",
+    "files": [
+      "shared/fonts/nunito-latin-400-normal.woff2",
+      "shared/fonts/nunito-latin-700-normal.woff2"
+    ]
   }
 ]
