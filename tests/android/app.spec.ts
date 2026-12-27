@@ -520,7 +520,7 @@ test('installs its own next version from the lobby', async () => {
         () => {
           const shown = onScreen();
           const confirm = shown.includes('packageinstaller')
-            ? middleOf(shown, 'resource-id="android:id/button1"')
+            ? middleOf(shown, ':id/button1"')
             : null;
           if (confirm) adb('shell', 'input', 'tap', ...confirm);
           return installedBuild();
