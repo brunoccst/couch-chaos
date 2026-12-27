@@ -23,6 +23,13 @@ function screenKey(): string {
   return key;
 }
 
+declare global {
+  interface Window {
+    /** Present only in the Android app, for what a web page cannot do itself. */
+    CouchChaosShell?: { importPrompts(): void };
+  }
+}
+
 function Screen() {
   const [view, setView] = useState<ScreenView | null>(null);
   const [online, setOnline] = useState(false);
@@ -184,6 +191,11 @@ function Screen() {
             {text.start}
           </button>
           {!view.canStart && <p>{fill(text.needPlayers, { min: String(MIN_PLAYERS) })}</p>}
+          {window.CouchChaosShell && (
+            <button type="button" onClick={() => window.CouchChaosShell?.importPrompts()}>
+              {text.importPrompts}
+            </button>
+          )}
           <ManagePlayers view={view} text={text} send={send} />
           <details>
             <summary>{text.howToPlay}</summary>

@@ -16,6 +16,11 @@ export const ptBR: Messages = {
   closeWarning: 'Todos serão desconectados.',
   close: 'Fechar',
   keepOpen: 'Manter aberto',
+  importPrompts: 'Importar temas',
+  promptsImported: 'Seus temas estão em uso: {count}.',
+  promptsRejected: 'Não foi possível usar esse arquivo.',
+  builtInPrompts: 'Usar os temas do jogo',
+  ok: 'OK',
 
   yourName: 'Seu nome',
   join: 'Entrar',

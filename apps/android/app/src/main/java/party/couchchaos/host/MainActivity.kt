@@ -3,6 +3,8 @@ package party.couchchaos.host
 import android.annotation.SuppressLint
 import android.app.Activity
 import android.app.AlertDialog
+import android.content.Intent
+import android.webkit.JavascriptInterface
 import android.content.ComponentName
 import android.content.pm.ApplicationInfo
 import android.content.ServiceConnection
@@ -18,6 +20,13 @@ import android.window.OnBackInvokedDispatcher
 import android.view.WindowInsets
 import android.view.WindowManager
 import java.io.ByteArrayInputStream
+import java.io.ByteArrayOutputStream
+import java.io.InputStream
+
+private const val PICK_PROMPTS = 1
+
+/** Far more than the prompts need, and small enough to hand to the engine. */
+private const val MAX_PROMPT_FILE_BYTES = 256 * 1024
 
 /** Shows the shared screen, which is the same web page that the desktop app shows. */
 class MainActivity : Activity() {
@@ -51,6 +60,8 @@ class MainActivity : Activity() {
             settings.domStorageEnabled = true
             settings.mediaPlaybackRequiresUserGesture = false
             webViewClient = OnlyThisDevice()
+            // Only our own pages load here, so no one else can call this.
+            addJavascriptInterface(Shell(), "CouchChaosShell")
         }
         setContentView(web)
         web.setOnApplyWindowInsetsListener { view, insets ->
@@ -68,6 +79,56 @@ class MainActivity : Activity() {
 
         startForegroundService(HostService.intent(this))
         bindService(HostService.intent(this), connection, BIND_AUTO_CREATE)
+    }
+
+    /** What the shared screen can ask of the app. */
+    private inner class Shell {
+        @JavascriptInterface
+        fun importPrompts() = runOnUiThread { pickPrompts() }
+    }
+
+    private fun pickPrompts() {
+        val intent =
+            Intent(Intent.ACTION_OPEN_DOCUMENT)
+                .addCategory(Intent.CATEGORY_OPENABLE)
+                // Tablets disagree about the type of a .json file.
+                .setType("*/*")
+        startActivityForResult(intent, PICK_PROMPTS)
+    }
+
+    @Deprecated("The replacement needs a library that this app does not have")
+    override fun onActivityResult(requestCode: Int, resultCode: Int, data: Intent?) {
+        val file = data?.data
+        if (requestCode != PICK_PROMPTS || resultCode != RESULT_OK || file == null) return
+        val bytes =
+            runCatching {
+                contentResolver.openInputStream(file)?.use { it.readNBytesCompat(MAX_PROMPT_FILE_BYTES + 1) }
+            }.getOrNull()
+        if (bytes == null || bytes.size > MAX_PROMPT_FILE_BYTES) {
+            showImport(ImportResult(error = if (bytes == null) "Could not read it." else "It is too large."))
+        } else {
+            usePrompts(bytes.decodeToString())
+        }
+    }
+
+    private fun usePrompts(json: String?) {
+        service?.game?.importPrompts(json) { result -> runOnUiThread { showImport(result) } }
+    }
+
+    private fun showImport(result: ImportResult) {
+        val texts = service?.game?.texts ?: return
+        if (isDestroyed) return
+        val message =
+            if (result.error == null) {
+                texts.promptsImported.replace("{count}", result.count.toString())
+            } else {
+                "${texts.promptsRejected}\n\n${result.error}"
+            }
+        AlertDialog.Builder(this)
+            .setMessage(message)
+            .setPositiveButton(texts.ok, null)
+            .setNeutralButton(texts.builtInPrompts) { _, _ -> usePrompts(null) }
+            .show()
     }
 
     override fun onDestroy() {
@@ -101,7 +162,7 @@ class MainActivity : Activity() {
             close()
             return
         }
-        val texts = game.closeTexts
+        val texts = game.texts
         val webView = WebView.getCurrentWebViewPackage()?.versionName ?: "?"
         // The last line helps when something goes wrong on a particular tablet.
         val device =
@@ -130,4 +191,16 @@ private class OnlyThisDevice : WebViewClient() {
 
     override fun shouldOverrideUrlLoading(view: WebView, request: WebResourceRequest) =
         request.url.host != "127.0.0.1"
+}
+
+/** InputStream.readNBytes only exists from Android 13. */
+private fun InputStream.readNBytesCompat(limit: Int): ByteArray {
+    val out = ByteArrayOutputStream()
+    val buffer = ByteArray(8192)
+    while (out.size() < limit) {
+        val read = read(buffer, 0, minOf(buffer.size, limit - out.size()))
+        if (read < 0) break
+        out.write(buffer, 0, read)
+    }
+    return out.toByteArray()
 }

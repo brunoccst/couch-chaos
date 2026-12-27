@@ -1,4 +1,11 @@
-import { createHost, rankAddresses, type NetworkAddress } from '@couch-chaos/host-runtime';
+import {
+  createHost,
+  parsePrompts,
+  rankAddresses,
+  STARTER_PROMPTS,
+  type HostPorts,
+  type NetworkAddress,
+} from '@couch-chaos/host-runtime';
 import { MESSAGES } from '@couch-chaos/i18n';
 import { MAX_MESSAGE_LENGTH, type HostMessage } from '@couch-chaos/protocol';
 
@@ -9,7 +16,9 @@ export type ShellEvent =
   | { type: 'receive'; id: string; raw: string }
   | { type: 'disconnect'; id: string }
   | { type: 'interfaces'; found: NetworkAddress[] }
-  | { type: 'wake' };
+  | { type: 'wake' }
+  /** A prompt file that the host picked. Null goes back to the built-in prompts. */
+  | { type: 'prompts'; json: string | null };
 
 export interface ShellInput {
   event: ShellEvent;
@@ -35,8 +44,19 @@ export interface ShellOutput {
   playerCount: number;
   /** The longest WebSocket message the shell should accept, in bytes. */
   maxFrameSize: number;
-  /** Texts for the close confirmation, in the game's language. */
-  texts: { closeQuestion: string; closeWarning: string; close: string; keepOpen: string };
+  /** How a `prompts` event went: the number of prompts now in use, or why the file failed. */
+  prompts?: { count: number } | { error: string };
+  /** Texts for the app's own dialogs, in the game's language. */
+  texts: {
+    closeQuestion: string;
+    closeWarning: string;
+    close: string;
+    keepOpen: string;
+    promptsImported: string;
+    promptsRejected: string;
+    builtInPrompts: string;
+    ok: string;
+  };
 }
 
 /**
@@ -50,7 +70,21 @@ export function createBridge(): (input: string) => string {
   let now = 0;
   let wakeAt: number | null | undefined;
 
-  const host = createHost({
+  // The game reads this list each time it draws a prompt, so it is changed in place.
+  const prompts = [...STARTER_PROMPTS];
+  let imported: ShellOutput['prompts'];
+
+  function usePrompts(json: string | null): void {
+    try {
+      const next = json === null ? STARTER_PROMPTS : parsePrompts(json);
+      prompts.splice(0, prompts.length, ...next);
+      imported = { count: prompts.length };
+    } catch (error) {
+      imported = { error: (error as Error).message };
+    }
+  }
+
+  const ports: HostPorts = {
     get port() {
       return port;
     },
@@ -69,7 +103,8 @@ export function createBridge(): (input: string) => string {
     close(id: string) {
       actions.push({ id });
     },
-  });
+  };
+  const host = createHost(ports, { prompts });
 
   function apply(event: ShellEvent): void {
     switch (event.type) {
@@ -88,6 +123,9 @@ export function createBridge(): (input: string) => string {
       case 'wake':
         host.wake();
         return;
+      case 'prompts':
+        usePrompts(event.json);
+        return;
       case 'interfaces':
         host.setAddresses(rankAddresses(event.found));
         return;
@@ -99,16 +137,27 @@ export function createBridge(): (input: string) => string {
     secrets = [...fresh];
     now = time;
     wakeAt = undefined;
+    imported = undefined;
     apply(event);
     const { playerCount, language } = host.status();
-    const { closeQuestion, closeWarning, close, keepOpen } = MESSAGES[language];
+    const text = MESSAGES[language];
     const output: ShellOutput = {
       actions: actions.splice(0),
       playerCount,
       maxFrameSize: MAX_MESSAGE_LENGTH * 4,
-      texts: { closeQuestion, closeWarning, close, keepOpen },
+      texts: {
+        closeQuestion: text.closeQuestion,
+        closeWarning: text.closeWarning,
+        close: text.close,
+        keepOpen: text.keepOpen,
+        promptsImported: text.promptsImported,
+        promptsRejected: text.promptsRejected,
+        builtInPrompts: text.builtInPrompts,
+        ok: text.ok,
+      },
     };
     if (wakeAt !== undefined) output.wakeAt = wakeAt;
+    if (imported) output.prompts = imported;
     return JSON.stringify(output);
   };
 }

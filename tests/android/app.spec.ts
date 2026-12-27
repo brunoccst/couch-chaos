@@ -1,5 +1,8 @@
 // Runs against the app installed on an emulator. Phones are browsers on this computer.
 import { execFileSync } from 'node:child_process';
+import { mkdtempSync, writeFileSync } from 'node:fs';
+import { tmpdir } from 'node:os';
+import { join as path } from 'node:path';
 import { expect, test, chromium, type Browser, type Page } from '@playwright/test';
 
 const APP = 'party.couchchaos.host';
@@ -162,6 +165,51 @@ test('the tablet shows the shared screen with the players', async () => {
   // Android can read the text that its own WebView draws.
   await shows('Scan to join');
   await shows('Ana');
+});
+
+test('a full round, with the host’s own prompt file', async () => {
+  // Put a file where an import leaves it, then start the app afresh.
+  const file = path(mkdtempSync(path(tmpdir(), 'prompts-')), 'prompts.json');
+  writeFileSync(file, JSON.stringify([{ id: 'mine', en: 'A prompt of our own' }]));
+  adb('push', file, '/data/local/tmp/prompts.json');
+  adb('shell', 'run-as', APP, 'mkdir', '-p', 'files');
+  adb('shell', 'run-as', APP, 'cp', '/data/local/tmp/prompts.json', 'files/prompts.json');
+  adb('shell', 'am', 'force-stop', APP);
+  open();
+  await expect.poll(appAnswers, { timeout: 60_000 }).toBe(true);
+
+  try {
+    const screen = await sharedScreen();
+    const phones: Page[] = [];
+    for (const name of ['Ana', 'Ben', 'Cleo']) {
+      phones.push(await phone());
+      await join(phones.at(-1)!, name);
+    }
+    const [ana, ben, cleo] = phones as [Page, Page, Page];
+    const press = (page: Page, name: string) =>
+      page.getByRole('button', { name, exact: true }).click({ timeout: 30_000 });
+    const answer = async (page: Page, text: string) => {
+      await page.getByLabel('Your answer').fill(text);
+      await press(page, 'Send');
+    };
+
+    await press(screen, 'Start');
+    for (const page of phones) await press(page, 'Got it');
+    await press(screen, 'Skip');
+    await expect(screen.getByTestId('prompt')).toContainText('A prompt of our own');
+    await answer(ana, 'apple');
+    await answer(ben, 'banana');
+    await answer(cleo, 'cherry');
+    await press(ana, 'banana');
+    await press(ben, 'cherry');
+    await press(cleo, 'banana');
+    await press(screen, 'Skip');
+    await expect(ben.getByText('You got 200 points.')).toBeVisible({ timeout: 30_000 });
+    // The tablet's own screen follows the same game.
+    await shows('banana');
+  } finally {
+    adb('shell', 'run-as', APP, 'rm', 'files/prompts.json');
+  }
 });
 
 test('the game goes on while the app is in the background', async () => {

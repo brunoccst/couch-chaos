@@ -16,6 +16,11 @@ export const de: Messages = {
   closeWarning: 'Alle werden getrennt.',
   close: 'Schließen',
   keepOpen: 'Offen lassen',
+  importPrompts: 'Prompts importieren',
+  promptsImported: 'Deine eigenen Prompts sind aktiv: {count}.',
+  promptsRejected: 'Diese Datei konnte nicht verwendet werden.',
+  builtInPrompts: 'Mitgelieferte Prompts verwenden',
+  ok: 'OK',
 
   yourName: 'Dein Name',
   join: 'Mitspielen',
