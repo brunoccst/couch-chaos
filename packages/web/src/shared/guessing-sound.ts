@@ -4,6 +4,7 @@ import type { GameSound } from '../game-ui.ts';
 
 export interface GuessingCues {
   introStepSeconds: number;
+  sectionSeconds?: number;
   cues: Record<string, { file: string; loop?: { start: number; end: number } }>;
 }
 
@@ -71,6 +72,11 @@ export function guessingSound(options: {
         if (game.reveal.step >= game.reveal.totalSteps) effects.push('win-sting');
       }
       return effects;
+    },
+
+    musicStart(view) {
+      if (!view.game || view.phase === 'intro' || view.phase === 'final') return 0;
+      return (options.watch(view.game).number - 1) * (manifest.sectionSeconds ?? 0);
     },
 
     timed(view) {

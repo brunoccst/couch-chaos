@@ -1,6 +1,9 @@
 /** That's Not a Horse, as the shared pages see it. */
 import type { GameUi } from '@couch-chaos/web/kit';
 import { render } from 'preact';
+import { iconSvg } from './art/icon.ts';
+import { colours } from './colours.ts';
+import './studio.css';
 import { AUTO, type ScreenGame } from '../src/index.ts';
 import { TEXTS } from '../src/texts.ts';
 import { introSvg } from './art/intro.ts';
@@ -13,6 +16,13 @@ import { Stage } from './screen.tsx';
 export const thatsNotAHorseUi: GameUi = {
   id: 'thats-not-a-horse',
   backdrop: stageSvg,
+  icon: iconSvg,
+  colours,
+  scene(view) {
+    const game = view.game as ScreenGame | null;
+    return `${game?.stage} ${game?.turn}`;
+  },
+  finalTitle: (language) => TEXTS[language].masterpieces,
   howToPlay,
   lengthLabel: (language) => TEXTS[language].length,
   lengthName: (choice, language) => (choice === AUTO ? TEXTS[language].auto : String(choice)),

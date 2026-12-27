@@ -77,7 +77,7 @@ export function useSound(view: ScreenView | null, game: GameSound | null): Sound
     const offset =
       intro && view.clock
         ? intro.step * game.introStepSeconds + (view.clock.totalMs - view.clock.remainingMs) / 1000
-        : 0;
+        : (game.musicStart?.(view) ?? 0);
     current.setMusic(musicFor(view, game), offset);
     const effects = effectsFor(previous.current, view, game);
     for (const effect of effects) current.effect(effect);

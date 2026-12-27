@@ -1,0 +1,173 @@
+/* The painter's studio. Every rule is scoped, because the lobby loads all games' stylesheets. */
+@font-face {
+  font-family: 'Studio Brush';
+  font-weight: 400;
+  src: url('./fonts/caveat-brush-latin-400-normal.woff2') format('woff2');
+}
+
+[data-game='thats-not-a-horse'] :is(h2, .prompt, .countdown, .standings strong, .showing .answer) {
+  font-family: 'Studio Brush', system-ui, sans-serif;
+  font-weight: 400;
+}
+
+[data-game='thats-not-a-horse'] :is(h2, .prompt) {
+  letter-spacing: 0.01em;
+}
+
+.screen[data-game='thats-not-a-horse'] .fit :is(.prompt, .intro-main > .prompt) {
+  border-radius: 0.3em 0.9em 0.4em 0.7em;
+  font-size: 2.1em;
+  line-height: 1.1;
+}
+
+/* The timer is a blob of red paint. */
+.screen[data-game='thats-not-a-horse'] .play .countdown {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  aspect-ratio: 1;
+  border: 0.06em solid #21162b;
+  border-radius: 54% 46% 60% 40% / 48% 58% 42% 52%;
+  background: #c4321f;
+  color: #fff;
+  box-shadow: 0.08em 0.1em 0 #21162b;
+}
+
+/* The drawing hangs in a gold frame. */
+[data-game='thats-not-a-horse'] .picture {
+  border: 0.45em solid #f2b01e;
+  outline: 0.15em solid #21162b;
+  box-shadow:
+    0 0 0 0.6em #21162b,
+    0.8em 0.9em 0 0.3em #21162b80;
+}
+
+.screen[data-game='thats-not-a-horse'] .showing > .picture {
+  margin: 0.6em;
+}
+
+/* Titles are paint sample cards: a band of colour on cream. */
+[data-game='thats-not-a-horse'] .cards li {
+  border-width: 0.12em;
+  border-radius: 0.3em;
+  border-top: 0.7em solid #2a6fdb;
+}
+
+[data-game='thats-not-a-horse'] .cards li:nth-child(4n + 2) {
+  border-top-color: #22a06b;
+}
+
+[data-game='thats-not-a-horse'] .cards li:nth-child(4n + 3) {
+  border-top-color: #7a4bc2;
+}
+
+[data-game='thats-not-a-horse'] .cards li:nth-child(4n + 4) {
+  border-top-color: #e5463b;
+}
+
+[data-game='thats-not-a-horse'] .cards li:nth-child(odd) {
+  rotate: -0.8deg;
+}
+
+[data-game='thats-not-a-horse'] .cards li:nth-child(even) {
+  rotate: 0.7deg;
+}
+
+[data-game='thats-not-a-horse'] .cards li.winner {
+  border-color: #21162b;
+  border-top-color: #22a06b;
+  background: #ffd23f;
+}
+
+[data-game='thats-not-a-horse'] .cards .answer {
+  font-size: 1.8em;
+  line-height: 1.05;
+}
+
+/* The winners are portraits in gold frames, the first three largest. */
+.screen.stage[data-game='thats-not-a-horse'] .standings.ranking {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-items: center;
+  gap: 1.4em;
+  columns: auto;
+  margin: 0;
+  padding: 0.5em;
+  background: none;
+}
+
+.screen[data-game='thats-not-a-horse'] .standings.ranking li {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  min-width: 7em;
+  padding: 0.3em 0.6em;
+  border: 0.45em solid #f2b01e;
+  outline: 0.1em solid #21162b;
+  background: #fff7df;
+  color: #21162b;
+  box-shadow: 0.3em 0.4em 0 #21162b99;
+}
+
+.screen[data-game='thats-not-a-horse'] .standings.ranking .cushion {
+  width: 3.6em;
+  height: 3.6em;
+}
+
+.screen[data-game='thats-not-a-horse'] .standings.ranking li[value='1'] {
+  font-size: 1.35em;
+  background: #d9f5c4;
+}
+
+.screen[data-game='thats-not-a-horse'] .standings.ranking li[value='2'] {
+  background: #ffe2b0;
+}
+
+.screen[data-game='thats-not-a-horse'] .standings.ranking li[value='3'] {
+  background: #ffe9f0;
+}
+
+/* A new scene: red paint covers the screen and runs off the bottom. */
+[data-game='thats-not-a-horse'] .scene-change {
+  display: block;
+}
+
+[data-game='thats-not-a-horse'] .scene-change i:first-child {
+  inset: -12vh 0 0;
+  background: #c4321f;
+  animation: studio-paint 0.9s ease-in 0.1s forwards;
+}
+
+[data-game='thats-not-a-horse'] .scene-change i:last-child {
+  display: none;
+}
+
+/* The drips along the top edge of the paint. */
+[data-game='thats-not-a-horse'] .scene-change i:first-child::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 100%;
+  height: 8vh;
+  background:
+    radial-gradient(ellipse 45% 100% at 50% 100%, #c4321f 98%, #c4321f00) 0 100% / 11vw 100%,
+    radial-gradient(ellipse 30% 60% at 50% 100%, #c4321f 98%, #c4321f00) 4vw 100% / 7vw 100%;
+}
+
+@keyframes studio-paint {
+  to {
+    transform: translateY(125%);
+  }
+}
+
+/* Phones */
+.phone[data-game='thats-not-a-horse'] :is(h2, p, label, small) {
+  color: #21162b;
+}
+
+.phone[data-game='thats-not-a-horse'] h2 {
+  font-size: 2rem;
+  line-height: 1.1;
+}

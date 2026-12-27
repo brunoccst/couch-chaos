@@ -1,0 +1,215 @@
+/* The detective's office. Every rule is scoped, because the lobby loads all games' stylesheets. */
+@font-face {
+  font-family: 'Case Elite';
+  font-weight: 400;
+  src: url('./fonts/special-elite-latin-400-normal.woff2') format('woff2');
+}
+
+@font-face {
+  font-family: 'Case Courier';
+  font-weight: 700;
+  src: url('./fonts/courier-prime-latin-700-normal.woff2') format('woff2');
+}
+
+[data-game='suspiciously-true'] :is(h2, .prompt, .countdown, .standings strong) {
+  font-family: 'Case Elite', serif;
+  font-weight: 400;
+}
+
+[data-game='suspiciously-true'] :is(.answer, .choices button) {
+  font-family: 'Case Courier', monospace;
+  font-weight: 700;
+}
+
+/* The fact is a case file, held by a paper clip. */
+.screen[data-game='suspiciously-true'] .fit .prompt {
+  position: relative;
+  border-radius: 0.1em;
+  background: #f7ecc9;
+  line-height: 1.3;
+}
+
+.screen[data-game='suspiciously-true'] .fit .prompt::before {
+  content: '';
+  position: absolute;
+  top: -0.4em;
+  left: 0.7em;
+  width: 0.45em;
+  height: 1.2em;
+  border: 0.12em solid #8d9aa3;
+  border-radius: 1em;
+  box-shadow: 0 0 0 0.04em #21162b;
+}
+
+.screen[data-game='suspiciously-true'] .play .countdown {
+  border: 0.06em solid #21162b;
+  border-radius: 50%;
+  aspect-ratio: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: #fff6e5;
+  color: #21162b;
+  box-shadow: 0.08em 0.1em 0 #21162b;
+}
+
+/* Answers are pieces of evidence: ruled index cards with a pin. */
+[data-game='suspiciously-true'] .cards li {
+  position: relative;
+  border-width: 0.12em;
+  border-radius: 0.15em;
+  background: #fdf7e2 linear-gradient(#fdf7e200 92%, #9cc3d8 0) 0 0 / 100% 1.5em;
+}
+
+[data-game='suspiciously-true'] .cards li::before {
+  content: '';
+  position: absolute;
+  left: 50%;
+  top: -0.45em;
+  width: 0.75em;
+  height: 0.75em;
+  margin-left: -0.4em;
+  border: 0.13em solid #21162b;
+  border-radius: 50%;
+  background: #e5463b;
+}
+
+[data-game='suspiciously-true'] .cards li:nth-child(odd) {
+  rotate: -0.9deg;
+}
+
+[data-game='suspiciously-true'] .cards li:nth-child(even) {
+  rotate: 0.8deg;
+}
+
+/* A rubber stamp lands on each card as it is revealed. */
+[data-game='suspiciously-true'] .cards li[data-kind]::after {
+  position: absolute;
+  right: -0.2em;
+  bottom: -0.4em;
+  padding: 0.15em 0.3em 0;
+  border: 0.14em solid #5a5570;
+  background: #fdf7e2;
+  color: #5a5570;
+  font:
+    1em/1.1 'Case Elite',
+    serif;
+  rotate: -9deg;
+  content: 'LIE';
+  animation: case-stamp 0.3s ease-in backwards;
+}
+
+[data-game='suspiciously-true'] .cards li[data-kind='truth']::after {
+  border-color: #b01c1a;
+  color: #b01c1a;
+  font-size: 1.5em;
+  content: 'TRUE';
+}
+
+:root[lang='de'] [data-game='suspiciously-true'] .cards li[data-kind]::after {
+  content: 'LÜGE';
+}
+
+:root[lang='de'] [data-game='suspiciously-true'] .cards li[data-kind='truth']::after {
+  content: 'WAHR';
+}
+
+:root[lang='pt-BR'] [data-game='suspiciously-true'] .cards li[data-kind]::after {
+  content: 'MENTIRA';
+}
+
+:root[lang='pt-BR'] [data-game='suspiciously-true'] .cards li[data-kind='truth']::after {
+  content: 'VERDADE';
+}
+
+@keyframes case-stamp {
+  from {
+    scale: 2.5;
+    opacity: 0;
+  }
+}
+
+:root[data-motion='calm'] [data-game='suspiciously-true'] .cards li::after {
+  animation: none;
+}
+
+/* The winners stand in a line-up against the height wall. */
+.screen.stage[data-game='suspiciously-true'] .standings.ranking {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-items: flex-end;
+  gap: 1em 0.6em;
+  columns: auto;
+  margin: 0;
+  padding: 1em 1.2em;
+  border: 0.15em solid #21162b;
+  background: repeating-linear-gradient(#efe6cd 0 1.6em, #21162b 1.6em 1.7em);
+}
+
+.screen[data-game='suspiciously-true'] .standings.ranking li {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  min-width: 6.5em;
+  padding: 0.3em 0.5em;
+  border: 0.12em solid #fff;
+  outline: 0.1em solid #21162b;
+  background: #21162b;
+  color: #fff;
+  font-family: 'Case Elite', serif;
+}
+
+.screen[data-game='suspiciously-true'] .standings.ranking .cushion {
+  width: 3.6em;
+  height: 3.6em;
+}
+
+.screen[data-game='suspiciously-true'] .standings.ranking li[value='1'] {
+  font-size: 1.35em;
+}
+
+/* A new scene: the view opens from a small circle, as in an old film. */
+[data-game='suspiciously-true'] .scene-change {
+  display: block;
+}
+
+[data-game='suspiciously-true'] .scene-change i {
+  left: 50%;
+  top: 50%;
+  border-radius: 50%;
+}
+
+[data-game='suspiciously-true'] .scene-change i:first-child {
+  width: 320vmax;
+  height: 320vmax;
+  margin: -160vmax 0 0 -160vmax;
+  background: radial-gradient(closest-side, #0a121600 7.8%, #0a1216 8%);
+  animation: case-open 0.8s ease-in 0.15s forwards;
+}
+
+[data-game='suspiciously-true'] .scene-change i:last-child {
+  width: 28vmax;
+  height: 28vmax;
+  margin: -14vmax 0 0 -14vmax;
+  background: #0a1216;
+  animation: case-peek 0.35s ease-in 0.15s forwards;
+}
+
+@keyframes case-open {
+  to {
+    transform: scale(12);
+  }
+}
+
+@keyframes case-peek {
+  to {
+    transform: scale(0);
+  }
+}
+
+/* Phones */
+.phone[data-game='suspiciously-true'] h2 {
+  font-size: 1.5rem;
+  line-height: 1.3;
+}

@@ -3,7 +3,6 @@ import { join } from 'node:path';
 import { MPEGDecoder } from 'mpg123-decoder';
 import { beforeAll, describe, expect, it } from 'vitest';
 
-import { EFFECTS } from './src/effects.ts';
 import { SCORES } from './src/games/index.ts';
 import { loudness, peak } from './src/loudness.ts';
 import {
@@ -31,13 +30,17 @@ beforeAll(async () => {
     const { channelData, samplesDecoded, sampleRate } = decoder.decode(data);
     expect(sampleRate).toBe(SAMPLE_RATE);
     decoded.set(
-      cue.id,
+      `${cue.pack}/${cue.id}`,
       channelData.slice(0, cue.channels.length).map((c) => c.slice(0, samplesDecoded)),
     );
     await decoder.reset();
   }
   decoder.free();
 }, 120_000);
+
+/** A piece of music by its cue id, which each names one file. */
+const byId = (id: string) =>
+  decoded.get([...decoded.keys()].find((key) => key.endsWith(`/${id}`))!)!;
 
 describe('rendered audio', () => {
   it('matches the committed files byte for byte', () => {
@@ -57,12 +60,15 @@ describe('rendered audio', () => {
       ...Object.fromEntries(SCORES.flatMap((score) => Object.entries(score.targets))),
     };
     for (const [id, target] of Object.entries(targets)) {
-      expect(Math.abs(loudness(decoded.get(id)!) - target), id).toBeLessThan(1);
+      expect(Math.abs(loudness(byId(id)) - target), id).toBeLessThan(1);
     }
   });
 
   it('has audible effects', () => {
-    for (const id of Object.keys(EFFECTS)) expect(peak(decoded.get(id)!), id).toBeGreaterThan(0.15);
+    for (const cue of cues.filter((candidate) => !candidate.loop)) {
+      const id = `${cue.pack}/${cue.id}`;
+      expect(peak(decoded.get(id)!), id).toBeGreaterThan(0.15);
+    }
   });
 
   it('loops without a seam', () => {
@@ -76,7 +82,7 @@ describe('rendered audio', () => {
         const head = channel.subarray(0, 2 * pad);
         expect(head, cue.id).toEqual(channel.subarray(length, length + 2 * pad));
       }
-      for (const channel of decoded.get(cue.id)!) {
+      for (const channel of decoded.get(`${cue.pack}/${cue.id}`)!) {
         let squares = 0;
         for (let i = -2000; i < 4000; i++) {
           squares += (channel[start + i]! - channel[start + length + i]!) ** 2;
@@ -87,8 +93,14 @@ describe('rendered audio', () => {
     }
   });
 
-  it('stays under 6 MB in total', () => {
-    const total = files.reduce((sum, file) => sum + file.data.length, 0);
-    expect(total).toBeLessThan(6 * 1024 * 1024);
+  it('keeps each package under 4 MB', () => {
+    // A downloadable game carries its own sounds.
+    for (const folder of Object.values(FOLDERS)) {
+      const own = files.filter((file) => file.path.startsWith(`${folder}/`));
+      expect(
+        own.reduce((sum, file) => sum + file.data.length, 0),
+        folder,
+      ).toBeLessThan(4 * 1024 * 1024);
+    }
   });
 });

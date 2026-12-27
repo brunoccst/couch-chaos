@@ -33,6 +33,8 @@ export interface GameSound {
   echoes: Record<string, { cue: string; delaysMs: number[] }>;
   /** The music while the game is played, or null. */
   music(view: ScreenView): string | null;
+  /** How far into a loop to begin it, in seconds, so that each turn sounds different. */
+  musicStart?(view: ScreenView): number;
   effects(previous: ScreenView | null, next: ScreenView): string[];
   /**
    * Set while a timer runs that people should hear running out. `layerFromMs` is the time

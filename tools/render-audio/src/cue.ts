@@ -23,6 +23,8 @@ export interface GameScore {
   barSeconds: number;
   /** How far into the introduction music each of its steps starts, per step. */
   introStepSeconds: number;
+  /** A loop starts this much further in with each question or drawing, to vary the music. */
+  sectionSeconds?: number;
   /** The loudness each piece of music is mastered to, by cue id. */
   targets: Record<string, number>;
   cues(): Cue[];

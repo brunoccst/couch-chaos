@@ -53,6 +53,10 @@ test('a full game of one drawing each, with a reload and a lost connection', asy
   await press(screen, 'Start');
   for (const phone of [ana, ben, cleo]) await press(phone, 'Got it');
 
+  // The studio's own look: sky blue behind the phones, and paint over a new scene.
+  await expect(ana.locator('.phone-backdrop')).toHaveCSS('background-color', 'rgb(127, 208, 238)');
+  await expect(screen.locator('.scene-change')).toHaveCSS('position', 'fixed');
+
   const prompts = new Map<Page, string>();
   for (const phone of [ana, ben, cleo]) {
     prompts.set(phone, (await phone.getByTestId('prompt').textContent())!);
@@ -102,7 +106,7 @@ test('a full game of one drawing each, with a reload and a lost connection', asy
     await press(screen, 'Skip');
   }
 
-  await expect(screen.getByRole('heading', { name: 'Final scores' })).toBeVisible();
+  await expect(screen.getByRole('heading', { name: 'Masterpieces' })).toBeVisible();
   // Each drawing: 100 to both guessers and 200 to the artist.
   await expect(screen.getByTestId('standings').getByRole('listitem')).toHaveText([
     'Ana 400',

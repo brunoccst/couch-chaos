@@ -9,7 +9,7 @@ const SMALLEST = 8;
 /** The largest text, as a share of the room, so that one line alone does not become a poster. */
 const LARGEST = { width: 0.034, height: 0.075 };
 /** Text that must not break inside a word to fit. */
-const WHOLE_WORDS = '.prompt, .answer, .name';
+const WHOLE_WORDS = '.prompt, .answer, .name, .instruction, .tally';
 
 export function Fit({ children }: { children: ComponentChildren }) {
   const room = useRef<HTMLDivElement>(null);

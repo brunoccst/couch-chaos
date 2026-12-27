@@ -33,6 +33,13 @@ Hooks for the stylesheet:
 - `.cards li` has `data-kind` (`truth`, `lie` or `decoy`) and `data-fooled` once revealed.
 - `.standings.ranking li` has `value` set to the player's place.
 
+## Layout
+
+Draw a running round with `Play` from `web/kit`: the main thing (question, drawing, answers) as
+its children, the time and the instruction (`class="instruction"`) as `left`, and the done count
+(`class="tally"`) with `DoneList` as `right`. Use the sides rather than a long thin line across
+the screen. The text is fitted to the room, so size everything in `em`.
+
 ## Sound
 
 A game's score is a file in `tools/render-audio/src/games/`, listed in `games/index.ts`. Run

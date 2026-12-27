@@ -11,12 +11,24 @@
       "audio/case-guess.mp3",
       "audio/case-intro.mp3",
       "audio/case-write.mp3",
+      "audio/countdown.mp3",
       "audio/drum-roll.mp3",
       "audio/fanfare.mp3",
+      "audio/page-flip.mp3",
       "audio/player-done.mp3",
       "audio/point-tick.mp3",
       "audio/vote-land.mp3",
       "audio/win-sting.mp3"
     ]
+  },
+  {
+    "source": "Special Elite by Astigmatic, latin subset from the @fontsource/special-elite package",
+    "licence": "Apache License 2.0, see fonts/LICENSE-special-elite.md",
+    "files": ["fonts/special-elite-latin-400-normal.woff2"]
+  },
+  {
+    "source": "Courier Prime by The Courier Prime Project Authors, latin subset from the @fontsource/courier-prime package",
+    "licence": "SIL Open Font License 1.1, see fonts/LICENSE-courier-prime.md",
+    "files": ["fonts/courier-prime-latin-700-normal.woff2"]
   }
 ]

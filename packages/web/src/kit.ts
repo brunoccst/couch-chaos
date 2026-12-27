@@ -2,6 +2,7 @@
 export { Countdown } from './clock.tsx';
 export { LANGUAGE_NAMES } from './languages.ts';
 export { newCommandId } from './connection.ts';
+export { DoneList, Play } from './shared/play.tsx';
 export { CountUp } from './motion/motion.tsx';
 export { Art, Cushion } from './shared/art/art.tsx';
 export { HowToList } from './shared/how-to.tsx';

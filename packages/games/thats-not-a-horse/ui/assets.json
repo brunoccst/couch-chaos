@@ -7,8 +7,10 @@
       "audio/card-deal.mp3",
       "audio/card-slap.mp3",
       "audio/card-turn.mp3",
+      "audio/countdown.mp3",
       "audio/drum-roll.mp3",
       "audio/fanfare.mp3",
+      "audio/page-flip.mp3",
       "audio/player-done.mp3",
       "audio/point-tick.mp3",
       "audio/sketch-final.mp3",
@@ -18,5 +20,10 @@
       "audio/vote-land.mp3",
       "audio/win-sting.mp3"
     ]
+  },
+  {
+    "source": "Caveat Brush by Impallari Type, from the @fontsource/caveat-brush package",
+    "licence": "SIL Open Font License 1.1, see fonts/LICENSE-caveat-brush.md",
+    "files": ["fonts/caveat-brush-latin-400-normal.woff2"]
   }
 ]

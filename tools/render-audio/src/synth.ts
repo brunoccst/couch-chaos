@@ -5,7 +5,34 @@
 export const SAMPLE_RATE = 44_100;
 
 export type Instrument =
-  'organ' | 'vibes' | 'bass' | 'trombone' | 'snap' | 'kick' | 'snare' | 'hat' | 'tick' | 'thud';
+  | 'organ'
+  | 'vibes'
+  | 'bass'
+  | 'trombone'
+  | 'snap'
+  | 'kick'
+  | 'snare'
+  | 'hat'
+  | 'tick'
+  | 'thud'
+  | 'tuba'
+  | 'piano'
+  | 'clarinet'
+  | 'trumpet'
+  | 'celesta'
+  | 'theremin'
+  | 'accordion'
+  | 'uke'
+  | 'clop'
+  | 'block'
+  | 'crash'
+  | 'kazoo'
+  | 'bongo'
+  | 'squeak'
+  | 'rip'
+  | 'honk'
+  | 'whistle'
+  | 'gong';
 
 export interface Note {
   instrument: Instrument;
@@ -95,8 +122,29 @@ export function voice(note: Note, seed: number): Float32Array {
     hat: 0.08,
     tick: 0.08,
     thud: 0.3,
+    tuba: 0.1,
+    piano: 0.5,
+    clarinet: 0.1,
+    trumpet: 0.12,
+    celesta: 1.4,
+    theremin: 0.4,
+    accordion: 0.12,
+    uke: 0.5,
+    clop: 0.12,
+    block: 0.12,
+    crash: 1.6,
+    kazoo: 0.08,
+    bongo: 0.25,
+    squeak: 0.03,
+    rip: 0.03,
+    honk: 0.06,
+    whistle: 0.08,
+    gong: 3,
   };
   const out = new Float32Array(Math.ceil((length + tail[instrument]) * SAMPLE_RATE));
+  /** A vibrato that sets in after a moment. */
+  const vibrato = (t: number, rate: number, depth: number, after: number): number =>
+    1 + depth * Math.sin(TAU * rate * t) * Math.min(1, Math.max(0, t - after) * 4);
   const glide = (t: number): number => {
     if (note.from === undefined) return frequency(midi);
     const slide = Math.min(1, t / Math.min(0.28, length * 0.6));
@@ -219,6 +267,237 @@ export function voice(note: Note, seed: number): Float32Array {
         const t = i / SAMPLE_RATE;
         const paper = lowpass(random()).low * Math.exp(-t / Math.max(0.01, length / 3));
         out[i] = paper * hold(t, length, 0.002, 0.05);
+      }
+      break;
+    }
+    case 'tuba': {
+      let phase = 0;
+      for (let i = 0; i < out.length; i++) {
+        const t = i / SAMPLE_RATE;
+        phase += (TAU * glide(t) * (1 - 0.08 * Math.exp(-t * 60))) / SAMPLE_RATE;
+        const tone = Math.sin(phase) + 0.5 * Math.sin(2 * phase) + 0.22 * Math.sin(3 * phase);
+        out[i] =
+          0.8 *
+          Math.tanh(1.6 * tone) *
+          hold(t, length, 0.018, 0.09) *
+          (0.65 + 0.35 * Math.exp(-t * 6));
+      }
+      break;
+    }
+    case 'piano': {
+      const hz = frequency(midi);
+      for (let i = 0; i < out.length; i++) {
+        const t = i / SAMPLE_RATE;
+        let value = 0;
+        // Two strings that are not quite in tune with each other.
+        for (const detune of [0.997, 1.004]) {
+          for (let h = 1; h < 7; h++) {
+            value +=
+              (0.5 *
+                Math.sin(TAU * hz * detune * h * t * (1 + 0.0004 * h * h)) *
+                Math.exp(-t * (2 + h * 1.6))) /
+              h ** 1.15;
+          }
+        }
+        out[i] = 0.7 * value * hold(t, length, 0.002, 0.12);
+      }
+      break;
+    }
+    case 'clarinet': {
+      let phase = 0;
+      for (let i = 0; i < out.length; i++) {
+        const t = i / SAMPLE_RATE;
+        phase += (TAU * glide(t) * vibrato(t, 4.6, 0.004, 0.15)) / SAMPLE_RATE;
+        const tone =
+          Math.sin(phase) +
+          0.42 * Math.sin(3 * phase) +
+          0.2 * Math.sin(5 * phase) +
+          0.08 * Math.sin(7 * phase) +
+          0.05 * Math.sin(2 * phase);
+        out[i] = 0.55 * tone * hold(t, length, 0.03, 0.08);
+      }
+      break;
+    }
+    case 'trumpet': {
+      const osc = saw();
+      const lowpass = filter(900, 1.2);
+      const bandpass = filter(1200, 3);
+      for (let i = 0; i < out.length; i++) {
+        const t = i / SAMPLE_RATE;
+        const open = 700 + 2600 * Math.min(1, t / 0.05) * (0.6 + 0.4 * Math.exp(-t * 4));
+        const value = 0.9 * lowpass(osc(glide(t) * vibrato(t, 5.6, 0.008, 0.2)), open).low;
+        out[i] = 0.55 * (value + 0.5 * bandpass(value).band) * hold(t, length, 0.02, 0.09);
+      }
+      break;
+    }
+    case 'celesta': {
+      const hz = frequency(midi);
+      for (let i = 0; i < out.length; i++) {
+        const t = i / SAMPLE_RATE;
+        const bars =
+          Math.sin(TAU * hz * t) * Math.exp(-t * 3.4) +
+          0.32 * Math.sin(TAU * hz * 3.01 * t) * Math.exp(-t * 7) +
+          0.14 * Math.sin(TAU * hz * 6.2 * t) * Math.exp(-t * 18);
+        out[i] = 0.8 * bars * Math.min(1, t * 900);
+      }
+      break;
+    }
+    case 'theremin': {
+      let phase = 0;
+      for (let i = 0; i < out.length; i++) {
+        const t = i / SAMPLE_RATE;
+        phase += (TAU * glide(t) * vibrato(t, 5.4, 0.014, 0.1)) / SAMPLE_RATE;
+        out[i] =
+          0.55 * (Math.sin(phase) + 0.12 * Math.sin(2 * phase)) * hold(t, length, 0.14, 0.38);
+      }
+      break;
+    }
+    case 'accordion': {
+      const first = saw();
+      const second = saw();
+      const lowpass = filter(2400, 1.2);
+      for (let i = 0; i < out.length; i++) {
+        const t = i / SAMPLE_RATE;
+        const reeds = first(glide(t) * 1.0035) + second(glide(t) * 0.9965);
+        out[i] =
+          0.42 *
+          lowpass(reeds).low *
+          hold(t, length, 0.035, 0.1) *
+          (0.85 + 0.15 * Math.exp(-t * 5));
+      }
+      break;
+    }
+    case 'uke': {
+      // A plucked string, brighter than the bass.
+      const period = SAMPLE_RATE / frequency(midi) - 0.5;
+      const size = Math.ceil(period) + 2;
+      const string = new Float32Array(size);
+      const soften = filter(3800, 0.7);
+      for (let i = 0; i < size; i++) string[i] = soften(random()).low;
+      let previous = 0;
+      for (let i = 0; i < out.length; i++) {
+        const t = i / SAMPLE_RATE;
+        const read = (((i - period) % size) + size) % size;
+        const index = Math.floor(read);
+        const part = read - index;
+        const value = string[index]! * (1 - part) + string[(index + 1) % size]! * part;
+        string[i % size] = 0.4955 * (value + previous);
+        previous = value;
+        out[i] = 1.1 * value * hold(t, length, 0.001, 0.3);
+      }
+      break;
+    }
+    case 'clop': {
+      // Half a coconut on a table.
+      const hz = frequency(midi);
+      const bandpass = filter(hz, 3);
+      for (let i = 0; i < out.length; i++) {
+        const t = i / SAMPLE_RATE;
+        out[i] =
+          3.5 * bandpass(random() * Math.exp(-t * 180)).band +
+          0.7 * Math.sin(TAU * hz * t) * Math.exp(-t * 55);
+      }
+      break;
+    }
+    case 'block': {
+      const hz = frequency(midi);
+      for (let i = 0; i < out.length; i++) {
+        const t = i / SAMPLE_RATE;
+        const wood = Math.sin(TAU * hz * t) + 0.5 * Math.sin(TAU * hz * 1.52 * t);
+        out[i] = 0.6 * wood * Math.exp(-t * 48) * Math.min(1, t * 2000);
+      }
+      break;
+    }
+    case 'crash': {
+      const highpass = filter(5200, 1.2);
+      for (let i = 0; i < out.length; i++) {
+        const t = i / SAMPLE_RATE;
+        const ring = Math.exp(-t * 3.2) * 0.7 + Math.exp(-t * 30);
+        out[i] = 0.6 * highpass(random()).high * ring * hold(t, length, 0.001, 1.4);
+      }
+      break;
+    }
+    case 'kazoo': {
+      const osc = saw();
+      const low = filter(1100, 3);
+      const high = filter(2700, 4);
+      for (let i = 0; i < out.length; i++) {
+        const t = i / SAMPLE_RATE;
+        const buzz = Math.tanh(3 * osc(glide(t) * vibrato(t, 6, 0.012, 0.08)));
+        const value = low(buzz).band + 0.7 * high(buzz).band + 0.125 * buzz;
+        out[i] = 0.5 * value * hold(t, length, 0.02, 0.06);
+      }
+      break;
+    }
+    case 'bongo': {
+      let phase = 0;
+      for (let i = 0; i < out.length; i++) {
+        const t = i / SAMPLE_RATE;
+        phase += (TAU * frequency(midi) * (1 + 0.35 * Math.exp(-t * 60))) / SAMPLE_RATE;
+        out[i] =
+          Math.sin(phase) * Math.exp(-t * 17) * Math.min(1, t * 1500) +
+          0.25 * random() * Math.exp(-t * 200);
+      }
+      break;
+    }
+    case 'squeak': {
+      let phase = 0;
+      for (let i = 0; i < out.length; i++) {
+        const t = i / SAMPLE_RATE;
+        phase += (TAU * glide(t) * (1 + 0.05 * Math.sin(TAU * 38 * t))) / SAMPLE_RATE;
+        const tone = Math.sin(phase) + 0.4 * Math.sin(2 * phase) + 0.15 * random();
+        out[i] = 0.5 * tone * hold(t, length, 0.01, 0.03);
+      }
+      break;
+    }
+    case 'rip': {
+      const bandpass = filter(1500, 3);
+      let gate = 1;
+      let dust = 0;
+      for (let i = 0; i < out.length; i++) {
+        const t = i / SAMPLE_RATE;
+        if (i % 90 === 0) gate = random() > -0.2 ? 0.5 + 0.5 * Math.abs(random()) : 0.1;
+        dust += (gate - dust) * 0.05;
+        const paper = bandpass(random(), 1500 + 3000 * (t / length)).band;
+        out[i] = 0.9 * paper * dust * hold(t, length, 0.01, 0.03);
+      }
+      break;
+    }
+    case 'honk': {
+      const osc = saw();
+      const low = filter(950, 3);
+      const high = filter(2300, 4);
+      for (let i = 0; i < out.length; i++) {
+        const t = i / SAMPLE_RATE;
+        const reed = Math.tanh(4 * osc(glide(t)));
+        out[i] = 0.55 * (low(reed).band + 0.4 * high(reed).band) * hold(t, length, 0.012, 0.05);
+      }
+      break;
+    }
+    case 'whistle': {
+      let phase = 0;
+      for (let i = 0; i < out.length; i++) {
+        const t = i / SAMPLE_RATE;
+        phase += (TAU * glide(t) * vibrato(t, 6, 0.01, 0.1)) / SAMPLE_RATE;
+        out[i] = 0.6 * (Math.sin(phase) + 0.06 * random()) * hold(t, length, 0.03, 0.06);
+      }
+      break;
+    }
+    case 'gong': {
+      const hz = frequency(midi);
+      for (let i = 0; i < out.length; i++) {
+        const t = i / SAMPLE_RATE;
+        let value = 0;
+        for (const [ratio, level, decay] of [
+          [1, 1, 0.9],
+          [1.48, 0.6, 1.3],
+          [2.09, 0.5, 1.9],
+          [2.76, 0.35, 2.6],
+          [4.1, 0.2, 4],
+        ] as const) {
+          value += level * Math.sin(TAU * hz * ratio * t) * Math.exp(-t * decay);
+        }
+        out[i] = 0.45 * value * Math.min(1, t * 120);
       }
       break;
     }

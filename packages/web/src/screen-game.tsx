@@ -149,20 +149,24 @@ export function Game({
             {view.intro && intro && (
               // A new key turns the page for each step.
               <div class="intro-page" key={view.intro.stepId}>
-                <h2>{text.howToPlay}</h2>
-                <Art class="intro-art" svg={intro.art} />
-                <p class="prompt" data-testid="intro-step">
-                  {intro.text}
-                </p>
-                <p>
-                  {view.intro.step + 1} / {view.intro.totalSteps}
-                </p>
-                <p data-testid="done">
-                  {fill(text.doneCount, {
-                    done: String(view.intro.ready.length),
-                    total: String(view.players.filter((player) => player.connected).length),
-                  })}
-                </p>
+                <div class="intro-counts">
+                  <p>
+                    {view.intro.step + 1} / {view.intro.totalSteps}
+                  </p>
+                  <p data-testid="done">
+                    {fill(text.doneCount, {
+                      done: String(view.intro.ready.length),
+                      total: String(view.players.filter((player) => player.connected).length),
+                    })}
+                  </p>
+                </div>
+                <div class="intro-main">
+                  <h2>{text.howToPlay}</h2>
+                  <Art class="intro-art" svg={intro.art} />
+                  <p class="prompt" data-testid="intro-step">
+                    {intro.text}
+                  </p>
+                </div>
               </div>
             )}
             {view.game !== null && (

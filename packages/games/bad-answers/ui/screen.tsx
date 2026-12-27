@@ -7,6 +7,8 @@ import {
   Countdown,
   CountUp,
   Cushion,
+  DoneList,
+  Play,
   Standings,
   type ScreenProps,
 } from '@couch-chaos/web/kit';
@@ -101,37 +103,44 @@ export function Stage({ view }: ScreenProps) {
   const text = TEXTS[view.language];
   const complete = game.reveal.step >= game.reveal.totalSteps;
   const acting = game.stage === 'answer' || game.stage === 'vote';
+  const prompt = (
+    <h2 class="prompt" data-testid="prompt">
+      {game.prompt[view.language]}
+    </h2>
+  );
+  const cards = (game.stage === 'vote' || game.stage === 'results') && (
+    <Cards view={view} game={game} />
+  );
   return (
-    <>
-      <p>{fill(text.roundOf, { round: String(game.round), rounds: String(game.rounds) })}</p>
-      <h2 class="prompt" data-testid="prompt">
-        {game.prompt[view.language]}
-      </h2>
-      {acting && (
-        <div class="status">
-          <Countdown clock={view.clock} paused={view.pause !== null} />
-          <p>{game.stage === 'answer' ? text.answerNow : text.voteNow}</p>
-          <p data-testid="done">
-            {fill(MESSAGES[view.language].doneCount, {
-              done: String(game.done.length),
-              total: String(game.participants.length),
-            })}
-          </p>
-          {game.stage === 'vote' && <Art class="ballot" svg={ballotBoxSvg()} />}
-          <ul class="done">
-            {view.players
-              .filter((player) => game.done.includes(player.id))
-              .map((player) => (
-                <li key={player.id}>
-                  <Cushion seat={player.seat} mood="done" class="small-cushion" />
-                  {player.name} ✓
-                </li>
-              ))}
-          </ul>
-        </div>
-      )}
-      {(game.stage === 'vote' || game.stage === 'results') && <Cards view={view} game={game} />}
+    <Play
+      label={fill(text.roundOf, { round: String(game.round), rounds: String(game.rounds) })}
+      heading={cards ? prompt : undefined}
+      wide={Boolean(cards)}
+      left={
+        acting && (
+          <>
+            <Countdown clock={view.clock} paused={view.pause !== null} />
+            <p class="instruction">{game.stage === 'answer' ? text.answerNow : text.voteNow}</p>
+          </>
+        )
+      }
+      right={
+        acting && (
+          <>
+            <p class="tally" data-testid="done">
+              {fill(MESSAGES[view.language].doneCount, {
+                done: String(game.done.length),
+                total: String(game.participants.length),
+              })}
+            </p>
+            {game.stage === 'vote' && <Art class="ballot" svg={ballotBoxSvg()} />}
+            <DoneList view={view} done={game.done} />
+          </>
+        )
+      }
+    >
+      {cards || prompt}
       {game.stage === 'results' && complete && <Standings view={view} />}
-    </>
+    </Play>
   );
 }

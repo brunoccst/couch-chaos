@@ -4,6 +4,7 @@ import type { Topic } from './facts.ts';
 
 const en = {
   length: 'Questions',
+  caseClosed: 'Case closed',
   questionOf: 'Question {question} of {questions}',
   worth: 'The truth: {truth} points. Each player you fool: {fool} points.',
   choosing: '{name} picks the topic.',
@@ -52,6 +53,7 @@ export type GameTexts = typeof en;
 
 const de: GameTexts = {
   length: 'Fragen',
+  caseClosed: 'Fall gelöst',
   questionOf: 'Frage {question} von {questions}',
   worth: 'Die Wahrheit: {truth} Punkte. Pro getäuschter Person: {fool} Punkte.',
   choosing: '{name} wählt das Thema.',
@@ -99,6 +101,7 @@ const de: GameTexts = {
 
 const ptBR: GameTexts = {
   length: 'Perguntas',
+  caseClosed: 'Caso encerrado',
   questionOf: 'Pergunta {question} de {questions}',
   worth: 'A verdade: {truth} pontos. Cada pessoa enganada: {fool} pontos.',
   choosing: '{name} escolhe o tema.',

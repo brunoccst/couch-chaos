@@ -335,11 +335,11 @@ textarea {
 
 /* Text on the stage sits on paper or on a dark strip, so it stays readable. */
 .screen.stage > p,
-:is(.fit-content, .fit-content > .game-slot) > p,
+:is(.fit-content, .fit-content > .game-slot, .play-head, .play-main) > p:not(.prompt),
 .toolbar > .small,
-:is(.fit-content, .fit-content > .game-slot) > h2,
-.intro-page > p,
-.intro-page > h2,
+:is(.fit-content, .fit-content > .game-slot, .play-head, .play-main) > h2:not(.prompt),
+.intro-counts > p,
+.intro-main > h2,
 :is(.fit-content, .fit-content > .game-slot) > ol {
   padding: 0.3rem 1.2rem;
   border-radius: 1rem;
@@ -428,7 +428,7 @@ textarea {
   font-size: 1.5em;
 }
 
-:is(.fit-content, .fit-content > .game-slot) > .standings {
+:is(.fit-content, .fit-content > .game-slot, .play-main) > .standings {
   padding: 0.5rem 1.5rem 0.5rem 3rem;
 }
 
@@ -530,8 +530,8 @@ textarea {
   overflow-wrap: anywhere;
 }
 
-:is(.fit-content, .fit-content > .game-slot) > .prompt,
-.intro-page > .prompt {
+:is(.play-head, .play-main) > .prompt,
+.intro-main > .prompt {
   padding: 0.5em 0.8em;
   border: 0.15em solid var(--ink);
   border-radius: var(--wonky);
@@ -542,6 +542,7 @@ textarea {
   font-size: 1.8em;
 }
 
+/* A row of time, instruction and count, for screens that do not use the side layout yet. */
 .screen .status {
   display: flex;
   flex-wrap: wrap;
@@ -558,9 +559,125 @@ textarea {
   font-size: 1.2em;
 }
 
-.screen .status > .countdown {
-  font-size: 2.6em;
+/*
+ * A running game: the main thing in the middle, and the time, the instruction and who is done in
+ * the room at its sides, where lines wrap and can be large.
+ */
+.screen .play {
+  display: grid;
+  flex: 1;
+  width: 100%;
+  grid-template-columns: minmax(0, 1fr);
+  grid-template-rows: auto 1fr;
+  grid-template-areas: 'head' 'main';
+  gap: 0.6em 1em;
+}
+
+.screen .play.sided {
+  grid-template-columns: minmax(0, 1fr) minmax(0, 2.6fr) minmax(0, 1fr);
+  grid-template-areas: 'head head head' 'left main right';
+}
+
+/* Cards to read need the middle more than the sides do. */
+.screen .play.sided.wide {
+  grid-template-columns: minmax(0, 1fr) minmax(0, 5fr) minmax(0, 1fr);
+}
+
+.play-head,
+.play-main,
+.play-left,
+.play-right {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 0.6em;
+  min-width: 0;
+}
+
+.play-head {
+  grid-area: head;
+}
+
+.play-main {
+  grid-area: main;
+  justify-content: space-evenly;
+}
+
+.play-left {
+  grid-area: left;
+}
+
+.play-right {
+  grid-area: right;
+}
+
+.play-main > .cards {
+  width: 100%;
+}
+
+/* Over the cards a question has the whole width, so it takes fewer lines. */
+.screen .play-head > .prompt {
+  font-size: 2em;
+  max-width: 100%;
+  text-wrap: balance;
+}
+
+.screen .play-head > .label {
+  font-size: 1.2em;
+}
+
+.screen .instruction,
+.screen .tally {
+  padding: 0.35em 0.7em;
+  border-radius: 0.6em;
+  background: var(--strip);
+  color: var(--strip-text);
+  line-height: 1.25;
+  text-wrap: balance;
+  /* Never wider than its side of the screen, so that too large a size is noticed and reduced. */
+  max-width: 100%;
+  box-sizing: border-box;
+}
+
+.screen .instruction {
+  font-size: 1.7em;
+}
+
+.screen .tally {
+  font-size: 1.5em;
+}
+
+/* Two to a row, so that seven of them do not squeeze the rest of the screen. */
+.screen .play-right > .done {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.4em;
+  margin: 0;
+}
+
+.screen .play-right > .done li {
+  min-width: 0;
+  padding: 0.2em;
+  font-size: 0.95em;
+  text-align: center;
+}
+
+.screen .play-right > .done .name {
+  max-width: 100%;
+}
+
+.screen.stage .standings li {
+  white-space: nowrap;
+}
+
+.screen .countdown {
   min-width: 2.4em;
+  padding: 0.1em 0.3em;
+  border-radius: 1em;
+  background: var(--strip);
+  color: var(--strip-text);
+  font-size: 2.8em;
 }
 
 .screen .ballot {
@@ -649,7 +766,41 @@ textarea {
 }
 
 .screen.stage .intro-art {
-  width: 22em;
+  width: 30em;
+}
+
+/*
+ * The counts stand large at the left, so that the picture and the words have the height. A game
+ * whose scenery fills the sides moves them in with --intro-inset.
+ */
+.screen .intro-page {
+  display: grid;
+  flex: 1;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 3.4fr) minmax(0, 0.5fr);
+  align-items: center;
+  gap: 0.8em;
+  width: 100%;
+  padding-left: var(--intro-inset, 1vw);
+}
+
+.screen .intro-counts {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.5em;
+  font-size: 1.9em;
+}
+
+.screen .intro-counts > p:first-child {
+  font-size: 1.6em;
+}
+
+.screen .intro-main {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: space-evenly;
+  gap: 0.5em;
 }
 
 .screen .fit .how-to {
@@ -770,12 +921,8 @@ textarea {
   animation: flip 0.45s ease-out backwards;
 }
 
-/* The wrapper itself has no box, so its children sit in the screen's grid. */
-.intro-page {
-  display: contents;
-}
-
-.intro-page > * {
+.intro-counts > p,
+.intro-main > * {
   animation: flip 0.45s ease-out backwards;
 }
 
@@ -1156,6 +1303,11 @@ textarea {
 
 .showing > .picture {
   align-self: center;
+}
+
+/* Alone on the screen, before the titles join it. */
+.showing > .picture:only-child {
+  width: min(22em, 100%);
 }
 
 .screen .showing .cards {
