@@ -1,0 +1,11 @@
+# Couch Chaos
+
+An original party game for 3 to 8 players in one room, with one shared screen. Game languages: English, German and Brazilian Portuguese.
+
+Players join the same Wi-Fi, scan the QR code on the shared screen and enter their name. They need no app, account or room code. Everything runs on the local network, with no internet connection needed.
+
+The first game is **Bad Answers Only**: get a prompt, write a funny answer, then vote anonymously for the best one.
+
+## Status
+
+In early development. There is nothing to play yet.
