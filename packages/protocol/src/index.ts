@@ -29,6 +29,10 @@ export type ClientMessage =
   | { type: 'remove-player'; id: string; playerId: PlayerId }
   /** Only the host device itself may give another screen the controls. */
   | { type: 'allow-screen'; id: string; code: string; allowed: boolean }
+  /** Chooses the game to play, from those that are installed. Only in the lobby. */
+  | { type: 'select-game'; id: string; game: string }
+  /** Asks the app to look for, download or remove games. Only while nobody has joined. */
+  | { type: 'library'; id: string; request: LibraryRequest }
   /** A player has read the introduction. */
   | { type: 'ready'; id: string }
   /** A command of the running game, which the game checks itself. */
@@ -39,6 +43,32 @@ export type ControlMessage = Exclude<
   ClientMessage,
   { type: 'watch' | 'join' | 'claim' | 'rejoin' | 'ready' | 'game' }
 >;
+
+export type LibraryRequest =
+  { do: 'check' } | { do: 'download' | 'remove'; game: string } | { do: 'set-auto'; on: boolean };
+
+/** What the app knows about updates and games that could be downloaded. */
+export interface Library {
+  /** Whether the app looks for updates by itself. */
+  auto: boolean;
+  state: 'idle' | 'checking' | 'downloading' | 'up-to-date' | 'failed';
+  /** Games that are published but not installed. */
+  available: {
+    id: string;
+    names: Record<string, string>;
+    /** In bytes. */
+    size: number;
+    /** True if this game only works with a newer app. */
+    needsNewApp: boolean;
+  }[];
+}
+
+export interface InstalledGame {
+  id: string;
+  names: Record<string, string>;
+  /** False for a game that came with the app. */
+  removable: boolean;
+}
 
 export interface Clock {
   remainingMs: number;
@@ -82,6 +112,10 @@ export interface ScreenView extends SessionView {
   language: Language;
   players: ScreenPlayer[];
   rounds: number;
+  games: InstalledGame[];
+  selectedGame: string;
+  /** Null for a screen that may not control the game, or if the app cannot download. */
+  library: Library | null;
   /** Best first. */
   standings: Standing[];
   canStart: boolean;
@@ -142,6 +176,8 @@ export function parseClientMessage(raw: string): ClientMessage | null {
     key,
     code,
     allowed,
+    game,
+    request,
   } = data as Record<string, unknown>;
   if (type === 'watch') return isText(key, MAX_ID_LENGTH) ? { type, key } : { type };
   if (!isText(id, MAX_ID_LENGTH)) return null;
@@ -169,6 +205,12 @@ export function parseClientMessage(raw: string): ClientMessage | null {
       return isText(code, MAX_ID_LENGTH) && typeof allowed === 'boolean'
         ? { type, id, code, allowed }
         : null;
+    case 'select-game':
+      return isText(game, MAX_ID_LENGTH) ? { type, id, game } : null;
+    case 'library': {
+      const parsed = parseLibraryRequest(request);
+      return parsed && { type, id, request: parsed };
+    }
     case 'skip':
       return typeof turn === 'number' ? { type, id, turn } : null;
     case 'remove-player':
@@ -178,4 +220,13 @@ export function parseClientMessage(raw: string): ClientMessage | null {
     default:
       return null;
   }
+}
+
+function parseLibraryRequest(data: unknown): LibraryRequest | null {
+  if (typeof data !== 'object' || data === null) return null;
+  const { do: action, game, on } = data as Record<string, unknown>;
+  if (action === 'check') return { do: action };
+  if (action === 'set-auto') return typeof on === 'boolean' ? { do: action, on } : null;
+  if (action !== 'download' && action !== 'remove') return null;
+  return isText(game, MAX_ID_LENGTH) ? { do: action, game } : null;
 }

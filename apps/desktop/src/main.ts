@@ -1,10 +1,15 @@
+import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { app, BrowserWindow, dialog, session } from 'electron';
-import { startGame, type Game } from './shell.ts';
+import type { LibraryRequest } from '@couch-chaos/protocol';
+import { librarian, type Librarian } from './librarian.ts';
+import { startGame, type Folders, type Game } from './shell.ts';
+import { UPDATES_URL } from './updates.ts';
 
-function openWindow(server: Game): void {
-  const home = `http://localhost:${server.port}`;
+/** The running game. An update swaps it for a new one while nobody has joined. */
+let server: Game;
 
+function openWindow(): BrowserWindow {
   // Turning spellchecking off for the window alone still downloads a dictionary.
   session.defaultSession.setSpellCheckerEnabled(false);
   session.defaultSession.setSpellCheckerLanguages([]);
@@ -59,7 +64,60 @@ function openWindow(server: Game): void {
     }
   });
 
-  void window.loadURL(`${home}/screen.html`);
+  show(window);
+  return window;
+}
+
+function show(window: BrowserWindow): void {
+  void window.loadURL(`http://localhost:${server.port}/screen.html`);
+}
+
+/** Starts the game, and the librarian that downloads for it while nobody has joined. */
+async function run(folders: Required<Pick<Folders, 'builtIn' | 'downloaded' | 'data'>>) {
+  const { builtIn, downloaded } = folders;
+  // A session of its own, which the rule above for the pages does not cover.
+  const internet = session.fromPartition('updates');
+  // Without this, a new session fetches a spelling dictionary.
+  internet.setSpellCheckerEnabled(false);
+  internet.setSpellCheckerLanguages([]);
+
+  let window: BrowserWindow | null = null;
+  const books: Librarian = librarian(
+    {
+      url: (!app.isPackaged && process.env.COUCH_CHAOS_UPDATES_URL) || UPDATES_URL,
+      publicKey: downloaded.publicKey,
+      builtIn,
+      store: downloaded.path,
+      fetch: (url, init) => internet.fetch(url, { ...init, credentials: 'omit' }),
+      idle: () => server.host.status().playerCount === 0,
+    },
+    {
+      changed: (library) => server.host.setLibrary(library),
+      // Moves to the new packages at once if nobody has joined, or at the next start.
+      async installed() {
+        if (server.host.status().playerCount > 0) return;
+        const settings = server.host.settings();
+        await server.close();
+        server = await startGame(folders, { ...start(), settings });
+        if (window) show(window);
+      },
+    },
+  );
+  const start = () => ({
+    library: books.current(),
+    onRequest: (request: LibraryRequest) => void books.handle(request).catch(fail),
+  });
+
+  server = await startGame(folders, start());
+  window = openWindow();
+  if (server.promptProblem) {
+    void dialog.showMessageBox({ type: 'warning', message: server.promptProblem });
+  }
+  void books.start().catch(fail);
+}
+
+function fail(error: unknown): void {
+  dialog.showErrorBox('Couch Chaos', String(error));
 }
 
 if (!app.requestSingleInstanceLock()) {
@@ -68,15 +126,14 @@ if (!app.requestSingleInstanceLock()) {
   void app.whenReady().then(async () => {
     try {
       const data = app.getPath('userData');
-      const server = await startGame({
+      await run({
         builtIn: join(__dirname, 'packages'),
-        downloaded: join(data, 'packages'),
+        downloaded: {
+          path: join(data, 'packages'),
+          publicKey: readFileSync(join(__dirname, 'update-key.pem'), 'utf8'),
+        },
         data,
       });
-      openWindow(server);
-      if (server.promptProblem) {
-        void dialog.showMessageBox({ type: 'warning', message: server.promptProblem });
-      }
     } catch (error) {
       dialog.showErrorBox('Couch Chaos', String(error));
       app.quit();

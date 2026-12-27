@@ -76,6 +76,19 @@ export const en = {
   music: 'Music',
   effects: 'Effects',
   calm: 'Calm animations',
+
+  // Games and updates
+  games: 'Games',
+  getGame: 'Download {name} ({size} MB)',
+  removeGame: 'Remove {name}',
+  needsNewApp: '{name}: update the app first',
+  checkUpdates: 'Check for updates',
+  autoUpdates: 'Check for updates automatically',
+  checking: 'Checking…',
+  downloading: 'Downloading…',
+  upToDate: 'Everything is up to date.',
+  updateFailed: 'That did not work. Is this device online?',
+  emptyLobbyOnly: 'Downloads work while nobody has joined.',
 };
 
 export type Messages = typeof en;

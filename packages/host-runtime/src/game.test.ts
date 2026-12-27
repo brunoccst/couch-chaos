@@ -42,7 +42,7 @@ beforeEach(() => {
       now: () => now,
       wakeAt: (time) => (due = time),
     },
-    { game: createBadAnswers(prompts) },
+    { games: [{ module: createBadAnswers(prompts) }] },
   );
   open('screen', true);
   host.receive('screen', JSON.stringify({ type: 'watch' }));

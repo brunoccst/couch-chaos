@@ -77,4 +77,17 @@ export const ptBR: Messages = {
   music: 'Música',
   effects: 'Efeitos',
   calm: 'Animações suaves',
+
+  // Games and updates
+  games: 'Jogos',
+  getGame: 'Baixar {name} ({size} MB)',
+  removeGame: 'Remover {name}',
+  needsNewApp: '{name}: atualize o app primeiro',
+  checkUpdates: 'Procurar atualizações',
+  autoUpdates: 'Procurar atualizações automaticamente',
+  checking: 'Procurando…',
+  downloading: 'Baixando…',
+  upToDate: 'Tudo está atualizado.',
+  updateFailed: 'Não deu certo. O aparelho está online?',
+  emptyLobbyOnly: 'Só dá para baixar enquanto ninguém entrou.',
 };

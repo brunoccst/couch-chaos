@@ -20,6 +20,7 @@ const TEXT_EXTENSIONS = new Set([
   '.html',
   '.js',
   '.json',
+  '.kt',
   '.mjs',
   '.svg',
   '.txt',
@@ -33,6 +34,13 @@ const ABSOLUTE_URL = /\b(?:https?|wss?|ftp):(?:\/\/|\\\/\\\/)[a-z0-9[][^\s"'`<>(
 /** A "//host.tld" reference in an attribute, url(), @import or string. */
 const PROTOCOL_RELATIVE_URL =
   /(?:["'`]|=|url\(\s*|@import\s+)(\/\/[a-z0-9-]+(?:\.[a-z0-9-]+)+[^\s"'`<>()\\{}]*)/gi;
+
+/**
+ * The one address outside the local network that the apps may ask: this project's releases,
+ * for updates. It is allowed only in the files that hold the downloader.
+ */
+export const UPDATES_URL = 'https://github.com/brunoccst/couch-chaos/releases/download/updates/';
+const DOWNLOADERS = /(?:^|[\\/])(?:main\.cjs|Updates\.kt)$/;
 
 /** The app's own device. The path, port or query may follow. */
 const LOOPBACK = /^(?:https?|wss?):\/\/(?:localhost|127\.0\.0\.1)(?:[:/?#]|$)/i;
@@ -67,7 +75,9 @@ export function scanDirectory(directory: string): ScanResult {
   return {
     filesScanned: files.length,
     findings: files.flatMap((file) =>
-      findExternalUrls(readFileSync(file, 'utf8')).map((found) => ({ file, ...found })),
+      findExternalUrls(readFileSync(file, 'utf8'))
+        .filter(({ url }) => !(url === UPDATES_URL && DOWNLOADERS.test(file)))
+        .map((found) => ({ file, ...found })),
     ),
   };
 }

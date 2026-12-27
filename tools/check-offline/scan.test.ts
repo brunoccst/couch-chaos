@@ -4,7 +4,7 @@ import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { afterEach, beforeEach, describe, expect, it } from 'vitest';
-import { findExternalUrls } from './scan.ts';
+import { findExternalUrls, scanDirectory, UPDATES_URL } from './scan.ts';
 
 const urls = (text: string) => findExternalUrls(text).map((found) => found.url);
 
@@ -68,5 +68,16 @@ describe('check-offline command', () => {
   it('fails when there is nothing to check', () => {
     expect(run(join(build, 'assets')).status).toBe(1);
     expect(run(join(build, 'missing')).status).toBe(1);
+  });
+});
+
+describe('the address of the updates', () => {
+  it('is allowed in the downloader only', () => {
+    const folder = mkdtempSync(join(tmpdir(), 'couch-chaos-scan-'));
+    writeFileSync(join(folder, 'main.cjs'), `"${UPDATES_URL}"`);
+    writeFileSync(join(folder, 'screen.js'), `"${UPDATES_URL}"`);
+    const { findings } = scanDirectory(folder);
+    expect(findings.map(({ file }) => file)).toEqual([join(folder, 'screen.js')]);
+    rmSync(folder, { recursive: true, force: true });
   });
 });

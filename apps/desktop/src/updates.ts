@@ -1,0 +1,241 @@
+/**
+ * The only part of the desktop app that reaches the internet: it asks this project's releases
+ * on GitHub for newer packages. It runs only while nobody has joined, sends nothing about the
+ * host, and keeps only what is signed with the project's key.
+ */
+import { mkdirSync, readdirSync, readFileSync, renameSync, rmSync, writeFileSync } from 'node:fs';
+import { join } from 'node:path';
+import {
+  CONTENT_ID,
+  LIST_FILE,
+  packName,
+  SHELL_API,
+  type Candidate,
+  type Listed,
+  type UpdateList,
+} from '@couch-chaos/packs';
+import type { Library } from '@couch-chaos/protocol';
+import {
+  findPackages,
+  PACK_FILE,
+  SIGNED_FILE,
+  unpack,
+  verifyList,
+  type Source,
+} from './packages.ts';
+
+export const UPDATES_URL = 'https://github.com/brunoccst/couch-chaos/releases/download/updates/';
+
+const MAX_LIST_BYTES = 256 * 1024;
+const MAX_PACK_BYTES = 64 * 1024 * 1024;
+const TIMEOUT_MS = 60_000;
+const DAY_MS = 24 * 60 * 60 * 1000;
+const STATE_FILE = 'state.json';
+
+export interface UpdateSettings {
+  /** Ends in a slash. */
+  url: string;
+  publicKey: string;
+  builtIn: string;
+  /** Where downloads are kept. */
+  store: string;
+  fetch(url: string, init: { signal: AbortSignal }): Promise<Response>;
+  /** True while nobody has joined. Nothing is asked for otherwise. */
+  idle(): boolean;
+  now?(): number;
+}
+
+export type Outcome = 'updated' | 'up-to-date' | 'busy' | 'failed' | 'not-due';
+
+const SAVED_LIST_FILE = 'list.json';
+
+interface State {
+  /** The newest list that was accepted. */
+  issued: number;
+  checkedAt: number;
+  /** Whether the app looks for updates by itself. */
+  auto: boolean;
+}
+
+function readState(store: string): State {
+  try {
+    const { issued, checkedAt, auto } = JSON.parse(
+      readFileSync(join(store, STATE_FILE), 'utf8'),
+    ) as State;
+    return {
+      issued: Number(issued) || 0,
+      checkedAt: Number(checkedAt) || 0,
+      auto: auto !== false,
+    };
+  } catch {
+    return { issued: 0, checkedAt: 0, auto: true };
+  }
+}
+
+function writeState(store: string, state: State): void {
+  mkdirSync(store, { recursive: true });
+  writeFileSync(join(store, STATE_FILE), JSON.stringify(state));
+}
+
+class Busy extends Error {}
+
+async function download(settings: UpdateSettings, name: string, limit: number): Promise<Buffer> {
+  const abort = new AbortController();
+  const timeout = setTimeout(() => abort.abort(), TIMEOUT_MS);
+  // Someone who joins stops the download.
+  const watch = setInterval(() => {
+    if (!settings.idle()) abort.abort();
+  }, 500);
+  try {
+    if (!settings.idle()) throw new Busy();
+    const response = await settings.fetch(settings.url + name, { signal: abort.signal });
+    if (!response.ok || !response.body) throw new Error(`${name}: status ${response.status}`);
+    const parts: Uint8Array[] = [];
+    let size = 0;
+    for await (const part of response.body) {
+      size += part.length;
+      if (size > limit) throw new Error(`${name} is too large.`);
+      parts.push(part);
+    }
+    return Buffer.concat(parts);
+  } catch (error) {
+    if (!settings.idle()) throw new Busy();
+    throw error;
+  } finally {
+    clearTimeout(timeout);
+    clearInterval(watch);
+  }
+}
+
+/** The installed packages that the list has something newer for. */
+function wanted(installed: readonly Candidate<Source>[], listed: readonly Listed[]): Listed[] {
+  return listed.filter((entry) => {
+    const versions = installed
+      .filter(({ manifest }) => manifest.id === entry.id)
+      .map(({ manifest }) => manifest.version);
+    return versions.length > 0 && entry.shell <= SHELL_API && entry.version > Math.max(...versions);
+  });
+}
+
+/** Keeps the newest two downloads of each package: the one in use and the one before it. */
+function prune(store: string): void {
+  for (const id of readdirSync(store, { withFileTypes: true })) {
+    if (!id.isDirectory()) continue;
+    const versions = readdirSync(join(store, id.name))
+      .sort((a, b) => Number(b) - Number(a))
+      .slice(2);
+    for (const version of versions) {
+      rmSync(join(store, id.name, version), { recursive: true, force: true });
+    }
+  }
+}
+
+/** Fetches the list of updates, and keeps it if it is ours and not older than the last. */
+async function fetchList(settings: UpdateSettings): Promise<{ signed: string; list: UpdateList }> {
+  const signed = (await download(settings, LIST_FILE, MAX_LIST_BYTES)).toString('utf8');
+  const list = verifyList(signed, settings.publicKey);
+  if (!list) throw new Error('The list of updates is not signed with the right key.');
+  const state = readState(settings.store);
+  if (list.issued < state.issued) throw new Error('The list of updates is older than the last.');
+  writeState(settings.store, { ...state, issued: list.issued });
+  writeFileSync(join(settings.store, SAVED_LIST_FILE), signed);
+  return { signed, list };
+}
+
+/** Downloads one package and puts it beside the list that names it. */
+async function keep(settings: UpdateSettings, signed: string, entry: Listed): Promise<void> {
+  const data = await download(settings, packName(entry), MAX_PACK_BYTES);
+  if (data.length !== entry.size) throw new Error(`${entry.id} is incomplete.`);
+  unpack(data, entry);
+  // Written aside and moved, so that a version is either complete or not there.
+  const target = join(settings.store, entry.id, String(entry.version));
+  const partial = `${target}.partial`;
+  rmSync(partial, { recursive: true, force: true });
+  mkdirSync(partial, { recursive: true });
+  writeFileSync(join(partial, PACK_FILE), data);
+  writeFileSync(join(partial, SIGNED_FILE), signed);
+  rmSync(target, { recursive: true, force: true });
+  renameSync(partial, target);
+}
+
+const installedPackages = (settings: UpdateSettings) =>
+  findPackages(settings.builtIn, { path: settings.store, publicKey: settings.publicKey });
+
+function report(error: unknown): Outcome {
+  if (error instanceof Busy) return 'busy';
+  console.error('Looking for updates failed.', error);
+  return 'failed';
+}
+
+/** Looks for newer versions of the installed packages and downloads them. */
+export async function update(settings: UpdateSettings, { force = false } = {}): Promise<Outcome> {
+  const now = settings.now?.() ?? Date.now();
+  const { auto, checkedAt } = readState(settings.store);
+  if (!force && (!auto || (now - checkedAt < DAY_MS && now >= checkedAt))) return 'not-due';
+  try {
+    const { signed, list } = await fetchList(settings);
+    const missing = wanted(installedPackages(settings), list.packages);
+    for (const entry of missing) await keep(settings, signed, entry);
+    writeState(settings.store, { ...readState(settings.store), checkedAt: now });
+    if (!missing.length) return 'up-to-date';
+    prune(settings.store);
+    return 'updated';
+  } catch (error) {
+    return report(error);
+  }
+}
+
+/** Downloads a game that is not installed, along with anything newer that is. */
+export async function installGame(settings: UpdateSettings, id: string): Promise<Outcome> {
+  try {
+    const { signed, list } = await fetchList(settings);
+    const entry = list.packages.find((listed) => listed.id === id);
+    if (!entry || id === CONTENT_ID || entry.shell > SHELL_API) {
+      throw new Error(`${id} cannot be downloaded.`);
+    }
+    for (const update of wanted(installedPackages(settings), list.packages)) {
+      await keep(settings, signed, update);
+    }
+    await keep(settings, signed, entry);
+    prune(settings.store);
+    return 'updated';
+  } catch (error) {
+    return report(error);
+  }
+}
+
+/** Removes a downloaded game. One that came with the app stays. */
+export function removeGame(settings: UpdateSettings, id: string): boolean {
+  const found = installedPackages(settings).filter(({ manifest }) => manifest.id === id);
+  if (!found.length || id === CONTENT_ID || found.some(({ where }) => where.builtIn)) return false;
+  rmSync(join(settings.store, id), { recursive: true, force: true });
+  return true;
+}
+
+/** The published games that are not installed, as the last list had them. */
+export function availableGames(settings: UpdateSettings): Library['available'] {
+  let list: UpdateList | null = null;
+  try {
+    const signed = readFileSync(join(settings.store, SAVED_LIST_FILE), 'utf8');
+    list = verifyList(signed, settings.publicKey);
+  } catch {
+    // Nothing has been fetched yet.
+  }
+  const installed = new Set(installedPackages(settings).map(({ manifest }) => manifest.id));
+  return (list?.packages ?? [])
+    .filter(({ id }) => id !== CONTENT_ID && !installed.has(id))
+    .map(({ id, names = {}, size, shell }) => ({
+      id,
+      names,
+      size,
+      needsNewApp: shell > SHELL_API,
+    }));
+}
+
+export function autoUpdates(store: string): boolean {
+  return readState(store).auto;
+}
+
+export function setAutoUpdates(store: string, auto: boolean): void {
+  writeState(store, { ...readState(store), auto });
+}

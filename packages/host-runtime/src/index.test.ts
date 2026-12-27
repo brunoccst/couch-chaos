@@ -20,7 +20,7 @@ beforeEach(() => {
       now: () => 0,
       wakeAt: () => {},
     },
-    { game: createBadAnswers(STARTER_PROMPTS) },
+    { games: [{ module: createBadAnswers(STARTER_PROMPTS) }] },
   );
   host.setAddresses(['192.168.1.20', '172.20.0.1']);
 });

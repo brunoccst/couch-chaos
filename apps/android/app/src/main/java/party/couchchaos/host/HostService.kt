@@ -54,6 +54,7 @@ class HostService : Service() {
                 .apply { acquire() }
 
         game = GameHost(applicationContext)
+        game.reloaded = { port -> report(Result.success(port)) }
         game.start(
             ready = { port -> report(Result.success(port)) },
             failed = { error -> report(Result.failure(error)) },

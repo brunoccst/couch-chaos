@@ -13,7 +13,15 @@ export const PORTABLE_FILES = [
 ];
 
 export default tseslint.config(
-  { ignores: ['**/dist/**', 'dist-packages/**', '**/release/**', 'coverage/**'] },
+  {
+    ignores: [
+      '**/dist/**',
+      'dist-packages/**',
+      'dist-test-packages/**',
+      '**/release/**',
+      'coverage/**',
+    ],
+  },
   js.configs.recommended,
   tseslint.configs.recommended,
   {

@@ -11,6 +11,7 @@ import { qrPath } from './qr.ts';
 import { Art, Cushion } from './shared/art/art.tsx';
 import { lobbySvg } from './shared/art/lobby.ts';
 import { Game, ManagePlayers, OtherScreens, ViewOnly } from './screen-game.tsx';
+import { Games } from './screen-games.tsx';
 import { HowToList } from './shared/how-to.tsx';
 import { SoundControls, useSound } from './sound/sound.tsx';
 import { useGame } from './shared/use-game.ts';
@@ -197,6 +198,7 @@ function Screen() {
             </button>
           )}
           <ManagePlayers view={view} text={text} send={send} />
+          <Games view={view} text={text} send={send} />
           <details>
             <summary>{text.howToPlay}</summary>
             <HowToList steps={game.howToPlay(view.language)} />

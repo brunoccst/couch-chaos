@@ -86,5 +86,7 @@ test('a phone joins, and closing the app then asks first', async ({ browser }) =
 test('asks nothing of the internet, even in the background', async () => {
   // Chromium starts its own downloads a moment after start.
   await window.waitForTimeout(5000);
-  expect(outside).toEqual([]);
+  // With nobody joined, the app may ask GitHub for updates, and nothing else. The request may
+  // already have been made when the app started.
+  expect(outside.filter((address) => address !== 'github.com:443')).toEqual([]);
 });
