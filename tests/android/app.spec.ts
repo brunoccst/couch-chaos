@@ -69,9 +69,15 @@ async function join(page: Page, name: string): Promise<void> {
   await page.getByRole('textbox').fill(name);
   await page.getByRole('button', { name: 'Join', exact: true }).click();
   // Wait for the game's answer. An emulator can take a while.
-  await expect(page.getByText('You’re in!').or(page.getByRole('alert'))).toBeVisible({
-    timeout: 30_000,
-  });
+  try {
+    await expect(page.getByText('You’re in!').or(page.getByRole('alert'))).toBeVisible({
+      timeout: 30_000,
+    });
+  } catch (error) {
+    const shown = await page.locator('body').innerText();
+    console.log(`::notice title=Phone of ${name}::${shown.replaceAll('\n', ' | ')}`);
+    throw error;
+  }
 }
 
 async function sharedScreen(url = HOST_URL): Promise<Page> {
@@ -122,6 +128,9 @@ test.afterEach(async ({}, info) => {
       );
     // A notice shows on the run's summary, where the log itself may be out of reach.
     console.log(`::notice title=Log of "${info.title}"::${lines.slice(-40).join('%0A')}`);
+    // What the app itself wrote, and what led up to any failure in it.
+    const own = log.split('\n').filter((line) => / CouchChaos *:|^\s+at |Exception/.test(line));
+    console.log(`::notice title=App log of "${info.title}"::${own.slice(-40).join('%0A')}`);
   }
 });
 

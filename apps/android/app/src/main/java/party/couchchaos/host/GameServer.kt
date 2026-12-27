@@ -1,6 +1,7 @@
 package party.couchchaos.host
 
 import android.content.res.AssetManager
+import android.util.Log
 import io.ktor.http.ContentType
 import io.ktor.http.HttpHeaders
 import io.ktor.http.HttpStatusCode
@@ -108,6 +109,7 @@ class GameServer(
                     val id = UUID.randomUUID().toString()
                     val messages = Channel<String>(Channel.UNLIMITED)
                     game.connect(id, local, messages)
+                    Log.i("CouchChaos", "Connection $id opened")
                     val sender =
                         launch {
                             for (message in messages) send(Frame.Text(message))
@@ -119,6 +121,7 @@ class GameServer(
                             if (frame is Frame.Text) game.receive(id, frame.readText())
                         }
                     } finally {
+                        Log.i("CouchChaos", "Connection $id closed: ${if (closeReason.isCompleted) closeReason.getCompleted() else "no reason"}")
                         sender.cancel()
                         game.disconnect(id)
                     }
