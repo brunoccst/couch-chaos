@@ -2063,5 +2063,460 @@
         "culinária"
       ]
     }
+  },
+  {
+    "id": "flamingo-party",
+    "topic": "animals",
+    "source": "Smithsonian National Zoo",
+    "en": {
+      "text": "In English, a group of flamingos can be called a ____.",
+      "truth": "flamboyance",
+      "decoys": [
+        "blush",
+        "parliament",
+        "tango",
+        "stiletto"
+      ]
+    },
+    "de": {
+      "text": "Im Englischen kann man eine Gruppe Flamingos „a ____“ nennen.",
+      "truth": "flamboyance",
+      "decoys": [
+        "blush",
+        "parliament",
+        "tango",
+        "stiletto"
+      ]
+    },
+    "pt-BR": {
+      "text": "Em inglês, um grupo de flamingos pode ser chamado de “a ____”.",
+      "truth": "flamboyance",
+      "decoys": [
+        "blush",
+        "parliament",
+        "tango",
+        "stiletto"
+      ]
+    }
+  },
+  {
+    "id": "long-lease",
+    "topic": "food",
+    "source": "Guinness Storehouse",
+    "en": {
+      "text": "In 1759, Arthur Guinness rented his Dublin brewery site on a lease lasting ____.",
+      "truth": "9,000 years",
+      "decoys": [
+        "999 days",
+        "until the Liffey freezes",
+        "two weeks",
+        "as long as his beard grows"
+      ]
+    },
+    "de": {
+      "text": "1759 mietete Arthur Guinness sein Brauereigelände in Dublin mit einem Vertrag über ____.",
+      "truth": "9.000 Jahre",
+      "decoys": [
+        "999 Tage",
+        "die Zeit, bis die Liffey zufriert",
+        "zwei Wochen",
+        "die Lebenszeit seines Hundes"
+      ]
+    },
+    "pt-BR": {
+      "text": "Em 1759, Arthur Guinness alugou o terreno da cervejaria em Dublin por um contrato de ____.",
+      "truth": "9.000 anos",
+      "decoys": [
+        "999 dias",
+        "duração até o rio Liffey congelar",
+        "duas semanas",
+        "duração igual à vida do cachorro dele"
+      ]
+    }
+  },
+  {
+    "id": "tijuana-salad",
+    "topic": "food",
+    "source": "NPR",
+    "en": {
+      "text": "The Caesar salad was invented in ____.",
+      "truth": "Mexico",
+      "decoys": [
+        "Italy",
+        "Greece",
+        "Switzerland",
+        "Egypt"
+      ]
+    },
+    "de": {
+      "text": "Der Caesar Salad wurde in ____ erfunden.",
+      "truth": "Mexiko",
+      "decoys": [
+        "Italien",
+        "Griechenland",
+        "der Schweiz",
+        "Ägypten"
+      ]
+    },
+    "pt-BR": {
+      "text": "A salada Caesar foi inventada ____.",
+      "truth": "no México",
+      "decoys": [
+        "na Itália",
+        "na Grécia",
+        "na Suíça",
+        "no Egito"
+      ]
+    }
+  },
+  {
+    "id": "hawaiian-ontario",
+    "topic": "food",
+    "source": "Atlas Obscura",
+    "en": {
+      "text": "Hawaiian pizza, with its pineapple, was first made in ____.",
+      "truth": "Canada",
+      "decoys": [
+        "Hawaii",
+        "Italy",
+        "Japan",
+        "Iceland"
+      ]
+    },
+    "de": {
+      "text": "Die Pizza Hawaii mit Ananas wurde zuerst in ____ gebacken.",
+      "truth": "Kanada",
+      "decoys": [
+        "Hawaii",
+        "Italien",
+        "Japan",
+        "Island"
+      ]
+    },
+    "pt-BR": {
+      "text": "A pizza havaiana, com abacaxi, foi criada ____.",
+      "truth": "no Canadá",
+      "decoys": [
+        "no Havaí",
+        "na Itália",
+        "no Japão",
+        "na Islândia"
+      ]
+    }
+  },
+  {
+    "id": "cookie-deal",
+    "topic": "food",
+    "source": "Lemelson-MIT",
+    "en": {
+      "text": "In a deal with Nestlé, the inventor of the chocolate chip cookie got a lifetime supply of ____.",
+      "truth": "chocolate",
+      "decoys": [
+        "flour",
+        "milk",
+        "coffee",
+        "aprons"
+      ]
+    },
+    "de": {
+      "text": "Bei einem Geschäft mit Nestlé bekam die Erfinderin der Chocolate-Chip-Cookies lebenslang ____ gratis.",
+      "truth": "Schokolade",
+      "decoys": [
+        "Mehl",
+        "Milch",
+        "Kaffee",
+        "Schürzen"
+      ]
+    },
+    "pt-BR": {
+      "text": "Num acordo com a Nestlé, a criadora do cookie com gotas de chocolate ganhou ____ pelo resto da vida.",
+      "truth": "chocolate",
+      "decoys": [
+        "farinha",
+        "leite",
+        "café",
+        "aventais"
+      ]
+    }
+  },
+  {
+    "id": "christmas-bucket",
+    "topic": "food",
+    "source": "KFC and KSL",
+    "en": {
+      "text": "In Japan, a popular Christmas meal comes from ____.",
+      "truth": "a fried chicken chain",
+      "decoys": [
+        "a sushi train",
+        "a pancake house",
+        "a hot dog stand",
+        "a soup vending machine"
+      ]
+    },
+    "de": {
+      "text": "In Japan kommt ein beliebtes Weihnachtsessen von ____.",
+      "truth": "einer Brathähnchen-Kette",
+      "decoys": [
+        "einem Fließband-Sushi",
+        "einem Pfannkuchenhaus",
+        "einer Hotdog-Bude",
+        "einem Suppenautomaten"
+      ]
+    },
+    "pt-BR": {
+      "text": "No Japão, uma ceia de Natal muito popular vem de ____.",
+      "truth": "uma rede de frango frito",
+      "decoys": [
+        "um sushi de esteira",
+        "uma casa de panquecas",
+        "uma barraca de cachorro-quente",
+        "uma máquina de sopa"
+      ]
+    }
+  },
+  {
+    "id": "cheese-bank",
+    "topic": "food",
+    "source": "Harvard Business School",
+    "en": {
+      "text": "An Italian bank lends money and accepts ____ as security.",
+      "truth": "wheels of Parmesan",
+      "decoys": [
+        "jars of pesto",
+        "old accordions",
+        "truffle pigs",
+        "pasta machines"
+      ]
+    },
+    "de": {
+      "text": "Eine italienische Bank verleiht Geld und nimmt ____ als Sicherheit.",
+      "truth": "Parmesanlaibe",
+      "decoys": [
+        "Pestogläser",
+        "alte Akkordeons",
+        "Trüffelschweine",
+        "Nudelmaschinen"
+      ]
+    },
+    "pt-BR": {
+      "text": "Um banco italiano empresta dinheiro e aceita ____ como garantia.",
+      "truth": "queijos parmesão",
+      "decoys": [
+        "potes de pesto",
+        "sanfonas antigas",
+        "porcos farejadores de trufas",
+        "máquinas de macarrão"
+      ]
+    }
+  },
+  {
+    "id": "bouncing-berry",
+    "topic": "food",
+    "source": "The East Hampton Star",
+    "en": {
+      "text": "One way to tell whether a cranberry is ripe is to see if it ____.",
+      "truth": "bounces",
+      "decoys": [
+        "floats upside down",
+        "squeaks",
+        "glows",
+        "sticks to a magnet"
+      ]
+    },
+    "de": {
+      "text": "Ob eine Cranberry reif ist, erkennt man unter anderem daran, dass sie ____.",
+      "truth": "hüpft",
+      "decoys": [
+        "verkehrt herum schwimmt",
+        "quietscht",
+        "leuchtet",
+        "an Magneten haftet"
+      ]
+    },
+    "pt-BR": {
+      "text": "Um jeito de saber se o cranberry está maduro é ver se ele ____.",
+      "truth": "quica",
+      "decoys": [
+        "boia de cabeça para baixo",
+        "faz um rangido",
+        "brilha",
+        "gruda no ímã"
+      ]
+    }
+  },
+  {
+    "id": "soaker-engineer",
+    "topic": "inventions",
+    "source": "Lemelson-MIT",
+    "en": {
+      "text": "The Super Soaker water gun was invented by an engineer who had worked for ____.",
+      "truth": "NASA",
+      "decoys": [
+        "a car wash",
+        "a fire brigade",
+        "an aquarium",
+        "a lawn sprinkler museum"
+      ]
+    },
+    "de": {
+      "text": "Die Wasserpistole Super Soaker erfand ein Ingenieur, der für ____ gearbeitet hatte.",
+      "truth": "die NASA",
+      "decoys": [
+        "eine Waschanlage",
+        "die Feuerwehr",
+        "ein Aquarium",
+        "ein Rasensprenger-Museum"
+      ]
+    },
+    "pt-BR": {
+      "text": "A arma d’água Super Soaker foi inventada por um engenheiro que trabalhou para ____.",
+      "truth": "a NASA",
+      "decoys": [
+        "um lava-rápido",
+        "o corpo de bombeiros",
+        "um aquário",
+        "um museu de regadores"
+      ]
+    }
+  },
+  {
+    "id": "pie-frisbee",
+    "topic": "inventions",
+    "source": "Smithsonian Magazine",
+    "en": {
+      "text": "The Frisbee got its name from a company that made ____.",
+      "truth": "pies",
+      "decoys": [
+        "hubcaps",
+        "hats",
+        "frying pans",
+        "gramophone records"
+      ]
+    },
+    "de": {
+      "text": "Die Frisbee ist nach einer Firma benannt, die ____ herstellte.",
+      "truth": "Kuchen",
+      "decoys": [
+        "Radkappen",
+        "Hüte",
+        "Bratpfannen",
+        "Schallplatten"
+      ]
+    },
+    "pt-BR": {
+      "text": "O Frisbee ganhou o nome de uma empresa que fabricava ____.",
+      "truth": "tortas",
+      "decoys": [
+        "calotas",
+        "chapéus",
+        "frigideiras",
+        "discos de vinil"
+      ]
+    }
+  },
+  {
+    "id": "actress-inventor",
+    "topic": "inventions",
+    "source": "US Department of Energy",
+    "en": {
+      "text": "The Hollywood star Hedy Lamarr co-invented a radio technique meant to guide ____.",
+      "truth": "torpedoes",
+      "decoys": [
+        "lost dogs",
+        "ice cream vans",
+        "movie spotlights",
+        "hot air balloons"
+      ]
+    },
+    "de": {
+      "text": "Der Hollywoodstar Hedy Lamarr miterfand eine Funktechnik, die ____ lenken sollte.",
+      "truth": "Torpedos",
+      "decoys": [
+        "entlaufene Hunde",
+        "Eiswagen",
+        "Filmscheinwerfer",
+        "Heißluftballons"
+      ]
+    },
+    "pt-BR": {
+      "text": "A estrela de Hollywood Hedy Lamarr ajudou a inventar uma técnica de rádio para guiar ____.",
+      "truth": "torpedos",
+      "decoys": [
+        "cachorros perdidos",
+        "carros de sorvete",
+        "holofotes de cinema",
+        "balões de ar quente"
+      ]
+    }
+  },
+  {
+    "id": "dog-burrs",
+    "topic": "inventions",
+    "source": "Lemelson-MIT",
+    "en": {
+      "text": "The idea for Velcro came from ____ that clung to a dog's fur.",
+      "truth": "burrs",
+      "decoys": [
+        "chewing gum",
+        "snails",
+        "wet leaves",
+        "spider webs"
+      ]
+    },
+    "de": {
+      "text": "Die Idee zum Klettverschluss kam von ____, die im Hundefell hängen blieben.",
+      "truth": "Kletten",
+      "decoys": [
+        "Kaugummis",
+        "Schnecken",
+        "nassen Blättern",
+        "Spinnweben"
+      ]
+    },
+    "pt-BR": {
+      "text": "A ideia do velcro veio de ____ grudados no pelo de um cachorro.",
+      "truth": "carrapichos",
+      "decoys": [
+        "chicletes",
+        "caracóis",
+        "folhas molhadas",
+        "pedaços de teia"
+      ]
+    }
+  },
+  {
+    "id": "spring-walker",
+    "topic": "inventions",
+    "source": "Lemelson-MIT",
+    "en": {
+      "text": "The Slinky's inventor was working on springs to steady ____ when he had the idea.",
+      "truth": "instruments on ships",
+      "decoys": [
+        "wedding cakes",
+        "dentists' chairs",
+        "circus stilts",
+        "baby cradles"
+      ]
+    },
+    "de": {
+      "text": "Der Erfinder des Slinky arbeitete an Federn, die ____ ruhig halten sollten, als ihm die Idee kam.",
+      "truth": "Instrumente auf Schiffen",
+      "decoys": [
+        "Hochzeitstorten",
+        "Zahnarztstühle",
+        "Zirkusstelzen",
+        "Babywiegen"
+      ]
+    },
+    "pt-BR": {
+      "text": "O inventor da mola maluca trabalhava em molas para estabilizar ____ quando teve a ideia.",
+      "truth": "instrumentos de navios",
+      "decoys": [
+        "bolos de casamento",
+        "cadeiras de dentista",
+        "pernas de pau de circo",
+        "berços"
+      ]
+    }
   }
 ]

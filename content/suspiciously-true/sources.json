@@ -765,5 +765,174 @@
         "quote": "11 alternating rounds, six of chess and five of boxing"
       }
     ]
+  },
+  "flamingo-party": {
+    "checked": "2026-12-27",
+    "sources": [
+      {
+        "url": "https://nationalzoo.si.edu/animals/news/why-are-flamingos-pink-and-other-flamingo-facts",
+        "quote": "A group of flamingos is called a flamboyance"
+      },
+      {
+        "url": "https://animals.howstuffworks.com/birds/what-is-a-group-of-flamingos-called.htm",
+        "quote": "A flamboyance refers specifically to a group of flamingos"
+      }
+    ]
+  },
+  "long-lease": {
+    "checked": "2026-12-27",
+    "sources": [
+      {
+        "url": "https://www.guinness-storehouse.com/en/discover/story-of-guinness",
+        "quote": "signed the iconic 9,000-year Guinness lease"
+      },
+      {
+        "url": "https://www.irishtimes.com/business/st-james-s-gate-a-brief-history-1.1308346",
+        "quote": "1759: Arthur Guinness signs a 9,000-year lease"
+      }
+    ]
+  },
+  "tijuana-salad": {
+    "checked": "2026-12-27",
+    "sources": [
+      {
+        "url": "https://npr.org/2024/07/03/nx-s1-4993520/caesar-salad-100-years",
+        "quote": "The Caesar salad was invented at a hotel in Tijuana, Mexico"
+      },
+      {
+        "url": "https://www.nationalgeographic.com/travel/article/story-behind-caesar-salad",
+        "quote": "born in 1924 in the Mexican border city of Tijuana"
+      }
+    ]
+  },
+  "hawaiian-ontario": {
+    "checked": "2026-12-27",
+    "sources": [
+      {
+        "url": "https://atlasobscura.com/articles/hawaiian-pizza-origin",
+        "quote": "It comes from Ontario, and was concocted in 1962"
+      },
+      {
+        "url": "https://thecanadianencyclopedia.ca/en/article/hawaiian-pizza",
+        "quote": "the dish comes from a restaurant in Chatham, Ontario"
+      }
+    ]
+  },
+  "cookie-deal": {
+    "checked": "2026-12-27",
+    "sources": [
+      {
+        "url": "https://lemelson.mit.edu/resources/ruth-wakefield",
+        "quote": "supplying Ruth with all of the chocolate she could use for the rest of her life"
+      },
+      {
+        "url": "https://www.history.com/news/history-chocolate-chip-cookie-toll-house",
+        "quote": "gave her a lifetime supply of chocolate"
+      }
+    ]
+  },
+  "christmas-bucket": {
+    "checked": "2026-12-27",
+    "sources": [
+      {
+        "url": "https://global.kfc.com/stories/how-kentucky-for-christmas-began-in-japan/",
+        "quote": "KFC has been embedded in Japanese culture as part of the local Christmas tradition"
+      },
+      {
+        "url": "https://www.ksl.com/article/50544767/how-kfc-became-a-big-christmas-tradition-in-japan",
+        "quote": "In Japan, it is customary to eat chicken at Christmas"
+      }
+    ]
+  },
+  "cheese-bank": {
+    "checked": "2026-12-27",
+    "sources": [
+      {
+        "url": "https://www.library.hbs.edu/working-knowledge/a-bank-that-takes-parmesan-as-collateral-the-cheese-stands-a-loan",
+        "quote": "has accepted giant wheels of Parmigiano-Reggiano cheese as collateral"
+      },
+      {
+        "url": "https://blogs.loc.gov/law/2024/10/when-loans-become-cheesy/",
+        "quote": "a bank in Italy that accepts wheels of Parmigiano Reggiano as collateral"
+      }
+    ]
+  },
+  "bouncing-berry": {
+    "checked": "2026-12-27",
+    "sources": [
+      {
+        "url": "https://www.easthamptonstar.com/food/1972112/cranberries-bounce-em",
+        "quote": "a test of ripeness is whether they will bounce"
+      },
+      {
+        "url": "https://www.thedailymeal.com/1273316/bouncing-test-ripeness-cranberries",
+        "quote": "dropping them onto a hard surface to see if they bounce"
+      }
+    ]
+  },
+  "soaker-engineer": {
+    "checked": "2026-12-27",
+    "sources": [
+      {
+        "url": "https://lemelson.mit.edu/resources/lonnie-johnson",
+        "quote": "inventing thermodynamics systems for NASA ... prototype of the SuperSoaker in 1989"
+      },
+      {
+        "url": "https://www.uspto.gov/kids/lonnie-johnson",
+        "quote": "He was an engineer at NASA and trying to build a new type of heat pump"
+      }
+    ]
+  },
+  "pie-frisbee": {
+    "checked": "2026-12-27",
+    "sources": [
+      {
+        "url": "https://www.smithsonianmag.com/smart-news/an-american-toy-company-produced-the-worlds-first-frisbees-beloved-by-humans-and-dogs-on-this-day-in-1957-180985855/",
+        "quote": "students tossing pie tins from the Frisbie Pie Company"
+      },
+      {
+        "url": "https://www.mentalfloss.com/fun/toys/how-empty-dessert-plate-inspired-frisbee",
+        "quote": "Morrison raided his mom's stash of pie tins"
+      }
+    ]
+  },
+  "actress-inventor": {
+    "checked": "2026-12-27",
+    "sources": [
+      {
+        "url": "https://www.energy.gov/articles/five-fast-facts-about-actress-and-inventor-hedy-lamarr",
+        "quote": "also invented \"frequency hopping\", the basis for wireless technology today"
+      },
+      {
+        "url": "https://www.womenshistory.org/stories/biographies/hedy-lamarr",
+        "quote": "transmitter and receiver hopping to new frequencies together"
+      }
+    ]
+  },
+  "dog-burrs": {
+    "checked": "2026-12-27",
+    "sources": [
+      {
+        "url": "https://lemelson.mit.edu/resources/george-de-mestral",
+        "quote": "He and his dog passed through a patch of brush and were covered with burrs"
+      },
+      {
+        "url": "https://daily.jstor.org/versatile-velcro",
+        "quote": "got the idea for Velcro after pulling burrs off his dog (paraphrase)"
+      }
+    ]
+  },
+  "spring-walker": {
+    "checked": "2026-12-27",
+    "sources": [
+      {
+        "url": "https://lemelson.mit.edu/resources/richard-james",
+        "quote": "working on springs to steady sensitive instruments on ships"
+      },
+      {
+        "url": "https://www.pbs.org/wgbh/americanexperience/features/slinky",
+        "quote": "designing a device to keep maritime instruments steady on ships"
+      }
+    ]
   }
 }
