@@ -45,6 +45,26 @@ jobs:
           npm ci
           npm run build:android
           npm run check:offline:android
+      # A key that lets a new build install over the old one. See apps/android/README.md.
+      # Pull requests make a throwaway key instead, so that signing is tried every time.
+      - name: Get the signing key
+        env:
+          KEYSTORE_BASE64: ${{ github.event_name == 'push' && secrets.ANDROID_KEYSTORE_BASE64 || '' }}
+          KEYSTORE_PASSWORD: ${{ github.event_name == 'push' && secrets.ANDROID_KEYSTORE_PASSWORD || '' }}
+        run: |
+          key="$RUNNER_TEMP/signing.p12"
+          if [ -n "$KEYSTORE_BASE64" ]; then
+            echo "$KEYSTORE_BASE64" | base64 --decode > "$key"
+            password="$KEYSTORE_PASSWORD"
+          elif [ "$GITHUB_EVENT_NAME" = pull_request ]; then
+            password=throwaway-password
+            keytool -genkeypair -storetype PKCS12 -keystore "$key" -alias couchchaos \
+              -keyalg RSA -keysize 2048 -validity 1 -dname CN=throwaway -storepass "$password"
+          else
+            exit 0
+          fi
+          echo "ANDROID_KEYSTORE=$key" >> "$GITHUB_ENV"
+          echo "ANDROID_KEYSTORE_PASSWORD=$password" >> "$GITHUB_ENV"
       - name: Build the APK
         env:
           BUILD_NUMBER: ${{ github.run_number }}

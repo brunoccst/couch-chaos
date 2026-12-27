@@ -21,3 +21,29 @@ Each pull request installs the APK on emulators with Android 10, 12, 14 and 15 a
 ## If the engine stops
 
 Google's JavaScript engine runs in a process of its own, which Android may end when memory is short. After each event the app keeps a copy of the game in memory, so it starts a new engine and carries on. Phones stay connected.
+
+## Signing key
+
+Without a key of its own, every build is signed with a new test key, and Android will not install it over an older one. A permanent key fixes that. Create it once, on your own computer, and keep the file and its password safe: without them, later builds can't update the installed app.
+
+1. In PowerShell, install a JDK if `keytool` is missing, then open a new window:
+
+   ```powershell
+   winget install EclipseAdoptium.Temurin.17.JDK
+   ```
+
+2. Create the key. It asks for a password, which you choose:
+
+   ```powershell
+   keytool -genkeypair -storetype PKCS12 -keystore couchchaos.p12 -alias couchchaos -keyalg RSA -keysize 4096 -validity 10000 -dname "CN=Couch Chaos"
+   ```
+
+3. Copy the file as text:
+
+   ```powershell
+   [Convert]::ToBase64String([IO.File]::ReadAllBytes("$PWD\couchchaos.p12")) | Set-Clipboard
+   ```
+
+4. In the repository's [Actions secrets](https://github.com/brunoccst/couch-chaos/settings/secrets/actions), add `ANDROID_KEYSTORE_BASE64` (paste) and `ANDROID_KEYSTORE_PASSWORD`.
+
+The next build from `main` uses the key. Uninstall the app once before you install that build. Never commit the key file: the repository is public.
