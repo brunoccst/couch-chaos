@@ -21,6 +21,8 @@ export interface Manifest {
   shell: number;
   /** For the shared content, the CONTENT_API it offers. For a game, the one it needs. */
   content: number;
+  /** A game's name in each language. */
+  names?: Record<string, string>;
 }
 
 /** Ids name folders and addresses, so they are kept plain. */
@@ -37,10 +39,15 @@ export function parseManifest(json: string): Manifest | null {
     return null;
   }
   if (typeof data !== 'object' || data === null) return null;
-  const { id, version, shell, content } = data as Record<string, unknown>;
+  const { id, version, shell, content, names } = data as Record<string, unknown>;
   if (typeof id !== 'string' || !ID.test(id)) return null;
   if (!isNumber(version) || !isNumber(shell) || !isNumber(content)) return null;
-  return { id, version, shell, content };
+  const manifest: Manifest = { id, version, shell, content };
+  if (typeof names === 'object' && names !== null) {
+    const texts = Object.entries(names).filter(([, name]) => typeof name === 'string');
+    manifest.names = Object.fromEntries(texts) as Record<string, string>;
+  }
+  return manifest;
 }
 
 export interface Candidate<Where> {

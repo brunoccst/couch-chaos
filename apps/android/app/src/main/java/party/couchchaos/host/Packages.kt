@@ -15,7 +15,7 @@ import org.json.JSONObject
 /** What this app offers the packages: how it loads and calls them. */
 const val SHELL_API = 1
 
-private const val CONTENT_ID = "content"
+const val CONTENT_ID = "content"
 const val PACKAGES = "packages"
 
 /** The names inside a downloaded version's folder. */
@@ -31,6 +31,8 @@ class Pack private constructor(
     private val shell: Int,
     private val content: Int,
     val builtIn: Boolean,
+    /** A game's name in each language. */
+    val names: JSONObject,
     private val load: () -> Map<String, ByteArray>,
 ) {
     /** Where the pages ask for a game's files. The version keeps an old copy from being reused. */
@@ -57,6 +59,7 @@ class Pack private constructor(
                     manifest.getInt("shell"),
                     manifest.getInt("content"),
                     true,
+                    manifest.optJSONObject("names") ?: JSONObject(),
                 ) { list("").associateWith { name -> context.assets.open("$root/$name").use { it.readBytes() } } }
             }.getOrNull()
 
@@ -70,7 +73,7 @@ class Pack private constructor(
                     }
                 val pack = File(folder, PACK_FILE)
                 check(pack.isFile)
-                Pack(entry.id, entry.version, entry.shell, entry.content, false) {
+                Pack(entry.id, entry.version, entry.shell, entry.content, false, entry.names) {
                     unpack(pack.readBytes(), entry)
                 }
             }.getOrNull()

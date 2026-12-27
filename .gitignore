@@ -32,3 +32,4 @@ local.properties
 *.keystore
 *.p12
 dist-packages/
+dist-test-packages/

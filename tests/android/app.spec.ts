@@ -380,13 +380,15 @@ test('closing an empty game does not ask', async () => {
 function newRelease(title: string, sign = keys): string {
   const sources = mkdtempSync(path(tmpdir(), 'packages-'));
   cpSync('dist-packages', sources, { recursive: true });
+  // A game that was never in the app.
+  cpSync('dist-test-packages', sources, { recursive: true });
   const page = path(sources, 'content/web/index.html');
   writeFileSync(
     page,
     readFileSync(page, 'utf8').replace(/<title>.*<\/title>/, `<title>${title}</title>`),
   );
   let issued = 0;
-  for (const id of ['content', 'bad-answers']) {
+  for (const id of ['content', 'bad-answers', 'tap-first']) {
     const file = path(sources, id, 'manifest.json');
     const manifest = JSON.parse(readFileSync(file, 'utf8')) as { version: number };
     issued = manifest.version += 1000;
@@ -434,10 +436,13 @@ test('updates itself, keeps the update offline and refuses what is not ours', as
     await restart();
     await expect.poll(log, { timeout: 90_000 }).toContain('Looked for updates: UPDATED');
     await expect.poll(phonePage, { timeout: 60_000 }).toContain('Updated from outside');
-    // The new version works: a phone joins and the shared screen shows it.
-    const screen = await sharedScreen();
-    await join(await phone(), 'Ana');
-    await expect(players(screen)).toHaveText(['Ana']);
+    // A new game is downloaded from the lobby.
+    let screen = await sharedScreen();
+    await screen.getByText('Games: Bad Answers Only').click({ timeout: 30_000 });
+    await screen.getByRole('button', { name: /^Download Tap First/ }).click({ timeout: 30_000 });
+    await expect
+      .poll(log, { timeout: 90_000 })
+      .toMatch(/Looked for updates: UPDATED[\s\S]*Looked for updates: UPDATED/);
 
     // Without its source, the app keeps what it downloaded and asks for nothing that day.
     release = null;
@@ -445,6 +450,20 @@ test('updates itself, keeps the update offline and refuses what is not ours', as
     await expect.poll(log, { timeout: 60_000 }).toContain('Looked for updates: NOT_DUE');
     expect(await phonePage()).toContain('Updated from outside');
     expect(asked).toEqual([]);
+
+    // The downloaded game is played without any source.
+    screen = await sharedScreen();
+    await screen.getByText('Games: Bad Answers Only').click({ timeout: 30_000 });
+    await screen.getByRole('radio', { name: 'Tap First' }).check({ timeout: 30_000 });
+    const phones: Page[] = [];
+    for (const name of ['Ana', 'Ben', 'Cleo']) {
+      phones.push(await phone());
+      await join(phones.at(-1)!, name);
+    }
+    await screen.getByRole('button', { name: 'Start' }).click({ timeout: 30_000 });
+    await expect(screen.getByTestId('word')).toHaveText('Now!', { timeout: 30_000 });
+    await phones[1]!.getByRole('button', { name: 'Now!' }).click({ timeout: 30_000 });
+    await expect(phones[1]!.getByTestId('score')).toHaveText('Your score: 1', { timeout: 30_000 });
   } finally {
     release = null;
     adb('shell', 'am', 'force-stop', APP);

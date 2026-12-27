@@ -4,10 +4,16 @@ import {
   rankAddresses,
   type Host,
   type HostPorts,
+  type LobbySettings,
   type NetworkAddress,
 } from '@couch-chaos/host-runtime';
 import { MESSAGES } from '@couch-chaos/i18n';
-import { MAX_MESSAGE_LENGTH, type HostMessage } from '@couch-chaos/protocol';
+import {
+  MAX_MESSAGE_LENGTH,
+  type HostMessage,
+  type Library,
+  type LibraryRequest,
+} from '@couch-chaos/protocol';
 
 /** A game package that the shell has loaded the rules script of. */
 export interface ShellGame {
@@ -16,12 +22,26 @@ export interface ShellGame {
   path: string;
   /** The text of the package's content file. */
   content: string;
+  names?: Record<string, string>;
+  removable?: boolean;
 }
 
 /** What an app tells the game. */
+export type { Library, LibraryRequest, LobbySettings };
+
 export type ShellEvent =
   /** `snapshot` carries on the game of an engine that was lost. */
-  | { type: 'start'; port: number; games: ShellGame[]; snapshot?: string }
+  | {
+      type: 'start';
+      port: number;
+      games: ShellGame[];
+      /** What was chosen in the lobby before the host was reloaded. */
+      settings?: LobbySettings;
+      /** The app can download games. */
+      library?: Library;
+      snapshot?: string;
+    }
+  | { type: 'library'; library: Library }
   | { type: 'connect'; id: string; local: boolean }
   | { type: 'receive'; id: string; raw: string }
   | { type: 'disconnect'; id: string }
@@ -54,6 +74,10 @@ export interface ShellOutput {
    */
   wakeAt?: number | null;
   playerCount: number;
+  /** For the next start, if the host is reloaded. */
+  settings: LobbySettings;
+  /** What screens asked the app to do about updates and games. */
+  requests: LibraryRequest[];
   /** The game after this event. The shell keeps it in memory, to restart a lost engine. */
   snapshot: string;
   /** The longest WebSocket message the shell should accept, in bytes. */
@@ -87,7 +111,8 @@ export function createBridge(
   let now = 0;
   let wakeAt: number | null | undefined;
 
-  let started: { host: Host; game: LoadedGame } | null = null;
+  let started: { host: Host; games: LoadedGame[] } | null = null;
+  const requests: LibraryRequest[] = [];
   let imported: ContentResult | undefined;
 
   const ports: HostPorts = {
@@ -109,19 +134,24 @@ export function createBridge(
     close(id: string) {
       actions.push({ id });
     },
+    library(request) {
+      requests.push(request);
+    },
   };
   function start(event: Extract<ShellEvent, { type: 'start' }>): void {
     port = event.port;
-    // Until the lobby can choose, the first game that loaded is the one hosted.
-    for (const { id, path, content } of event.games) {
+    const loaded = event.games.flatMap(({ id, content, ...listed }) => {
       const definition = definitions().find((candidate) => candidate.id === id);
-      if (!definition) continue;
-      const game = definition.create(content);
-      started = { game, host: createHost(ports, { game: game.module, gamePath: path }) };
-      if (event.snapshot !== undefined) started.host.restore(event.snapshot);
-      return;
-    }
-    throw new Error('No game could be loaded.');
+      return definition ? [{ ...listed, game: definition.create(content) }] : [];
+    });
+    if (!loaded.length) throw new Error('No game could be loaded.');
+    const host = createHost(ports, {
+      games: loaded.map(({ game, ...listed }) => ({ ...listed, module: game.module })),
+      ...(event.settings && { settings: event.settings }),
+    });
+    started = { host, games: loaded.map(({ game }) => game) };
+    if (event.snapshot !== undefined) host.restore(event.snapshot);
+    if (event.library) host.setLibrary(event.library);
   }
 
   function apply(event: ShellEvent): void {
@@ -130,7 +160,7 @@ export function createBridge(
       return;
     }
     if (!started) throw new Error('The host has not been started.');
-    const { host, game } = started;
+    const { host, games } = started;
     switch (event.type) {
       case 'connect':
         host.connect(event.id, { local: event.local });
@@ -145,7 +175,11 @@ export function createBridge(
         host.wake();
         return;
       case 'prompts':
-        imported = game.useContent(event.json);
+        // Only the game that takes prompts so far.
+        imported = games.find((game) => game.module.id === 'bad-answers')?.useContent(event.json);
+        return;
+      case 'library':
+        host.setLibrary(event.library);
         return;
       case 'interfaces':
         host.setAddresses(rankAddresses(event.found));
@@ -169,6 +203,8 @@ export function createBridge(
     const output: ShellOutput = {
       actions: actions.splice(0),
       playerCount,
+      settings: host.settings(),
+      requests: requests.splice(0),
       snapshot: host.snapshot(),
       maxFrameSize: MAX_MESSAGE_LENGTH * 4,
       texts: {

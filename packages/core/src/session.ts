@@ -48,7 +48,7 @@ export interface SessionSnapshot<State> {
   game: State | null;
   timer: { endsAt: number; durationMs: number } | null;
   pausedRemainingMs: number;
-  introShown: boolean;
+  shownIntros: string[];
 }
 
 /**
@@ -70,9 +70,10 @@ export class Session<State, Command, ScreenGame, PlayerGame> {
   private game: State | null = null;
   private timer: { endsAt: number; durationMs: number } | null = null;
   private pausedRemainingMs = 0;
-  private introShown = false;
+  /** The games whose introduction has been shown. */
+  private readonly shownIntros = new Set<string>();
 
-  private readonly module: GameModule<State, Command, ScreenGame, PlayerGame>;
+  private module: GameModule<State, Command, ScreenGame, PlayerGame>;
   private readonly ports: SessionPorts;
 
   constructor(module: GameModule<State, Command, ScreenGame, PlayerGame>, ports: SessionPorts) {
@@ -96,7 +97,7 @@ export class Session<State, Command, ScreenGame, PlayerGame> {
       game: this.game,
       timer: this.timer,
       pausedRemainingMs: this.pausedRemainingMs,
-      introShown: this.introShown,
+      shownIntros: [...this.shownIntros],
     };
   }
 
@@ -119,7 +120,8 @@ export class Session<State, Command, ScreenGame, PlayerGame> {
     this.game = saved.game;
     this.timer = saved.timer && { ...saved.timer };
     this.pausedRemainingMs = saved.pausedRemainingMs;
-    this.introShown = saved.introShown;
+    this.shownIntros.clear();
+    for (const id of saved.shownIntros) this.shownIntros.add(id);
   }
 
   // Players
@@ -174,6 +176,13 @@ export class Session<State, Command, ScreenGame, PlayerGame> {
     return true;
   }
 
+  /** Switches to another game's rules, in the lobby only. The players stay. */
+  useGame(module: GameModule<State, Command, ScreenGame, PlayerGame>): boolean {
+    if (this.phase !== 'lobby') return false;
+    this.module = module;
+    return true;
+  }
+
   canStart(): boolean {
     return this.players.filter((player) => player.connected).length >= MIN_PLAYERS;
   }
@@ -182,7 +191,7 @@ export class Session<State, Command, ScreenGame, PlayerGame> {
   start(): boolean {
     if (this.phase !== 'lobby' || !this.canStart()) return false;
     this.scores.clear();
-    if (this.introShown || this.module.introSteps.length === 0) {
+    if (this.shownIntros.has(this.module.id) || this.module.introSteps.length === 0) {
       this.startGame();
     } else {
       this.phase = 'intro';
@@ -331,7 +340,7 @@ export class Session<State, Command, ScreenGame, PlayerGame> {
   }
 
   private startGame(): void {
-    this.introShown = true;
+    this.shownIntros.add(this.module.id);
     this.ready.clear();
     this.phase = 'playing';
     this.pause = null;

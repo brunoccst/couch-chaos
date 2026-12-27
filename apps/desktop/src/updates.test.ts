@@ -6,7 +6,14 @@ import { packName } from '@couch-chaos/packs';
 import { afterEach, beforeEach, describe, expect, it } from 'vitest';
 import { publish, type Keys } from '../../../tools/publish-updates/publish.ts';
 import { findPackages, loadNewest } from './packages.ts';
-import { update, type UpdateSettings } from './updates.ts';
+import {
+  availableGames,
+  installGame,
+  removeGame,
+  setAutoUpdates,
+  update,
+  type UpdateSettings,
+} from './updates.ts';
 
 const newKeys = (): Keys =>
   generateKeyPairSync('rsa', {
@@ -90,6 +97,46 @@ describe('looking for updates', () => {
     expect(page()).toBe('page 2');
     expect(await update(settings())).toBe('not-due');
     expect(await update(settings(), { force: true })).toBe('up-to-date');
+  });
+
+  it('offers a new game, downloads it on request and removes it again', async () => {
+    release(2);
+    build(join(folder, 'sources-3'), 3);
+    // The same release with one game more.
+    rmSync(served, { recursive: true, force: true });
+    mkdirSync(join(folder, 'sources-3', 'extra'), { recursive: true });
+    const manifest = { id: 'extra', version: 3, shell: 1, content: 1, names: { en: 'Extra' } };
+    const extra = join(folder, 'sources-3', 'extra');
+    writeFileSync(join(extra, 'manifest.json'), JSON.stringify(manifest));
+    writeFileSync(join(extra, 'rules.js'), '');
+    writeFileSync(join(extra, 'content.json'), '[]');
+    publish(join(folder, 'sources-3'), served, 3, keys);
+
+    await update(settings());
+    expect(availableGames(settings()).map((game) => game.names['en'])).toEqual(['Extra']);
+    const games = () =>
+      loadNewest(findPackages(builtIn(), { path: store(), publicKey: keys.publicKey }), (loaded) =>
+        loaded.scripts.games.map(({ id, removable }) => [id, removable]),
+      );
+    expect(games()).toEqual([['quiz', false]]);
+
+    expect(await installGame(settings(), 'extra')).toBe('updated');
+    expect(games()).toEqual([
+      ['extra', true],
+      ['quiz', false],
+    ]);
+    expect(availableGames(settings())).toEqual([]);
+    expect(removeGame(settings(), 'quiz')).toBe(false);
+    expect(removeGame(settings(), 'extra')).toBe(true);
+    expect(games()).toEqual([['quiz', false]]);
+  });
+
+  it('does not look by itself when that is off', async () => {
+    release(2);
+    setAutoUpdates(store(), false);
+    expect(await update(settings())).toBe('not-due');
+    expect(asked).toEqual([]);
+    expect(await update(settings(), { force: true })).toBe('updated');
   });
 
   it('asks for nothing while someone has joined', async () => {

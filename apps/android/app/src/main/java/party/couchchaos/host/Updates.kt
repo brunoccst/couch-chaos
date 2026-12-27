@@ -16,6 +16,7 @@ import java.security.PublicKey
 import java.security.Signature
 import java.security.spec.X509EncodedKeySpec
 import java.util.zip.GZIPInputStream
+import org.json.JSONArray
 import org.json.JSONObject
 
 /*
@@ -29,6 +30,7 @@ private const val UPDATES_URL = "https://github.com/brunoccst/couch-chaos/releas
 
 private const val LIST_FILE = "updates.json"
 private const val STATE_FILE = "state.json"
+private const val SAVED_LIST_FILE = "list.json"
 /** A test's own source of updates. Read only on emulators and other development systems. */
 private const val TEST_SOURCE_FILE = "update-source.json"
 private const val MAX_LIST_BYTES = 256 * 1024
@@ -46,6 +48,7 @@ class Listed(
     val content: Int,
     val size: Long,
     val sha256: String,
+    val names: JSONObject,
 )
 
 class UpdateList(val issued: Long, val packages: List<Listed>)
@@ -94,6 +97,7 @@ fun verifyList(signed: String, publicKey: PublicKey): UpdateList? =
                     entry.getInt("content"),
                     entry.getLong("size"),
                     entry.getString("sha256"),
+                    entry.optJSONObject("names") ?: JSONObject(),
                 )
             }
         UpdateList(list.getLong("issued"), packages)
@@ -119,41 +123,108 @@ private class Busy : IOException()
 /** `idle` is true while nobody has joined. Nothing is asked for otherwise. */
 class Updates(private val context: Context, private val idle: () -> Boolean) {
     private val store = File(context.filesDir, PACKAGES)
-    private val state = File(store, STATE_FILE)
+    private val stateFile = File(store, STATE_FILE)
 
-    /** Looks for newer versions of the installed packages and downloads them. */
-    fun run(force: Boolean = false): Outcome {
-        val now = System.currentTimeMillis()
-        val last = runCatching { JSONObject(state.readText()) }.getOrNull()
-        val checkedAt = last?.optLong("checkedAt") ?: 0
-        if (!force && now - checkedAt in 0 until DAY_MILLIS) return Outcome.NOT_DUE
-        return try {
-            val source = updateSource(context)
-            val signed = download(source.url + LIST_FILE, MAX_LIST_BYTES).decodeToString()
-            val list = checkNotNull(verifyList(signed, source.publicKey)) { "The list is not signed with the right key." }
-            check(list.issued >= (last?.optLong("issued") ?: 0)) { "The list is older than the last one." }
+    private fun state(): JSONObject = runCatching { JSONObject(stateFile.readText()) }.getOrDefault(JSONObject())
 
-            val installed = Pack.findAll(context, source.publicKey)
-            val missing =
-                list.packages.filter { entry ->
-                    val newest = installed.filter { it.id == entry.id }.maxOfOrNull { it.version }
-                    newest != null && entry.shell <= SHELL_API && entry.version > newest
-                }
-            for (entry in missing) keep(source, signed, entry)
-            store.mkdirs()
-            state.writeText(JSONObject().put("issued", list.issued).put("checkedAt", now).toString())
-            if (missing.isEmpty()) {
-                Outcome.UP_TO_DATE
-            } else {
-                prune()
-                Outcome.UPDATED
-            }
+    private fun remember(name: String, value: Any) {
+        store.mkdirs()
+        stateFile.writeText(state().put(name, value).toString())
+    }
+
+    /** Whether the app looks for updates by itself. */
+    var auto: Boolean
+        get() = state().optBoolean("auto", true)
+        set(value) = remember("auto", value)
+
+    private fun installed(): List<Pack> = Pack.findAll(context, updateSource(context).publicKey)
+
+    /** Fetches the list of updates, and keeps it if it is ours and not older than the last. */
+    private fun fetchList(source: UpdateSource): Pair<String, UpdateList> {
+        val signed = download(source.url + LIST_FILE, MAX_LIST_BYTES).decodeToString()
+        val list = checkNotNull(verifyList(signed, source.publicKey)) { "The list is not signed with the right key." }
+        check(list.issued >= state().optLong("issued")) { "The list is older than the last one." }
+        remember("issued", list.issued)
+        File(store, SAVED_LIST_FILE).writeText(signed)
+        return signed to list
+    }
+
+    /** The installed packages that the list has something newer for. */
+    private fun wanted(list: UpdateList): List<Listed> {
+        val installed = installed()
+        return list.packages.filter { entry ->
+            val newest = installed.filter { it.id == entry.id }.maxOfOrNull { it.version }
+            newest != null && entry.shell <= SHELL_API && entry.version > newest
+        }
+    }
+
+    private fun attempt(task: () -> Outcome): Outcome =
+        try {
+            task()
         } catch (error: Busy) {
             Outcome.BUSY
         } catch (error: Exception) {
             Log.w("CouchChaos", "Looking for updates failed", error)
             Outcome.FAILED
         }
+
+    /** Looks for newer versions of the installed packages and downloads them. */
+    fun run(force: Boolean = false): Outcome {
+        val now = System.currentTimeMillis()
+        if (!force && (!auto || now - state().optLong("checkedAt") in 0 until DAY_MILLIS)) return Outcome.NOT_DUE
+        return attempt {
+            val source = updateSource(context)
+            val (signed, list) = fetchList(source)
+            val missing = wanted(list)
+            for (entry in missing) keep(source, signed, entry)
+            remember("checkedAt", now)
+            if (missing.isEmpty()) {
+                Outcome.UP_TO_DATE
+            } else {
+                prune()
+                Outcome.UPDATED
+            }
+        }
+    }
+
+    /** Downloads a game that is not installed, along with anything newer that is. */
+    fun install(id: String): Outcome =
+        attempt {
+            val source = updateSource(context)
+            val (signed, list) = fetchList(source)
+            val entry = list.packages.firstOrNull { it.id == id }
+            check(entry != null && id != CONTENT_ID && entry.shell <= SHELL_API) { "$id cannot be downloaded." }
+            for (update in wanted(list)) keep(source, signed, update)
+            keep(source, signed, entry)
+            prune()
+            Outcome.UPDATED
+        }
+
+    /** Removes a downloaded game. One that came with the app stays. */
+    fun remove(id: String): Boolean {
+        val found = installed().filter { it.id == id }
+        if (found.isEmpty() || id == CONTENT_ID || found.any { it.builtIn }) return false
+        return File(store, id).deleteRecursively()
+    }
+
+    /** The published games that are not installed, as the last list had them. */
+    fun available(): JSONArray {
+        val list =
+            runCatching { File(store, SAVED_LIST_FILE).readText() }.getOrNull()
+                ?.let { verifyList(it, updateSource(context).publicKey) }
+        val installed = installed().map { it.id }.toSet()
+        val games = JSONArray()
+        for (entry in list?.packages.orEmpty()) {
+            if (entry.id == CONTENT_ID || entry.id in installed) continue
+            games.put(
+                JSONObject()
+                    .put("id", entry.id)
+                    .put("names", entry.names)
+                    .put("size", entry.size)
+                    .put("needsNewApp", entry.shell > SHELL_API),
+            )
+        }
+        return games
     }
 
     /** Written aside and moved, so that a version is either complete or not there. */

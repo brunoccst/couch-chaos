@@ -2,7 +2,7 @@ import { networkInterfaces } from 'node:os';
 import { localAddresses } from './addresses.ts';
 import { findPackages, loadNewest, type Downloaded } from './packages.ts';
 import { loadPrompts, promptProblem } from './prompts.ts';
-import { scriptHost, type ScriptHost } from './script-host.ts';
+import { scriptHost, type ScriptHost, type Start } from './script-host.ts';
 import { startServer, type GameServer } from './server.ts';
 
 /** A fixed port keeps firewall rules and saved seats valid between runs. */
@@ -22,7 +22,11 @@ export interface Folders {
 export type Game = GameServer<ScriptHost> & { promptProblem?: string };
 
 /** Serves the newest packages that work. */
-export async function openGame(folders: Folders, ports: readonly number[]): Promise<Game> {
+export async function openGame(
+  folders: Folders,
+  ports: readonly number[],
+  start: Start = {},
+): Promise<Game> {
   const candidates = findPackages(folders.builtIn, folders.downloaded);
   // Loading is tried without a server first, so that a broken download is found and set aside.
   const loaded = loadNewest(candidates, (next) => {
@@ -32,7 +36,7 @@ export async function openGame(folders: Folders, ports: readonly number[]): Prom
   const server = await startServer({
     pages: loaded.pages,
     ports,
-    createHost: scriptHost(loaded.scripts),
+    createHost: scriptHost(loaded.scripts, start),
   });
 
   const builtIn = loaded.content['bad-answers'];
@@ -44,8 +48,8 @@ export async function openGame(folders: Folders, ports: readonly number[]): Prom
 }
 
 /** Starts the server and keeps it up to date about network changes. */
-export async function startGame(folders: Folders): Promise<Game> {
-  const server = await openGame(folders, PREFERRED_PORTS);
+export async function startGame(folders: Folders, start: Start = {}): Promise<Game> {
+  const server = await openGame(folders, PREFERRED_PORTS, start);
   const refresh = () => server.host.setAddresses(localAddresses(networkInterfaces()));
   refresh();
   const timer = setInterval(refresh, ADDRESS_CHECK_MS);

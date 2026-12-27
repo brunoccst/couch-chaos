@@ -8,6 +8,6 @@
     "jsx": "react-jsx",
     "jsxImportSource": "preact"
   },
-  "include": ["packages/web/src", "packages/games/*/ui"],
+  "include": ["packages/web/src", "packages/games/*/ui", "tests/games/*/ui"],
   "exclude": ["**/*.test.ts"]
 }

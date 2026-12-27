@@ -26,7 +26,7 @@ beforeAll(async () => {
           now: () => performance.now(),
           wakeAt: () => {},
         },
-        { game: createBadAnswers(STARTER_PROMPTS) },
+        { games: [{ module: createBadAnswers(STARTER_PROMPTS) }] },
       ),
   });
 });

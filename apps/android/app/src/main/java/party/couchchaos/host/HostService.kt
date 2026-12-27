@@ -12,8 +12,6 @@ import android.net.wifi.WifiManager
 import android.os.Binder
 import android.os.IBinder
 import android.os.PowerManager
-import android.util.Log
-import kotlin.concurrent.thread
 
 private const val CHANNEL = "hosting"
 private const val NOTIFICATION = 1
@@ -56,22 +54,11 @@ class HostService : Service() {
                 .apply { acquire() }
 
         game = GameHost(applicationContext)
+        game.reloaded = { port -> report(Result.success(port)) }
         game.start(
-            ready = { port ->
-                report(Result.success(port))
-                lookForUpdates()
-            },
+            ready = { port -> report(Result.success(port)) },
             failed = { error -> report(Result.failure(error)) },
         )
-    }
-
-    /** Downloads newer packages and, if nobody has joined by then, carries on with them. */
-    private fun lookForUpdates() {
-        thread(name = "updates") {
-            val outcome = Updates(applicationContext) { game.playerCount == 0 }.run()
-            Log.i("CouchChaos", "Looked for updates: $outcome")
-            if (outcome == Outcome.UPDATED) game.reload { port -> report(Result.success(port)) }
-        }
     }
 
     override fun onStartCommand(intent: Intent?, flags: Int, startId: Int) = START_NOT_STICKY

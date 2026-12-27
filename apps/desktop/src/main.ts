@@ -1,8 +1,10 @@
 import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { app, BrowserWindow, dialog, session } from 'electron';
+import type { LibraryRequest } from '@couch-chaos/protocol';
+import { librarian, type Librarian } from './librarian.ts';
 import { startGame, type Folders, type Game } from './shell.ts';
-import { update, UPDATES_URL } from './updates.ts';
+import { UPDATES_URL } from './updates.ts';
 
 /** The running game. An update swaps it for a new one while nobody has joined. */
 let server: Game;
@@ -70,27 +72,52 @@ function show(window: BrowserWindow): void {
   void window.loadURL(`http://localhost:${server.port}/screen.html`);
 }
 
-/** Downloads newer packages and, if nobody has joined by then, carries on with them. */
-async function lookForUpdates(folders: Folders, window: BrowserWindow): Promise<void> {
+/** Starts the game, and the librarian that downloads for it while nobody has joined. */
+async function run(folders: Required<Pick<Folders, 'builtIn' | 'downloaded' | 'data'>>) {
   const { builtIn, downloaded } = folders;
-  if (!downloaded) return;
   // A session of its own, which the rule above for the pages does not cover.
   const internet = session.fromPartition('updates');
   // Without this, a new session fetches a spelling dictionary.
   internet.setSpellCheckerEnabled(false);
   internet.setSpellCheckerLanguages([]);
-  const outcome = await update({
-    url: (!app.isPackaged && process.env.COUCH_CHAOS_UPDATES_URL) || UPDATES_URL,
-    publicKey: downloaded.publicKey,
-    builtIn,
-    store: downloaded.path,
-    fetch: (url, init) => internet.fetch(url, { ...init, credentials: 'omit' }),
-    idle: () => server.host.status().playerCount === 0,
+
+  let window: BrowserWindow | null = null;
+  const books: Librarian = librarian(
+    {
+      url: (!app.isPackaged && process.env.COUCH_CHAOS_UPDATES_URL) || UPDATES_URL,
+      publicKey: downloaded.publicKey,
+      builtIn,
+      store: downloaded.path,
+      fetch: (url, init) => internet.fetch(url, { ...init, credentials: 'omit' }),
+      idle: () => server.host.status().playerCount === 0,
+    },
+    {
+      changed: (library) => server.host.setLibrary(library),
+      // Moves to the new packages at once if nobody has joined, or at the next start.
+      async installed() {
+        if (server.host.status().playerCount > 0) return;
+        const settings = server.host.settings();
+        await server.close();
+        server = await startGame(folders, { ...start(), settings });
+        if (window) show(window);
+      },
+    },
+  );
+  const start = () => ({
+    library: books.current(),
+    onRequest: (request: LibraryRequest) => void books.handle(request).catch(fail),
   });
-  if (outcome !== 'updated' || server.host.status().playerCount > 0) return;
-  await server.close();
-  server = await startGame(folders);
-  show(window);
+
+  server = await startGame(folders, start());
+  window = openWindow();
+  if (server.promptProblem) {
+    void dialog.showMessageBox({ type: 'warning', message: server.promptProblem });
+  }
+  void books.start().catch(fail);
+}
+
+function fail(error: unknown): void {
+  dialog.showErrorBox('Couch Chaos', String(error));
 }
 
 if (!app.requestSingleInstanceLock()) {
@@ -99,21 +126,13 @@ if (!app.requestSingleInstanceLock()) {
   void app.whenReady().then(async () => {
     try {
       const data = app.getPath('userData');
-      const folders: Folders = {
+      await run({
         builtIn: join(__dirname, 'packages'),
         downloaded: {
           path: join(data, 'packages'),
           publicKey: readFileSync(join(__dirname, 'update-key.pem'), 'utf8'),
         },
         data,
-      };
-      server = await startGame(folders);
-      const window = openWindow();
-      if (server.promptProblem) {
-        void dialog.showMessageBox({ type: 'warning', message: server.promptProblem });
-      }
-      void lookForUpdates(folders, window).catch((error: unknown) => {
-        dialog.showErrorBox('Couch Chaos', String(error));
       });
     } catch (error) {
       dialog.showErrorBox('Couch Chaos', String(error));

@@ -17,6 +17,7 @@ import {
 
 const root = join(import.meta.dirname, '../..');
 const out = join(root, 'dist-packages');
+const testOut = join(root, 'dist-test-packages');
 /**
  * When the sources were committed, in seconds, so that both apps and the published updates give
  * the same sources the same version. BUILD_NUMBER overrides it.
@@ -26,8 +27,31 @@ const version = Number(
     execFileSync('git', ['log', '-1', '--format=%ct'], { cwd: root }).toString().trim(),
 );
 
-/** Each game and the file, from the repository root, that holds its editable content. */
-const GAMES: Record<string, string> = { 'bad-answers': 'content/prompts.json' };
+interface Game {
+  /** From the repository root: the game's folder, with src/rules.ts and ui/index.tsx. */
+  folder: string;
+  /** From the repository root: the file that holds its editable content. */
+  content: string;
+  names: Record<string, string>;
+}
+
+const GAMES: Record<string, Game> = {
+  'bad-answers': {
+    folder: 'packages/games/bad-answers',
+    content: 'content/prompts.json',
+    // A name of its own, the same in every language.
+    names: { en: 'Bad Answers Only', de: 'Bad Answers Only', 'pt-BR': 'Bad Answers Only' },
+  },
+};
+
+/** Never published. The tests use it to show that a new game arrives without an installation. */
+const TEST_GAMES: Record<string, Game> = {
+  'tap-first': {
+    folder: 'tests/games/tap-first',
+    content: 'tests/games/tap-first/content.json',
+    names: { en: 'Tap First', de: 'Tipp zuerst', 'pt-BR': 'Toque primeiro' },
+  },
+};
 
 /** A script for the host's JavaScript engine. Both of Android's engines understand this. */
 const script = (entry: string, outfile: string) =>
@@ -41,10 +65,10 @@ const script = (entry: string, outfile: string) =>
     legalComments: 'none',
   });
 
-function manifest(folder: string, id: string): void {
+function manifest(folder: string, id: string, names?: Record<string, string>): void {
   writeFileSync(
     join(folder, MANIFEST_FILE),
-    `${JSON.stringify({ id, version, shell: SHELL_API, content: CONTENT_API })}\n`,
+    `${JSON.stringify({ id, version, shell: SHELL_API, content: CONTENT_API, names })}\n`,
   );
 }
 
@@ -56,11 +80,11 @@ cpSync(join(root, 'packages/web/dist'), join(content, 'web'), { recursive: true 
 await script('packages/android-host/src/main.ts', join(content, 'host.js'));
 manifest(content, CONTENT_ID);
 
-for (const [id, data] of Object.entries(GAMES)) {
-  const game = join(out, id);
+async function buildGame(into: string, id: string, { folder, content, names }: Game) {
+  const game = join(into, id);
   await vite({
     configFile: false,
-    root: join(root, 'packages/games', id, 'ui'),
+    root: join(root, folder, 'ui'),
     // Files are found next to the script, wherever the host serves it.
     base: './',
     plugins: [preact()],
@@ -73,17 +97,22 @@ for (const [id, data] of Object.entries(GAMES)) {
       assetsInlineLimit: 0,
       modulePreload: false,
       rolldownOptions: {
-        input: join(root, 'packages/games', id, 'ui/index.tsx'),
+        input: join(root, folder, 'ui/index.tsx'),
         preserveEntrySignatures: 'strict',
         output: { entryFileNames: 'ui.js', assetFileNames: 'assets/[name]-[hash][extname]' },
       },
     },
   });
   writeFileSync(join(game, 'ui.css'), '');
-  await script(`packages/games/${id}/src/rules.ts`, join(game, 'rules.js'));
-  cpSync(join(root, data), join(game, 'content.json'));
-  manifest(game, id);
+  await script(`${folder}/src/rules.ts`, join(game, 'rules.js'));
+  cpSync(join(root, content), join(game, 'content.json'));
+  manifest(game, id, names);
 }
+
+for (const [id, game] of Object.entries(GAMES)) await buildGame(out, id, game);
+
+rmSync(testOut, { recursive: true, force: true });
+for (const [id, game] of Object.entries(TEST_GAMES)) await buildGame(testOut, id, game);
 
 console.log(
   `dist-packages: version ${version} of ${[CONTENT_ID, ...Object.keys(GAMES)].join(', ')}`,

@@ -56,6 +56,12 @@ class GameHost(private val context: Context) {
     /** The game as of the last event that worked. */
     private var snapshot: String? = null
 
+    /** What is chosen in the lobby, for the host that replaces this one after an update. */
+    private var settings: JSONObject? = null
+
+    /** Called with the port once the pages of new packages can be loaded. */
+    @Volatile var reloaded: (Int) -> Unit = {}
+
     @Volatile var playerCount = 0
         private set
 
@@ -64,6 +70,8 @@ class GameHost(private val context: Context) {
 
     @Volatile var engineName = ""
         private set
+
+    private val librarian = Librarian(context, { playerCount == 0 }, ::showLibrary, ::reload)
 
     /** Calls `ready` with the server's port, or `failed` if the game cannot start. */
     fun start(ready: (Int) -> Unit, failed: (Throwable) -> Unit) {
@@ -74,6 +82,7 @@ class GameHost(private val context: Context) {
                 thread.scheduleWithFixedDelay(::checkAddresses, 0, ADDRESS_CHECK_SECONDS, TimeUnit.SECONDS)
                 Log.i("CouchChaos", "Hosting on port $port with $engineName")
                 ready(port)
+                librarian.start()
             } catch (error: Throwable) {
                 Log.e("CouchChaos", "The game could not start", error)
                 failed(error)
@@ -89,11 +98,16 @@ class GameHost(private val context: Context) {
         server = GameServer(chosen, this, port, output.getLong("maxFrameSize"))
     }
 
+    private fun showLibrary(library: JSONObject) {
+        dispatch(JSONObject().put("type", "library").put("library", library))
+    }
+
     /**
-     * Moves to the newest packages, if nobody has joined, and calls `done` once the pages can be
-     * loaded again. The game in the old engine holds nothing worth keeping then.
+     * Moves to the newest packages, if nobody has joined. Otherwise they are used from the next
+     * start. The game in the old engine holds nothing worth keeping then.
      */
-    fun reload(done: (Int) -> Unit) {
+    private fun reload() {
+        if (thread.isShutdown) return
         thread.execute {
             if (playerCount > 0) return@execute
             try {
@@ -104,7 +118,7 @@ class GameHost(private val context: Context) {
                 snapshot = null
                 startServer()
                 checkAddresses()
-                done(port)
+                reloaded(port)
             } catch (error: Throwable) {
                 Log.e("CouchChaos", "The update could not be loaded", error)
             }
@@ -119,13 +133,21 @@ class GameHost(private val context: Context) {
             engineName = started.name
             started.evaluate(chosen.content.text("host.js") + ";'loaded'")
             val games = JSONArray()
+            val builtIn = context.assets.list(PACKAGES).orEmpty().toSet()
             for (game in chosen.games) {
                 started.evaluate(game.text("rules.js") + ";'loaded'")
                 games.put(
-                    JSONObject().put("id", game.id).put("path", game.path).put("content", game.text("content.json")),
+                    JSONObject()
+                        .put("id", game.id)
+                        .put("path", game.path)
+                        .put("content", game.text("content.json"))
+                        .put("names", game.names)
+                        .put("removable", game.id !in builtIn),
                 )
             }
             val start = JSONObject().put("type", "start").put("port", port).put("games", games)
+            settings?.let { start.put("settings", it) }
+            start.put("library", librarian.current())
             snapshot?.let { start.put("snapshot", it) }
             // The prompts of the host's own go in after the start, which creates the game.
             val output = send(start)
@@ -200,6 +222,7 @@ class GameHost(private val context: Context) {
     }
 
     fun stop() {
+        librarian.stop()
         thread.execute {
             server?.stop()
             engine?.close()
@@ -245,6 +268,9 @@ class GameHost(private val context: Context) {
         // The prompts are loaded before the game is restored, and must not replace what is kept.
         if (event.getString("type") != "prompts") snapshot = output.getString("snapshot")
         playerCount = output.getInt("playerCount")
+        settings = output.getJSONObject("settings")
+        val requests = output.getJSONArray("requests")
+        for (index in 0 until requests.length()) librarian.handle(requests.getJSONObject(index))
         val texts = output.getJSONObject("texts")
         this.texts =
             DialogTexts(

@@ -12,6 +12,10 @@ A package that is altered, incomplete, older than what is there, or made for a n
 
 Downloads are kept in the app's own folder. Uninstalling the app on Android removes them. On a desktop they are in the `packages` folder next to `prompts.json`.
 
+## In the lobby
+
+**Games** lists the installed games. Published games that are not installed have a **Download** button, and downloaded games can be removed. Bad Answers Only comes with the app and stays. The same section has **Check for updates** and a switch for checking automatically. Downloading works while nobody has joined.
+
 ## Publishing
 
 Each build from `main` that passes the emulator tests publishes its packages to the [`updates` release](https://github.com/brunoccst/couch-chaos/releases/tag/updates). `updates.json` lists them with their sizes and SHA-256 fingerprints, signed with the same permanent key as the Android app (`apps/android/README.md`). The public half is `apps/update-key.pem`.

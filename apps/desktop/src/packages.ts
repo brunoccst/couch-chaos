@@ -129,7 +129,7 @@ export interface Loaded {
   content: Record<string, string>;
 }
 
-function open({ content, games }: Selection<Source>): Loaded {
+function open({ content, games }: Selection<Source>, builtIn: ReadonlySet<string>): Loaded {
   const file = (files: Files, name: string): Buffer => {
     const found = files.get(name);
     if (!found) throw new Error(`A package has no ${name}.`);
@@ -149,7 +149,13 @@ function open({ content, games }: Selection<Source>): Loaded {
     for (const [name, bytes] of files) pages.set(`${gamePath(manifest)}${name}`, bytes);
     rules.push(file(files, 'rules.js').toString('utf8'));
     data[manifest.id] = file(files, 'content.json').toString('utf8');
-    return { id: manifest.id, path: gamePath(manifest), content: data[manifest.id]! };
+    return {
+      id: manifest.id,
+      path: gamePath(manifest),
+      content: data[manifest.id]!,
+      ...(manifest.names && { names: manifest.names }),
+      removable: !builtIn.has(manifest.id),
+    };
   });
   return {
     pages,
@@ -167,11 +173,14 @@ export function loadNewest<Result>(
   start: (loaded: Loaded) => Result,
 ): Result {
   let remaining = [...candidates];
+  const builtIn = new Set(
+    candidates.filter(({ where }) => where.builtIn).map(({ manifest }) => manifest.id),
+  );
   for (;;) {
     const chosen = select(remaining);
     if (!chosen || !chosen.games.length) throw new Error(`No usable ${CONTENT_ID} and game.`);
     try {
-      return start(open(chosen));
+      return start(open(chosen, builtIn));
     } catch (error) {
       const downloads = [chosen.content, ...chosen.games].filter((used) => !used.where.builtIn);
       if (!downloads.length) throw error;
