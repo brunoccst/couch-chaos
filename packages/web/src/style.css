@@ -1165,3 +1165,67 @@ textarea {
   font-size: 0.85em;
   gap: 0.5em;
 }
+
+/* A game's own colours on its phones, over whatever its stylesheet draws behind. */
+.phone[data-game] {
+  color: var(--phone-text, var(--paper));
+}
+
+.phone-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  background: var(--phone, transparent);
+}
+
+/* Drawn and moved by a game's stylesheet, which also gives it `display: block`. */
+.scene-change {
+  display: none;
+  position: fixed;
+  inset: 0;
+  z-index: 2;
+  overflow: hidden;
+  pointer-events: none;
+  /* Gone once the change is over, whatever the game draws. */
+  animation: scene-gone 1s step-end forwards;
+}
+
+.scene-change i {
+  position: absolute;
+}
+
+@keyframes scene-gone {
+  to {
+    visibility: hidden;
+  }
+}
+
+:root:is([data-motion='calm'], [data-motion='simple']) .screen .scene-change {
+  display: none;
+}
+
+/* A game's place in the lobby. */
+.game-icon {
+  display: block;
+  width: min(7em, 14vh);
+  height: min(7em, 14vh);
+}
+
+.game-icon.placeholder {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: 0.15rem dashed var(--ink);
+  border-radius: 1em;
+  font-size: 2em;
+  width: min(3.5em, 7vh);
+  height: min(3.5em, 7vh);
+}
+
+[data-testid='game'] .game-icon {
+  display: inline-block;
+  width: 1.8em;
+  height: 1.8em;
+  margin-right: 0.4em;
+  vertical-align: middle;
+}
