@@ -10,6 +10,11 @@ export const en = {
   away: 'away',
   language: 'Language',
   networkAddress: 'Network address',
+  playerCount: '{count} of {max}',
+  closeQuestion: 'Close Couch Chaos?',
+  closeWarning: 'Everyone will be disconnected.',
+  close: 'Close',
+  keepOpen: 'Keep open',
 
   // Phones
   yourName: 'Your name',

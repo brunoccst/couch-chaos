@@ -11,6 +11,11 @@ export const de: Messages = {
   away: 'weg',
   language: 'Sprache',
   networkAddress: 'Netzwerkadresse',
+  playerCount: '{count} von {max}',
+  closeQuestion: 'Couch Chaos schließen?',
+  closeWarning: 'Alle werden getrennt.',
+  close: 'Schließen',
+  keepOpen: 'Offen lassen',
 
   yourName: 'Dein Name',
   join: 'Mitspielen',

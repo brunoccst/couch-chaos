@@ -34,6 +34,8 @@ export interface Host {
   disconnect(connection: ConnectionId): void;
   /** Local network addresses of the host device, most likely first. */
   setAddresses(addresses: readonly string[]): void;
+  /** For the shell's own dialogs, such as confirming before closing. */
+  status(): { playerCount: number; language: Language };
 }
 
 interface Connection {
@@ -202,6 +204,8 @@ export function createHost(ports: HostPorts): Host {
       players = setConnected(players, connection.playerId, false);
       updateAll();
     },
+
+    status: () => ({ playerCount: players.length, language }),
 
     setAddresses(next) {
       const unchanged =

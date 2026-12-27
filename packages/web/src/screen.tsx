@@ -1,0 +1,145 @@
+import { isLanguage, LANGUAGES, MAX_PLAYERS } from '@couch-chaos/core';
+import { fill, MESSAGES, pickLanguage } from '@couch-chaos/i18n';
+import type { ScreenView } from '@couch-chaos/protocol';
+import { render } from 'preact';
+import { useEffect, useRef, useState } from 'preact/hooks';
+import { connect, newCommandId, type Connection } from './connection.ts';
+import { LANGUAGE_NAMES } from './languages.ts';
+import { qrPath } from './qr.ts';
+import './style.css';
+
+function Screen() {
+  const [view, setView] = useState<ScreenView | null>(null);
+  const [online, setOnline] = useState(false);
+  const connection = useRef<Connection | null>(null);
+  const language = view?.language ?? pickLanguage(navigator.languages);
+  const text = MESSAGES[language];
+
+  useEffect(() => {
+    const current = connect({
+      open() {
+        setOnline(true);
+        current.send({ type: 'watch' });
+      },
+      message(message) {
+        if (message.type === 'screen-view') setView(message.view);
+      },
+      lost: () => setOnline(false),
+    });
+    connection.current = current;
+    return () => current.stop();
+  }, []);
+
+  useEffect(() => {
+    document.documentElement.lang = language;
+  }, [language]);
+
+  if (!view) {
+    return (
+      <main class="screen">
+        <p role="status">{text.connecting}</p>
+      </main>
+    );
+  }
+
+  const qr = view.joinUrl === null ? null : qrPath(view.joinUrl);
+
+  return (
+    <main class="screen">
+      <h1>{text.appName}</h1>
+      {!online && <p role="status">{text.reconnecting}</p>}
+
+      <section class="join">
+        <h2>{text.scanToJoin}</h2>
+        {qr ? (
+          <>
+            <svg
+              class="qr"
+              viewBox={`0 0 ${qr.size} ${qr.size}`}
+              shape-rendering="crispEdges"
+              role="img"
+              aria-label={view.joinUrl!}
+            >
+              <rect width={qr.size} height={qr.size} fill="#fff" />
+              <path d={qr.path} fill="#000" />
+            </svg>
+            <p class="address" data-testid="join-url">
+              {view.joinUrl}
+            </p>
+            <p>{text.sameWifi}</p>
+          </>
+        ) : (
+          <p role="alert">{text.noNetwork}</p>
+        )}
+        {view.canControl && view.addresses.length > 1 && (
+          <label>
+            {text.networkAddress}
+            <select
+              value={view.selectedAddress ?? ''}
+              onChange={(event) =>
+                connection.current?.send({
+                  type: 'select-address',
+                  id: newCommandId(),
+                  address: event.currentTarget.value,
+                })
+              }
+            >
+              {view.addresses.map((address) => (
+                <option key={address} value={address}>
+                  {address}
+                </option>
+              ))}
+            </select>
+          </label>
+        )}
+      </section>
+
+      <section class="players">
+        <h2>
+          {text.players}{' '}
+          <small>
+            {fill(text.playerCount, {
+              count: String(view.players.length),
+              max: String(MAX_PLAYERS),
+            })}
+          </small>
+        </h2>
+        {view.players.length === 0 && <p>{text.waitingForPlayers}</p>}
+        <ul data-testid="players">
+          {view.players.map((player) => (
+            <li key={player.id} class={player.connected ? '' : 'away'}>
+              <span class="name">{player.name}</span>
+              {!player.connected && <small> ({text.away})</small>}
+            </li>
+          ))}
+        </ul>
+      </section>
+
+      {view.canControl && (
+        <label class="language">
+          {text.language}
+          <select
+            value={view.language}
+            onChange={(event) => {
+              const next = event.currentTarget.value;
+              if (!isLanguage(next)) return;
+              connection.current?.send({
+                type: 'set-language',
+                id: newCommandId(),
+                language: next,
+              });
+            }}
+          >
+            {LANGUAGES.map((code) => (
+              <option key={code} value={code}>
+                {LANGUAGE_NAMES[code]}
+              </option>
+            ))}
+          </select>
+        </label>
+      )}
+    </main>
+  );
+}
+
+render(<Screen />, document.getElementById('app')!);
