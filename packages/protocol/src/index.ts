@@ -82,6 +82,7 @@ export interface ScreenView extends SessionView {
   language: Language;
   players: ScreenPlayer[];
   rounds: number;
+  roundChoices: readonly number[];
   /** Best first. */
   standings: Standing[];
   canStart: boolean;

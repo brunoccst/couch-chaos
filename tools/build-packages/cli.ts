@@ -19,7 +19,10 @@ const out = join(root, 'dist-packages');
 const version = Number(process.env.BUILD_NUMBER ?? 1);
 
 /** Each game and the file, from the repository root, that holds its editable content. */
-const GAMES: Record<string, string> = { 'bad-answers': 'content/prompts.json' };
+const GAMES: Record<string, string> = {
+  'bad-answers': 'content/prompts.json',
+  'suspiciously-true': 'content/suspiciously-true/facts.json',
+};
 
 /** A script for the host's JavaScript engine. Both of Android's engines understand this. */
 const script = (entry: string, outfile: string) =>

@@ -864,3 +864,8 @@ textarea {
 .game-slot {
   display: contents;
 }
+
+/* Answers that must not give their author away by how they were typed. */
+.caps {
+  text-transform: uppercase;
+}

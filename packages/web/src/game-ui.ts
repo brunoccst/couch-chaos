@@ -45,6 +45,8 @@ export interface GameUi {
   /** The drawing behind the shared screen. */
   backdrop(): string;
   howToPlay(language: Language): string[];
+  /** What the host picks in the lobby, if not "Rounds". */
+  lengthLabel?(language: Language): string;
   /** Changes whenever something new starts to move in the running game. */
   moment(view: ScreenView): string;
   /** One step of the introduction. */

@@ -166,6 +166,7 @@ export function createHost(ports: HostPorts, options: HostOptions): Host {
         connected,
       })),
       rounds: session.rounds,
+      roundChoices: session.roundChoices(),
       standings: session.standings(),
       canStart: session.canStart(),
       gamePath,
