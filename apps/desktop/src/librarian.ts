@@ -53,33 +53,46 @@ export function librarian(
     events.changed(current());
   };
 
-  async function work(during: Library['state'], task: () => Promise<Outcome>): Promise<void> {
+  /** Runs one task at a time. It is over before the screens hear how it ended. */
+  async function alone<T>(task: () => Promise<T>, report: (result: T) => void): Promise<void> {
     if (working) return;
     working = true;
+    let result: T;
     try {
-      show(during);
-      const outcome = await task();
-      if (outcome === 'updated') await events.installed();
-      show(outcome === 'failed' ? 'failed' : outcome === 'up-to-date' ? 'up-to-date' : 'idle');
+      result = await task();
     } finally {
       working = false;
     }
+    // A button that this enables must not be ignored when it is pressed at once.
+    report(result);
   }
 
+  const work = (during: Library['state'], task: () => Promise<Outcome>) =>
+    alone(
+      async () => {
+        show(during);
+        const outcome = await task();
+        if (outcome === 'updated') await events.installed();
+        return outcome;
+      },
+      (outcome) =>
+        show(outcome === 'failed' ? 'failed' : outcome === 'up-to-date' ? 'up-to-date' : 'idle'),
+    );
+
   /** Its outcome is kept apart, so that it is not mistaken for the games' own. */
-  async function lookForApp(): Promise<void> {
-    if (working) return;
-    working = true;
-    try {
-      appCheck = 'checking';
-      events.changed(current());
-      const outcome = await checkApp(settings);
-      appCheck = outcome === 'failed' ? 'failed' : outcome === 'up-to-date' ? 'up-to-date' : 'idle';
-      events.changed(current());
-    } finally {
-      working = false;
-    }
-  }
+  const lookForApp = () =>
+    alone(
+      () => {
+        appCheck = 'checking';
+        events.changed(current());
+        return checkApp(settings);
+      },
+      (outcome) => {
+        appCheck =
+          outcome === 'failed' ? 'failed' : outcome === 'up-to-date' ? 'up-to-date' : 'idle';
+        events.changed(current());
+      },
+    );
 
   return {
     current,

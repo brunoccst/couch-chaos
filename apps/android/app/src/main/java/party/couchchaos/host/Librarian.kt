@@ -65,48 +65,53 @@ class Librarian(
     }
 
     /** Its outcome is kept apart, so that it is not mistaken for the games' own. */
-    private fun lookForApp() {
-        if (thread.isShutdown || !working.compareAndSet(false, true)) return
-        thread.execute {
-            try {
-                appCheck = "checking"
-                changed(current())
-                val outcome = updates.checkApp()
-                Log.i("CouchChaos", "Looked for a newer app: $outcome")
-                appCheck =
-                    when (outcome) {
-                        Outcome.FAILED -> "failed"
-                        Outcome.UP_TO_DATE -> "up-to-date"
-                        else -> "idle"
-                    }
-                changed(current())
-            } catch (error: Exception) {
-                Log.e("CouchChaos", "The library failed", error)
-            } finally {
-                working.set(false)
-            }
+    private fun lookForApp() =
+        alone {
+            appCheck = "checking"
+            changed(current())
+            val outcome = updates.checkApp()
+            Log.i("CouchChaos", "Looked for a newer app: $outcome")
+            appCheck =
+                when (outcome) {
+                    Outcome.FAILED -> "failed"
+                    Outcome.UP_TO_DATE -> "up-to-date"
+                    else -> "idle"
+                }
+            return@alone { changed(current()) }
         }
-    }
 
-    private fun work(during: String, task: () -> Outcome) {
+    private fun work(during: String, task: () -> Outcome) =
+        alone {
+            state = during
+            changed(current())
+            val outcome = task()
+            Log.i("CouchChaos", "Looked for updates: $outcome")
+            state =
+                when (outcome) {
+                    Outcome.FAILED -> "failed"
+                    Outcome.UP_TO_DATE -> "up-to-date"
+                    else -> "idle"
+                }
+            return@alone { if (outcome == Outcome.UPDATED) installed() else changed(current()) }
+        }
+
+    /**
+     * Runs one task at a time. It is over before the screens hear how it ended, which `task`
+     * returns, so that a button which this enables is not ignored when it is pressed at once.
+     */
+    private fun alone(task: () -> () -> Unit) {
         if (thread.isShutdown || !working.compareAndSet(false, true)) return
         thread.execute {
             try {
-                state = during
-                changed(current())
-                val outcome = task()
-                Log.i("CouchChaos", "Looked for updates: $outcome")
-                state =
-                    when (outcome) {
-                        Outcome.FAILED -> "failed"
-                        Outcome.UP_TO_DATE -> "up-to-date"
-                        else -> "idle"
+                val report =
+                    try {
+                        task()
+                    } finally {
+                        working.set(false)
                     }
-                if (outcome == Outcome.UPDATED) installed() else changed(current())
+                report()
             } catch (error: Exception) {
                 Log.e("CouchChaos", "The library failed", error)
-            } finally {
-                working.set(false)
             }
         }
     }
