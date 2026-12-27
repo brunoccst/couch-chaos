@@ -12,6 +12,10 @@ A package that is altered, incomplete, older than what is there, or made for a n
 
 Downloads are kept in the app's own folder. Uninstalling the app on Android removes them. On a desktop they are in the `packages` folder next to `prompts.json`.
 
+## Where a game comes from
+
+`tools/build-packages/games.ts` says for each game how it ships. `app` games are inside the apps and are also published, so fixes reach them. `download` games are only published: they appear in the lobby's list with a **Download** button. `later` games are still being made and reach nobody; the tests build and play them.
+
 ## In the lobby
 
 The button beside **Selected game** names the chosen game. Its card lists the installed games and how each is played. Published games that are not installed have a **Download** button, and downloaded games can be removed. Bad Answers Only comes with the app and stays. The same card has **Check for game updates**. Downloading works while nobody has joined.
