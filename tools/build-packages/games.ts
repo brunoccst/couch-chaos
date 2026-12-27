@@ -1,0 +1,38 @@
+/** Every game, and how it reaches players. Building the packages and the apps both read this. */
+
+export interface Game {
+  /** From the repository root: the game's folder, with src/rules.ts and ui/index.tsx. */
+  folder: string;
+  /** From the repository root: the file that holds its editable content. */
+  content: string;
+  names: Record<string, string>;
+  /**
+   * `app`: carried inside the apps and published. `download`: only published, so players get it
+   * from the lobby's list. `later`: still being made, so neither; only the tests see it.
+   */
+  ships: 'app' | 'download' | 'later';
+}
+
+export const GAMES: Record<string, Game> = {
+  'bad-answers': {
+    folder: 'packages/games/bad-answers',
+    content: 'content/prompts.json',
+    names: { en: 'Bad Answers Only', de: 'Nur schlechte Antworten', 'pt-BR': 'Só respostas ruins' },
+    ships: 'app',
+  },
+  'suspiciously-true': {
+    folder: 'packages/games/suspiciously-true',
+    content: 'content/suspiciously-true/facts.json',
+    names: { en: 'Suspiciously True', de: 'Verdächtig wahr', 'pt-BR': 'Suspeito, mas verdade' },
+    ships: 'app',
+  },
+  'thats-not-a-horse': {
+    folder: 'packages/games/thats-not-a-horse',
+    content: 'content/thats-not-a-horse/prompts.json',
+    names: { en: 'That’s Not a Horse', de: 'Das ist kein Pferd', 'pt-BR': 'Isso não é um cavalo' },
+    ships: 'app',
+  },
+};
+
+/** The ids of the games that the apps carry. */
+export const APP_GAMES = Object.keys(GAMES).filter((id) => GAMES[id]!.ships === 'app');
