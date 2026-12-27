@@ -420,11 +420,15 @@ test('closing an empty game does not ask', async () => {
 });
 
 /** The packages in the APK, with a marked phone page and a later version. */
-function newRelease(title: string, sign = keys): string {
+function newRelease(title: string, sign = keys, later: readonly string[] = []): string {
   const sources = mkdtempSync(path(tmpdir(), 'packages-'));
   cpSync('dist-packages', sources, { recursive: true });
   // A game that was never in the app.
   cpSync('dist-test-packages', sources, { recursive: true });
+  // Games that are not released yet.
+  for (const id of later) {
+    cpSync(path('dist-later-packages', id), path(sources, id), { recursive: true });
+  }
   const page = path(sources, 'content/web/index.html');
   writeFileSync(
     page,
@@ -508,6 +512,54 @@ test('updates itself, keeps the update offline and refuses what is not ours', as
     await expect(screen.getByTestId('word')).toHaveText('Now!', { timeout: 30_000 });
     await phones[1]!.getByRole('button', { name: 'Now!' }).click({ timeout: 30_000 });
     await expect(phones[1]!.getByTestId('score')).toHaveText('Your score: 1', { timeout: 30_000 });
+  } finally {
+    release = null;
+    adb('shell', 'am', 'force-stop', APP);
+    adb('shell', 'run-as', APP, 'rm', '-rf', 'files/packages');
+  }
+});
+
+test('the parade passes on the tablet without freezing it', async ({ browserName }, info) => {
+  void browserName;
+  test.setTimeout(5 * 60_000);
+  try {
+    release = newRelease('With a parade', keys, ['i-saw-everything']);
+    await restart();
+    await expect.poll(log, { timeout: 90_000 }).toContain('Looked for updates: UPDATED');
+    // The app serves the new pages only after it has switched to them.
+    await expect.poll(phonePage, { timeout: 60_000 }).toContain('With a parade');
+    const screen = await sharedScreen();
+    await screen.getByTestId('game').click({ timeout: 30_000 });
+    await screen
+      .getByRole('button', { name: /^Download I Saw Everything/ })
+      .click({ timeout: 30_000 });
+    await screen
+      .getByRole('button', { name: 'I Saw Everything', exact: true })
+      .click({ timeout: 90_000 });
+    await screen.getByRole('button', { name: 'Save' }).click();
+    const phones: Page[] = [];
+    for (const name of ['Ana', 'Ben', 'Cleo']) {
+      phones.push(await phone());
+      await join(phones.at(-1)!, name);
+    }
+    await screen.getByRole('button', { name: 'Start' }).click({ timeout: 30_000 });
+    for (const page of phones) {
+      await page.getByRole('button', { name: 'Got it' }).click({ timeout: 30_000 });
+    }
+    // The tablet's own screen draws the same parade as this one.
+    await expect(screen.getByTestId('parade')).toHaveAttribute('data-walkers', '6', {
+      timeout: 30_000,
+    });
+    await sleep(5000);
+    await info.attach('parade', {
+      body: adb('exec-out', 'screencap', '-p'),
+      contentType: 'image/png',
+    });
+    await expect(screen.getByTestId('prompt')).toBeVisible({ timeout: 30_000 });
+    await screen.getByRole('button', { name: 'Pause', exact: true }).click({ timeout: 30_000 });
+    // It still draws, and Android did not report it as stuck.
+    await shows('Question 1 of 3');
+    expect(adb('logcat', '-d').toString()).not.toContain(`ANR in ${APP}`);
   } finally {
     release = null;
     adb('shell', 'am', 'force-stop', APP);

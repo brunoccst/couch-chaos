@@ -1,0 +1,17 @@
+{
+  "name": "@couch-chaos/i-saw-everything",
+  "private": true,
+  "type": "module",
+  "exports": {
+    ".": "./src/index.ts",
+    "./texts": "./src/texts.ts",
+    "./definition": "./src/definition.ts",
+    "./ui": "./ui/index.tsx"
+  },
+  "dependencies": {
+    "@couch-chaos/core": "*",
+    "@couch-chaos/protocol": "*",
+    "@couch-chaos/web": "*",
+    "preact": "^11.3.0"
+  }
+}

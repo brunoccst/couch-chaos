@@ -1,0 +1,702 @@
+{
+  "openings": [
+    {
+      "id": "music-box",
+      "en": {
+        "opening": "The music box in the attic began to play by itself.",
+        "chapters": [
+          "Then the lid slowly lifted, and",
+          "Under the floorboards, something answered",
+          "The candle went out just as",
+          "On the stroke of midnight",
+          "The last note stuck, and"
+        ]
+      },
+      "de": {
+        "opening": "Die Spieluhr auf dem Dachboden fing von allein an zu spielen.",
+        "chapters": [
+          "Dann hob sich langsam der Deckel, und",
+          "Unter den Dielen antwortete etwas:",
+          "Die Kerze ging aus, gerade als",
+          "Punkt Mitternacht",
+          "Der letzte Ton blieb hängen, und"
+        ]
+      },
+      "pt-BR": {
+        "opening": "A caixinha de música do sótão começou a tocar sozinha.",
+        "chapters": [
+          "Então a tampa se abriu devagar, e",
+          "Debaixo do assoalho, algo respondeu:",
+          "A vela se apagou bem quando",
+          "À meia-noite em ponto",
+          "A última nota engasgou, e"
+        ]
+      }
+    },
+    {
+      "id": "grandmother",
+      "en": {
+        "opening": "Grandmother’s portrait had never winked before tonight.",
+        "chapters": [
+          "Her painted finger pointed at",
+          "From inside the wardrobe came",
+          "We were about to leave when",
+          "The mirror showed us that",
+          "Just before dawn, Grandmother"
+        ]
+      },
+      "de": {
+        "opening": "Omas Porträt hatte bis heute Abend noch nie gezwinkert.",
+        "chapters": [
+          "Ihr gemalter Finger zeigte auf",
+          "Aus dem Schrank kam",
+          "Wir wollten gerade gehen, als",
+          "Der Spiegel zeigte uns, dass",
+          "Kurz vor Sonnenaufgang"
+        ]
+      },
+      "pt-BR": {
+        "opening": "O retrato da vovó nunca tinha piscado antes desta noite.",
+        "chapters": [
+          "O dedo pintado dela apontou para",
+          "De dentro do armário saiu",
+          "Já íamos embora quando",
+          "O espelho nos mostrou que",
+          "Pouco antes do amanhecer, a vovó"
+        ]
+      }
+    },
+    {
+      "id": "letter",
+      "en": {
+        "opening": "A letter slid under the attic door, dated a hundred years from now.",
+        "chapters": [
+          "The first sentence warned us that",
+          "Folded inside the envelope was",
+          "We burned it, but",
+          "The postman came back and",
+          "At the bottom, in our own handwriting,"
+        ]
+      },
+      "de": {
+        "opening": "Ein Brief rutschte unter der Tür durch, datiert in hundert Jahren.",
+        "chapters": [
+          "Der erste Satz warnte uns, dass",
+          "Im Umschlag steckte außerdem",
+          "Wir verbrannten ihn, aber",
+          "Der Postbote kam zurück und",
+          "Ganz unten, in unserer eigenen Schrift,"
+        ]
+      },
+      "pt-BR": {
+        "opening": "Uma carta passou por baixo da porta, datada de daqui a cem anos.",
+        "chapters": [
+          "A primeira frase avisava que",
+          "Dobrado dentro do envelope havia",
+          "Queimamos a carta, mas",
+          "O carteiro voltou e",
+          "No fim da página, com a nossa letra,"
+        ]
+      }
+    },
+    {
+      "id": "dolls",
+      "en": {
+        "opening": "There were seven dolls on the shelf, and now there are eight.",
+        "chapters": [
+          "The new doll whispered that",
+          "One by one the others",
+          "We hid in the old trunk until",
+          "Its tiny shoes left tracks that",
+          "When we counted again,"
+        ]
+      },
+      "de": {
+        "opening": "Sieben Puppen saßen im Regal, und jetzt sind es acht.",
+        "chapters": [
+          "Die neue Puppe flüsterte, dass",
+          "Eine nach der anderen",
+          "Wir versteckten uns in der Truhe, bis",
+          "Ihre kleinen Schuhe hinterließen Spuren, die",
+          "Als wir noch einmal zählten,"
+        ]
+      },
+      "pt-BR": {
+        "opening": "Havia sete bonecas na estante, e agora são oito.",
+        "chapters": [
+          "A boneca nova sussurrou que",
+          "Uma por uma, as outras",
+          "Nos escondemos no baú até que",
+          "Os sapatinhos dela deixaram marcas que",
+          "Quando contamos de novo,"
+        ]
+      }
+    },
+    {
+      "id": "clock",
+      "en": {
+        "opening": "The broken clock struck thirteen.",
+        "chapters": [
+          "At that very moment, the stairs",
+          "Out of the clock climbed",
+          "Time ran backwards, so",
+          "Every shadow in the room",
+          "When the clock struck fourteen,"
+        ]
+      },
+      "de": {
+        "opening": "Die kaputte Uhr schlug dreizehn.",
+        "chapters": [
+          "Im selben Moment begann die Treppe",
+          "Aus der Uhr kletterte",
+          "Die Zeit lief rückwärts, also",
+          "Jeder Schatten im Raum",
+          "Als die Uhr vierzehn schlug,"
+        ]
+      },
+      "pt-BR": {
+        "opening": "O relógio quebrado bateu treze horas.",
+        "chapters": [
+          "Nesse exato momento, a escada",
+          "De dentro do relógio saiu",
+          "O tempo correu para trás, então",
+          "Cada sombra do cômodo",
+          "Quando o relógio bateu catorze,"
+        ]
+      }
+    },
+    {
+      "id": "soup",
+      "en": {
+        "opening": "Someone had set the attic table for dinner, and the soup was still warm.",
+        "chapters": [
+          "Under the first lid we found",
+          "The host finally appeared, wearing",
+          "Nobody dared to refuse when",
+          "The chairs crept closer and",
+          "For dessert,"
+        ]
+      },
+      "de": {
+        "opening": "Jemand hatte den Tisch gedeckt, und die Suppe war noch warm.",
+        "chapters": [
+          "Unter dem ersten Deckel fanden wir",
+          "Endlich erschien der Gastgeber und trug",
+          "Niemand wagte abzulehnen, als",
+          "Die Stühle rückten näher und",
+          "Zum Nachtisch"
+        ]
+      },
+      "pt-BR": {
+        "opening": "Alguém tinha posto a mesa no sótão, e a sopa ainda estava quente.",
+        "chapters": [
+          "Debaixo da primeira tampa achamos",
+          "O anfitrião apareceu enfim, vestindo",
+          "Ninguém ousou recusar quando",
+          "As cadeiras foram chegando perto e",
+          "De sobremesa,"
+        ]
+      }
+    },
+    {
+      "id": "bats",
+      "en": {
+        "opening": "The bats hung in a circle, as if they were holding a meeting.",
+        "chapters": [
+          "Their leader announced that",
+          "The youngest bat flew down and",
+          "We tried to sneak out, but",
+          "In the middle of the circle",
+          "The meeting ended when"
+        ]
+      },
+      "de": {
+        "opening": "Die Fledermäuse hingen im Kreis, als hielten sie eine Sitzung ab.",
+        "chapters": [
+          "Ihre Chefin verkündete, dass",
+          "Die jüngste Fledermaus flog herunter und",
+          "Wir wollten uns davonschleichen, aber",
+          "In der Mitte des Kreises",
+          "Die Sitzung endete, als"
+        ]
+      },
+      "pt-BR": {
+        "opening": "Os morcegos estavam pendurados em roda, como numa reunião.",
+        "chapters": [
+          "A líder deles anunciou que",
+          "O morceguinho mais novo voou até nós e",
+          "Tentamos sair de fininho, mas",
+          "No meio da roda",
+          "A reunião acabou quando"
+        ]
+      }
+    },
+    {
+      "id": "suitcase",
+      "en": {
+        "opening": "An old suitcase started knocking from the inside.",
+        "chapters": [
+          "When we opened it a crack,",
+          "Whatever was in there asked for",
+          "It followed us to the window, where",
+          "Its owner returned to say",
+          "Before the suitcase snapped shut,"
+        ]
+      },
+      "de": {
+        "opening": "Ein alter Koffer begann von innen zu klopfen.",
+        "chapters": [
+          "Als wir ihn einen Spalt öffneten,",
+          "Was auch immer drin war, verlangte",
+          "Es folgte uns zum Fenster, wo",
+          "Der Besitzer kam zurück und sagte:",
+          "Bevor der Koffer zuschnappte,"
+        ]
+      },
+      "pt-BR": {
+        "opening": "Uma mala velha começou a bater por dentro.",
+        "chapters": [
+          "Quando abrimos uma frestinha,",
+          "Seja lá o que fosse, pediu",
+          "Aquilo nos seguiu até a janela, onde",
+          "O dono voltou para dizer que",
+          "Antes de a mala se fechar de estalo,"
+        ]
+      }
+    },
+    {
+      "id": "footsteps",
+      "en": {
+        "opening": "We heard footsteps on the ceiling, and we were already in the attic.",
+        "chapters": [
+          "Above the roof,",
+          "A trapdoor we had never seen",
+          "The footsteps stopped right when",
+          "Somebody shouted down that",
+          "The final step landed"
+        ]
+      },
+      "de": {
+        "opening": "Wir hörten Schritte an der Decke, dabei waren wir schon ganz oben.",
+        "chapters": [
+          "Über dem Dach",
+          "Eine Falltür, die wir nie gesehen hatten,",
+          "Die Schritte hielten an, genau als",
+          "Jemand rief herunter, dass",
+          "Der letzte Schritt landete"
+        ]
+      },
+      "pt-BR": {
+        "opening": "Ouvimos passos no teto, e já estávamos no sótão.",
+        "chapters": [
+          "Em cima do telhado,",
+          "Um alçapão que nunca tínhamos visto",
+          "Os passos pararam bem quando",
+          "Alguém gritou lá de cima que",
+          "O último passo caiu"
+        ]
+      }
+    },
+    {
+      "id": "cat",
+      "en": {
+        "opening": "The cat stared at the empty corner and said, “Not again.”",
+        "chapters": [
+          "According to the cat,",
+          "From the corner slowly grew",
+          "The cat made a deal that",
+          "Our only weapon was",
+          "As the sun came up, the cat"
+        ]
+      },
+      "de": {
+        "opening": "Die Katze starrte in die leere Ecke und sagte: „Nicht schon wieder.“",
+        "chapters": [
+          "Laut der Katze",
+          "Aus der Ecke wuchs langsam",
+          "Die Katze schloss einen Handel ab:",
+          "Unsere einzige Waffe war",
+          "Als die Sonne aufging,"
+        ]
+      },
+      "pt-BR": {
+        "opening": "O gato encarou o canto vazio e disse: “De novo, não.”",
+        "chapters": [
+          "Segundo o gato,",
+          "Do canto foi crescendo",
+          "O gato fechou um acordo:",
+          "Nossa única arma era",
+          "Quando o sol nasceu, o gato"
+        ]
+      }
+    },
+    {
+      "id": "photo",
+      "en": {
+        "opening": "In the old photo there was a stranger, and the stranger was moving closer.",
+        "chapters": [
+          "In the next photo,",
+          "The camera started to",
+          "We turned around and",
+          "To trap the stranger, we",
+          "The last picture shows"
+        ]
+      },
+      "de": {
+        "opening": "Auf dem alten Foto war ein Fremder, und er kam immer näher.",
+        "chapters": [
+          "Auf dem nächsten Foto",
+          "Die Kamera begann",
+          "Wir drehten uns um und",
+          "Um den Fremden zu fangen,",
+          "Das letzte Bild zeigt"
+        ]
+      },
+      "pt-BR": {
+        "opening": "Na foto antiga havia um estranho, e ele estava chegando mais perto.",
+        "chapters": [
+          "Na foto seguinte,",
+          "A câmera começou a",
+          "Olhamos para trás e",
+          "Para prender o estranho, nós",
+          "A última foto mostra"
+        ]
+      }
+    },
+    {
+      "id": "lamp",
+      "en": {
+        "opening": "The lamp flickered in a pattern, and it spelled our names.",
+        "chapters": [
+          "Next it spelled out",
+          "The wires led us to",
+          "When the bulb burst,",
+          "In the dark, a polite voice",
+          "Then every light in town"
+        ]
+      },
+      "de": {
+        "opening": "Die Lampe flackerte in einem Muster und buchstabierte unsere Namen.",
+        "chapters": [
+          "Als Nächstes buchstabierte sie",
+          "Die Kabel führten uns zu",
+          "Als die Birne platzte,",
+          "Im Dunkeln sagte eine höfliche Stimme,",
+          "Dann gingen in der ganzen Stadt"
+        ]
+      },
+      "pt-BR": {
+        "opening": "A lâmpada piscou num padrão e soletrou os nossos nomes.",
+        "chapters": [
+          "Depois ela soletrou",
+          "Os fios nos levaram até",
+          "Quando a lâmpada estourou,",
+          "No escuro, uma voz educada",
+          "Então todas as luzes da cidade"
+        ]
+      }
+    }
+  ],
+  "words": [
+    {
+      "en": "soup",
+      "de": "Suppe",
+      "pt-BR": "sopa"
+    },
+    {
+      "en": "sock",
+      "de": "Socke",
+      "pt-BR": "meia"
+    },
+    {
+      "en": "pickle",
+      "de": "Gurke",
+      "pt-BR": "picles"
+    },
+    {
+      "en": "umbrella",
+      "de": "Regenschirm",
+      "pt-BR": "guarda-chuva"
+    },
+    {
+      "en": "banana",
+      "de": "Banane",
+      "pt-BR": "banana"
+    },
+    {
+      "en": "trumpet",
+      "de": "Trompete",
+      "pt-BR": "trombeta"
+    },
+    {
+      "en": "cheese",
+      "de": "Käse",
+      "pt-BR": "queijo"
+    },
+    {
+      "en": "slipper",
+      "de": "Pantoffel",
+      "pt-BR": "chinelo"
+    },
+    {
+      "en": "ladder",
+      "de": "Leiter",
+      "pt-BR": "escada"
+    },
+    {
+      "en": "teapot",
+      "de": "Teekanne",
+      "pt-BR": "bule"
+    },
+    {
+      "en": "mustard",
+      "de": "Senf",
+      "pt-BR": "mostarda"
+    },
+    {
+      "en": "wig",
+      "de": "Perücke",
+      "pt-BR": "peruca"
+    },
+    {
+      "en": "goose",
+      "de": "Gans",
+      "pt-BR": "ganso"
+    },
+    {
+      "en": "sausage",
+      "de": "Wurst",
+      "pt-BR": "salsicha"
+    },
+    {
+      "en": "button",
+      "de": "Knopf",
+      "pt-BR": "botão"
+    },
+    {
+      "en": "bucket",
+      "de": "Eimer",
+      "pt-BR": "balde"
+    },
+    {
+      "en": "pancake",
+      "de": "Pfannkuchen",
+      "pt-BR": "panqueca"
+    },
+    {
+      "en": "toothbrush",
+      "de": "Zahnbürste",
+      "pt-BR": "escova"
+    },
+    {
+      "en": "accordion",
+      "de": "Akkordeon",
+      "pt-BR": "sanfona"
+    },
+    {
+      "en": "carrot",
+      "de": "Karotte",
+      "pt-BR": "cenoura"
+    },
+    {
+      "en": "sofa",
+      "de": "Sofa",
+      "pt-BR": "sofá"
+    },
+    {
+      "en": "jelly",
+      "de": "Wackelpudding",
+      "pt-BR": "gelatina"
+    },
+    {
+      "en": "broom",
+      "de": "Besen",
+      "pt-BR": "vassoura"
+    },
+    {
+      "en": "pineapple",
+      "de": "Ananas",
+      "pt-BR": "abacaxi"
+    },
+    {
+      "en": "bicycle",
+      "de": "Fahrrad",
+      "pt-BR": "bicicleta"
+    },
+    {
+      "en": "mirror",
+      "de": "Spiegel",
+      "pt-BR": "espelho"
+    },
+    {
+      "en": "onion",
+      "de": "Zwiebel",
+      "pt-BR": "cebola"
+    },
+    {
+      "en": "pillow",
+      "de": "Kissen",
+      "pt-BR": "travesseiro"
+    },
+    {
+      "en": "spoon",
+      "de": "Löffel",
+      "pt-BR": "colher"
+    },
+    {
+      "en": "cactus",
+      "de": "Kaktus",
+      "pt-BR": "cacto"
+    },
+    {
+      "en": "helmet",
+      "de": "Helm",
+      "pt-BR": "capacete"
+    },
+    {
+      "en": "noodle",
+      "de": "Nudel",
+      "pt-BR": "macarrão"
+    },
+    {
+      "en": "balloon",
+      "de": "Ballon",
+      "pt-BR": "balão"
+    },
+    {
+      "en": "hamster",
+      "de": "Hamster",
+      "pt-BR": "hamster"
+    },
+    {
+      "en": "kettle",
+      "de": "Kessel",
+      "pt-BR": "chaleira"
+    },
+    {
+      "en": "moustache",
+      "de": "Schnurrbart",
+      "pt-BR": "bigode"
+    },
+    {
+      "en": "pudding",
+      "de": "Pudding",
+      "pt-BR": "pudim"
+    },
+    {
+      "en": "stamp",
+      "de": "Briefmarke",
+      "pt-BR": "selo"
+    },
+    {
+      "en": "shovel",
+      "de": "Schaufel",
+      "pt-BR": "pá"
+    },
+    {
+      "en": "waffle",
+      "de": "Waffel",
+      "pt-BR": "waffle"
+    },
+    {
+      "en": "pyjamas",
+      "de": "Schlafanzug",
+      "pt-BR": "pijama"
+    },
+    {
+      "en": "duck",
+      "de": "Ente",
+      "pt-BR": "pato"
+    },
+    {
+      "en": "tractor",
+      "de": "Traktor",
+      "pt-BR": "trator"
+    },
+    {
+      "en": "biscuit",
+      "de": "Keks",
+      "pt-BR": "biscoito"
+    },
+    {
+      "en": "frog",
+      "de": "Frosch",
+      "pt-BR": "sapo"
+    },
+    {
+      "en": "vacuum cleaner",
+      "de": "Staubsauger",
+      "pt-BR": "aspirador"
+    },
+    {
+      "en": "coconut",
+      "de": "Kokosnuss",
+      "pt-BR": "coco"
+    },
+    {
+      "en": "glove",
+      "de": "Handschuh",
+      "pt-BR": "luva"
+    },
+    {
+      "en": "dentist",
+      "de": "Zahnarzt",
+      "pt-BR": "dentista"
+    },
+    {
+      "en": "yogurt",
+      "de": "Joghurt",
+      "pt-BR": "iogurte"
+    },
+    {
+      "en": "snail",
+      "de": "Schnecke",
+      "pt-BR": "caracol"
+    },
+    {
+      "en": "candle",
+      "de": "Kerze",
+      "pt-BR": "vela"
+    },
+    {
+      "en": "homework",
+      "de": "Hausaufgaben",
+      "pt-BR": "dever"
+    },
+    {
+      "en": "pumpkin",
+      "de": "Kürbis",
+      "pt-BR": "abóbora"
+    },
+    {
+      "en": "suitcase",
+      "de": "Koffer",
+      "pt-BR": "mala"
+    },
+    {
+      "en": "sandwich",
+      "de": "Butterbrot",
+      "pt-BR": "sanduíche"
+    },
+    {
+      "en": "tuba",
+      "de": "Tuba",
+      "pt-BR": "tuba"
+    },
+    {
+      "en": "feather",
+      "de": "Feder",
+      "pt-BR": "pena"
+    },
+    {
+      "en": "potato",
+      "de": "Kartoffel",
+      "pt-BR": "batata"
+    },
+    {
+      "en": "invoice",
+      "de": "Rechnung",
+      "pt-BR": "boleto"
+    }
+  ]
+}
