@@ -1,0 +1,32 @@
+import { describe, expect, it } from 'vitest';
+import { MAX_MESSAGE_LENGTH, parseClientMessage } from './index.ts';
+
+const parse = (value: unknown) => parseClientMessage(JSON.stringify(value));
+
+describe('parseClientMessage', () => {
+  it('keeps only the known fields', () => {
+    expect(parse({ type: 'join', id: '1', name: 'Ana', admin: true })).toEqual({
+      type: 'join',
+      id: '1',
+      name: 'Ana',
+    });
+  });
+
+  it.each([
+    null,
+    [],
+    'join',
+    { type: 'join', name: 'Ana' },
+    { type: 'join', id: '1', name: 5 },
+    { type: 'rejoin', id: '1' },
+    { type: 'set-language', id: '1', language: 'fr' },
+    { type: 'unknown', id: '1' },
+  ])('rejects %j', (value) => {
+    expect(parse(value)).toBeNull();
+  });
+
+  it('rejects broken or oversized input', () => {
+    expect(parseClientMessage('{')).toBeNull();
+    expect(parse({ type: 'join', id: '1', name: 'a'.repeat(MAX_MESSAGE_LENGTH) })).toBeNull();
+  });
+});

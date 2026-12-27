@@ -1,0 +1,81 @@
+import { cleanName, freeVariation, sameName } from './names.ts';
+
+export const MIN_PLAYERS = 3;
+export const MAX_PLAYERS = 8;
+
+export type PlayerId = string;
+
+export interface Player {
+  readonly id: PlayerId;
+  readonly name: string;
+  /** Secret that lets one phone take this seat again. Sent only to that phone. */
+  readonly rejoinToken: string;
+  readonly connected: boolean;
+}
+
+export type JoinRefusal =
+  | { code: 'bad-name' }
+  | { code: 'game-full' }
+  /** A connected player has this name. */
+  | { code: 'name-taken'; suggestion: string }
+  /** A disconnected player has this name, so the newcomer may be that player. */
+  | { code: 'name-away'; suggestion: string };
+
+export type JoinResult =
+  { ok: true; players: Player[]; player: Player } | ({ ok: false } & JoinRefusal);
+
+export function join(
+  players: readonly Player[],
+  input: string,
+  newSecret: () => string,
+): JoinResult {
+  const name = cleanName(input);
+  if (name === null) return { ok: false, code: 'bad-name' };
+
+  const holder = players.find((player) => sameName(player.name, name));
+  if (holder) {
+    const suggestion = freeVariation(
+      name,
+      players.map((player) => player.name),
+    );
+    return { ok: false, code: holder.connected ? 'name-taken' : 'name-away', suggestion };
+  }
+  if (players.length >= MAX_PLAYERS) return { ok: false, code: 'game-full' };
+
+  const player: Player = { id: newSecret(), name, rejoinToken: newSecret(), connected: true };
+  return { ok: true, players: [...players, player], player };
+}
+
+/**
+ * "That's me": gives a disconnected player's seat to a phone that lost its token.
+ * The old token stops working. Returns null if there is no such disconnected player.
+ */
+export function claim(
+  players: readonly Player[],
+  input: string,
+  newSecret: () => string,
+): { players: Player[]; player: Player } | null {
+  const name = cleanName(input);
+  if (name === null) return null;
+  const holder = players.find((player) => !player.connected && sameName(player.name, name));
+  if (!holder) return null;
+
+  const player: Player = { ...holder, rejoinToken: newSecret(), connected: true };
+  return { players: replace(players, player), player };
+}
+
+export function findByToken(players: readonly Player[], token: string): Player | undefined {
+  return players.find((player) => player.rejoinToken === token);
+}
+
+export function setConnected(
+  players: readonly Player[],
+  id: PlayerId,
+  connected: boolean,
+): Player[] {
+  return players.map((player) => (player.id === id ? { ...player, connected } : player));
+}
+
+function replace(players: readonly Player[], next: Player): Player[] {
+  return players.map((player) => (player.id === next.id ? next : player));
+}
