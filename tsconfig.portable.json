@@ -1,0 +1,15 @@
+{
+  // Shared game code must run on every host, so it gets no Node.js or browser types.
+  "extends": "./tsconfig.base.json",
+  "compilerOptions": {
+    "lib": ["ES2022"],
+    "types": []
+  },
+  "include": [
+    "packages/core/src",
+    "packages/games/*/src",
+    "packages/protocol/src",
+    "packages/host-runtime/src"
+  ],
+  "exclude": ["**/*.test.ts"]
+}
