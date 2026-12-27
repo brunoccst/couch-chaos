@@ -1,0 +1,36 @@
+@font-face {
+  font-family: 'Parade Poster';
+  font-weight: 400;
+  src: url('./fonts/bungee-latin-400-normal.woff2') format('woff2');
+}
+
+[data-game='i-saw-everything'] :is(h2, .prompt, .countdown, .standings strong) {
+  font-family: 'Parade Poster', system-ui, sans-serif;
+}
+
+[data-game='i-saw-everything'] .scene-change {
+  display: block;
+}
+
+/* A float rolls across the screen. */
+[data-game='i-saw-everything'] .scene-change i {
+  position: fixed;
+  top: 0;
+  bottom: 0;
+  left: 0;
+  width: 110%;
+  background: #ffd21f;
+  border-right: 0.6em solid #21162b;
+  animation: parade-float 0.9s ease-in forwards;
+}
+
+[data-game='i-saw-everything'] .scene-change i:last-child {
+  background: #1f9a9a;
+  width: 80%;
+}
+
+@keyframes parade-float {
+  to {
+    transform: translateX(-105%);
+  }
+}

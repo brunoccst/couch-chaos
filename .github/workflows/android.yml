@@ -118,6 +118,10 @@ jobs:
         with:
           name: dist-test-packages
           path: dist-test-packages
+      - uses: actions/upload-artifact@v7
+        with:
+          name: dist-later-packages
+          path: dist-later-packages
 
   emulator:
     needs: build
@@ -152,6 +156,10 @@ jobs:
         with:
           name: dist-test-packages
           path: dist-test-packages
+      - uses: actions/download-artifact@v8
+        with:
+          name: dist-later-packages
+          path: dist-later-packages
       - name: Let the emulator use hardware acceleration
         run: |
           echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' |
@@ -204,6 +212,10 @@ jobs:
         with:
           name: dist-test-packages
           path: dist-test-packages
+      - uses: actions/download-artifact@v8
+        with:
+          name: dist-later-packages
+          path: dist-later-packages
       - name: Let the emulator use hardware acceleration
         run: |
           echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' |

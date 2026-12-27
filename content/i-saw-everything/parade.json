@@ -1,0 +1,296 @@
+{
+  "figures": [
+    {
+      "id": "goose",
+      "en": "Goose",
+      "de": "Gans",
+      "pt-BR": "Ganso"
+    },
+    {
+      "id": "pig",
+      "en": "Pig",
+      "de": "Schwein",
+      "pt-BR": "Porco"
+    },
+    {
+      "id": "frog",
+      "en": "Frog",
+      "de": "Frosch",
+      "pt-BR": "Sapo"
+    },
+    {
+      "id": "bear",
+      "en": "Bear",
+      "de": "Bär",
+      "pt-BR": "Urso"
+    },
+    {
+      "id": "cat",
+      "en": "Cat",
+      "de": "Katze",
+      "pt-BR": "Gato"
+    },
+    {
+      "id": "rabbit",
+      "en": "Rabbit",
+      "de": "Hase",
+      "pt-BR": "Coelho"
+    },
+    {
+      "id": "elephant",
+      "en": "Elephant",
+      "de": "Elefant",
+      "pt-BR": "Elefante"
+    },
+    {
+      "id": "penguin",
+      "en": "Penguin",
+      "de": "Pinguin",
+      "pt-BR": "Pinguim"
+    },
+    {
+      "id": "fox",
+      "en": "Fox",
+      "de": "Fuchs",
+      "pt-BR": "Raposa"
+    },
+    {
+      "id": "mouse",
+      "en": "Mouse",
+      "de": "Maus",
+      "pt-BR": "Rato"
+    },
+    {
+      "id": "cow",
+      "en": "Cow",
+      "de": "Kuh",
+      "pt-BR": "Vaca"
+    },
+    {
+      "id": "lion",
+      "en": "Lion",
+      "de": "Löwe",
+      "pt-BR": "Leão"
+    },
+    {
+      "id": "panda",
+      "en": "Panda",
+      "de": "Panda",
+      "pt-BR": "Panda"
+    },
+    {
+      "id": "sheep",
+      "en": "Sheep",
+      "de": "Schaf",
+      "pt-BR": "Ovelha"
+    },
+    {
+      "id": "crocodile",
+      "en": "Crocodile",
+      "de": "Krokodil",
+      "pt-BR": "Jacaré"
+    },
+    {
+      "id": "owl",
+      "en": "Owl",
+      "de": "Eule",
+      "pt-BR": "Coruja"
+    }
+  ],
+  "hats": [
+    {
+      "id": "crown",
+      "en": "Crown",
+      "de": "Krone",
+      "pt-BR": "Coroa"
+    },
+    {
+      "id": "tophat",
+      "en": "Top hat",
+      "de": "Zylinder",
+      "pt-BR": "Cartola"
+    },
+    {
+      "id": "cowboy",
+      "en": "Cowboy hat",
+      "de": "Cowboyhut",
+      "pt-BR": "Chapéu de caubói"
+    },
+    {
+      "id": "chef",
+      "en": "Chef’s hat",
+      "de": "Kochmütze",
+      "pt-BR": "Chapéu de cozinheiro"
+    },
+    {
+      "id": "party",
+      "en": "Party hat",
+      "de": "Partyhut",
+      "pt-BR": "Chapéu de festa"
+    },
+    {
+      "id": "pirate",
+      "en": "Pirate hat",
+      "de": "Piratenhut",
+      "pt-BR": "Chapéu de pirata"
+    },
+    {
+      "id": "beanie",
+      "en": "Woolly hat",
+      "de": "Wollmütze",
+      "pt-BR": "Gorro de lã"
+    },
+    {
+      "id": "wizard",
+      "en": "Wizard’s hat",
+      "de": "Zauberhut",
+      "pt-BR": "Chapéu de mago"
+    },
+    {
+      "id": "helmet",
+      "en": "Helmet",
+      "de": "Helm",
+      "pt-BR": "Capacete"
+    },
+    {
+      "id": "bucket",
+      "en": "Bucket",
+      "de": "Eimer",
+      "pt-BR": "Balde"
+    },
+    {
+      "id": "bow",
+      "en": "Giant bow",
+      "de": "Riesenschleife",
+      "pt-BR": "Laço gigante"
+    },
+    {
+      "id": "flower",
+      "en": "Flower",
+      "de": "Blume",
+      "pt-BR": "Flor"
+    },
+    {
+      "id": "propeller",
+      "en": "Propeller cap",
+      "de": "Propellerkappe",
+      "pt-BR": "Boné de hélice"
+    },
+    {
+      "id": "sombrero",
+      "en": "Sombrero",
+      "de": "Sombrero",
+      "pt-BR": "Sombreiro"
+    },
+    {
+      "id": "viking",
+      "en": "Horned helmet",
+      "de": "Hörnerhelm",
+      "pt-BR": "Elmo com chifres"
+    },
+    {
+      "id": "pan",
+      "en": "Frying pan",
+      "de": "Bratpfanne",
+      "pt-BR": "Frigideira"
+    }
+  ],
+  "objects": [
+    {
+      "id": "balloon",
+      "en": "Balloon",
+      "de": "Luftballon",
+      "pt-BR": "Balão"
+    },
+    {
+      "id": "umbrella",
+      "en": "Umbrella",
+      "de": "Regenschirm",
+      "pt-BR": "Guarda-chuva"
+    },
+    {
+      "id": "trumpet",
+      "en": "Trumpet",
+      "de": "Trompete",
+      "pt-BR": "Trompete"
+    },
+    {
+      "id": "fish",
+      "en": "Fish",
+      "de": "Fisch",
+      "pt-BR": "Peixe"
+    },
+    {
+      "id": "cake",
+      "en": "Cake",
+      "de": "Torte",
+      "pt-BR": "Bolo"
+    },
+    {
+      "id": "flag",
+      "en": "Flag",
+      "de": "Fahne",
+      "pt-BR": "Bandeira"
+    },
+    {
+      "id": "broom",
+      "en": "Broom",
+      "de": "Besen",
+      "pt-BR": "Vassoura"
+    },
+    {
+      "id": "lantern",
+      "en": "Lantern",
+      "de": "Laterne",
+      "pt-BR": "Lanterna"
+    },
+    {
+      "id": "teapot",
+      "en": "Teapot",
+      "de": "Teekanne",
+      "pt-BR": "Bule"
+    },
+    {
+      "id": "guitar",
+      "en": "Guitar",
+      "de": "Gitarre",
+      "pt-BR": "Violão"
+    },
+    {
+      "id": "ladder",
+      "en": "Ladder",
+      "de": "Leiter",
+      "pt-BR": "Escada"
+    },
+    {
+      "id": "cactus",
+      "en": "Cactus",
+      "de": "Kaktus",
+      "pt-BR": "Cacto"
+    },
+    {
+      "id": "key",
+      "en": "Giant key",
+      "de": "Riesenschlüssel",
+      "pt-BR": "Chave gigante"
+    },
+    {
+      "id": "kite",
+      "en": "Kite",
+      "de": "Drachen",
+      "pt-BR": "Pipa"
+    },
+    {
+      "id": "drum",
+      "en": "Drum",
+      "de": "Trommel",
+      "pt-BR": "Tambor"
+    },
+    {
+      "id": "lollipop",
+      "en": "Lollipop",
+      "de": "Lutscher",
+      "pt-BR": "Pirulito"
+    }
+  ]
+}

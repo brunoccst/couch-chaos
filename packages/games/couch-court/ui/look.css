@@ -1,0 +1,45 @@
+@font-face {
+  font-family: 'Court Engraved';
+  font-weight: 400;
+  src: url('./fonts/cinzel-latin-700-normal.woff2') format('woff2');
+}
+
+[data-game='couch-court'] :is(h2, .prompt, .countdown, .standings strong) {
+  font-family: 'Court Engraved', system-ui, sans-serif;
+}
+
+[data-game='couch-court'] .scene-change {
+  display: block;
+}
+
+/* Two heavy doors swing out of the way. */
+[data-game='couch-court'] .scene-change i {
+  position: fixed;
+  top: 0;
+  bottom: 0;
+  width: 50%;
+  background: #6b4430;
+  border: 0.4em solid #21162b;
+  animation: court-doors 0.8s 0.15s cubic-bezier(0.7, 0, 0.9, 0.4) forwards;
+}
+
+[data-game='couch-court'] .scene-change i:first-child {
+  left: 0;
+}
+
+[data-game='couch-court'] .scene-change i:last-child {
+  right: 0;
+  animation-name: court-doors-right;
+}
+
+@keyframes court-doors {
+  to {
+    transform: translateX(-102%);
+  }
+}
+
+@keyframes court-doors-right {
+  to {
+    transform: translateX(102%);
+  }
+}

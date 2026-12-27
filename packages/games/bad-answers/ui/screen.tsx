@@ -3,6 +3,7 @@ import { fill, MESSAGES } from '@couch-chaos/i18n';
 import type { ScreenView } from '@couch-chaos/protocol';
 import {
   Art,
+  cardsClass,
   Countdown,
   CountUp,
   Cushion,
@@ -61,7 +62,7 @@ function Cards({ view, game }: { view: ScreenView; game: ScreenGame }) {
   const seatOf = (id: string) => view.players.find((player) => player.id === id)?.seat;
   if (game.cards.length === 0) return <p>{text.noAnswers}</p>;
   return (
-    <ul class="cards" data-testid="cards">
+    <ul class={cardsClass(game.cards.length)} data-testid="cards">
       {game.cards.map((card) => (
         <li key={card.id} class={card.result?.winner ? 'winner' : ''}>
           <p class="answer">{card.text}</p>

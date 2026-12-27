@@ -14,6 +14,11 @@ export function playerNames(view: ScreenView, ids: readonly PlayerId[]): string 
     .join(', ');
 }
 
+/** The grid of answers on the shared screen, by how many there are. */
+export function cardsClass(count: number): string {
+  return count > 6 ? 'cards many' : count > 4 ? 'cards several' : 'cards';
+}
+
 interface AnswerFormProps {
   /** Tells a saved half-typed answer apart from one to an earlier question. */
   draftKey: string;
@@ -157,7 +162,7 @@ interface AnswerCardsProps {
 /** The answers on the shared screen, with who wrote and who picked each once revealed. */
 export function AnswerCards({ view, cards, lang, texts }: AnswerCardsProps) {
   return (
-    <ul class={cards.length > 8 ? 'cards many' : 'cards'} data-testid="cards">
+    <ul class={cardsClass(cards.length)} data-testid="cards">
       {cards.map(({ id, text, result }) => {
         const pickers = result ? playerNames(view, result.pickedBy) : '';
         return (
