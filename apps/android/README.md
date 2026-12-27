@@ -16,3 +16,7 @@ GitHub Actions builds the APK. To build it yourself you need JDK 17, the Android
 ```powershell
 gradle -p apps/android :app:assembleDebug
 ```
+
+## Emulator test
+
+Each pull request installs the APK on emulators with Android 10, 12 and 14, then runs `emulator-check.mjs`: it reads the app's report and sends messages to the test page's live connection from outside the emulator. An emulator has its own processor and Android WebView, so it does not replace a test on a real tablet.

@@ -6,6 +6,7 @@ import android.content.ClipData
 import android.content.ClipboardManager
 import android.os.Build
 import android.os.Bundle
+import android.util.Log
 import android.view.WindowInsets
 import android.view.WindowManager
 import android.webkit.WebView
@@ -61,6 +62,8 @@ class MainActivity : Activity() {
 
         worker.execute {
             val report = buildReport()
+            // The emulator test reads the report from the system log.
+            (report.trimEnd() + "\nEND OF REPORT").lines().forEach { Log.i("CouchChaosCheck", it) }
             runOnUiThread { output.text = report }
         }
     }
