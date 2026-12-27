@@ -1,5 +1,7 @@
 appId: io.github.brunoccst.couchchaos
 productName: Couch Chaos
+# Nothing is published or updated online, so no update information is written.
+publish: null
 directories:
   output: release
 files:
@@ -8,6 +10,22 @@ files:
   - package.json
 linux:
   executableName: couch-chaos
+  category: Game
+  artifactName: CouchChaos-${version}-linux-x64.${ext}
+  target:
+    - AppImage
+    - tar.gz
+mac:
+  category: public.app-category.games
+  target:
+    - target: dmg
+      arch: arm64
+  # There is no paid Apple certificate. An ad-hoc signature is the least that
+  # Apple chips will run, and it does not work with the hardened runtime.
+  identity: '-'
+  hardenedRuntime: false
+dmg:
+  artifactName: CouchChaos-${version}-mac-apple-silicon.dmg
 win:
   target:
     - nsis
