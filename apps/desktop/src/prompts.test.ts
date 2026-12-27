@@ -1,7 +1,8 @@
 import { mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
-import { STARTER_PROMPTS } from '@couch-chaos/bad-answers';
+import { parsePrompts, STARTER_PROMPTS } from '@couch-chaos/bad-answers';
+import { definition } from '@couch-chaos/bad-answers/definition';
 import { afterEach, beforeEach, describe, expect, it } from 'vitest';
 import { loadPrompts, PROMPTS_FILE } from './prompts.ts';
 
@@ -10,25 +11,34 @@ beforeEach(() => (folder = mkdtempSync(join(tmpdir(), 'couch-chaos-'))));
 afterEach(() => rmSync(folder, { recursive: true, force: true }));
 
 const file = () => join(folder, PROMPTS_FILE);
+const builtIn = JSON.stringify(STARTER_PROMPTS);
 
 describe('the editable prompt file', () => {
   it('is written on the first start', () => {
-    expect(loadPrompts(folder).prompts).toEqual(STARTER_PROMPTS);
-    expect(JSON.parse(readFileSync(file(), 'utf8'))).toEqual(STARTER_PROMPTS);
+    expect(loadPrompts(folder, builtIn)).toEqual({});
+    expect(readFileSync(file(), 'utf8')).toBe(builtIn);
   });
 
-  it('keeps the host’s changes, and fills in missing languages', () => {
+  it('follows an update while untouched', () => {
+    loadPrompts(folder, builtIn);
+    expect(loadPrompts(folder, '[{ "en": "new" }]')).toEqual({});
+    expect(readFileSync(file(), 'utf8')).toBe('[{ "en": "new" }]');
+  });
+
+  it('keeps the host’s changes, also after an update', () => {
+    loadPrompts(folder, builtIn);
     writeFileSync(file(), '\uFEFF[{ "de": "Nur deutsch" }]');
-    expect(loadPrompts(folder).prompts).toEqual([
+    const { json } = loadPrompts(folder, '[{ "en": "new" }]');
+    expect(parsePrompts(json!)).toEqual([
       { id: 'prompt-1', en: 'Nur deutsch', de: 'Nur deutsch', 'pt-BR': 'Nur deutsch' },
     ]);
   });
 
-  it.each(['[', '[]', '{}', '[{ "en": "" }]'])('falls back and says why for %s', (content) => {
+  it.each(['[', '[]', '{}', '[{ "en": "" }]'])('is refused and left alone for %s', (content) => {
     writeFileSync(file(), content);
-    const result = loadPrompts(folder);
-    expect(result.prompts).toBeUndefined();
-    expect(result.problem).toContain('built-in prompts');
+    const game = definition.create(builtIn);
+    const result = game.useContent(loadPrompts(folder, builtIn).json!);
+    expect(result).toHaveProperty('error');
     expect(readFileSync(file(), 'utf8')).toBe(content);
   });
 });

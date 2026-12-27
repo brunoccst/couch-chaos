@@ -2,7 +2,7 @@ import { cpSync, rmSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 import { build } from 'esbuild';
 
-/** Bundles the desktop app and copies the built pages next to it. Build the web package first. */
+/** Bundles the desktop app and copies the packages next to it. Build those first. */
 const here = (path: string) => fileURLToPath(new URL(path, import.meta.url));
 
 rmSync(here('dist'), { recursive: true, force: true });
@@ -18,4 +18,4 @@ await build({
   minify: true,
   legalComments: 'none',
 });
-cpSync(here('../../packages/web/dist'), here('dist/web'), { recursive: true });
+cpSync(here('../../dist-packages'), here('dist/packages'), { recursive: true });

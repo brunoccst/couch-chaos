@@ -26,3 +26,5 @@ export const badAnswersUi: GameUi = {
   },
   sound,
 };
+
+export default badAnswersUi;

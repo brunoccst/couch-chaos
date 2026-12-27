@@ -1,8 +1,18 @@
+import { definition } from '@couch-chaos/bad-answers/definition';
+import { STARTER_PROMPTS } from '@couch-chaos/bad-answers';
 import { describe, expect, it } from 'vitest';
 import { createBridge, type ShellEvent, type ShellOutput } from './index.ts';
 
+const games = [
+  {
+    id: 'bad-answers',
+    path: '/games/bad-answers/1/',
+    content: JSON.stringify(STARTER_PROMPTS),
+  },
+];
+
 function start() {
-  const bridge = createBridge();
+  const bridge = createBridge(() => [definition]);
   let next = 0;
   const call = (event: ShellEvent) =>
     JSON.parse(
@@ -14,7 +24,11 @@ function start() {
         }),
       ),
     ) as ShellOutput;
-  call({ type: 'start', port: 8321 });
+  call({
+    type: 'start',
+    port: 8321,
+    games,
+  });
   return call;
 }
 
@@ -92,12 +106,12 @@ describe('Android bridge', () => {
     const started = before(send('screen', { type: 'start', id: 'go' }));
     const paused = before(send('screen', { type: 'pause', id: 'wait' }));
 
-    const after = createBridge();
+    const after = createBridge(() => [definition]);
     const call = (event: ShellEvent) =>
       JSON.parse(
         after(JSON.stringify({ event, now: 2000, secrets: Array(64).fill('spare') })),
       ) as ShellOutput;
-    const restored = call({ type: 'start', port: 8321, snapshot: paused.snapshot });
+    const restored = call({ type: 'start', port: 8321, games, snapshot: paused.snapshot });
     expect(restored.playerCount).toBe(3);
     expect(restored.actions).toEqual([]);
     expect(restored.snapshot).toBe(paused.snapshot);
