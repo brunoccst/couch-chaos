@@ -43,6 +43,16 @@ export interface Host {
   wake(): void;
   /** Local network addresses of the host device, most likely first. */
   setAddresses(addresses: readonly string[]): void;
+  /**
+   * Everything the host knows, as text. It holds the players' secret tokens, so a shell
+   * keeps it in memory only.
+   */
+  snapshot(): string;
+  /**
+   * Carries on in a new host, with the same connections still open and the same clock.
+   * Call it before anything else.
+   */
+  restore(snapshot: string): void;
   /** For the shell's own dialogs, such as confirming before closing. */
   status(): { playerCount: number; language: Language };
 }
@@ -57,6 +67,16 @@ interface Connection {
 
 /** The prompts that come with the game, to start an editable copy from. */
 export const STARTER_PROMPTS: readonly Prompt[] = starterPrompts;
+
+interface Saved {
+  session: ReturnType<Session<unknown, unknown, unknown, unknown>['snapshot']>;
+  connections: [ConnectionId, Connection][];
+  seatByCommand: [string, PlayerId][];
+  allowedScreens: string[];
+  screenCodes: [string, string][];
+  addresses: string[];
+  selected: string | null;
+}
 
 export interface HostOptions {
   prompts?: readonly Prompt[];
@@ -367,6 +387,31 @@ export function createHost(ports: HostPorts, options: HostOptions = {}): Host {
       wakingAt = null;
       if (session.wake()) updateAll();
       else scheduleWake();
+    },
+
+    snapshot() {
+      const saved: Saved = {
+        session: session.snapshot(),
+        connections: [...connections],
+        seatByCommand: [...seatByCommand],
+        allowedScreens: [...allowedScreens],
+        screenCodes: [...screenCodes],
+        addresses,
+        selected,
+      };
+      return JSON.stringify(saved);
+    },
+
+    restore(snapshot) {
+      const saved = JSON.parse(snapshot) as Saved;
+      session.restore(saved.session as Parameters<typeof session.restore>[0]);
+      for (const [id, connection] of saved.connections) connections.set(id, connection);
+      for (const [command, player] of saved.seatByCommand) seatByCommand.set(command, player);
+      for (const key of saved.allowedScreens) allowedScreens.add(key);
+      for (const [key, code] of saved.screenCodes) screenCodes.set(key, code);
+      addresses = saved.addresses;
+      selected = saved.selected;
+      scheduleWake();
     },
 
     status: () => ({ playerCount: session.players.length, language: session.language }),

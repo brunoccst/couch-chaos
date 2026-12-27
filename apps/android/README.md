@@ -17,3 +17,7 @@ gradle -p apps/android :app:assembleDebug
 ## Emulator tests
 
 Each pull request installs the APK on emulators with Android 10, 12, 14 and 15 and runs `tests/android`: phones join from outside the emulator while the app runs, leaves the screen and closes. An emulator has its own processor, Wi-Fi and WebView, so it does not replace a test on a real tablet.
+
+## If the engine stops
+
+Google's JavaScript engine runs in a process of its own, which Android may end when memory is short. After each event the app keeps a copy of the game in memory, so it starts a new engine and carries on. Phones stay connected.

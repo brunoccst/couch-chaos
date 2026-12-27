@@ -34,6 +34,23 @@ export interface Standing {
   rank: number;
 }
 
+/** Everything a session knows, as plain data that survives JSON. */
+export interface SessionSnapshot<State> {
+  phase: Phase;
+  players: Player[];
+  language: Language;
+  rounds: number;
+  turn: number;
+  pause: Pause | null;
+  introStep: number;
+  ready: PlayerId[];
+  scores: [PlayerId, number][];
+  game: State | null;
+  timer: { endsAt: number; durationMs: number } | null;
+  pausedRemainingMs: number;
+  introShown: boolean;
+}
+
 /**
  * Players, scores, timers and the order of phases, for any game.
  * Methods that return a boolean return true if something visible changed.
@@ -61,6 +78,48 @@ export class Session<State, Command, ScreenGame, PlayerGame> {
   constructor(module: GameModule<State, Command, ScreenGame, PlayerGame>, ports: SessionPorts) {
     this.module = module;
     this.ports = ports;
+  }
+
+  // Saving
+
+  snapshot(): SessionSnapshot<State> {
+    return {
+      phase: this.phase,
+      players: this.players,
+      language: this.language,
+      rounds: this.rounds,
+      turn: this.turn,
+      pause: this.pause,
+      introStep: this.introStep,
+      ready: [...this.ready],
+      scores: [...this.scores],
+      game: this.game,
+      timer: this.timer,
+      pausedRemainingMs: this.pausedRemainingMs,
+      introShown: this.introShown,
+    };
+  }
+
+  /**
+   * Carries on from a snapshot. The clock of the ports must be the same one, because
+   * running timers are saved as the time at which they end.
+   */
+  restore(saved: SessionSnapshot<State>): void {
+    this.phase = saved.phase;
+    this.players = saved.players;
+    this.language = saved.language;
+    this.rounds = saved.rounds;
+    this.turn = saved.turn;
+    this.pause = saved.pause;
+    this.introStep = saved.introStep;
+    this.ready.clear();
+    for (const id of saved.ready) this.ready.add(id);
+    this.scores.clear();
+    for (const [id, score] of saved.scores) this.scores.set(id, score);
+    this.game = saved.game;
+    this.timer = saved.timer && { ...saved.timer };
+    this.pausedRemainingMs = saved.pausedRemainingMs;
+    this.introShown = saved.introShown;
   }
 
   // Players
