@@ -70,6 +70,7 @@ const html = `<!DOCTYPE html>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Couch Chaos look and sound</title>
+<meta name="claude:search" content="Preview of the art and audio of the party game Couch Chaos: eight cushion characters, two cut-paper scenes, fonts, colours, and buttons that play the music and sound effects.">
 <style>
 ${font('Fredoka', 'fredoka-latin-600-normal.woff2', 600)}
 ${font('Nunito', 'nunito-latin-400-normal.woff2', 400)}
