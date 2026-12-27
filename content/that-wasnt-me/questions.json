@@ -1,0 +1,1450 @@
+[
+  {
+    "id": "boss",
+    "en": {
+      "question": "What would you never admit to your boss?",
+      "decoys": [
+        "I nap in the printer room.",
+        "I still don't know what our company does.",
+        "My camera was never broken."
+      ]
+    },
+    "de": {
+      "question": "Was würdest du deinem Chef niemals gestehen?",
+      "decoys": [
+        "Ich mache Nickerchen im Druckerraum.",
+        "Ich weiß bis heute nicht, was unsere Firma macht.",
+        "Meine Kamera war nie kaputt."
+      ]
+    },
+    "pt-BR": {
+      "question": "O que você nunca confessaria ao seu chefe?",
+      "decoys": [
+        "Eu cochilo na sala da impressora.",
+        "Até hoje não sei o que a nossa empresa faz.",
+        "Minha câmera nunca esteve quebrada."
+      ]
+    }
+  },
+  {
+    "id": "fridge",
+    "en": {
+      "question": "What is hiding at the back of your fridge right now?",
+      "decoys": [
+        "A jar of something that was once jam.",
+        "Half a lemon with a fur coat.",
+        "Seven open mustards."
+      ]
+    },
+    "de": {
+      "question": "Was versteckt sich gerade ganz hinten in deinem Kühlschrank?",
+      "decoys": [
+        "Ein Glas mit etwas, das mal Marmelade war.",
+        "Eine halbe Zitrone im Pelzmantel.",
+        "Sieben offene Senftuben."
+      ]
+    },
+    "pt-BR": {
+      "question": "O que está escondido no fundo da sua geladeira agora?",
+      "decoys": [
+        "Um pote de algo que já foi geleia.",
+        "Meio limão de casaco de pele.",
+        "Sete mostardas abertas."
+      ]
+    }
+  },
+  {
+    "id": "lastsnack",
+    "en": {
+      "question": "What did you last eat standing up?",
+      "decoys": [
+        "Cheese, straight from the packet.",
+        "Cold pasta over the sink.",
+        "A suspicious amount of olives."
+      ]
+    },
+    "de": {
+      "question": "Was hast du zuletzt im Stehen gegessen?",
+      "decoys": [
+        "Käse, direkt aus der Packung.",
+        "Kalte Nudeln über der Spüle.",
+        "Eine verdächtige Menge Oliven."
+      ]
+    },
+    "pt-BR": {
+      "question": "O que você comeu em pé da última vez?",
+      "decoys": [
+        "Queijo, direto do pacote.",
+        "Macarrão frio em cima da pia.",
+        "Uma quantidade suspeita de azeitonas."
+      ]
+    }
+  },
+  {
+    "id": "shower",
+    "en": {
+      "question": "What do you sing in the shower?",
+      "decoys": [
+        "The jingle from an old advert.",
+        "Every power ballad, very badly.",
+        "A song I made up about shampoo."
+      ]
+    },
+    "de": {
+      "question": "Was singst du unter der Dusche?",
+      "decoys": [
+        "Die Melodie aus einer alten Werbung.",
+        "Jede Powerballade, sehr schlecht.",
+        "Ein selbst erfundenes Lied über Shampoo."
+      ]
+    },
+    "pt-BR": {
+      "question": "O que você canta no chuveiro?",
+      "decoys": [
+        "O jingle de um comercial antigo.",
+        "Toda balada romântica, muito mal.",
+        "Uma música que inventei sobre xampu."
+      ]
+    }
+  },
+  {
+    "id": "alarm",
+    "en": {
+      "question": "What happens when your alarm rings?",
+      "decoys": [
+        "I bargain with it for nine more minutes.",
+        "I wake up in full panic.",
+        "Nothing. The neighbours wake up."
+      ]
+    },
+    "de": {
+      "question": "Was passiert, wenn dein Wecker klingelt?",
+      "decoys": [
+        "Ich handle noch neun Minuten heraus.",
+        "Ich wache in voller Panik auf.",
+        "Nichts. Die Nachbarn werden wach."
+      ]
+    },
+    "pt-BR": {
+      "question": "O que acontece quando seu despertador toca?",
+      "decoys": [
+        "Eu negocio mais nove minutinhos.",
+        "Eu acordo em pânico total.",
+        "Nada. Os vizinhos acordam."
+      ]
+    }
+  },
+  {
+    "id": "skill",
+    "en": {
+      "question": "What are you secretly very proud of?",
+      "decoys": [
+        "I fold a fitted sheet properly.",
+        "I can guess the time within two minutes.",
+        "I park backwards on the first try."
+      ]
+    },
+    "de": {
+      "question": "Worauf bist du heimlich sehr stolz?",
+      "decoys": [
+        "Ich kann ein Spannbettlaken richtig falten.",
+        "Ich schätze die Uhrzeit auf zwei Minuten genau.",
+        "Ich parke beim ersten Versuch rückwärts ein."
+      ]
+    },
+    "pt-BR": {
+      "question": "Do que você tem um orgulho secreto?",
+      "decoys": [
+        "Sei dobrar lençol de elástico direito.",
+        "Adivinho as horas com erro de dois minutos.",
+        "Faço baliza de primeira."
+      ]
+    }
+  },
+  {
+    "id": "fear",
+    "en": {
+      "question": "Which harmless thing scares you a little?",
+      "decoys": [
+        "Balloons that are about to pop.",
+        "The automatic toilet flush.",
+        "Geese. All of them."
+      ]
+    },
+    "de": {
+      "question": "Welche harmlose Sache macht dir ein bisschen Angst?",
+      "decoys": [
+        "Luftballons kurz vor dem Platzen.",
+        "Die automatische Klospülung.",
+        "Gänse. Alle."
+      ]
+    },
+    "pt-BR": {
+      "question": "Que coisa inofensiva te dá um pouco de medo?",
+      "decoys": ["Balões prestes a estourar.", "Descarga automática.", "Gansos. Todos."]
+    }
+  },
+  {
+    "id": "phone",
+    "en": {
+      "question": "What did you last search for and hope nobody saw?",
+      "decoys": ["How to boil an egg.", "Is it normal to talk to plants?", "My own name, again."]
+    },
+    "de": {
+      "question": "Wonach hast du zuletzt gesucht und hoffst, dass es keiner sah?",
+      "decoys": [
+        "Wie kocht man ein Ei?",
+        "Ist es normal, mit Pflanzen zu reden?",
+        "Schon wieder meinen eigenen Namen."
+      ]
+    },
+    "pt-BR": {
+      "question": "O que você pesquisou e torce para ninguém ter visto?",
+      "decoys": [
+        "Como cozinhar um ovo.",
+        "É normal conversar com plantas?",
+        "Meu próprio nome, de novo."
+      ]
+    }
+  },
+  {
+    "id": "gift",
+    "en": {
+      "question": "What was the worst present you ever pretended to love?",
+      "decoys": [
+        "A candle that smelled of onions.",
+        "Socks with my own face on them.",
+        "A book called Calm Down."
+      ]
+    },
+    "de": {
+      "question": "Welches schlimme Geschenk hast du angeblich geliebt?",
+      "decoys": [
+        "Eine Kerze, die nach Zwiebeln roch.",
+        "Socken mit meinem eigenen Gesicht.",
+        "Ein Buch namens Beruhig dich."
+      ]
+    },
+    "pt-BR": {
+      "question": "Qual foi o pior presente que você fingiu adorar?",
+      "decoys": [
+        "Uma vela com cheiro de cebola.",
+        "Meias com a minha própria cara.",
+        "Um livro chamado Fica Calmo."
+      ]
+    }
+  },
+  {
+    "id": "lie",
+    "en": {
+      "question": "Which small lie do you tell most often?",
+      "decoys": [
+        "I'm five minutes away.",
+        "I've seen that film.",
+        "Sorry, I didn't see your message."
+      ]
+    },
+    "de": {
+      "question": "Welche kleine Lüge erzählst du am häufigsten?",
+      "decoys": [
+        "Ich bin in fünf Minuten da.",
+        "Den Film kenne ich.",
+        "Sorry, ich habe deine Nachricht nicht gesehen."
+      ]
+    },
+    "pt-BR": {
+      "question": "Qual mentirinha você conta com mais frequência?",
+      "decoys": [
+        "Estou chegando em cinco minutos.",
+        "Já vi esse filme.",
+        "Desculpa, não vi sua mensagem."
+      ]
+    }
+  },
+  {
+    "id": "purchase",
+    "en": {
+      "question": "What did you buy and never use?",
+      "decoys": [
+        "A bread machine.",
+        "Roller skates, size optimistic.",
+        "A yoga mat with the tag still on."
+      ]
+    },
+    "de": {
+      "question": "Was hast du gekauft und nie benutzt?",
+      "decoys": [
+        "Einen Brotbackautomaten.",
+        "Rollschuhe in Größe Wunschdenken.",
+        "Eine Yogamatte mit Etikett."
+      ]
+    },
+    "pt-BR": {
+      "question": "O que você comprou e nunca usou?",
+      "decoys": [
+        "Uma máquina de fazer pão.",
+        "Patins, tamanho otimismo.",
+        "Um tapete de ioga ainda com etiqueta."
+      ]
+    }
+  },
+  {
+    "id": "talent",
+    "en": {
+      "question": "What would your talent show act be?",
+      "decoys": [
+        "Opening jars while looking bored.",
+        "Imitating the microwave.",
+        "Sleeping through anything."
+      ]
+    },
+    "de": {
+      "question": "Was wäre deine Nummer bei einer Talentshow?",
+      "decoys": [
+        "Gläser öffnen und dabei gelangweilt gucken.",
+        "Die Mikrowelle nachmachen.",
+        "Bei allem weiterschlafen."
+      ]
+    },
+    "pt-BR": {
+      "question": "Qual seria o seu número num show de talentos?",
+      "decoys": [
+        "Abrir potes com cara de tédio.",
+        "Imitar o micro-ondas.",
+        "Dormir no meio de qualquer coisa."
+      ]
+    }
+  },
+  {
+    "id": "island",
+    "en": {
+      "question": "What one useless thing would you take to a desert island?",
+      "decoys": ["My loyalty cards.", "A garlic press.", "The box of mystery cables."]
+    },
+    "de": {
+      "question": "Welches nutzlose Ding nähmst du auf eine einsame Insel mit?",
+      "decoys": [
+        "Meine Treuekarten.",
+        "Eine Knoblauchpresse.",
+        "Die Kiste mit den geheimnisvollen Kabeln."
+      ]
+    },
+    "pt-BR": {
+      "question": "Que coisa inútil você levaria para uma ilha deserta?",
+      "decoys": [
+        "Meus cartões de fidelidade.",
+        "Um espremedor de alho.",
+        "A caixa de cabos misteriosos."
+      ]
+    }
+  },
+  {
+    "id": "morning",
+    "en": {
+      "question": "What is your least impressive morning habit?",
+      "decoys": [
+        "Smelling yesterday's shirt.",
+        "Scrolling until my leg goes numb.",
+        "Eating cereal out of the box."
+      ]
+    },
+    "de": {
+      "question": "Was ist deine unrühmlichste Morgengewohnheit?",
+      "decoys": [
+        "Am Shirt von gestern riechen.",
+        "Scrollen, bis das Bein einschläft.",
+        "Müsli aus der Packung essen."
+      ]
+    },
+    "pt-BR": {
+      "question": "Qual é o seu hábito matinal menos admirável?",
+      "decoys": [
+        "Cheirar a camiseta de ontem.",
+        "Rolar a tela até a perna dormir.",
+        "Comer cereal direto da caixa."
+      ]
+    }
+  },
+  {
+    "id": "party",
+    "en": {
+      "question": "What do you really do at a party where you know nobody?",
+      "decoys": [
+        "I make friends with the dog.",
+        "I guard the snacks.",
+        "I study the bookshelf very hard."
+      ]
+    },
+    "de": {
+      "question": "Was machst du wirklich auf einer Party, auf der du keinen kennst?",
+      "decoys": [
+        "Ich freunde mich mit dem Hund an.",
+        "Ich bewache die Snacks.",
+        "Ich studiere sehr intensiv das Bücherregal."
+      ]
+    },
+    "pt-BR": {
+      "question": "O que você realmente faz numa festa em que não conhece ninguém?",
+      "decoys": [
+        "Faço amizade com o cachorro.",
+        "Fico de guarda nos petiscos.",
+        "Analiso a estante com muita atenção."
+      ]
+    }
+  },
+  {
+    "id": "childhood",
+    "en": {
+      "question": "What did you believe for far too long as a child?",
+      "decoys": [
+        "That the moon followed our car.",
+        "That swallowing gum meant seven years of it.",
+        "That newsreaders could see me."
+      ]
+    },
+    "de": {
+      "question": "Was hast du als Kind viel zu lange geglaubt?",
+      "decoys": [
+        "Dass der Mond unserem Auto folgt.",
+        "Dass Kaugummi sieben Jahre im Bauch bleibt.",
+        "Dass Nachrichtensprecher mich sehen können."
+      ]
+    },
+    "pt-BR": {
+      "question": "No que você acreditou por tempo demais quando criança?",
+      "decoys": [
+        "Que a lua seguia o nosso carro.",
+        "Que chiclete engolido ficava sete anos na barriga.",
+        "Que o apresentador do jornal me via."
+      ]
+    }
+  },
+  {
+    "id": "cooking",
+    "en": {
+      "question": "What is the saddest dinner you have ever made?",
+      "decoys": [
+        "Plain rice with ketchup.",
+        "Toast, then more toast.",
+        "A soup that set like concrete."
+      ]
+    },
+    "de": {
+      "question": "Was war dein traurigstes selbst gemachtes Abendessen?",
+      "decoys": [
+        "Reis mit Ketchup.",
+        "Toast, danach noch Toast.",
+        "Eine Suppe, die wie Beton fest wurde."
+      ]
+    },
+    "pt-BR": {
+      "question": "Qual foi o jantar mais triste que você já fez?",
+      "decoys": [
+        "Arroz puro com ketchup.",
+        "Torrada e depois mais torrada.",
+        "Uma sopa que virou concreto."
+      ]
+    }
+  },
+  {
+    "id": "excuse",
+    "en": {
+      "question": "What is your best excuse for leaving early?",
+      "decoys": [
+        "My plant needs me.",
+        "I think I left the iron on.",
+        "I have a very early call with myself."
+      ]
+    },
+    "de": {
+      "question": "Was ist deine beste Ausrede, um früher zu gehen?",
+      "decoys": [
+        "Meine Pflanze braucht mich.",
+        "Ich glaube, das Bügeleisen ist noch an.",
+        "Ich habe ganz früh einen Termin mit mir selbst."
+      ]
+    },
+    "pt-BR": {
+      "question": "Qual é a sua melhor desculpa para ir embora cedo?",
+      "decoys": [
+        "Minha planta precisa de mim.",
+        "Acho que deixei o ferro ligado.",
+        "Tenho uma reunião bem cedo comigo mesmo."
+      ]
+    }
+  },
+  {
+    "id": "mirror",
+    "en": {
+      "question": "What do you practise in front of the mirror?",
+      "decoys": ["My surprised face.", "An award speech.", "Winning an argument from last week."]
+    },
+    "de": {
+      "question": "Was übst du vor dem Spiegel?",
+      "decoys": [
+        "Mein überraschtes Gesicht.",
+        "Eine Dankesrede.",
+        "Den Streit von letzter Woche gewinnen."
+      ]
+    },
+    "pt-BR": {
+      "question": "O que você treina na frente do espelho?",
+      "decoys": [
+        "Minha cara de surpresa.",
+        "Um discurso de premiação.",
+        "Ganhar a discussão da semana passada."
+      ]
+    }
+  },
+  {
+    "id": "chore",
+    "en": {
+      "question": "Which chore do you avoid with real talent?",
+      "decoys": [
+        "Putting away clean laundry.",
+        "Descaling the kettle.",
+        "Taking out the glass bottles."
+      ]
+    },
+    "de": {
+      "question": "Welche Hausarbeit umgehst du mit echtem Talent?",
+      "decoys": [
+        "Saubere Wäsche einräumen.",
+        "Den Wasserkocher entkalken.",
+        "Das Altglas wegbringen."
+      ]
+    },
+    "pt-BR": {
+      "question": "De qual tarefa de casa você foge com verdadeiro talento?",
+      "decoys": [
+        "Guardar roupa limpa.",
+        "Tirar o calcário da chaleira.",
+        "Levar as garrafas para reciclar."
+      ]
+    }
+  },
+  {
+    "id": "superpower",
+    "en": {
+      "question": "Which tiny superpower would you use every day?",
+      "decoys": [
+        "Always finding the end of the tape.",
+        "Perfectly ripe avocados on command.",
+        "Knowing people's names again."
+      ]
+    },
+    "de": {
+      "question": "Welche winzige Superkraft würdest du täglich nutzen?",
+      "decoys": [
+        "Immer den Anfang vom Klebeband finden.",
+        "Perfekt reife Avocados auf Befehl.",
+        "Alle Namen wieder wissen."
+      ]
+    },
+    "pt-BR": {
+      "question": "Que superpoder minúsculo você usaria todo dia?",
+      "decoys": [
+        "Sempre achar a ponta da fita adesiva.",
+        "Abacates no ponto quando eu quiser.",
+        "Lembrar o nome das pessoas."
+      ]
+    }
+  },
+  {
+    "id": "pet",
+    "en": {
+      "question": "What would your pet say about you?",
+      "decoys": [
+        "Feeds me late and calls it love.",
+        "Talks to me in a silly voice.",
+        "Sits in my spot."
+      ]
+    },
+    "de": {
+      "question": "Was würde dein Haustier über dich sagen?",
+      "decoys": [
+        "Füttert mich spät und nennt das Liebe.",
+        "Redet mit mir in alberner Stimme.",
+        "Sitzt auf meinem Platz."
+      ]
+    },
+    "pt-BR": {
+      "question": "O que o seu bicho de estimação diria sobre você?",
+      "decoys": [
+        "Me dá comida atrasada e chama isso de amor.",
+        "Fala comigo com voz de bobo.",
+        "Senta no meu lugar."
+      ]
+    }
+  },
+  {
+    "id": "collection",
+    "en": {
+      "question": "What do you keep far too many of?",
+      "decoys": ["Jars without lids.", "Tote bags.", "Old birthday candles."]
+    },
+    "de": {
+      "question": "Wovon hebst du viel zu viel auf?",
+      "decoys": ["Gläser ohne Deckel.", "Stoffbeutel.", "Alte Geburtstagskerzen."]
+    },
+    "pt-BR": {
+      "question": "Do que você guarda exemplares demais?",
+      "decoys": ["Potes sem tampa.", "Sacolas de pano.", "Velinhas de aniversário usadas."]
+    }
+  },
+  {
+    "id": "wifi",
+    "en": {
+      "question": "What would you name your Wi-Fi if you dared?",
+      "decoys": ["Get Your Own.", "Police Van Number Three.", "The Neighbour Is Loud."]
+    },
+    "de": {
+      "question": "Wie würdest du dein WLAN nennen, wenn du dich trautest?",
+      "decoys": ["Hol dir selber eins.", "Polizeiwagen Nummer drei.", "Der Nachbar ist laut."]
+    },
+    "pt-BR": {
+      "question": "Que nome você daria ao seu Wi-Fi se tivesse coragem?",
+      "decoys": ["Arrume o Seu.", "Viatura Número Três.", "O Vizinho Faz Barulho."]
+    }
+  },
+  {
+    "id": "holiday",
+    "en": {
+      "question": "What goes wrong on every holiday you take?",
+      "decoys": [
+        "I pack nine shirts and one sock.",
+        "The sunburn has a shape.",
+        "We walk to the wrong museum."
+      ]
+    },
+    "de": {
+      "question": "Was geht in jedem deiner Urlaube schief?",
+      "decoys": [
+        "Ich packe neun Shirts und eine Socke ein.",
+        "Der Sonnenbrand hat ein Muster.",
+        "Wir laufen zum falschen Museum."
+      ]
+    },
+    "pt-BR": {
+      "question": "O que dá errado em toda viagem sua?",
+      "decoys": [
+        "Levo nove camisetas e uma meia.",
+        "A queimadura de sol fica com desenho.",
+        "Andamos até o museu errado."
+      ]
+    }
+  },
+  {
+    "id": "autobio",
+    "en": {
+      "question": "What would your life story be called?",
+      "decoys": ["Where Are My Keys?", "Nearly On Time.", "I Meant To Reply."]
+    },
+    "de": {
+      "question": "Wie hieße deine Lebensgeschichte?",
+      "decoys": ["Wo sind meine Schlüssel?", "Fast pünktlich.", "Ich wollte noch antworten."]
+    },
+    "pt-BR": {
+      "question": "Qual seria o título da sua biografia?",
+      "decoys": ["Cadê as Minhas Chaves?", "Quase na Hora.", "Eu Ia Responder."]
+    }
+  },
+  {
+    "id": "talktoself",
+    "en": {
+      "question": "What do you say to yourself when nobody is listening?",
+      "decoys": ["Right. Where was I?", "Good job, genius.", "Just one more episode."]
+    },
+    "de": {
+      "question": "Was sagst du zu dir, wenn keiner zuhört?",
+      "decoys": ["So. Wo war ich?", "Toll gemacht, Genie.", "Nur noch eine Folge."]
+    },
+    "pt-BR": {
+      "question": "O que você diz a si mesmo quando ninguém está ouvindo?",
+      "decoys": ["Pronto. Onde é que eu estava?", "Parabéns, gênio.", "Só mais um episódio."]
+    }
+  },
+  {
+    "id": "kitchen",
+    "en": {
+      "question": "What have you set on fire or nearly?",
+      "decoys": [
+        "A tea towel.",
+        "Popcorn, twice in one evening.",
+        "A birthday card held near the candles."
+      ]
+    },
+    "de": {
+      "question": "Was hast du angezündet, oder fast?",
+      "decoys": [
+        "Ein Geschirrtuch.",
+        "Popcorn, zweimal an einem Abend.",
+        "Eine Geburtstagskarte zu nah an den Kerzen."
+      ]
+    },
+    "pt-BR": {
+      "question": "Em que você botou fogo, ou quase?",
+      "decoys": [
+        "Um pano de prato.",
+        "Pipoca, duas vezes na mesma noite.",
+        "Um cartão perto demais das velinhas."
+      ]
+    }
+  },
+  {
+    "id": "argue",
+    "en": {
+      "question": "What would you argue about for an hour?",
+      "decoys": [
+        "How to load the dishwasher.",
+        "Whether soup is a drink.",
+        "The correct way to hang toilet paper."
+      ]
+    },
+    "de": {
+      "question": "Worüber könntest du eine Stunde lang streiten?",
+      "decoys": [
+        "Wie man die Spülmaschine einräumt.",
+        "Ob Suppe ein Getränk ist.",
+        "Wie rum das Klopapier gehört."
+      ]
+    },
+    "pt-BR": {
+      "question": "Sobre o que você discutiria por uma hora?",
+      "decoys": [
+        "O jeito certo de encher a lava-louça.",
+        "Se sopa é bebida.",
+        "Para que lado vai o papel higiênico."
+      ]
+    }
+  },
+  {
+    "id": "guilty",
+    "en": {
+      "question": "Which song do you turn off when someone walks in?",
+      "decoys": [
+        "A whale sound playlist.",
+        "Children's songs, without any children.",
+        "The theme from a cooking show."
+      ]
+    },
+    "de": {
+      "question": "Welches Lied machst du aus, wenn jemand reinkommt?",
+      "decoys": [
+        "Eine Playlist mit Walgesängen.",
+        "Kinderlieder, ganz ohne Kinder.",
+        "Die Titelmelodie einer Kochshow."
+      ]
+    },
+    "pt-BR": {
+      "question": "Que música você desliga quando alguém entra?",
+      "decoys": [
+        "Uma playlist de canto de baleia.",
+        "Música infantil, sem criança nenhuma.",
+        "A abertura de um programa de culinária."
+      ]
+    }
+  },
+  {
+    "id": "nickname",
+    "en": {
+      "question": "What nickname would you hate to have catch on?",
+      "decoys": ["Snoozy.", "The Crumb.", "Captain Almost."]
+    },
+    "de": {
+      "question": "Welcher Spitzname sollte sich bloß nicht durchsetzen?",
+      "decoys": ["Schnarchi.", "Der Krümel.", "Kapitän Fast."]
+    },
+    "pt-BR": {
+      "question": "Que apelido você odiaria que pegasse?",
+      "decoys": ["Dorminhoco.", "Farelo.", "Capitão Quase."]
+    }
+  },
+  {
+    "id": "queue",
+    "en": {
+      "question": "What do you think about while waiting in a long queue?",
+      "decoys": [
+        "Which person I would save first.",
+        "Whether I locked the door.",
+        "How the other queue is winning."
+      ]
+    },
+    "de": {
+      "question": "Woran denkst du in einer langen Schlange?",
+      "decoys": [
+        "Wen ich hier zuerst retten würde.",
+        "Ob ich abgeschlossen habe.",
+        "Warum die andere Schlange gewinnt."
+      ]
+    },
+    "pt-BR": {
+      "question": "No que você pensa numa fila enorme?",
+      "decoys": [
+        "Quem eu salvaria primeiro.",
+        "Se eu tranquei a porta.",
+        "Como a outra fila está ganhando."
+      ]
+    }
+  },
+  {
+    "id": "dance",
+    "en": {
+      "question": "How would you describe your dancing?",
+      "decoys": ["A goose on a warm floor.", "Mostly shoulders.", "Careful, with sudden elbows."]
+    },
+    "de": {
+      "question": "Wie würdest du deinen Tanzstil beschreiben?",
+      "decoys": [
+        "Eine Gans auf warmem Boden.",
+        "Hauptsächlich Schultern.",
+        "Vorsichtig, mit plötzlichen Ellbogen."
+      ]
+    },
+    "pt-BR": {
+      "question": "Como você descreveria o seu jeito de dançar?",
+      "decoys": [
+        "Um ganso num chão quente.",
+        "Basicamente ombros.",
+        "Cauteloso, com cotoveladas repentinas."
+      ]
+    }
+  },
+  {
+    "id": "lost",
+    "en": {
+      "question": "What do you lose all the time?",
+      "decoys": ["The second glove.", "My train of thought.", "Every single pen."]
+    },
+    "de": {
+      "question": "Was verlierst du ständig?",
+      "decoys": ["Den zweiten Handschuh.", "Den Faden.", "Jeden einzelnen Stift."]
+    },
+    "pt-BR": {
+      "question": "O que você vive perdendo?",
+      "decoys": ["A segunda luva.", "O fio da meada.", "Toda e qualquer caneta."]
+    }
+  },
+  {
+    "id": "rich",
+    "en": {
+      "question": "What silly thing would you buy first if you were rich?",
+      "decoys": [
+        "A slide from bed to kitchen.",
+        "A person who folds things.",
+        "A very small train."
+      ]
+    },
+    "de": {
+      "question": "Was Albernes würdest du als Reiche oder Reicher zuerst kaufen?",
+      "decoys": [
+        "Eine Rutsche vom Bett in die Küche.",
+        "Jemanden, der alles zusammenlegt.",
+        "Eine sehr kleine Eisenbahn."
+      ]
+    },
+    "pt-BR": {
+      "question": "Que bobagem você compraria primeiro se ficasse rico?",
+      "decoys": [
+        "Um escorregador da cama até a cozinha.",
+        "Alguém só para dobrar coisas.",
+        "Um trem bem pequeno."
+      ]
+    }
+  },
+  {
+    "id": "text",
+    "en": {
+      "question": "What is the last thing you sent to the wrong chat?",
+      "decoys": [
+        "A photo of my elbow.",
+        "Love you, to the plumber.",
+        "A shopping list of only crisps."
+      ]
+    },
+    "de": {
+      "question": "Was hast du zuletzt in den falschen Chat geschickt?",
+      "decoys": [
+        "Ein Foto von meinem Ellbogen.",
+        "Hab dich lieb, an den Klempner.",
+        "Eine Einkaufsliste nur mit Chips."
+      ]
+    },
+    "pt-BR": {
+      "question": "O que você mandou no grupo errado da última vez?",
+      "decoys": [
+        "Uma foto do meu cotovelo.",
+        "Te amo, para o encanador.",
+        "Uma lista de compras só com salgadinho."
+      ]
+    }
+  },
+  {
+    "id": "sport",
+    "en": {
+      "question": "What is your sporting achievement?",
+      "decoys": [
+        "Catching a falling glass.",
+        "Running for the bus and making it.",
+        "A medal for turning up."
+      ]
+    },
+    "de": {
+      "question": "Was ist deine sportliche Höchstleistung?",
+      "decoys": [
+        "Ein fallendes Glas gefangen.",
+        "Den Bus noch erwischt.",
+        "Eine Urkunde fürs Erscheinen."
+      ]
+    },
+    "pt-BR": {
+      "question": "Qual é a sua maior façanha esportiva?",
+      "decoys": [
+        "Peguei um copo no ar.",
+        "Corri atrás do ônibus e alcancei.",
+        "Uma medalha de participação."
+      ]
+    }
+  },
+  {
+    "id": "smell",
+    "en": {
+      "question": "Which odd smell do you secretly like?",
+      "decoys": ["New tennis balls.", "The inside of a hardware shop.", "Petrol, for one second."]
+    },
+    "de": {
+      "question": "Welchen seltsamen Geruch magst du heimlich?",
+      "decoys": ["Neue Tennisbälle.", "Den Baumarkt.", "Benzin, eine Sekunde lang."]
+    },
+    "pt-BR": {
+      "question": "Que cheiro esquisito você secretamente adora?",
+      "decoys": ["Bolinhas de tênis novas.", "Loja de ferragens.", "Gasolina, só por um segundo."]
+    }
+  },
+  {
+    "id": "meeting",
+    "en": {
+      "question": "What do you do during a boring call?",
+      "decoys": ["I draw cubes.", "I clean my keyboard with a fork.", "I nod at random."]
+    },
+    "de": {
+      "question": "Was machst du während eines langweiligen Anrufs?",
+      "decoys": [
+        "Ich male Würfel.",
+        "Ich reinige die Tastatur mit einer Gabel.",
+        "Ich nicke nach Zufall."
+      ]
+    },
+    "pt-BR": {
+      "question": "O que você faz numa chamada chata?",
+      "decoys": ["Desenho cubos.", "Limpo o teclado com um garfo.", "Balanço a cabeça ao acaso."]
+    }
+  },
+  {
+    "id": "museum",
+    "en": {
+      "question": "What object of yours belongs in a museum?",
+      "decoys": [
+        "My first mobile phone.",
+        "A sock with more hole than sock.",
+        "The pan that survived everything."
+      ]
+    },
+    "de": {
+      "question": "Welches deiner Dinge gehört ins Museum?",
+      "decoys": [
+        "Mein erstes Handy.",
+        "Eine Socke mit mehr Loch als Socke.",
+        "Die Pfanne, die alles überlebt hat."
+      ]
+    },
+    "pt-BR": {
+      "question": "Que objeto seu merece um museu?",
+      "decoys": [
+        "Meu primeiro celular.",
+        "Uma meia com mais furo que meia.",
+        "A frigideira que sobreviveu a tudo."
+      ]
+    }
+  },
+  {
+    "id": "animal",
+    "en": {
+      "question": "Which animal behaves the most like you on Sunday?",
+      "decoys": ["A sloth with a remote.", "A raccoon in the cupboard.", "A cat on warm washing."]
+    },
+    "de": {
+      "question": "Welches Tier benimmt sich sonntags wie du?",
+      "decoys": [
+        "Ein Faultier mit Fernbedienung.",
+        "Ein Waschbär im Schrank.",
+        "Eine Katze auf warmer Wäsche."
+      ]
+    },
+    "pt-BR": {
+      "question": "Que bicho se parece com você num domingo?",
+      "decoys": [
+        "Uma preguiça com o controle remoto.",
+        "Um guaxinim no armário.",
+        "Um gato em cima de roupa quentinha."
+      ]
+    }
+  },
+  {
+    "id": "rule",
+    "en": {
+      "question": "What rule would you make law tomorrow?",
+      "decoys": [
+        "No meetings before breakfast.",
+        "Everyone returns the trolley.",
+        "Naps count as work."
+      ]
+    },
+    "de": {
+      "question": "Welche Regel wäre ab morgen Gesetz?",
+      "decoys": [
+        "Keine Termine vor dem Frühstück.",
+        "Alle bringen den Einkaufswagen zurück.",
+        "Nickerchen zählen als Arbeit."
+      ]
+    },
+    "pt-BR": {
+      "question": "Que regra viraria lei amanhã?",
+      "decoys": [
+        "Nada de reunião antes do café.",
+        "Todo mundo devolve o carrinho.",
+        "Cochilo conta como trabalho."
+      ]
+    }
+  },
+  {
+    "id": "hello",
+    "en": {
+      "question": "What do you do when you forget someone's name?",
+      "decoys": [
+        "I call them \"my friend\" forever.",
+        "I wait for someone else to say it.",
+        "I introduce someone else and hope."
+      ]
+    },
+    "de": {
+      "question": "Was tust du, wenn dir ein Name nicht einfällt?",
+      "decoys": [
+        "Ich sage für immer „du“.",
+        "Ich warte, bis ihn jemand anderes sagt.",
+        "Ich stelle jemand anderen vor und hoffe."
+      ]
+    },
+    "pt-BR": {
+      "question": "O que você faz quando esquece o nome de alguém?",
+      "decoys": [
+        "Chamo de \"meu bem\" para sempre.",
+        "Espero outra pessoa falar.",
+        "Apresento outra pessoa e torço."
+      ]
+    }
+  },
+  {
+    "id": "night",
+    "en": {
+      "question": "What keeps you up at night that should not?",
+      "decoys": [
+        "Something I said in 2014.",
+        "How long a day on Venus is.",
+        "Whether fish get thirsty."
+      ]
+    },
+    "de": {
+      "question": "Was hält dich nachts wach, obwohl es das nicht sollte?",
+      "decoys": [
+        "Ein Satz, den ich 2014 gesagt habe.",
+        "Wie lang ein Tag auf der Venus ist.",
+        "Ob Fische Durst haben."
+      ]
+    },
+    "pt-BR": {
+      "question": "O que te tira o sono sem merecer?",
+      "decoys": [
+        "Uma coisa que eu disse em 2014.",
+        "Quanto dura um dia em Vênus.",
+        "Se peixe sente sede."
+      ]
+    }
+  },
+  {
+    "id": "club",
+    "en": {
+      "question": "What would a club that you founded be about?",
+      "decoys": ["Rating benches.", "Cancelling plans together.", "Very slow walking."]
+    },
+    "de": {
+      "question": "Worum ginge es in einem Verein, den du gründest?",
+      "decoys": ["Parkbänke bewerten.", "Gemeinsam Pläne absagen.", "Sehr langsames Spazieren."]
+    },
+    "pt-BR": {
+      "question": "Sobre o que seria um clube fundado por você?",
+      "decoys": [
+        "Dar nota para bancos de praça.",
+        "Cancelar planos em grupo.",
+        "Caminhada bem devagar."
+      ]
+    }
+  },
+  {
+    "id": "weekend",
+    "en": {
+      "question": "What did you really do last weekend?",
+      "decoys": [
+        "Moved one chair, then rested.",
+        "Watched videos of people cleaning rugs.",
+        "Started three hobbies."
+      ]
+    },
+    "de": {
+      "question": "Was hast du letztes Wochenende wirklich gemacht?",
+      "decoys": [
+        "Einen Stuhl verrückt und mich ausgeruht.",
+        "Videos von Teppichreinigungen geschaut.",
+        "Drei Hobbys angefangen."
+      ]
+    },
+    "pt-BR": {
+      "question": "O que você realmente fez no fim de semana passado?",
+      "decoys": [
+        "Mudei uma cadeira de lugar e descansei.",
+        "Assisti a vídeos de gente lavando tapete.",
+        "Comecei três hobbies."
+      ]
+    }
+  },
+  {
+    "id": "tidy",
+    "en": {
+      "question": "Where do you hide the mess when guests come?",
+      "decoys": ["In the oven.", "Under one very brave blanket.", "Behind the shower curtain."]
+    },
+    "de": {
+      "question": "Wohin verschwindet dein Chaos, wenn Besuch kommt?",
+      "decoys": ["In den Backofen.", "Unter eine sehr tapfere Decke.", "Hinter den Duschvorhang."]
+    },
+    "pt-BR": {
+      "question": "Onde você esconde a bagunça quando chega visita?",
+      "decoys": [
+        "Dentro do forno.",
+        "Embaixo de um cobertor muito corajoso.",
+        "Atrás da cortina do chuveiro."
+      ]
+    }
+  },
+  {
+    "id": "photo",
+    "en": {
+      "question": "What is wrong with most photos of you?",
+      "decoys": [
+        "I am mid-sneeze.",
+        "My eyes are taking a break.",
+        "I don't know what to do with my hands."
+      ]
+    },
+    "de": {
+      "question": "Was stimmt mit den meisten Fotos von dir nicht?",
+      "decoys": [
+        "Ich niese gerade.",
+        "Meine Augen machen Pause.",
+        "Ich weiß nicht, wohin mit den Händen."
+      ]
+    },
+    "pt-BR": {
+      "question": "O que há de errado com a maioria das suas fotos?",
+      "decoys": [
+        "Estou no meio de um espirro.",
+        "Meus olhos tiraram folga.",
+        "Não sei onde pôr as mãos."
+      ]
+    }
+  },
+  {
+    "id": "shop",
+    "en": {
+      "question": "What do you always come home with from the supermarket?",
+      "decoys": ["More garlic.", "A plant I cannot keep alive.", "Everything except the milk."]
+    },
+    "de": {
+      "question": "Was bringst du immer vom Supermarkt mit?",
+      "decoys": [
+        "Noch mehr Knoblauch.",
+        "Eine Pflanze, die nicht überleben wird.",
+        "Alles außer Milch."
+      ]
+    },
+    "pt-BR": {
+      "question": "O que você sempre traz do mercado sem querer?",
+      "decoys": ["Mais alho.", "Uma planta que vai morrer comigo.", "Tudo, menos o leite."]
+    }
+  },
+  {
+    "id": "brag",
+    "en": {
+      "question": "What is the least impressive thing you have boasted about?",
+      "decoys": [
+        "I finished a lip balm.",
+        "My bin lid closes perfectly.",
+        "I have been to a very big car park."
+      ]
+    },
+    "de": {
+      "question": "Womit hast du schon angegeben, obwohl es nichts Besonderes war?",
+      "decoys": [
+        "Ich habe einen Lippenpflegestift aufgebraucht.",
+        "Mein Mülleimerdeckel schließt perfekt.",
+        "Ich war auf einem riesigen Parkplatz."
+      ]
+    },
+    "pt-BR": {
+      "question": "Qual foi a coisa menos impressionante de que você se gabou?",
+      "decoys": [
+        "Terminei um protetor labial inteiro.",
+        "A tampa da minha lixeira fecha perfeitamente.",
+        "Já estive num estacionamento enorme."
+      ]
+    }
+  },
+  {
+    "id": "gym",
+    "en": {
+      "question": "What happened the last time you exercised?",
+      "decoys": [
+        "I stretched and needed a lie down.",
+        "I spent an hour choosing the music.",
+        "The swing ball hit me."
+      ]
+    },
+    "de": {
+      "question": "Was ist beim letzten Sport passiert?",
+      "decoys": [
+        "Ich habe mich gedehnt und musste mich hinlegen.",
+        "Ich habe eine Stunde lang Musik ausgesucht.",
+        "Der eigene Ball hat mich getroffen."
+      ]
+    },
+    "pt-BR": {
+      "question": "O que aconteceu na última vez que você fez exercício?",
+      "decoys": [
+        "Me alonguei e precisei deitar.",
+        "Passei uma hora escolhendo a música.",
+        "Levei uma bolada da minha própria bola."
+      ]
+    }
+  },
+  {
+    "id": "late",
+    "en": {
+      "question": "Why were you late the last time?",
+      "decoys": [
+        "I was petting a stranger's dog.",
+        "My other shoe had plans.",
+        "I left early and took a shortcut."
+      ]
+    },
+    "de": {
+      "question": "Warum warst du beim letzten Mal zu spät?",
+      "decoys": [
+        "Ich habe einen fremden Hund gestreichelt.",
+        "Mein zweiter Schuh hatte andere Pläne.",
+        "Ich bin früh los und habe abgekürzt."
+      ]
+    },
+    "pt-BR": {
+      "question": "Por que você se atrasou da última vez?",
+      "decoys": [
+        "Fiz carinho no cachorro de um desconhecido.",
+        "Meu outro pé de sapato sumiu.",
+        "Saí cedo e peguei um atalho."
+      ]
+    }
+  },
+  {
+    "id": "toddler",
+    "en": {
+      "question": "What makes you as grumpy as a toddler?",
+      "decoys": ["Being hungry at five.", "Wet sleeves.", "Someone else choosing the seat."]
+    },
+    "de": {
+      "question": "Was macht dich so quengelig wie ein Kleinkind?",
+      "decoys": [
+        "Hunger um fünf Uhr.",
+        "Nasse Ärmel.",
+        "Wenn jemand anderes meinen Platz aussucht."
+      ]
+    },
+    "pt-BR": {
+      "question": "O que te deixa birrento como uma criança pequena?",
+      "decoys": ["Fome no fim da tarde.", "Manga molhada.", "Outra pessoa escolher meu lugar."]
+    }
+  },
+  {
+    "id": "tech",
+    "en": {
+      "question": "Which machine do you treat as your enemy?",
+      "decoys": ["The printer.", "The parking meter.", "The self-checkout."]
+    },
+    "de": {
+      "question": "Welches Gerät ist dein Erzfeind?",
+      "decoys": ["Der Drucker.", "Der Parkautomat.", "Die Selbstbedienungskasse."]
+    },
+    "pt-BR": {
+      "question": "Qual aparelho é seu inimigo declarado?",
+      "decoys": ["A impressora.", "O parquímetro.", "O caixa de autoatendimento."]
+    }
+  },
+  {
+    "id": "dream",
+    "en": {
+      "question": "What was the dullest dream you remember?",
+      "decoys": [
+        "I filled in a form.",
+        "I waited for a bus, and it came.",
+        "I washed one plate for hours."
+      ]
+    },
+    "de": {
+      "question": "Was war dein langweiligster Traum?",
+      "decoys": [
+        "Ich habe ein Formular ausgefüllt.",
+        "Ich habe auf den Bus gewartet, und er kam.",
+        "Ich habe stundenlang einen Teller gespült."
+      ]
+    },
+    "pt-BR": {
+      "question": "Qual foi o sonho mais sem graça de que você lembra?",
+      "decoys": [
+        "Preenchi um formulário.",
+        "Esperei um ônibus e ele veio.",
+        "Lavei um prato por horas."
+      ]
+    }
+  },
+  {
+    "id": "compliment",
+    "en": {
+      "question": "Which compliment do you still think about?",
+      "decoys": [
+        "That I peel oranges beautifully.",
+        "That I have a trustworthy chin.",
+        "That my handwriting looks expensive."
+      ]
+    },
+    "de": {
+      "question": "An welches Kompliment denkst du heute noch?",
+      "decoys": [
+        "Dass ich wunderschön Orangen schäle.",
+        "Dass mein Kinn vertrauenswürdig ist.",
+        "Dass meine Schrift teuer aussieht."
+      ]
+    },
+    "pt-BR": {
+      "question": "Em qual elogio você pensa até hoje?",
+      "decoys": [
+        "Que descasco laranja lindamente.",
+        "Que tenho um queixo confiável.",
+        "Que minha letra parece cara."
+      ]
+    }
+  },
+  {
+    "id": "garden",
+    "en": {
+      "question": "What is growing in your home that you did not plant?",
+      "decoys": ["A potato with ambitions.", "A pile of post.", "Something green on the sponge."]
+    },
+    "de": {
+      "question": "Was wächst bei dir, das du nie gepflanzt hast?",
+      "decoys": ["Eine Kartoffel mit Ehrgeiz.", "Ein Stapel Post.", "Etwas Grünes am Schwamm."]
+    },
+    "pt-BR": {
+      "question": "O que cresce na sua casa sem você ter plantado?",
+      "decoys": [
+        "Uma batata cheia de planos.",
+        "Uma pilha de cartas.",
+        "Uma coisa verde na esponja."
+      ]
+    }
+  },
+  {
+    "id": "movie",
+    "en": {
+      "question": "Which part would you play in a disaster film?",
+      "decoys": [
+        "The one who goes back for snacks.",
+        "The one who says it's probably nothing.",
+        "The one asleep until the credits."
+      ]
+    },
+    "de": {
+      "question": "Welche Rolle hättest du in einem Katastrophenfilm?",
+      "decoys": [
+        "Wer wegen der Snacks zurückläuft.",
+        "Wer sagt, das sei bestimmt nichts.",
+        "Wer bis zum Abspann schläft."
+      ]
+    },
+    "pt-BR": {
+      "question": "Que papel você faria num filme de desastre?",
+      "decoys": [
+        "Quem volta para buscar os petiscos.",
+        "Quem diz que não deve ser nada.",
+        "Quem dorme até os créditos."
+      ]
+    }
+  },
+  {
+    "id": "thanks",
+    "en": {
+      "question": "What do you never get thanked for?",
+      "decoys": [
+        "Changing the toilet roll.",
+        "Laughing at the same story again.",
+        "Knowing where the scissors are."
+      ]
+    },
+    "de": {
+      "question": "Wofür dankt dir nie jemand?",
+      "decoys": [
+        "Für neues Klopapier.",
+        "Fürs erneute Lachen über dieselbe Geschichte.",
+        "Dafür, zu wissen, wo die Schere ist."
+      ]
+    },
+    "pt-BR": {
+      "question": "Pelo que ninguém nunca te agradece?",
+      "decoys": [
+        "Trocar o rolo de papel higiênico.",
+        "Rir de novo da mesma história.",
+        "Saber onde está a tesoura."
+      ]
+    }
+  },
+  {
+    "id": "future",
+    "en": {
+      "question": "What will you definitely start on Monday?",
+      "decoys": [
+        "Drinking water like an adult.",
+        "Reading the instructions.",
+        "A very strict bedtime."
+      ]
+    },
+    "de": {
+      "question": "Womit fängst du ganz sicher am Montag an?",
+      "decoys": [
+        "Wasser trinken wie Erwachsene.",
+        "Anleitungen lesen.",
+        "Eine strenge Schlafenszeit."
+      ]
+    },
+    "pt-BR": {
+      "question": "O que você com certeza vai começar na segunda?",
+      "decoys": ["Beber água como gente grande.", "Ler o manual.", "Um horário rígido para dormir."]
+    }
+  }
+]

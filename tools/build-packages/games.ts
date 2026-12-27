@@ -32,6 +32,18 @@ export const GAMES: Record<string, Game> = {
     names: { en: 'That’s Not a Horse', de: 'Das ist kein Pferd', 'pt-BR': 'Isso não é um cavalo' },
     ships: 'app',
   },
+  'hands-off-the-cake': {
+    folder: 'packages/games/hands-off-the-cake',
+    content: 'content/hands-off-the-cake/treats.json',
+    names: { en: 'Hands Off the Cake', de: 'Finger weg vom Kuchen', 'pt-BR': 'Tira a mão do bolo' },
+    ships: 'later',
+  },
+  'that-wasnt-me': {
+    folder: 'packages/games/that-wasnt-me',
+    content: 'content/that-wasnt-me/questions.json',
+    names: { en: 'That Wasn’t Me', de: 'Das war ich nicht', 'pt-BR': 'Não fui eu' },
+    ships: 'later',
+  },
 };
 
 /** The ids of the games that the apps carry. */
