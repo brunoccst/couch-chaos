@@ -16,7 +16,10 @@ const HOST_URL = 'http://127.0.0.1:18321';
 /** Reaches the app over the emulator's network, like a phone on the Wi-Fi. */
 const PHONE_URL = 'http://127.0.0.1:15000';
 
-const adb = (...args: string[]) => execFileSync('adb', args, { maxBuffer: 32 * 1024 * 1024 });
+// With a limit, because a command that never returns would hang the whole run: the test's own
+// timeout cannot fire while this waits.
+const adb = (...args: string[]) =>
+  execFileSync('adb', args, { maxBuffer: 32 * 1024 * 1024, timeout: 120_000 });
 const sleep = (ms: number) => new Promise((resolve) => setTimeout(resolve, ms));
 
 let browser: Browser;
@@ -85,7 +88,11 @@ const onScreen = () => {
 const shows = (text: string) => expect.poll(onScreen, { timeout: 30_000 }).toContain(text);
 const hides = (text: string) => expect.poll(onScreen, { timeout: 30_000 }).not.toContain(text);
 
-const open = () => adb('shell', 'am', 'start', '-W', '-n', `${APP}/.MainActivity`);
+// `-W` waits for the app to appear, and never returns if Android drops the start.
+const open = () =>
+  execFileSync('adb', ['shell', 'am', 'start', '-W', '-n', `${APP}/.MainActivity`], {
+    timeout: 30_000,
+  });
 const back = () => adb('shell', 'input', 'keyevent', 'BACK');
 
 /** Taps the dialog button with this text. */
@@ -482,7 +489,7 @@ test('updates itself, keeps the update offline and refuses what is not ours', as
   } finally {
     release = null;
     adb('shell', 'am', 'force-stop', APP);
-    adb('shell', 'run-as', APP, 'rm', '-r', 'files/packages');
+    adb('shell', 'run-as', APP, 'rm', '-rf', 'files/packages');
   }
 });
 
@@ -492,7 +499,7 @@ const installedBuild = () =>
 test('installs its own next version from the lobby', async () => {
   // Built only for the emulator runs that test this.
   test.skip(!existsSync('couch-chaos-next.apk'), 'No next version was built');
-  test.setTimeout(5 * 60_000);
+  test.setTimeout(6 * 60_000);
   const before = installedBuild();
   const api = Number(adb('shell', 'getprop', 'ro.build.version.sdk').toString());
   // What a host allows once, the first time.
@@ -502,19 +509,50 @@ test('installs its own next version from the lobby', async () => {
   release = source;
   try {
     await restart();
+    // The app restarts its server once it has the new pages.
+    await expect.poll(phonePage, { timeout: 90_000 }).toContain('Updated from outside');
     const screen = await sharedScreen();
     await screen.getByRole('button', { name: /^Update the app/ }).click({ timeout: 90_000 });
-    // Android 12 and later take an app's own update without a question. Older ones ask.
-    if (api < 31) {
-      await shows('Do you want');
-      await expect(() => tap(onScreen().includes('text="Install"') ? 'Install' : 'Update')).toPass({
-        timeout: 30_000,
+    // Android asks first on versions before 12, and on later ones if the app was updated
+    // moments before, as happens when this test is repeated.
+    await expect
+      .poll(
+        () => {
+          const shown = onScreen();
+          const confirm = shown.includes('packageinstaller')
+            ? middleOf(shown, ':id/button1"')
+            : null;
+          if (confirm) adb('shell', 'input', 'tap', ...confirm);
+          return installedBuild();
+        },
+        { timeout: 120_000 },
+      )
+      .toBe(before + 1)
+      .catch((error: unknown) => {
+        // What was on screen and what Android said, for a run that cannot be opened.
+        const texts = [...onScreen().matchAll(/(?:text|resource-id|package)="([^"]+)"/g)];
+        const said = adb('logcat', '-d')
+          .toString()
+          .split('\n')
+          .filter((line) =>
+            /PackageInstaller|packageinstaller|InstallStart|CouchChaos|BAL_|Background activity/.test(
+              line,
+            ),
+          );
+        console.log(
+          `::notice title=Not installed, API ${api}::` +
+            [...new Set(texts.map((match) => match[1]))].join(' | ') +
+            '%0A' +
+            said.slice(-30).join('%0A'),
+        );
+        throw error;
       });
-    }
-    await expect.poll(installedBuild, { timeout: 120_000 }).toBe(before + 1);
 
     release = null;
-    open();
+    // A host sees the app close and taps its icon, seconds later at the soonest. One such tap
+    // has to be enough. A start made the instant the install is done can be lost by Android.
+    await sleep(5000);
+    adb('shell', 'monkey', '-p', APP, '-c', 'android.intent.category.LAUNCHER', '1');
     await expect.poll(appAnswers, { timeout: 60_000 }).toBe(true);
     // What was downloaded before is still there.
     expect(await phonePage()).toContain('Updated from outside');
