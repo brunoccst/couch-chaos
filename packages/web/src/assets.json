@@ -17,6 +17,11 @@
     ]
   },
   {
+    "source": "Chango by Fontstage, latin subset from the @fontsource/chango 6.0.0 package",
+    "licence": "SIL Open Font License 1.1, see shared/fonts/LICENSE-chango.md",
+    "files": ["shared/fonts/chango-latin-400-normal.woff2"]
+  },
+  {
     "source": "Fredoka by The Fredoka Project Authors, latin subset from the @fontsource/fredoka 6.0.0 package",
     "licence": "SIL Open Font License 1.1, see shared/fonts/LICENSE-fredoka.md",
     "files": ["shared/fonts/fredoka-latin-600-normal.woff2"]
