@@ -24,9 +24,15 @@ class Librarian(
 
     @Volatile private var state = "idle"
 
+    @Volatile private var appCheck = "idle"
+
     fun current(): JSONObject {
         val library =
-            JSONObject().put("auto", updates.auto).put("state", state).put("available", updates.available())
+            JSONObject()
+                .put("auto", updates.auto)
+                .put("state", state)
+                .put("appCheck", appCheck)
+                .put("available", updates.available())
         updates.appUpdate()?.let { library.put("app", it) }
         return library
     }
@@ -43,6 +49,7 @@ class Librarian(
                     changed(current())
                 }
             "check" -> work("checking") { updates.run(force = true) }
+            "check-app" -> lookForApp()
             "update-app" ->
                 if (idle()) work("downloading") { updates.updateApp { installApp(context, it) } }
             "download" -> work("downloading") { updates.install(request.getString("game")) }
@@ -55,6 +62,30 @@ class Librarian(
 
     fun stop() {
         thread.shutdown()
+    }
+
+    /** Its outcome is kept apart, so that it is not mistaken for the games' own. */
+    private fun lookForApp() {
+        if (thread.isShutdown || !working.compareAndSet(false, true)) return
+        thread.execute {
+            try {
+                appCheck = "checking"
+                changed(current())
+                val outcome = updates.checkApp()
+                Log.i("CouchChaos", "Looked for a newer app: $outcome")
+                appCheck =
+                    when (outcome) {
+                        Outcome.FAILED -> "failed"
+                        Outcome.UP_TO_DATE -> "up-to-date"
+                        else -> "idle"
+                    }
+                changed(current())
+            } catch (error: Exception) {
+                Log.e("CouchChaos", "The library failed", error)
+            } finally {
+                working.set(false)
+            }
+        }
     }
 
     private fun work(during: String, task: () -> Outcome) {

@@ -45,7 +45,7 @@ export type ControlMessage = Exclude<
 >;
 
 export type LibraryRequest =
-  | { do: 'check' | 'update-app' }
+  | { do: 'check' | 'check-app' | 'update-app' }
   | { do: 'download' | 'remove'; game: string }
   | { do: 'set-auto'; on: boolean };
 
@@ -54,6 +54,11 @@ export interface Library {
   /** Whether the app looks for updates by itself. */
   auto: boolean;
   state: 'idle' | 'checking' | 'downloading' | 'up-to-date' | 'failed';
+  /**
+   * How the last look for a newer app alone went. Left out by an app that is too old to know
+   * the `check-app` request, so that its screens ask it to `check` instead.
+   */
+  appCheck?: 'idle' | 'checking' | 'up-to-date' | 'failed';
   /** Games that are published but not installed. */
   available: {
     id: string;
@@ -78,6 +83,8 @@ export interface InstalledGame {
   names: Record<string, string>;
   /** False for a game that came with the app. */
   removable: boolean;
+  /** Where the pages load this game's screens from. */
+  path?: string;
 }
 
 export interface Clock {
@@ -236,7 +243,9 @@ export function parseClientMessage(raw: string): ClientMessage | null {
 function parseLibraryRequest(data: unknown): LibraryRequest | null {
   if (typeof data !== 'object' || data === null) return null;
   const { do: action, game, on } = data as Record<string, unknown>;
-  if (action === 'check' || action === 'update-app') return { do: action };
+  if (action === 'check' || action === 'check-app' || action === 'update-app') {
+    return { do: action };
+  }
   if (action === 'set-auto') return typeof on === 'boolean' ? { do: action, on } : null;
   if (action !== 'download' && action !== 'remove') return null;
   return isText(game, MAX_ID_LENGTH) ? { do: action, game } : null;

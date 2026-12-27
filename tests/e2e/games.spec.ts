@@ -65,13 +65,15 @@ test('a new game is downloaded from the lobby and played', async () => {
   };
   try {
     const screen = await open('/screen.html');
-    await screen.getByText('Games: Bad Answers Only').click();
-    await screen.getByRole('button', { name: 'Check for updates' }).click();
+    await screen.getByTestId('game').click();
+    await screen.getByRole('button', { name: 'Check for game updates' }).click();
     await screen.getByRole('button', { name: /^Download Tap First/ }).click();
-    await screen.getByRole('radio', { name: 'Tap First' }).check({ timeout: 20_000 });
-    // The other game's screens have loaded, and the section stayed open through it.
+    const tile = screen.getByRole('button', { name: 'Tap First', exact: true });
+    // The card stayed open through the download, and the game is chosen there.
+    await tile.click({ timeout: 20_000 });
+    await expect(tile).toHaveAttribute('aria-pressed', 'true');
+    await screen.getByRole('button', { name: 'Save' }).click();
     await expect(screen.locator('link[href*="/games/tap-first/"]')).toHaveCount(1);
-    await expect(screen.getByRole('radio', { name: 'Tap First' })).toBeChecked();
 
     const phones = [];
     for (const name of ['Ana', 'Ben', 'Cleo']) {

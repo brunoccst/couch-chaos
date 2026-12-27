@@ -1,0 +1,189 @@
+/** The lobby never scrolls, and everything else opens in cards that can be saved or left. */
+import type { Page } from '@playwright/test';
+import type { Library } from '../../packages/protocol/src/index.ts';
+import { expect, join, setLanguage, test } from './fixtures.ts';
+
+const SIZES = [
+  { width: 1280, height: 650 },
+  { width: 1333, height: 720 },
+  { width: 1280, height: 800 },
+  { width: 1920, height: 1080 },
+];
+
+const NAMES = ['Maximiliane-Sophie', 'Ana', 'Ben', 'Cleo', 'Dan', 'Eva', 'Finn', 'Wilhelmina'];
+
+const library: Library = { auto: true, state: 'idle', appCheck: 'idle', available: [] };
+
+const button = (screen: Page, name: string | RegExp) =>
+  screen.getByRole('button', { name, exact: true });
+const card = (screen: Page) => screen.getByRole('dialog');
+
+/** How far the page, or the content of an open card, reaches past what can be seen. */
+const overflow = (screen: Page) =>
+  screen.evaluate(() => {
+    const root = document.documentElement;
+    const body = document.querySelector('dialog[open] .card-body');
+    return [
+      root.scrollWidth - innerWidth,
+      root.scrollHeight - innerHeight,
+      body ? body.scrollWidth - body.clientWidth : 0,
+    ];
+  });
+
+test('the lobby and its cards fit at every size, in every language', async ({
+  game,
+  screen,
+  openPhone,
+}) => {
+  game.host.setLibrary(library);
+  const fits = async (state: string) => {
+    for (const size of SIZES) {
+      await screen.setViewportSize(size);
+      expect.soft(await overflow(screen), `${state} at ${size.width}`).toEqual([0, 0, 0]);
+      // Nothing is pushed out of the lobby's own boxes either.
+      const cut = await screen.evaluate(
+        () =>
+          [...document.querySelectorAll('.join, .players, .start')].filter(
+            (box) => box.scrollHeight > box.clientHeight + 1,
+          ).length,
+      );
+      expect.soft(cut, `cut off in ${state} at ${size.width}`).toBe(0);
+    }
+    await screen.screenshot({ path: `test-results/cards/${state}.png` });
+  };
+
+  await fits('empty');
+  const phones = [];
+  for (const name of NAMES) {
+    const phone = await openPhone();
+    await join(phone, name);
+    phones.push(phone);
+  }
+  await expect(screen.getByTestId('players').getByRole('listitem')).toHaveCount(8);
+  await phones[1]!.context().close();
+  await expect(screen.getByTestId('players')).toContainText('(away)');
+
+  for (const language of ['de', 'pt-BR', 'en']) {
+    await setLanguage(screen, language);
+    for (const id of ['bad-answers', 'suspiciously-true', 'thats-not-a-horse']) {
+      await screen.getByTestId('game').click();
+      await fits(`${language}-games`);
+      const index = ['bad-answers', 'suspiciously-true', 'thats-not-a-horse'].indexOf(id);
+      await screen.locator('.games button.pick').nth(index).click();
+      await screen.locator('dialog .save').click();
+      await fits(`${language}-${id}`);
+    }
+    await screen.locator('.top button').click();
+    await fits(`${language}-settings`);
+    await screen.locator('dialog [data-back]').click();
+    await screen.locator('.heading button').click();
+    await fits(`${language}-players`);
+    await screen.locator('dialog [data-back]').click();
+  }
+});
+
+test('players are removed only on Save, and Back asks about changes', async ({
+  screen,
+  openPhone,
+}) => {
+  const ana = await openPhone();
+  await join(ana, 'Ana');
+  const ben = await openPhone();
+  await join(ben, 'Ben');
+  const players = screen.getByTestId('players').getByRole('listitem');
+  const open = () => button(screen, 'Player settings').click();
+  const markBen = () =>
+    card(screen).getByRole('listitem').filter({ hasText: 'Ben' }).getByRole('button').click();
+
+  await open();
+  await markBen();
+  await button(screen, 'Cancel').click();
+  await expect(card(screen)).toHaveCount(0);
+  await expect(players).toHaveText(['Ana', 'Ben']);
+
+  // Back closes at once without changes, and asks with them.
+  await open();
+  await card(screen).locator('[data-back]').click();
+  await expect(card(screen)).toHaveCount(0);
+  await open();
+  await markBen();
+  await screen.keyboard.press('Escape');
+  await expect(card(screen)).toContainText('Save your changes?');
+  await button(screen, 'Don’t save').click();
+  await expect(players).toHaveText(['Ana', 'Ben']);
+  await expect(button(screen, 'Player settings')).toBeFocused();
+
+  // Someone who joins while the card is open appears, and stays.
+  await open();
+  await markBen();
+  const cleo = await openPhone();
+  await join(cleo, 'Cleo');
+  await expect(card(screen).getByRole('listitem')).toHaveCount(3);
+  await button(screen, 'Save').click();
+  await expect(players).toHaveText(['Ana', 'Cleo']);
+  await expect(ben.getByText('The host removed you from the game.')).toBeVisible();
+});
+
+test('settings can be tried and left, and are kept on Save', async ({ screen }) => {
+  const motion = screen.locator('html');
+  const open = () => button(screen, 'Settings').click();
+  // The first slider is the music's, whatever the language calls it.
+  const slider = () => card(screen).getByRole('slider').first();
+  const music = () => slider().inputValue();
+
+  await open();
+  const before = await music();
+  await slider().fill('0.2');
+  await card(screen).getByLabel('Calm animations').check();
+  await card(screen).getByRole('combobox').selectOption('de');
+  await expect(motion).toHaveAttribute('data-motion', 'calm');
+  await button(screen, 'Cancel').click();
+  await expect(motion).not.toHaveAttribute('data-motion', 'calm');
+  await expect(screen.getByText('Scan to join')).toBeVisible();
+
+  await open();
+  expect(await music()).toBe(before);
+  await slider().fill('0.2');
+  await card(screen).getByRole('combobox').selectOption('de');
+  await button(screen, 'Save').click();
+  await expect(screen.getByText('Zum Mitspielen scannen')).toBeVisible();
+  await button(screen, 'Einstellungen').click();
+  expect(await music()).toBe('0.2');
+});
+
+test('the app can be looked for alone', async ({ game, screen }) => {
+  game.host.setLibrary(library);
+  await button(screen, 'Settings').click();
+  await expect(button(screen, 'Check for app updates')).toBeEnabled();
+
+  game.host.setLibrary({ ...library, appCheck: 'up-to-date' });
+  await expect(card(screen)).toContainText('The app is up to date.');
+  game.host.setLibrary({ ...library, appCheck: 'failed' });
+  await expect(card(screen)).toContainText('Is this device online?');
+  game.host.setLibrary({ ...library, app: { version: '0.1.9', size: 2e6, canInstall: true } });
+  await expect(button(screen, /^Update the app/)).toBeVisible();
+});
+
+test('a second screen starting the game closes the card', async ({
+  context,
+  game,
+  screen,
+  openPhone,
+}) => {
+  for (const name of ['Ana', 'Ben', 'Cleo']) await join(await openPhone(), name);
+  await screen.getByTestId('game').click();
+  // Each game's own card tells how it is played.
+  const games = card(screen).locator('.games > li');
+  await expect(games).toHaveCount(3);
+  for (let index = 0; index < 3; index += 1) {
+    await expect(games.nth(index).locator('ol li')).toHaveCount(4);
+  }
+  // A long card scrolls inside, with Back still in view.
+  await screen.setViewportSize({ width: 700, height: 400 });
+  await expect(card(screen).locator('[data-back]')).toBeInViewport();
+
+  const other = await context.newPage();
+  await other.goto(`http://127.0.0.1:${game.port}/screen.html`);
+  await other.getByRole('button', { name: 'Start' }).click();
+  await expect(card(screen)).toHaveCount(0);
+});

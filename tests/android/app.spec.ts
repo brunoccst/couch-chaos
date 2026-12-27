@@ -220,7 +220,9 @@ test('phones join, keep their seats after a reload, and cannot control the game'
   const watching = await sharedScreen(PHONE_URL);
   await expect(players(watching)).toHaveText(['Ana', 'Ben']);
   await expect(watching.getByRole('combobox')).toHaveCount(0);
-  await screen.getByLabel('Language').selectOption('de');
+  await screen.getByRole('button', { name: 'Settings', exact: true }).click();
+  await screen.locator('dialog select').selectOption('de');
+  await screen.getByRole('button', { name: 'Save' }).click();
   await expect(watching.getByText('Zum Mitspielen scannen')).toBeVisible();
 });
 
@@ -247,6 +249,21 @@ test('the tablet shows the shared screen with the players', async () => {
   // Android can read the text that its own WebView draws.
   await shows('Scan to join');
   await shows('Ana');
+});
+
+test('back closes an open card, and offers to close the app when none is open', async () => {
+  const ana = await phone();
+  await join(ana, 'Ana');
+  const screen = await sharedScreen();
+  await screen.getByTestId('game').click();
+  await expect(screen.getByRole('dialog')).toBeVisible();
+
+  adb('shell', 'input', 'keyevent', 'KEYCODE_BACK');
+  await expect(screen.getByRole('dialog')).toHaveCount(0);
+  expect(onScreen()).not.toContain('Close Couch Chaos?');
+
+  adb('shell', 'input', 'keyevent', 'KEYCODE_BACK');
+  await shows('Close Couch Chaos?');
 });
 
 test('a full round, with the host’s own prompt file', async () => {
@@ -460,7 +477,7 @@ test('updates itself, keeps the update offline and refuses what is not ours', as
     await expect.poll(phonePage, { timeout: 60_000 }).toContain('Updated from outside');
     // A new game is downloaded from the lobby.
     let screen = await sharedScreen();
-    await screen.getByText('Games: Bad Answers Only').click({ timeout: 30_000 });
+    await screen.getByTestId('game').click({ timeout: 30_000 });
     await screen.getByRole('button', { name: /^Download Tap First/ }).click({ timeout: 30_000 });
     await expect
       .poll(log, { timeout: 90_000 })
@@ -475,8 +492,9 @@ test('updates itself, keeps the update offline and refuses what is not ours', as
 
     // The downloaded game is played without any source.
     screen = await sharedScreen();
-    await screen.getByText('Games: Bad Answers Only').click({ timeout: 30_000 });
-    await screen.getByRole('radio', { name: 'Tap First' }).check({ timeout: 30_000 });
+    await screen.getByTestId('game').click({ timeout: 30_000 });
+    await screen.getByRole('button', { name: 'Tap First', exact: true }).click({ timeout: 30_000 });
+    await screen.getByRole('button', { name: 'Save' }).click();
     const phones: Page[] = [];
     for (const name of ['Ana', 'Ben', 'Cleo']) {
       phones.push(await phone());
@@ -512,6 +530,9 @@ test('installs its own next version from the lobby', async () => {
     // The app restarts its server once it has the new pages.
     await expect.poll(phonePage, { timeout: 90_000 }).toContain('Updated from outside');
     const screen = await sharedScreen();
+    await screen.getByRole('button', { name: /^Settings/ }).click({ timeout: 30_000 });
+    // The app's own check finds the newer app, if the one at the start has not already.
+    await screen.getByRole('button', { name: 'Check for app updates' }).click({ timeout: 30_000 });
     await screen.getByRole('button', { name: /^Update the app/ }).click({ timeout: 90_000 });
     // Android asks first on versions before 12, and on later ones if the app was updated
     // moments before, as happens when this test is repeated.
@@ -597,8 +618,9 @@ test('eight full drawings reach the host, and the game stays quick', async () =>
   const press = (page: Page, name: string) =>
     page.getByRole('button', { name, exact: true }).click({ timeout: 30_000 });
   const choose = async (game: string) => {
-    await screen.getByText(/^Games: /).click();
-    await screen.getByRole('radio', { name: game }).click();
+    await screen.getByTestId('game').click();
+    await screen.getByRole('button', { name: game, exact: true }).click();
+    await screen.getByRole('button', { name: 'Save' }).click();
   };
   await choose('That’s Not a Horse');
   await expect(screen.getByLabel('Drawings each')).toBeVisible({ timeout: 30_000 });

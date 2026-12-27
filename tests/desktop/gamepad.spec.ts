@@ -59,11 +59,15 @@ test('a controller chooses the rounds and starts a game', async ({ browser }) =>
 
   await tap('down');
   await expect(start).toBeFocused();
-  await tap('up');
+  await tap('left');
+  await expect(window.getByTestId('game')).toBeFocused();
+  await tap('down');
   await expect(window.getByLabel('Rounds')).toBeFocused();
   await tap('left');
   await expect(window.getByLabel('Rounds')).toHaveValue('3');
-  await tap('down');
+  await tap('up');
+  await tap('right');
+  await expect(start).toBeFocused();
   await tap('a');
   await expect(window.getByTestId('intro-step')).toBeVisible();
 });

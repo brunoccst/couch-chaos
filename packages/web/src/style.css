@@ -267,10 +267,6 @@ input[type='range'] {
   text-align: center;
 }
 
-.qr {
-  width: min(100%, 38vh);
-}
-
 .address {
   font-size: 1.5em;
   font-weight: bold;
@@ -285,27 +281,6 @@ input[type='range'] {
   gap: 1rem;
 }
 
-.players ul {
-  display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(8rem, 1fr));
-  gap: 1rem;
-  padding: 0;
-  margin: 0;
-  list-style: none;
-  text-align: center;
-}
-
-.players .cushion {
-  width: 6rem;
-  height: 6rem;
-  margin: 0 auto;
-}
-
-.players .name {
-  display: block;
-  font-size: 1.3em;
-}
-
 .away {
   opacity: 0.6;
 }
@@ -314,7 +289,6 @@ textarea {
   width: 100%;
 }
 
-.start,
 .screen details,
 .sound {
   grid-column: 1 / -1;
@@ -329,7 +303,6 @@ textarea {
   gap: 1rem;
 }
 
-.language,
 .sound {
   grid-column: 1 / -1;
   justify-self: center;
@@ -522,65 +495,6 @@ textarea {
 .screen ul,
 .screen ol {
   margin-block: 0;
-}
-
-.screen .qr {
-  width: min(100%, 28.5vh);
-}
-
-.screen .players .cushion {
-  width: 5.4em;
-  height: 5.4em;
-}
-
-.screen .players ul {
-  grid-template-columns: repeat(4, minmax(0, 1fr));
-  gap: 0.5em;
-}
-
-.screen .players .name {
-  font-size: 1em;
-}
-
-.screen .start {
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: center;
-  align-items: center;
-  gap: 0.5em 1.5em;
-  padding-block: 0.5em;
-}
-
-.screen .start > label {
-  flex-basis: 100%;
-}
-
-/* A wide Start button on its own row, straight below the rounds. */
-.screen .start > button {
-  flex: 0 0 16em;
-  margin-inline: calc(50% - 8em);
-}
-
-.screen .start details {
-  grid-column: auto;
-}
-
-.screen .start p {
-  margin: 0;
-}
-
-.screen.lobby .language,
-.screen.lobby .sound {
-  grid-column: auto;
-  align-self: center;
-}
-
-.screen.lobby .sound {
-  justify-self: end;
-}
-
-.screen.lobby .language {
-  justify-self: start;
 }
 
 .screen.stage {

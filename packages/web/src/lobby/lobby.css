@@ -1,0 +1,466 @@
+/* The lobby: the join code and the players on top, and the start card below. */
+.screen.lobby {
+  display: flex;
+  flex-direction: column;
+  gap: 0.7em;
+  padding: 1.2vh 2vw 1.8vh;
+}
+
+.lobby > [role='status'],
+.lobby > .view-only {
+  margin: 0;
+  padding: 0.2em 1em;
+  border-radius: 1rem;
+  background: #2f2545e6;
+  text-align: center;
+}
+
+.top {
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  align-items: center;
+}
+
+.screen.lobby h1 {
+  grid-column: 2;
+  font-size: 3.2em;
+}
+
+.top button {
+  justify-self: end;
+}
+
+.screen button.plain,
+.screen .card button {
+  background: var(--paper);
+}
+
+/* Something new waits behind this button. */
+.dot {
+  display: inline-block;
+  width: 0.7em;
+  height: 0.7em;
+  margin-left: 0.4em;
+  border: 0.12em solid var(--ink);
+  border-radius: 50%;
+  background: #c73f28;
+}
+
+.boards {
+  display: grid;
+  grid-template-columns: minmax(0, 2fr) minmax(0, 3fr);
+  gap: 1.4em;
+}
+
+.join {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.2em;
+}
+
+.screen.lobby .join :is(h2, p) {
+  margin: 0;
+}
+
+.lobby .qr {
+  width: min(100%, 45vh);
+  aspect-ratio: 1;
+}
+
+.screen.lobby .address {
+  font-size: 1.3em;
+}
+
+.players {
+  display: flex;
+  flex-direction: column;
+}
+
+.heading {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 1em;
+}
+
+.screen .heading h2 {
+  margin: 0;
+}
+
+.players ul {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 0.3em 0.5em;
+  padding: 0;
+  list-style: none;
+}
+
+.players li {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  min-width: 0;
+}
+
+.players li .cushion {
+  width: 5.4em;
+  height: 5.4em;
+}
+
+.players .who {
+  display: flex;
+  justify-content: center;
+  align-items: baseline;
+  max-width: 100%;
+  white-space: pre;
+}
+
+.players .name {
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+/* What is chosen on the left, and Start over the whole right half. */
+.start {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: 1.4em;
+  padding: 1em 1.4em;
+}
+
+.picks {
+  display: grid;
+  grid-template-columns: max-content minmax(0, 1fr);
+  grid-auto-rows: minmax(3.6em, 1fr);
+  align-items: center;
+  gap: 0.6em 1em;
+  font-family: 'Fredoka', system-ui, sans-serif;
+  font-weight: 600;
+  font-size: 1.2em;
+}
+
+.screen .picks > :is(button, select) {
+  align-self: stretch;
+  min-width: 0;
+  font-family: 'Fredoka', system-ui, sans-serif;
+  font-weight: 600;
+}
+
+.screen .start > button.go {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  font-size: 2.8em;
+  line-height: 1.1;
+}
+
+.go small {
+  font-family: 'Nunito', system-ui, sans-serif;
+  font-size: 0.36em;
+}
+
+.english {
+  display: inline-block;
+}
+
+/*
+ * On a window of the size of a tablet or a TV, the lobby fills it exactly: the join code and the
+ * characters take whatever room is left. A smaller window may scroll, so that nothing is cut off.
+ */
+@media (min-width: 900px) and (min-height: 600px) {
+  .screen.lobby {
+    height: 100vh;
+    height: 100dvh;
+    min-height: 0;
+    overflow: hidden;
+  }
+
+  .boards {
+    flex: 1;
+    min-height: 0;
+    grid-template-rows: minmax(0, 1fr);
+  }
+
+  .join,
+  .players {
+    min-height: 0;
+  }
+
+  /* The code is a square as high as the room that the lines around it leave. */
+  .lobby .qr {
+    flex: 1;
+    min-height: 0;
+    width: 100%;
+  }
+
+  .players ul {
+    flex: 1;
+    min-height: 0;
+    grid-template-rows: repeat(2, minmax(0, 1fr));
+  }
+
+  .players li {
+    min-height: 0;
+  }
+
+  .players li .cushion {
+    flex: 1;
+    min-height: 0;
+    width: 100%;
+    height: auto;
+  }
+}
+
+/* Cards */
+.card {
+  max-width: 92vw;
+  max-height: 90vh;
+  max-height: 90dvh;
+  padding: 1em 1.6em;
+  border: 0.25rem solid var(--ink);
+  border-radius: var(--wonky);
+  background: var(--paper);
+  color: var(--ink);
+  box-shadow: var(--shadow);
+  overflow: hidden;
+}
+
+.card[open] {
+  display: flex;
+  flex-direction: column;
+  gap: 0.8em;
+}
+
+.card.full {
+  width: 92vw;
+  height: 90vh;
+  height: 90dvh;
+}
+
+.card.fit {
+  width: max-content;
+  min-width: min(26em, 92vw);
+  height: fit-content;
+}
+
+.card::backdrop {
+  background: #1a1330b0;
+}
+
+.card header,
+.card footer {
+  display: flex;
+  align-items: center;
+  gap: 1em;
+}
+
+.screen .card h2 {
+  margin: 0;
+}
+
+.card footer {
+  justify-content: flex-end;
+}
+
+.card footer button {
+  min-width: 8em;
+}
+
+.screen .card button.save,
+.screen .card button[aria-pressed='true'] {
+  background: var(--mustard);
+}
+
+/* Only the content scrolls, so that the buttons stay in view. */
+.card-body {
+  flex: 1 1 auto;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.8em;
+  overflow: auto;
+  /* Room for the outline of whatever has the focus. */
+  padding: 0.4em;
+}
+
+.screen .tiles {
+  display: grid;
+  gap: 0.8em;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  text-align: center;
+}
+
+.screen .tiles.games {
+  flex: 1 0 auto;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  grid-auto-rows: minmax(min-content, 1fr);
+}
+
+.tile {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  gap: 0.4em;
+  min-width: 0;
+  padding: 0.6em;
+  border: 0.15rem solid var(--ink);
+  border-radius: 1em;
+}
+
+.screen .games .tile {
+  justify-content: flex-start;
+}
+
+.screen .games .tile.chosen {
+  border-width: 0.3rem;
+  background: #f2b13459;
+}
+
+.choice {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.5em;
+  width: 100%;
+  cursor: pointer;
+}
+
+.screen .card .pick {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.2em;
+  width: 100%;
+  font-size: 1.3em;
+}
+
+/* A line between the game's name and how it is played. */
+.screen .choice ol {
+  width: 100%;
+  margin: 0;
+  padding: 0.6em 0 0 1.3em;
+  border-top: 0.15rem solid var(--ink);
+  text-align: left;
+}
+
+.tiles .cushion {
+  width: 5.5em;
+  height: 5.5em;
+}
+
+/* The players in one row of up to four, or in two rows. Their characters are large. */
+.screen .tiles.people {
+  grid-auto-flow: column;
+  grid-auto-columns: 13em;
+  justify-content: center;
+}
+
+.screen .tiles.people.many {
+  grid-auto-flow: row;
+  grid-template-columns: repeat(4, 13em);
+}
+
+.people .cushion {
+  width: min(10em, 18vh);
+  height: min(10em, 18vh);
+}
+
+.people .name {
+  max-width: 100%;
+  font-size: 1.35em;
+}
+
+.people button {
+  align-self: stretch;
+}
+
+.leaving {
+  opacity: 0.5;
+}
+
+.games .cushion {
+  width: min(7em, 14vh);
+  height: min(7em, 14vh);
+}
+
+.card .row {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 1em;
+}
+
+.screen .card p {
+  margin: 0;
+  text-align: center;
+}
+
+.sections {
+  display: flex;
+  align-items: stretch;
+  gap: 1em;
+  font-size: 1.15em;
+}
+
+.column {
+  display: flex;
+  flex-direction: column;
+  gap: 1em;
+  width: 24em;
+}
+
+.sections section {
+  display: flex;
+  flex-direction: column;
+  gap: 0.8em;
+  padding: 0.9em 1.2em;
+  border: 0.15rem solid var(--ink);
+  border-radius: 1em;
+}
+
+/* The last group of each column reaches the bottom, so that both columns end level. */
+.column section:last-child {
+  flex: 1;
+}
+
+.sections h3 {
+  margin: 0;
+  font-family: 'Fredoka', system-ui, sans-serif;
+  font-size: 1.2em;
+}
+
+.screen .sections label {
+  flex-wrap: nowrap;
+  justify-content: space-between;
+}
+
+.screen .sections label.check {
+  justify-content: flex-start;
+}
+
+.sections input[type='range'] {
+  flex: 0 1 15em;
+  height: 2.6em;
+}
+
+.screen .sections p {
+  text-align: left;
+}
+
+.app-update {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0.4em;
+}
+
+/* The controls for other screens sit below the players. */
+.card .screens {
+  margin: 0;
+}

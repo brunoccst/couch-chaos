@@ -3,8 +3,9 @@ import { expect, join, test } from './fixtures.ts';
 
 /** Chooses this game in the lobby. */
 async function choose(screen: Page): Promise<void> {
-  await screen.getByText(/^Games: /).click();
-  await screen.getByRole('radio', { name: 'Suspiciously True' }).click();
+  await screen.getByTestId('game').click();
+  await screen.getByRole('button', { name: 'Suspiciously True' }).click();
+  await screen.getByRole('button', { name: 'Save' }).click();
   await expect(screen.getByLabel('Questions')).toHaveValue('7');
 }
 

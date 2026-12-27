@@ -207,6 +207,16 @@ export function appUpdate(settings: UpdateSettings): Library['app'] {
   return { version: appVersion(list.version), size: file?.size ?? 0, canInstall: !!file };
 }
 
+/** Asks only whether there is a newer app, and downloads nothing else. */
+export async function checkApp(settings: UpdateSettings): Promise<Outcome> {
+  try {
+    await fetchAppList(settings);
+    return appUpdate(settings) ? 'updated' : 'up-to-date';
+  } catch (error) {
+    return report(error);
+  }
+}
+
 /** Downloads the newer app into `folder` and returns its path, or why there is none. */
 export async function downloadApp(
   settings: UpdateSettings,

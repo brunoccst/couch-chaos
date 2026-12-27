@@ -1,5 +1,5 @@
 import type { Page } from '@playwright/test';
-import { expect, test } from './fixtures.ts';
+import { expect, setLanguage, test } from './fixtures.ts';
 
 const SIZES = [
   { width: 1280, height: 800 },
@@ -24,7 +24,7 @@ async function checkScreen(screen: Page, name: string): Promise<void> {
 
 for (const language of ['en', 'de', 'pt-BR'] as const) {
   test(`every page fits in ${language}`, async ({ screen, openPhone }) => {
-    await screen.locator('.language select').selectOption(language);
+    await setLanguage(screen, language);
     const phones: Page[] = [];
     for (const name of ['Maximiliane-Sophie', 'Ben', 'Cleo']) {
       const phone = await openPhone(language);
@@ -37,7 +37,7 @@ for (const language of ['en', 'de', 'pt-BR'] as const) {
     await check(phones[0]!, `${language}-phone-lobby`);
 
     const next = () => screen.locator('.controls button').first().click();
-    await screen.locator('.start > button').click();
+    await screen.locator('.start > .go').click();
     await checkScreen(screen, `${language}-intro`);
     await check(phones[0]!, `${language}-phone-intro`);
     await next();

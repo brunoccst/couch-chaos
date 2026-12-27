@@ -5,6 +5,7 @@ import {
   appUpdate,
   autoUpdates,
   availableGames,
+  checkApp,
   downloadApp,
   installGame,
   removeGame,
@@ -34,6 +35,7 @@ export function librarian(
   appFolder = join(settings.store, '..', 'app-update'),
 ): Librarian {
   let state: Library['state'] = 'idle';
+  let appCheck: NonNullable<Library['appCheck']> = 'idle';
   let working = false;
 
   const current = (): Library => {
@@ -41,6 +43,7 @@ export function librarian(
     return {
       auto: autoUpdates(settings.store),
       state,
+      appCheck,
       available: availableGames(settings),
       ...(app && { app }),
     };
@@ -63,6 +66,21 @@ export function librarian(
     }
   }
 
+  /** Its outcome is kept apart, so that it is not mistaken for the games' own. */
+  async function lookForApp(): Promise<void> {
+    if (working) return;
+    working = true;
+    try {
+      appCheck = 'checking';
+      events.changed(current());
+      const outcome = await checkApp(settings);
+      appCheck = outcome === 'failed' ? 'failed' : outcome === 'up-to-date' ? 'up-to-date' : 'idle';
+      events.changed(current());
+    } finally {
+      working = false;
+    }
+  }
+
   return {
     current,
     start: () => work('idle', () => update(settings)),
@@ -74,6 +92,8 @@ export function librarian(
           return;
         case 'check':
           return work('checking', () => update(settings, { force: true }));
+        case 'check-app':
+          return lookForApp();
         case 'update-app':
           if (!settings.idle()) return;
           return work('downloading', async () => {
