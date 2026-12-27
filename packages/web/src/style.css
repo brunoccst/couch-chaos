@@ -890,3 +890,52 @@ textarea {
   background: #2f2545e6;
   font-size: 1em;
 }
+
+/* Drawing */
+.pad {
+  display: flex;
+  flex-direction: column;
+  gap: 0.6rem;
+}
+
+/* A finger on the pad draws, and neither scrolls nor zooms the page. */
+.pad canvas {
+  width: 100%;
+  aspect-ratio: 1;
+  border-radius: 0.6rem;
+  touch-action: none;
+  user-select: none;
+  -webkit-user-select: none;
+  -webkit-touch-callout: none;
+}
+
+:root[data-drawing] .phone .cushion.mine,
+:root[data-drawing] .phone section > .name {
+  display: none;
+}
+
+/* The drawing and its titles side by side, so that both stay large. */
+.showing {
+  display: flex;
+  justify-content: center;
+  align-items: flex-start;
+  gap: 1.5em;
+  width: 100%;
+}
+
+.picture {
+  flex: none;
+  width: min(52vh, 42vw);
+  aspect-ratio: 1;
+  border-radius: 0.8em;
+  box-shadow: var(--shadow);
+}
+
+.screen .showing .cards {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  align-content: start;
+  width: auto;
+  flex: 1;
+  font-size: 0.85em;
+  gap: 0.5em;
+}
