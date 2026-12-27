@@ -1,12 +1,6 @@
 /** The parade and the questions about it, on the shared screen. */
 import { fill, MESSAGES } from '@couch-chaos/i18n';
-import {
-  Art,
-  cardsClass,
-  Countdown,
-  playerNames,
-  type ScreenProps,
-} from '@couch-chaos/web/kit';
+import { Art, cardsClass, Countdown, playerNames, type ScreenProps } from '@couch-chaos/web/kit';
 import type { ScreenGame } from '../src/index.ts';
 import { TEXTS } from '../src/texts.ts';
 import { walkerSvg } from './art/walkers.ts';
