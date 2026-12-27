@@ -4,10 +4,12 @@ import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { packName } from '@couch-chaos/packs';
 import { afterEach, beforeEach, describe, expect, it } from 'vitest';
-import { publish, type Keys } from '../../../tools/publish-updates/publish.ts';
+import { publish, publishApp, type Keys } from '../../../tools/publish-updates/publish.ts';
 import { findPackages, loadNewest } from './packages.ts';
 import {
+  appUpdate,
   availableGames,
+  downloadApp,
   installGame,
   removeGame,
   setAutoUpdates,
@@ -195,5 +197,52 @@ describe('looking for updates', () => {
     };
     // Both downloads of the newest selection are set aside, then the one before is tried.
     expect(page(start)).toBe('page 2');
+  });
+});
+
+describe('a new version of the app', () => {
+  const appSettings = (platform: 'linux' | null = 'linux', build = 5): UpdateSettings => ({
+    ...settings(),
+    app: { build, platform },
+  });
+  const file = () => join(folder, 'CouchChaos.AppImage');
+
+  function offer(version: number, signedWith = keys) {
+    release(2, {}, keys);
+    writeFileSync(file(), `app ${version}`);
+    publishApp('desktop', version, { linux: file() }, served, signedWith);
+  }
+
+  it('is offered, downloaded and checked', async () => {
+    offer(6);
+    await update(appSettings());
+    expect(appUpdate(appSettings())).toEqual({ version: '0.1.6', size: 5, canInstall: true });
+    const result = await downloadApp(appSettings(), join(folder, 'app-update'));
+    expect(result).toEqual({ file: join(folder, 'app-update', 'CouchChaos.AppImage') });
+    expect(readFileSync((result as { file: string }).file, 'utf8')).toBe('app 6');
+  });
+
+  it('is only mentioned where the app cannot replace itself', async () => {
+    offer(6);
+    await update(appSettings(null));
+    expect(appUpdate(appSettings(null))).toEqual({ version: '0.1.6', size: 0, canInstall: false });
+    expect(await downloadApp(appSettings(null), join(folder, 'app-update'))).toBe('up-to-date');
+  });
+
+  it('is not offered if it is not newer or not ours', async () => {
+    offer(5);
+    await update(appSettings());
+    expect(appUpdate(appSettings())).toBeUndefined();
+    offer(9, newKeys());
+    await update(appSettings(), { force: true });
+    expect(appUpdate(appSettings())).toBeUndefined();
+  });
+
+  it('is refused when the file differs, and not fetched once someone joined', async () => {
+    offer(6);
+    writeFileSync(join(served, 'CouchChaos.AppImage'), 'app X');
+    expect(await downloadApp(appSettings(), join(folder, 'app-update'))).toBe('failed');
+    joined = true;
+    expect(await downloadApp(appSettings(), join(folder, 'app-update'))).toBe('busy');
   });
 });

@@ -51,6 +51,9 @@ jobs:
           cache: npm
       - run: npm ci
       - run: npx playwright install chromium
+      - name: Number this build, so that the app knows when there is a newer one
+        shell: bash
+        run: npm pkg set "version=0.1.$GITHUB_RUN_NUMBER" -w apps/desktop
       - run: npm run package
       - name: Install silently
         run: |
@@ -72,6 +75,18 @@ jobs:
           }
           Get-Process 'Couch Chaos' -ErrorAction SilentlyContinue | Stop-Process -Force
           if ($page.StatusCode -ne 200) { throw 'The portable app did not start its server.' }
+      # What the app does to update itself: the installer, without questions, starting it after.
+      - name: Update the installed app
+        run: |
+          $installer = Get-ChildItem apps/desktop/release/CouchChaos-Setup-*.exe
+          Start-Process $installer.FullName -ArgumentList '--updated', '/S', '--force-run' -Wait
+          $page = $null
+          foreach ($attempt in 1..60) {
+            Start-Sleep -Seconds 2
+            try { $page = Invoke-WebRequest http://localhost:8321/screen.html -UseBasicParsing; break } catch {}
+          }
+          Get-Process 'Couch Chaos' -ErrorAction SilentlyContinue | Stop-Process -Force
+          if ($page.StatusCode -ne 200) { throw 'The app did not start after updating.' }
       - uses: actions/upload-artifact@v7
         with:
           name: couch-chaos-windows
@@ -89,6 +104,9 @@ jobs:
       - run: npm ci
       - run: npx playwright install --with-deps chromium
       - run: sudo apt-get install -y libfuse2t64
+      - name: Number this build, so that the app knows when there is a newer one
+        shell: bash
+        run: npm pkg set "version=0.1.$GITHUB_RUN_NUMBER" -w apps/desktop
       - run: npm run package
       - name: Allow virtual controllers
         run: |
@@ -144,6 +162,9 @@ jobs:
           cache: npm
       - run: npm ci
       - run: npx playwright install chromium
+      - name: Number this build, so that the app knows when there is a newer one
+        shell: bash
+        run: npm pkg set "version=0.1.$GITHUB_RUN_NUMBER" -w apps/desktop
       - run: npm run package
       - name: Install from the disk image
         run: |
@@ -159,3 +180,46 @@ jobs:
           name: couch-chaos-mac
           path: apps/desktop/release/*.dmg
           if-no-files-found: error
+
+  # What installed desktop apps update themselves to. See docs/updates.md.
+  publish-app:
+    needs: [checks, browser-tests, windows-app, linux-app, mac-app]
+    if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    # One at a time, so that an older run cannot overwrite a newer list half way.
+    concurrency: publish-app
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 24
+      - uses: actions/download-artifact@v8
+        with:
+          name: couch-chaos-windows
+          path: builds
+      - uses: actions/download-artifact@v8
+        with:
+          name: couch-chaos-linux
+          path: builds
+      - name: Sign and publish the app
+        env:
+          GH_TOKEN: ${{ github.token }}
+          KEYSTORE_BASE64: ${{ secrets.ANDROID_KEYSTORE_BASE64 }}
+          KEYSTORE_PASSWORD: ${{ secrets.ANDROID_KEYSTORE_PASSWORD }}
+        run: |
+          if [ -z "$KEYSTORE_BASE64" ]; then
+            echo "::warning::No signing key, so no new version of the app is offered."
+            exit 0
+          fi
+          umask 077
+          echo "$KEYSTORE_BASE64" | base64 --decode > "$RUNNER_TEMP/signing.p12"
+          openssl pkcs12 -in "$RUNNER_TEMP/signing.p12" -nocerts -nodes \
+            -passin env:KEYSTORE_PASSWORD -out "$RUNNER_TEMP/key.pem"
+          windows=$(ls builds/CouchChaos-Setup-*.exe)
+          linux=$(ls builds/*.AppImage)
+          node tools/publish-updates/app-cli.ts "$RUNNER_TEMP/key.pem" out \
+            desktop "$GITHUB_RUN_NUMBER" "windows=$windows" "linux=$linux"
+          rm "$RUNNER_TEMP/signing.p12" "$RUNNER_TEMP/key.pem"
+          bash tools/publish-updates/upload.sh out app-desktop.json

@@ -90,4 +90,7 @@ export const de: Messages = {
   upToDate: 'Alles ist auf dem neuesten Stand.',
   updateFailed: 'Das hat nicht geklappt. Ist das Gerät online?',
   emptyLobbyOnly: 'Herunterladen geht, solange niemand beigetreten ist.',
+  appAvailable: 'Eine neue Version der App ist da: {version}',
+  updateApp: 'App aktualisieren ({size} MB)',
+  appByHand: 'Lade sie bei den Releases des Projekts auf GitHub herunter und ersetze diese Kopie.',
 };

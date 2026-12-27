@@ -87,10 +87,17 @@ jobs:
             exit 1
           fi
           cp apps/android/app/build/outputs/apk/debug/app-debug.apk couch-chaos.apk
+          # The next version, only so that the emulators can update the app to it.
+          BUILD_NUMBER=$((BUILD_NUMBER + 1)) gradle -p apps/android :app:assembleDebug --no-daemon
+          cp apps/android/app/build/outputs/apk/debug/app-debug.apk couch-chaos-next.apk
       - uses: actions/upload-artifact@v7
         with:
           name: couch-chaos
           path: couch-chaos.apk
+      - uses: actions/upload-artifact@v7
+        with:
+          name: couch-chaos-next
+          path: couch-chaos-next.apk
       - uses: actions/upload-artifact@v7
         with:
           name: dist-packages
@@ -118,6 +125,9 @@ jobs:
       - uses: actions/download-artifact@v8
         with:
           name: couch-chaos
+      - uses: actions/download-artifact@v8
+        with:
+          name: couch-chaos-next
       - uses: actions/download-artifact@v8
         with:
           name: dist-packages
@@ -231,6 +241,9 @@ jobs:
         with:
           name: dist-packages
           path: dist-packages
+      - uses: actions/download-artifact@v8
+        with:
+          name: couch-chaos
       - name: Sign and publish the packages
         env:
           GH_TOKEN: ${{ github.token }}
@@ -246,10 +259,8 @@ jobs:
           openssl pkcs12 -in "$RUNNER_TEMP/signing.p12" -nocerts -nodes \
             -passin env:KEYSTORE_PASSWORD -out "$RUNNER_TEMP/key.pem"
           node tools/publish-updates/cli.ts "$RUNNER_TEMP/key.pem" out
+          cp couch-chaos.apk "couch-chaos-$GITHUB_RUN_NUMBER.apk"
+          node tools/publish-updates/app-cli.ts "$RUNNER_TEMP/key.pem" out \
+            android "$GITHUB_RUN_NUMBER" "android=couch-chaos-$GITHUB_RUN_NUMBER.apk"
           rm "$RUNNER_TEMP/signing.p12" "$RUNNER_TEMP/key.pem"
-          gh release view updates >/dev/null 2>&1 ||
-            gh release create updates --target "$GITHUB_SHA" --prerelease \
-              --title "Updates" --notes "What installed apps download. Not for installing by hand."
-          # The list last, so that it never names a file that is not there yet.
-          gh release upload updates out/*.pack --clobber
-          gh release upload updates out/updates.json --clobber
+          bash tools/publish-updates/upload.sh out app-android.json updates.json

@@ -27,72 +27,92 @@ export function Games({
     failed: text.updateFailed,
   }[library?.state ?? 'idle'];
 
+  const app = library?.app;
+
   return (
-    <details class="games">
-      <summary>
-        {text.games}: {selected && nameOf(selected)}
-      </summary>
-      <ul class="manage">
-        {view.games.map((game) => (
-          <li key={game.id}>
+    <>
+      {app && (
+        <div class="app-update">
+          <p>{fill(text.appAvailable, { version: app.version })}</p>
+          {app.canInstall ? (
+            <button
+              type="button"
+              disabled={!empty || busy}
+              onClick={() => ask({ do: 'update-app' })}
+            >
+              {fill(text.updateApp, { size: (app.size / 1024 / 1024).toFixed(1) })}
+            </button>
+          ) : (
+            <p class="small">{text.appByHand}</p>
+          )}
+        </div>
+      )}
+      <details class="games">
+        <summary>
+          {text.games}: {selected && nameOf(selected)}
+        </summary>
+        <ul class="manage">
+          {view.games.map((game) => (
+            <li key={game.id}>
+              <label>
+                <input
+                  type="radio"
+                  name="game"
+                  checked={game.id === view.selectedGame}
+                  onChange={() => send({ type: 'select-game', id: newCommandId(), game: game.id })}
+                />
+                {nameOf(game)}
+              </label>
+              {library && game.removable && (
+                <button
+                  type="button"
+                  disabled={!empty || busy}
+                  onClick={() => ask({ do: 'remove', game: game.id })}
+                >
+                  {fill(text.removeGame, { name: nameOf(game) })}
+                </button>
+              )}
+            </li>
+          ))}
+          {library?.available.map((game) => (
+            <li key={game.id}>
+              {game.needsNewApp ? (
+                <span>{fill(text.needsNewApp, { name: nameOf(game) })}</span>
+              ) : (
+                <button
+                  type="button"
+                  disabled={!empty || busy}
+                  onClick={() => ask({ do: 'download', game: game.id })}
+                >
+                  {fill(text.getGame, {
+                    name: nameOf(game),
+                    size: (game.size / 1024 / 1024).toFixed(1),
+                  })}
+                </button>
+              )}
+            </li>
+          ))}
+        </ul>
+        {library && (
+          <>
+            <p>
+              <button type="button" disabled={!empty || busy} onClick={() => ask({ do: 'check' })}>
+                {text.checkUpdates}
+              </button>
+            </p>
             <label>
               <input
-                type="radio"
-                name="game"
-                checked={game.id === view.selectedGame}
-                onChange={() => send({ type: 'select-game', id: newCommandId(), game: game.id })}
+                type="checkbox"
+                checked={library.auto}
+                onChange={(event) => ask({ do: 'set-auto', on: event.currentTarget.checked })}
               />
-              {nameOf(game)}
+              {text.autoUpdates}
             </label>
-            {library && game.removable && (
-              <button
-                type="button"
-                disabled={!empty || busy}
-                onClick={() => ask({ do: 'remove', game: game.id })}
-              >
-                {fill(text.removeGame, { name: nameOf(game) })}
-              </button>
-            )}
-          </li>
-        ))}
-        {library?.available.map((game) => (
-          <li key={game.id}>
-            {game.needsNewApp ? (
-              <span>{fill(text.needsNewApp, { name: nameOf(game) })}</span>
-            ) : (
-              <button
-                type="button"
-                disabled={!empty || busy}
-                onClick={() => ask({ do: 'download', game: game.id })}
-              >
-                {fill(text.getGame, {
-                  name: nameOf(game),
-                  size: (game.size / 1024 / 1024).toFixed(1),
-                })}
-              </button>
-            )}
-          </li>
-        ))}
-      </ul>
-      {library && (
-        <>
-          <p>
-            <button type="button" disabled={!empty || busy} onClick={() => ask({ do: 'check' })}>
-              {text.checkUpdates}
-            </button>
-          </p>
-          <label>
-            <input
-              type="checkbox"
-              checked={library.auto}
-              onChange={(event) => ask({ do: 'set-auto', on: event.currentTarget.checked })}
-            />
-            {text.autoUpdates}
-          </label>
-          {!empty && <p class="small">{text.emptyLobbyOnly}</p>}
-          {status && <p role="status">{status}</p>}
-        </>
-      )}
-    </details>
+            {!empty && <p class="small">{text.emptyLobbyOnly}</p>}
+            {status && <p role="status">{status}</p>}
+          </>
+        )}
+      </details>
+    </>
   );
 }

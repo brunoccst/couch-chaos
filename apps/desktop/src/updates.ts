@@ -3,13 +3,19 @@
  * on GitHub for newer packages. It runs only while nobody has joined, sends nothing about the
  * host, and keeps only what is signed with the project's key.
  */
+import { createHash } from 'node:crypto';
 import { mkdirSync, readdirSync, readFileSync, renameSync, rmSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
 import {
+  appListFile,
+  appVersion,
   CONTENT_ID,
   LIST_FILE,
   packName,
+  parseAppList,
   SHELL_API,
+  type AppList,
+  type AppPlatform,
   type Candidate,
   type Listed,
   type UpdateList,
@@ -21,6 +27,7 @@ import {
   SIGNED_FILE,
   unpack,
   verifyList,
+  verifySigned,
   type Source,
 } from './packages.ts';
 
@@ -28,7 +35,11 @@ export const UPDATES_URL = 'https://github.com/brunoccst/couch-chaos/releases/do
 
 const MAX_LIST_BYTES = 256 * 1024;
 const MAX_PACK_BYTES = 64 * 1024 * 1024;
+const MAX_APP_BYTES = 512 * 1024 * 1024;
 const TIMEOUT_MS = 60_000;
+/** A new version of the app is large, and home connections can be slow. */
+const APP_TIMEOUT_MS = 30 * 60_000;
+const SAVED_APP_FILE = 'app.json';
 const DAY_MS = 24 * 60 * 60 * 1000;
 const STATE_FILE = 'state.json';
 
@@ -43,6 +54,12 @@ export interface UpdateSettings {
   /** True while nobody has joined. Nothing is asked for otherwise. */
   idle(): boolean;
   now?(): number;
+  /** The installed app. Left out where it is not looked after, as in development. */
+  app?: {
+    build: number;
+    /** Null where the app cannot replace itself. */
+    platform: AppPlatform | null;
+  };
 }
 
 export type Outcome = 'updated' | 'up-to-date' | 'busy' | 'failed' | 'not-due';
@@ -79,9 +96,14 @@ function writeState(store: string, state: State): void {
 
 class Busy extends Error {}
 
-async function download(settings: UpdateSettings, name: string, limit: number): Promise<Buffer> {
+async function download(
+  settings: UpdateSettings,
+  name: string,
+  limit: number,
+  timeoutMs = TIMEOUT_MS,
+): Promise<Buffer> {
   const abort = new AbortController();
-  const timeout = setTimeout(() => abort.abort(), TIMEOUT_MS);
+  const timeout = setTimeout(() => abort.abort(), timeoutMs);
   // Someone who joins stops the download.
   const watch = setInterval(() => {
     if (!settings.idle()) abort.abort();
@@ -158,6 +180,58 @@ async function keep(settings: UpdateSettings, signed: string, entry: Listed): Pr
   renameSync(partial, target);
 }
 
+/** Fetches the list of app versions, and keeps it if it is ours. */
+async function fetchAppList(settings: UpdateSettings): Promise<AppList> {
+  const data = await download(settings, appListFile('desktop'), MAX_LIST_BYTES);
+  const signed = data.toString('utf8');
+  const list = verifySigned(signed, settings.publicKey, parseAppList);
+  if (!list) throw new Error('The list of app versions is not signed with the right key.');
+  mkdirSync(settings.store, { recursive: true });
+  writeFileSync(join(settings.store, SAVED_APP_FILE), signed);
+  return list;
+}
+
+/** The newer app that the last list offered, if any. */
+export function appUpdate(settings: UpdateSettings): Library['app'] {
+  const { app } = settings;
+  if (!app) return undefined;
+  let list: AppList | null = null;
+  try {
+    const signed = readFileSync(join(settings.store, SAVED_APP_FILE), 'utf8');
+    list = verifySigned(signed, settings.publicKey, parseAppList);
+  } catch {
+    // Nothing has been fetched yet.
+  }
+  if (!list || list.version <= app.build) return undefined;
+  const file = app.platform ? list.files[app.platform] : undefined;
+  return { version: appVersion(list.version), size: file?.size ?? 0, canInstall: !!file };
+}
+
+/** Downloads the newer app into `folder` and returns its path, or why there is none. */
+export async function downloadApp(
+  settings: UpdateSettings,
+  folder: string,
+): Promise<{ file: string } | Outcome> {
+  try {
+    const list = await fetchAppList(settings);
+    const { build, platform } = settings.app ?? { build: 0, platform: null };
+    const entry = platform ? list.files[platform] : undefined;
+    if (!entry || list.version <= build) return 'up-to-date';
+    const data = await download(settings, entry.name, MAX_APP_BYTES, APP_TIMEOUT_MS);
+    const sha256 = createHash('sha256').update(data).digest('hex');
+    if (data.length !== entry.size || sha256 !== entry.sha256) {
+      throw new Error(`${entry.name} is not the file that was published.`);
+    }
+    rmSync(folder, { recursive: true, force: true });
+    mkdirSync(folder, { recursive: true });
+    const file = join(folder, entry.name);
+    writeFileSync(file, data);
+    return { file };
+  } catch (error) {
+    return report(error);
+  }
+}
+
 const installedPackages = (settings: UpdateSettings) =>
   findPackages(settings.builtIn, { path: settings.store, publicKey: settings.publicKey });
 
@@ -176,6 +250,10 @@ export async function update(settings: UpdateSettings, { force = false } = {}): 
     const { signed, list } = await fetchList(settings);
     const missing = wanted(installedPackages(settings), list.packages);
     for (const entry of missing) await keep(settings, signed, entry);
+    if (settings.app) {
+      // Its own list, and the packages are in place whether or not it can be read.
+      await fetchAppList(settings).catch(report);
+    }
     writeState(settings.store, { ...readState(settings.store), checkedAt: now });
     if (!missing.length) return 'up-to-date';
     prune(settings.store);
