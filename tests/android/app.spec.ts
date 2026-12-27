@@ -254,15 +254,19 @@ test('the tablet shows the shared screen with the players', async () => {
 test('back closes an open card, and offers to close the app when none is open', async () => {
   const ana = await phone();
   await join(ana, 'Ana');
-  const screen = await sharedScreen();
-  await screen.getByTestId('game').click();
-  await expect(screen.getByRole('dialog')).toBeVisible();
+  // On the tablet itself, since "back" reaches no other screen.
+  await shows('Ana');
+  await shows('Bad Answers Only');
+  const button = middleOf(onScreen(), 'Bad Answers Only');
+  if (!button) throw new Error('No button for the game on screen');
+  adb('shell', 'input', 'tap', ...button);
+  await shows('Choose a game');
 
-  adb('shell', 'input', 'keyevent', 'KEYCODE_BACK');
-  await expect(screen.getByRole('dialog')).toHaveCount(0);
+  back();
+  await hides('Choose a game');
   expect(onScreen()).not.toContain('Close Couch Chaos?');
 
-  adb('shell', 'input', 'keyevent', 'KEYCODE_BACK');
+  back();
   await shows('Close Couch Chaos?');
 });
 
