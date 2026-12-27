@@ -4,11 +4,11 @@ import { join } from 'node:path';
 
 import { ballotBoxSvg, stageSvg } from '../../packages/games/bad-answers/ui/art/stage.ts';
 import {
-  cushionName,
-  cushionSvg,
-  MOODS,
-  SEATS,
-} from '../../packages/web/src/shared/art/cushion.ts';
+  castName,
+  castSvg,
+  EXPRESSIONS,
+  CAST_SIZE,
+} from '../../packages/web/src/shared/art/cast.ts';
 import { lobbySvg } from '../../packages/web/src/shared/art/lobby.ts';
 import { COLOURS, FONTS } from '../../packages/web/src/shared/theme.ts';
 
@@ -42,24 +42,19 @@ const audio = cues.map(([id, cue]) => ({
   data: base64(cue.file),
 }));
 
-const seats = Array.from({ length: SEATS }, (_, seat) => seat);
+const seats = Array.from({ length: CAST_SIZE }, (_, seat) => seat);
 const cast = seats
-  .map(
-    (seat) => `<figure>${cushionSvg(seat)}<figcaption>${cushionName(seat)}</figcaption></figure>`,
-  )
+  .map((seat) => `<figure>${castSvg(seat)}<figcaption>${castName(seat)}</figcaption></figure>`)
   .join('');
-const moods = MOODS.map(
+const moods = EXPRESSIONS.map(
   (mood) =>
-    `<h3>${mood}</h3><div class="row">${seats.map((seat) => cushionSvg(seat, mood, `m-${seat}-${mood}`)).join('')}</div>`,
+    `<h3>${mood}</h3><div class="row">${seats.map((seat) => castSvg(seat, mood, `m-${seat}-${mood}`)).join('')}</div>`,
 ).join('');
 const sitting = seats
-  .map(
-    (seat) =>
-      `<div>${cushionSvg(seat, 'idle', `l-${seat}`)}<span>${cushionName(seat)}</span></div>`,
-  )
+  .map((seat) => `<div>${castSvg(seat, 'idle', `l-${seat}`)}<span>${castName(seat)}</span></div>`)
   .join('');
 const scored = [3, 0, 5]
-  .map((seat) => cushionSvg(seat, seat === 3 ? 'sad' : 'cheer', `s-${seat}`))
+  .map((seat) => castSvg(seat, seat === 3 ? 'sad' : 'cheer', `s-${seat}`))
   .join('');
 
 const SAMPLES = [
@@ -74,8 +69,9 @@ const html = `<!DOCTYPE html>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Couch Chaos look and sound</title>
-<meta name="claude:search" content="Preview of the art and audio of the party game Couch Chaos: eight cushion characters, two cut-paper scenes, fonts, colours, and buttons that play the music and sound effects.">
+<meta name="claude:search" content="Preview of the art and audio of the party game Couch Chaos: eight cushion characters, two painted scenes, fonts, colours, and buttons that play the music and sound effects.">
 <style>
+${font('Chango', 'chango-latin-400-normal.woff2', 400)}
 ${font('Fredoka', 'fredoka-latin-600-normal.woff2', 600)}
 ${font('Nunito', 'nunito-latin-400-normal.woff2', 400)}
 ${font('Nunito', 'nunito-latin-700-normal.woff2', 700)}

@@ -12,7 +12,7 @@ export default defineConfig({
       // The font licence asks to travel with the fonts.
       name: 'font-licences',
       generateBundle() {
-        for (const font of ['fredoka', 'nunito']) {
+        for (const font of ['chango', 'fredoka', 'nunito']) {
           this.emitFile({
             type: 'asset',
             fileName: `assets/LICENSE-${font}.md`,

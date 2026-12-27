@@ -1,6 +1,6 @@
-/** Colours and fonts of the cut-paper look. */
+/** Colours and fonts of the cartoon look. */
 export const COLOURS = {
-  ink: '#2a1e33',
+  ink: '#21162b',
   paper: '#fff6e5',
   cardboard: '#c89b6d',
   cardboardDark: '#8c6239',
@@ -26,6 +26,7 @@ export const TEXT_PAIRS: readonly [text: keyof typeof COLOURS, on: keyof typeof 
 ];
 
 export const FONTS = {
+  title: "'Chango', system-ui, sans-serif",
   display: "'Fredoka', system-ui, sans-serif",
   text: "'Nunito', system-ui, sans-serif",
 } as const;
