@@ -30,6 +30,13 @@
   --mustard: #f2b134;
   --cardboard: #c89b6d;
   --shadow: 0.35rem 0.45rem 0 #21162b80;
+  /* A game may replace these while it runs. They match GAME_COLOURS in shared/theme.ts. */
+  --strip: #2f2545e6;
+  --strip-text: var(--paper);
+  --panel: var(--paper);
+  --panel-text: var(--ink);
+  --accent: var(--mustard);
+  --accent-text: var(--ink);
   /* Corners that are a little off, as if drawn by hand. */
   --wonky: 1.3rem 0.9rem 1.5rem 0.8rem;
   color-scheme: dark;
@@ -94,7 +101,8 @@ textarea {
 }
 
 button {
-  background: var(--mustard);
+  background: var(--accent);
+  color: var(--accent-text);
   box-shadow: 0.2rem 0.3rem 0 var(--ink);
 }
 
@@ -308,8 +316,8 @@ textarea {
   justify-self: center;
   padding: 0.5rem 1rem;
   border-radius: 1rem;
-  background: #2f2545e6;
-  color: var(--paper);
+  background: var(--strip);
+  color: var(--strip-text);
 }
 
 .controls {
@@ -337,8 +345,8 @@ textarea {
 .screen.stage > details {
   padding: 0.3rem 1.2rem;
   border-radius: 1rem;
-  background: #2f2545e6;
-  color: var(--paper);
+  background: var(--strip);
+  color: var(--strip-text);
 }
 
 :is(.screen.stage, .screen.stage > .game-slot) > .prompt,
@@ -346,8 +354,8 @@ textarea {
   padding: 1.5rem 2rem;
   border: 0.25rem solid var(--ink);
   border-radius: var(--wonky);
-  background: var(--paper);
-  color: var(--ink);
+  background: var(--panel);
+  color: var(--panel-text);
   box-shadow: var(--shadow);
   rotate: -0.8deg;
 }
@@ -391,8 +399,8 @@ textarea {
   padding: 1rem;
   border: 0.25rem solid var(--ink);
   border-radius: var(--wonky);
-  background: var(--paper);
-  color: var(--ink);
+  background: var(--panel);
+  color: var(--panel-text);
   box-shadow: var(--shadow);
 }
 
@@ -419,8 +427,8 @@ textarea {
   align-items: center;
   padding: 0.4rem 0.8rem;
   border-radius: 0.8rem;
-  background: var(--paper);
-  color: var(--ink);
+  background: var(--panel);
+  color: var(--panel-text);
 }
 
 .standings,
@@ -521,7 +529,8 @@ textarea {
 .screen .status > p {
   padding: 0.2em 0.9em;
   border-radius: 0.8em;
-  background: #2f2545e6;
+  background: var(--strip);
+  color: var(--strip-text);
 }
 
 .screen .countdown {
@@ -1023,7 +1032,8 @@ textarea {
   margin: 0;
   padding: 0.3em 1.5em 0.3em 3em;
   border-radius: 1rem;
-  background: #2f2545e6;
+  background: var(--strip);
+  color: var(--strip-text);
   font-size: 1em;
 }
 
@@ -1074,4 +1084,68 @@ textarea {
   flex: 1;
   font-size: 0.85em;
   gap: 0.5em;
+}
+
+/* A game's own colours on its phones, over whatever its stylesheet draws behind. */
+.phone[data-game] {
+  color: var(--phone-text, var(--paper));
+}
+
+.phone-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  background: var(--phone, transparent);
+}
+
+/* Drawn and moved by a game's stylesheet, which also gives it `display: block`. */
+.scene-change {
+  display: none;
+  position: fixed;
+  inset: 0;
+  z-index: 2;
+  overflow: hidden;
+  pointer-events: none;
+  /* Gone once the change is over, whatever the game draws. */
+  animation: scene-gone 1s step-end forwards;
+}
+
+.scene-change i {
+  position: absolute;
+}
+
+@keyframes scene-gone {
+  to {
+    visibility: hidden;
+  }
+}
+
+:root:is([data-motion='calm'], [data-motion='simple']) .screen .scene-change {
+  display: none;
+}
+
+/* A game's place in the lobby. */
+.game-icon {
+  display: block;
+  width: min(7em, 14vh);
+  height: min(7em, 14vh);
+}
+
+.game-icon.placeholder {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: 0.15rem dashed var(--ink);
+  border-radius: 1em;
+  font-size: 2em;
+  width: min(3.5em, 7vh);
+  height: min(3.5em, 7vh);
+}
+
+[data-testid='game'] .game-icon {
+  display: inline-block;
+  width: 1.8em;
+  height: 1.8em;
+  margin-right: 0.4em;
+  vertical-align: middle;
 }

@@ -8,6 +8,7 @@ import { Lobby } from './lobby/lobby.tsx';
 import { useMotion } from './motion/motion.tsx';
 import { Game, ViewOnly } from './screen-game.tsx';
 import { Backdrop } from './shared/art/art.tsx';
+import { gameLook, SceneChange } from './shared/game-look.tsx';
 import { SoundControls, useSound } from './sound/sound.tsx';
 import { useGame } from './shared/use-game.ts';
 import { load, save } from './storage.ts';
@@ -71,12 +72,15 @@ function Screen() {
 
   if (view.phase !== 'lobby') {
     return (
-      <main class="screen stage">
+      <main class="screen stage" {...gameLook(game)}>
         <Backdrop svg={game.backdrop()} />
         {!online && <p role="status">{text.reconnecting}</p>}
         <Game view={view} text={text} game={game} send={send} />
         <ViewOnly view={view} text={text} />
         <SoundControls sound={sound} motion={motion} text={text} />
+        {game.scene && (
+          <SceneChange scene={`${view.phase} ${view.intro?.stepId} ${game.scene(view)}`} />
+        )}
       </main>
     );
   }

@@ -14,6 +14,7 @@ import {
 } from '../packages/web/src/shared/art/cast.ts';
 import { lobbySvg } from '../packages/web/src/shared/art/lobby.ts';
 import { MAX_PLAYERS } from '../packages/core/src/index.ts';
+import { contrast } from './contrast.ts';
 import { COLOURS, TEXT_PAIRS } from '../packages/web/src/shared/theme.ts';
 
 const SIZE = 64;
@@ -30,14 +31,6 @@ function grey(svg: string): number[] {
 
 const difference = (a: number[], b: number[]): number =>
   a.reduce((sum, value, i) => sum + Math.abs(value - b[i]!), 0) / a.length;
-
-function luminance(hex: string): number {
-  const [r, g, b] = [1, 3, 5].map((at) => {
-    const channel = parseInt(hex.slice(at, at + 2), 16) / 255;
-    return channel <= 0.04045 ? channel / 12.92 : ((channel + 0.055) / 1.055) ** 2.4;
-  });
-  return 0.2126 * r! + 0.7152 * g! + 0.0722 * b!;
-}
 
 // Rendering takes several seconds on a busy Windows runner.
 describe('the look', { timeout: 30_000 }, () => {
@@ -134,12 +127,10 @@ describe('the look', { timeout: 30_000 }, () => {
 
   it('has readable text colours', () => {
     for (const [text, background] of TEXT_PAIRS) {
-      const [low, high] = [luminance(COLOURS[text]), luminance(COLOURS[background])].sort(
-        (a, b) => a - b,
-      );
-      expect((high! + 0.05) / (low! + 0.05), `${text} on ${background}`).toBeGreaterThanOrEqual(
-        4.5,
-      );
+      expect(
+        contrast(COLOURS[text], COLOURS[background]),
+        `${text} on ${background}`,
+      ).toBeGreaterThanOrEqual(4.5);
     }
   });
 });

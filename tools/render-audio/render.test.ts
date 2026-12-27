@@ -4,6 +4,7 @@ import { MPEGDecoder } from 'mpg123-decoder';
 import { beforeAll, describe, expect, it } from 'vitest';
 
 import { EFFECTS } from './src/effects.ts';
+import { SCORES } from './src/games/index.ts';
 import { loudness, peak } from './src/loudness.ts';
 import {
   buildCues,
@@ -53,19 +54,7 @@ describe('rendered audio', () => {
   it('keeps music at an even loudness', () => {
     const targets: Record<string, number> = {
       lobby: -19,
-      intro: -18,
-      answer: -20,
-      'answer-snare': -25,
-      vote: -21,
-      final: -17,
-      ...Object.fromEntries(
-        ['case', 'sketch'].flatMap((name) => [
-          [`${name}-intro`, -18],
-          [`${name}-write`, -20],
-          [`${name}-guess`, -21],
-          [`${name}-final`, -17],
-        ]),
-      ),
+      ...Object.fromEntries(SCORES.flatMap((score) => Object.entries(score.targets))),
     };
     for (const [id, target] of Object.entries(targets)) {
       expect(Math.abs(loudness(decoded.get(id)!) - target), id).toBeLessThan(1);

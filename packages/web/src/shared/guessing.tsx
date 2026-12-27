@@ -161,7 +161,12 @@ export function AnswerCards({ view, cards, lang, texts }: AnswerCardsProps) {
       {cards.map(({ id, text, result }) => {
         const pickers = result ? playerNames(view, result.pickedBy) : '';
         return (
-          <li key={id} class={result?.kind === 'truth' ? 'winner' : ''}>
+          <li
+            key={id}
+            class={result?.kind === 'truth' ? 'winner' : ''}
+            data-kind={result?.kind}
+            data-fooled={result?.pickedBy.length}
+          >
             <p class="answer caps" lang={lang}>
               {text}
             </p>

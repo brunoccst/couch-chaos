@@ -11,6 +11,7 @@ import { ViewOnly } from '../screen-game.tsx';
 import { Backdrop, Cushion } from '../shared/art/art.tsx';
 import { lobbySvg } from '../shared/art/lobby.ts';
 import type { Sound } from '../sound/sound.tsx';
+import { GameIcon } from './game-icon.tsx';
 import { GamesCard } from './games.tsx';
 import { GameName } from './names.tsx';
 import { PlayersCard } from './players.tsx';
@@ -150,6 +151,8 @@ export function Lobby({
               aria-describedby="selected-game"
               onClick={() => setOpen('games')}
             >
+              {/* The loaded screens may still be the previous game's. */}
+              {game.icon && game.id === selected?.id && <GameIcon game={game} seat={0} />}
               {selected && <GameName game={selected} language={view.language} />}
             </button>
             <label for="rounds">{game.lengthLabel?.(view.language) ?? text.rounds}</label>

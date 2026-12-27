@@ -4,7 +4,7 @@
  * released yet, for the tests. Build the web package first. See games.ts.
  */
 import { execFileSync } from 'node:child_process';
-import { cpSync, mkdirSync, rmSync, writeFileSync } from 'node:fs';
+import { cpSync, existsSync, mkdirSync, readdirSync, rmSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
 import preact from '@preact/preset-vite';
 import { build as bundle } from 'esbuild';
@@ -89,11 +89,26 @@ async function buildGame(
       rolldownOptions: {
         input: join(root, folder, 'ui/index.tsx'),
         preserveEntrySignatures: 'strict',
-        output: { entryFileNames: 'ui.js', assetFileNames: 'assets/[name]-[hash][extname]' },
+        output: {
+          entryFileNames: 'ui.js',
+          // The pages load a game's stylesheet by this name, next to its script.
+          assetFileNames: (asset) =>
+            asset.names.some((name) => name.endsWith('.css'))
+              ? 'ui.css'
+              : 'assets/[name]-[hash][extname]',
+        },
       },
     },
   });
-  writeFileSync(join(game, 'ui.css'), '');
+  // A game without a stylesheet of its own still has the file the pages ask for.
+  if (!existsSync(join(game, 'ui.css'))) writeFileSync(join(game, 'ui.css'), '');
+  // A font's licence travels with the font.
+  const fonts = join(root, folder, 'ui/fonts');
+  if (existsSync(fonts)) {
+    for (const file of readdirSync(fonts).filter((name) => name.startsWith('LICENSE-'))) {
+      cpSync(join(fonts, file), join(game, 'assets', file));
+    }
+  }
   await script(`${folder}/src/rules.ts`, join(game, 'rules.js'));
   cpSync(join(root, content), join(game, 'content.json'));
   manifest(game, id, names);

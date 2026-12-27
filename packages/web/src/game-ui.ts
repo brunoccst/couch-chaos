@@ -4,6 +4,7 @@
  */
 import type { Language } from '@couch-chaos/core';
 import type { ClientMessage, PlayerView, ScreenView } from '@couch-chaos/protocol';
+import type { GameColours } from './shared/theme.ts';
 
 export interface ScreenProps {
   view: ScreenView;
@@ -44,6 +45,18 @@ export interface GameUi {
   id: string;
   /** The drawing behind the shared screen. */
   backdrop(): string;
+  /*
+   * A game's own look. All of it is optional: without it, the game looks like the shared
+   * pages. See docs/game-looks.md.
+   */
+  /** Stands for the game in the lobby, as a square SVG. */
+  icon?(): string;
+  /** Replaces shared colours while the game runs. */
+  colours?: GameColours;
+  /** Changes whenever the shared screen should play the game's scene change. */
+  scene?(view: ScreenView): string;
+  /** The heading over the final ranking. */
+  finalTitle?(language: Language): string;
   howToPlay(language: Language): string[];
   /** What the host picks in the lobby, if not "Rounds". */
   lengthLabel?(language: Language): string;
