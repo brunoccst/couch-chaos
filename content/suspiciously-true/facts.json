@@ -462,7 +462,7 @@
       "text": "The Roman emperor Vespasian put a tax on ____.",
       "truth": "urine",
       "decoys": [
-        "beards",
+        "hats",
         "sneezing",
         "shadows",
         "left sandals"
@@ -472,7 +472,7 @@
       "text": "Der römische Kaiser Vespasian erhob eine Steuer auf ____.",
       "truth": "Urin",
       "decoys": [
-        "Bärte",
+        "Hüte",
         "Niesen",
         "Schatten",
         "linke Sandalen"
@@ -482,7 +482,7 @@
       "text": "O imperador romano Vespasiano criou um imposto sobre ____.",
       "truth": "urina",
       "decoys": [
-        "barbas",
+        "chapéus",
         "espirros",
         "sombras",
         "sandálias do pé esquerdo"
@@ -1606,6 +1606,461 @@
         "a guerra de travesseiros",
         "o pula-carniça",
         "a corrida do ovo na colher"
+      ]
+    }
+  },
+  {
+    "id": "rabbit-ambush",
+    "topic": "history",
+    "source": "Mental Floss",
+    "en": {
+      "text": "At a hunt, Napoleon was once overrun by a crowd of ____.",
+      "truth": "rabbits",
+      "decoys": [
+        "geese",
+        "piglets",
+        "ducks",
+        "poodles"
+      ]
+    },
+    "de": {
+      "text": "Bei einer Jagd wurde Napoleon einmal von einer Schar ____ überrannt.",
+      "truth": "Kaninchen",
+      "decoys": [
+        "Gänse",
+        "Ferkel",
+        "Enten",
+        "Pudel"
+      ]
+    },
+    "pt-BR": {
+      "text": "Numa caçada, Napoleão foi cercado por um bando de ____.",
+      "truth": "coelhos",
+      "decoys": [
+        "gansos",
+        "leitões",
+        "patos",
+        "poodles"
+      ]
+    }
+  },
+  {
+    "id": "stinky-parliament",
+    "topic": "history",
+    "source": "London Museum",
+    "en": {
+      "text": "When the Thames stank horribly in 1858, people soaked their ____ in chemicals to block the smell.",
+      "truth": "curtains",
+      "decoys": [
+        "wigs",
+        "shoes",
+        "newspapers",
+        "walking sticks"
+      ]
+    },
+    "de": {
+      "text": "Als die Themse 1858 fürchterlich stank, tränkte man ____ in Chemikalien gegen den Geruch.",
+      "truth": "die Vorhänge",
+      "decoys": [
+        "die Perücken",
+        "die Schuhe",
+        "die Zeitungen",
+        "die Spazierstöcke"
+      ]
+    },
+    "pt-BR": {
+      "text": "Quando o Tâmisa fedia demais em 1858, encharcavam ____ com produtos químicos para barrar o cheiro.",
+      "truth": "as cortinas",
+      "decoys": [
+        "as perucas",
+        "os sapatos",
+        "os jornais",
+        "as bengalas"
+      ]
+    }
+  },
+  {
+    "id": "molasses-wave",
+    "topic": "history",
+    "source": "HISTORY",
+    "en": {
+      "text": "In 1919, a huge tank burst in Boston and sent a wave of ____ through the streets.",
+      "truth": "molasses",
+      "decoys": [
+        "mustard",
+        "glue",
+        "soap",
+        "custard"
+      ]
+    },
+    "de": {
+      "text": "1919 platzte in Boston ein riesiger Tank, und eine Welle aus ____ rollte durch die Straßen.",
+      "truth": "Melasse",
+      "decoys": [
+        "Senf",
+        "Leim",
+        "Seife",
+        "Vanillesoße"
+      ]
+    },
+    "pt-BR": {
+      "text": "Em 1919, um tanque enorme estourou em Boston e uma onda de ____ tomou as ruas.",
+      "truth": "melaço",
+      "decoys": [
+        "mostarda",
+        "cola",
+        "sabão líquido",
+        "creme de baunilha"
+      ]
+    }
+  },
+  {
+    "id": "pea-shooter-alarm",
+    "topic": "history",
+    "source": "Atlas Obscura",
+    "en": {
+      "text": "Before cheap alarm clocks, a London woman woke workers by ____.",
+      "truth": "shooting dried peas at their windows",
+      "decoys": [
+        "crowing like a rooster",
+        "ringing a cowbell indoors",
+        "throwing wet socks",
+        "playing the bagpipes"
+      ]
+    },
+    "de": {
+      "text": "Bevor Wecker billig waren, weckte eine Londonerin Arbeiter, indem sie ____.",
+      "truth": "Erbsen gegen ihre Fenster schoss",
+      "decoys": [
+        "wie ein Hahn krähte",
+        "drinnen eine Kuhglocke läutete",
+        "nasse Socken warf",
+        "Dudelsack spielte"
+      ]
+    },
+    "pt-BR": {
+      "text": "Antes de o despertador ficar barato, uma londrina acordava trabalhadores ____.",
+      "truth": "atirando ervilhas secas nas janelas",
+      "decoys": [
+        "imitando um galo",
+        "tocando sino de vaca dentro de casa",
+        "jogando meias molhadas",
+        "tocando gaita de foles"
+      ]
+    }
+  },
+  {
+    "id": "beard-token",
+    "topic": "history",
+    "source": "Smithsonian Magazine",
+    "en": {
+      "text": "Under Peter the Great, Russian men had to pay a tax to keep their ____.",
+      "truth": "beards",
+      "decoys": [
+        "boots",
+        "surnames",
+        "dogs",
+        "fur hats"
+      ]
+    },
+    "de": {
+      "text": "Unter Peter dem Großen mussten Russen Steuern zahlen, um ____ behalten zu dürfen.",
+      "truth": "ihren Bart",
+      "decoys": [
+        "ihre Stiefel",
+        "ihren Nachnamen",
+        "ihren Hund",
+        "ihre Pelzmütze"
+      ]
+    },
+    "pt-BR": {
+      "text": "Com Pedro, o Grande, os russos tinham de pagar imposto para manter ____.",
+      "truth": "a barba",
+      "decoys": [
+        "as botas",
+        "o sobrenome",
+        "o cachorro",
+        "o chapéu de pele"
+      ]
+    }
+  },
+  {
+    "id": "pigs-on-trial",
+    "topic": "history",
+    "source": "JSTOR Daily",
+    "en": {
+      "text": "In medieval France, ____ could be put on trial in a court of law.",
+      "truth": "pigs",
+      "decoys": [
+        "church bells",
+        "snowmen",
+        "wooden chairs",
+        "clouds"
+      ]
+    },
+    "de": {
+      "text": "Im mittelalterlichen Frankreich konnten ____ vor Gericht gestellt werden.",
+      "truth": "Schweine",
+      "decoys": [
+        "Kirchenglocken",
+        "Schneemänner",
+        "Holzstühle",
+        "Wolken"
+      ]
+    },
+    "pt-BR": {
+      "text": "Na França medieval, ____ podiam ser julgados num tribunal.",
+      "truth": "porcos",
+      "decoys": [
+        "sinos de igreja",
+        "bonecos de neve",
+        "cadeiras de madeira",
+        "nuvens"
+      ]
+    }
+  },
+  {
+    "id": "dance-band",
+    "topic": "history",
+    "source": "The Public Domain Review",
+    "en": {
+      "text": "When people in Strasbourg couldn't stop dancing in 1518, the authorities hired ____.",
+      "truth": "musicians",
+      "decoys": [
+        "a lion tamer",
+        "shoemakers",
+        "a storyteller",
+        "ten barbers"
+      ]
+    },
+    "de": {
+      "text": "Als die Leute in Straßburg 1518 nicht aufhören konnten zu tanzen, engagierte die Obrigkeit ____.",
+      "truth": "Musiker",
+      "decoys": [
+        "einen Löwenbändiger",
+        "Schuster",
+        "einen Märchenerzähler",
+        "zehn Barbiere"
+      ]
+    },
+    "pt-BR": {
+      "text": "Quando o povo de Estrasburgo não parava de dançar em 1518, as autoridades contrataram ____.",
+      "truth": "músicos",
+      "decoys": [
+        "um domador de leões",
+        "sapateiros",
+        "um contador de histórias",
+        "dez barbeiros"
+      ]
+    }
+  },
+  {
+    "id": "trophy-dog",
+    "topic": "culture",
+    "source": "The Irish Times",
+    "en": {
+      "text": "When the football World Cup trophy was stolen in 1966, it was found by ____.",
+      "truth": "a dog",
+      "decoys": [
+        "a milkman",
+        "a choirboy",
+        "a window cleaner",
+        "a fortune teller"
+      ]
+    },
+    "de": {
+      "text": "Als der WM-Pokal 1966 gestohlen wurde, fand ihn ____ wieder.",
+      "truth": "ein Hund",
+      "decoys": [
+        "ein Milchmann",
+        "ein Chorknabe",
+        "ein Fensterputzer",
+        "eine Wahrsagerin"
+      ]
+    },
+    "pt-BR": {
+      "text": "Quando a taça da Copa do Mundo foi roubada em 1966, quem a achou foi ____.",
+      "truth": "um cachorro",
+      "decoys": [
+        "um leiteiro",
+        "um menino do coral",
+        "um limpador de janelas",
+        "uma vidente"
+      ]
+    }
+  },
+  {
+    "id": "cheese-chase",
+    "topic": "culture",
+    "source": "PBS NewsHour",
+    "en": {
+      "text": "Every year in Gloucestershire, England, people race down a steep hill chasing ____.",
+      "truth": "a wheel of cheese",
+      "decoys": [
+        "a greased pumpkin",
+        "a runaway pram of pies",
+        "a giant meatball",
+        "a barrel of pickles"
+      ]
+    },
+    "de": {
+      "text": "Jedes Jahr rennen Leute in Gloucestershire einen steilen Hang hinunter und jagen ____.",
+      "truth": "einem Käselaib nach",
+      "decoys": [
+        "einem eingefetteten Kürbis nach",
+        "einem Kinderwagen voller Kuchen nach",
+        "einem Riesenfleischbällchen nach",
+        "einem Gurkenfass nach"
+      ]
+    },
+    "pt-BR": {
+      "text": "Todo ano em Gloucestershire, na Inglaterra, gente desce um morro íngreme correndo atrás de ____.",
+      "truth": "um queijo redondo",
+      "decoys": [
+        "uma abóbora engraxada",
+        "um carrinho cheio de tortas",
+        "uma almôndega gigante",
+        "um barril de picles"
+      ]
+    }
+  },
+  {
+    "id": "wife-beer",
+    "topic": "culture",
+    "source": "Euronews",
+    "en": {
+      "text": "At the Wife Carrying World Championships in Finland, the winners get the wife's weight in ____.",
+      "truth": "beer",
+      "decoys": [
+        "potatoes",
+        "chocolate coins",
+        "firewood",
+        "herring"
+      ]
+    },
+    "de": {
+      "text": "Bei der Weltmeisterschaft im Frauentragen in Finnland gewinnt man das Gewicht der Frau in ____.",
+      "truth": "Bier",
+      "decoys": [
+        "Kartoffeln",
+        "Schokotalern",
+        "Brennholz",
+        "Hering"
+      ]
+    },
+    "pt-BR": {
+      "text": "No mundial de carregar a esposa, na Finlândia, o prêmio é o peso da mulher em ____.",
+      "truth": "cerveja",
+      "decoys": [
+        "batatas",
+        "moedas de chocolate",
+        "lenha",
+        "arenque"
+      ]
+    }
+  },
+  {
+    "id": "air-guitar-peace",
+    "topic": "culture",
+    "source": "Euronews",
+    "en": {
+      "text": "The organisers say the Air Guitar World Championships exist to promote ____.",
+      "truth": "world peace",
+      "decoys": [
+        "healthy wrists",
+        "real guitar sales",
+        "Finnish pancakes",
+        "longer haircuts"
+      ]
+    },
+    "de": {
+      "text": "Laut den Veranstaltern soll die Luftgitarren-WM ____ fördern.",
+      "truth": "den Weltfrieden",
+      "decoys": [
+        "gesunde Handgelenke",
+        "den Verkauf echter Gitarren",
+        "finnische Pfannkuchen",
+        "lange Frisuren"
+      ]
+    },
+    "pt-BR": {
+      "text": "Segundo os organizadores, o campeonato mundial de air guitar existe para promover ____.",
+      "truth": "a paz mundial",
+      "decoys": [
+        "a saúde dos pulsos",
+        "a venda de guitarras de verdade",
+        "a panqueca finlandesa",
+        "o cabelo comprido"
+      ]
+    }
+  },
+  {
+    "id": "bog-snorkel",
+    "topic": "culture",
+    "source": "Guinness World Records",
+    "en": {
+      "text": "Wales hosts a world championship in which people snorkel through ____.",
+      "truth": "a muddy bog trench",
+      "decoys": [
+        "a tank of porridge",
+        "a flooded library",
+        "a vat of jelly",
+        "a car wash"
+      ]
+    },
+    "de": {
+      "text": "In Wales gibt es eine Weltmeisterschaft, bei der man durch ____ schnorchelt.",
+      "truth": "einen Graben im Moor",
+      "decoys": [
+        "ein Becken mit Haferbrei",
+        "eine überflutete Bücherei",
+        "einen Bottich Wackelpudding",
+        "eine Waschanlage"
+      ]
+    },
+    "pt-BR": {
+      "text": "O País de Gales tem um mundial em que se nada de snorkel ____.",
+      "truth": "numa vala cheia de lama num brejo",
+      "decoys": [
+        "num tanque de mingau",
+        "numa biblioteca alagada",
+        "num tonel de gelatina",
+        "num lava-rápido"
+      ]
+    }
+  },
+  {
+    "id": "chess-punch",
+    "topic": "culture",
+    "source": "Smithsonian Magazine",
+    "en": {
+      "text": "There is a real sport in which rounds of boxing take turns with rounds of ____.",
+      "truth": "chess",
+      "decoys": [
+        "ballroom dancing",
+        "knitting",
+        "spelling",
+        "cooking"
+      ]
+    },
+    "de": {
+      "text": "Es gibt eine echte Sportart, bei der sich Boxrunden mit Runden ____ abwechseln.",
+      "truth": "Schach",
+      "decoys": [
+        "Standardtanz",
+        "Stricken",
+        "Buchstabieren",
+        "Kochen"
+      ]
+    },
+    "pt-BR": {
+      "text": "Existe um esporte de verdade em que rounds de boxe se alternam com rounds de ____.",
+      "truth": "xadrez",
+      "decoys": [
+        "dança de salão",
+        "tricô",
+        "soletração",
+        "culinária"
       ]
     }
   }
