@@ -112,6 +112,7 @@ export interface ScreenView extends SessionView {
   language: Language;
   players: ScreenPlayer[];
   rounds: number;
+  roundChoices: readonly number[];
   games: InstalledGame[];
   selectedGame: string;
   /** Null for a screen that may not control the game, or if the app cannot download. */

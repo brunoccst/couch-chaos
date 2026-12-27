@@ -1,4 +1,4 @@
-import { isLanguage, LANGUAGES, MAX_PLAYERS, MIN_PLAYERS, ROUND_CHOICES } from '@couch-chaos/core';
+import { isLanguage, LANGUAGES, MAX_PLAYERS, MIN_PLAYERS } from '@couch-chaos/core';
 import { fill, MESSAGES, pickLanguage } from '@couch-chaos/i18n';
 import type { ClientMessage, ScreenView } from '@couch-chaos/protocol';
 import { render } from 'preact';
@@ -166,7 +166,7 @@ function Screen() {
       {view.canControl && (
         <section class="start">
           <label>
-            {text.rounds}
+            {game.lengthLabel?.(view.language) ?? text.rounds}
             <select
               value={view.rounds}
               onChange={(event) =>
@@ -177,7 +177,7 @@ function Screen() {
                 })
               }
             >
-              {ROUND_CHOICES.map((rounds) => (
+              {view.roundChoices.map((rounds) => (
                 <option key={rounds} value={rounds}>
                   {rounds}
                 </option>
