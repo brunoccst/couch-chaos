@@ -19,6 +19,7 @@ const view = (over: Partial<ScreenView> = {}): ScreenView => ({
   rounds: 3,
   standings: [],
   canStart: false,
+  gamePath: '',
   game: null,
   joinUrl: null,
   addresses: [],

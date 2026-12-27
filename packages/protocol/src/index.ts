@@ -65,6 +65,8 @@ export interface PlayerView extends SessionView {
   score: number;
   /** Only on the final scoreboard. */
   rank: number | null;
+  /** Where the pages load the game's screens from. */
+  gamePath: string;
   /** Whatever the running game shows this player. Only the game's own screens read it. */
   game: unknown;
 }
@@ -83,6 +85,8 @@ export interface ScreenView extends SessionView {
   /** Best first. */
   standings: Standing[];
   canStart: boolean;
+  /** Where the pages load the game's screens from. */
+  gamePath: string;
   /** Whatever the running game shows everyone. */
   game: unknown;
   /** Null while the host has no local network address. */

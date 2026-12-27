@@ -1,6 +1,5 @@
 package party.couchchaos.host
 
-import android.content.res.AssetManager
 import android.util.Log
 import io.ktor.http.ContentType
 import io.ktor.http.HttpHeaders
@@ -56,20 +55,19 @@ fun freePort(): Int =
     }
 
 /** All files are read at start, so a request can never reach anything else. */
-private fun readPages(assets: AssetManager): Map<String, Pair<ContentType, ByteArray>> {
+private fun readPages(packages: Selection): Map<String, Pair<ContentType, ByteArray>> {
     val pages = mutableMapOf<String, Pair<ContentType, ByteArray>>()
 
-    fun read(path: String) {
-        val children = assets.list(path).orEmpty()
-        if (children.isEmpty()) {
-            val type = CONTENT_TYPES[path.substringAfterLast('.')] ?: "application/octet-stream"
-            pages[path.removePrefix("web")] = ContentType.parse(type) to assets.open(path).use { it.readBytes() }
-        } else {
-            children.forEach { read("$path/$it") }
-        }
+    fun add(path: String, bytes: ByteArray) {
+        val type = CONTENT_TYPES[path.substringAfterLast('.')] ?: "application/octet-stream"
+        pages[path] = ContentType.parse(type) to bytes
     }
 
-    read("web")
+    val content = packages.content
+    for (name in content.files.filter { it.startsWith("web/") }) add(name.removePrefix("web"), content.read(name))
+    for (game in packages.games) {
+        for (name in game.files) add(game.path + name, game.read(name))
+    }
     pages["/"] = checkNotNull(pages["/index.html"]) { "No index.html in the app" }
     return pages
 }
@@ -83,12 +81,12 @@ private fun isOwnPage(host: String?, origin: String?): Boolean =
 
 /** Serves the pages and carries the messages between them and the game. */
 class GameServer(
-    assets: AssetManager,
+    packages: Selection,
     private val game: GameHost,
     port: Int,
     maxMessageSize: Long,
 ) {
-    private val pages = readPages(assets)
+    private val pages = readPages(packages)
 
     private val server =
         embeddedServer(CIO, port = port, host = "0.0.0.0") {

@@ -1,21 +1,21 @@
 import { fileURLToPath } from 'node:url';
 import { test as base, expect, type Page } from '@playwright/test';
-import { startServer, type GameServer } from '../../apps/desktop/src/server.ts';
+import { openGame, type Game } from '../../apps/desktop/src/shell.ts';
 
 export { expect };
 
-const webRoot = fileURLToPath(new URL('../../apps/desktop/dist/web', import.meta.url));
+const builtIn = fileURLToPath(new URL('../../apps/desktop/dist/packages', import.meta.url));
 
 /** A game with the built pages. Fails the test if any page asks for something outside it. */
 export const test = base.extend<{
-  game: GameServer;
+  game: Game;
   screen: Page;
   openPhone: (locale?: string) => Promise<Page>;
 }>({
   // Playwright requires the braces, even when nothing is taken from them.
   // eslint-disable-next-line no-empty-pattern
   game: async ({}, use) => {
-    const game = await startServer({ webRoot, ports: [0] });
+    const game = await openGame({ builtIn }, [0]);
     game.host.setAddresses(['192.168.1.20', '10.0.0.5']);
     await use(game);
     await game.close();
