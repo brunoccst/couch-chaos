@@ -38,7 +38,10 @@ function Phone() {
   /** A join or claim that has no answer yet. It is sent again after reconnecting. */
   const pending = useRef<Command | null>(null);
   const text = MESSAGES[language];
-  const game = useGame(state.at === 'seated' ? state.view.gamePath : undefined);
+  const game = useGame(
+    state.at === 'seated' ? state.view.gamePath : undefined,
+    state.at === 'seated' && state.view.phase === 'lobby',
+  );
 
   useEffect(() => {
     function receive(message: HostMessage): void {

@@ -52,11 +52,30 @@ const appAnswers = async () => {
   }
 };
 
-/** What Android has on screen, as XML. Empty if Android could not tell just now. */
+/** The middle of the first element whose tag holds `part`. */
+const middleOf = (screen: string, part: string): [string, string] | null => {
+  const node = [...screen.matchAll(/<node [^>]*>/g)]
+    .map((match) => match[0])
+    .find((tag) => tag.toLowerCase().includes(part.toLowerCase()));
+  const [, left, top, right, bottom] = node?.match(/bounds="\[(\d+),(\d+)\]\[(\d+),(\d+)\]"/) ?? [];
+  if (!left) return null;
+  const middle = (a?: string, b?: string) => String((Number(a) + Number(b)) / 2);
+  return [middle(left, right), middle(top, bottom)];
+};
+
+/**
+ * What Android has on screen, as XML. Empty if Android could not tell just now. A slow
+ * emulator can report its own launcher as not responding on top of the app: that dialog is
+ * closed here. One about this app is left to fail the test.
+ */
 const onScreen = () => {
   try {
     adb('shell', 'uiautomator', 'dump', '/sdcard/ui.xml');
-    return adb('shell', 'cat', '/sdcard/ui.xml').toString();
+    const screen = adb('shell', 'cat', '/sdcard/ui.xml').toString();
+    const close = middleOf(screen, 'resource-id="android:id/aerr_close"');
+    if (!close || screen.includes('Couch Chaos isn')) return screen;
+    adb('shell', 'input', 'tap', ...close);
+    return '';
   } catch {
     return '';
   }
@@ -71,13 +90,9 @@ const back = () => adb('shell', 'input', 'keyevent', 'BACK');
 
 /** Taps the dialog button with this text. */
 const tap = (label: string) => {
-  const node = [...onScreen().matchAll(/<node [^>]*>/g)]
-    .map((match) => match[0])
-    .find((tag) => tag.toLowerCase().includes(`text="${label.toLowerCase()}"`));
-  const [, left, top, right, bottom] = node?.match(/bounds="\[(\d+),(\d+)\]\[(\d+),(\d+)\]"/) ?? [];
-  if (!left) throw new Error(`No "${label}" on screen`);
-  const middle = (a?: string, b?: string) => String((Number(a) + Number(b)) / 2);
-  adb('shell', 'input', 'tap', middle(left, right), middle(top, bottom));
+  const place = middleOf(onScreen(), `text="${label}"`);
+  if (!place) throw new Error(`No "${label}" on screen`);
+  adb('shell', 'input', 'tap', ...place);
 };
 
 /** A browser with its own storage, like a real phone. */
