@@ -1,0 +1,8 @@
+{
+  "name": "@couch-chaos/publish-updates",
+  "private": true,
+  "type": "module",
+  "dependencies": {
+    "@couch-chaos/packs": "*"
+  }
+}

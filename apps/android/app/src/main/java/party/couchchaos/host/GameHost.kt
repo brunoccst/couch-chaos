@@ -70,15 +70,43 @@ class GameHost(private val context: Context) {
         thread.execute {
             try {
                 port = freePort()
-                val (chosen, output) = Pack.loadNewest(Pack.findAll(context), ::launchEngine)
-                packages = chosen
-                server = GameServer(chosen, this, port, output.getLong("maxFrameSize"))
+                startServer()
                 thread.scheduleWithFixedDelay(::checkAddresses, 0, ADDRESS_CHECK_SECONDS, TimeUnit.SECONDS)
                 Log.i("CouchChaos", "Hosting on port $port with $engineName")
                 ready(port)
             } catch (error: Throwable) {
                 Log.e("CouchChaos", "The game could not start", error)
                 failed(error)
+            }
+        }
+    }
+
+    /** Must run on [thread]. Chooses the newest packages that work and serves them. */
+    private fun startServer() {
+        val found = Pack.findAll(context, updateSource(context).publicKey)
+        val (chosen, output) = Pack.loadNewest(found, ::launchEngine)
+        packages = chosen
+        server = GameServer(chosen, this, port, output.getLong("maxFrameSize"))
+    }
+
+    /**
+     * Moves to the newest packages, if nobody has joined, and calls `done` once the pages can be
+     * loaded again. The game in the old engine holds nothing worth keeping then.
+     */
+    fun reload(done: (Int) -> Unit) {
+        thread.execute {
+            if (playerCount > 0) return@execute
+            try {
+                server?.stop()
+                server = null
+                runCatching { engine?.close() }
+                engine = null
+                snapshot = null
+                startServer()
+                checkAddresses()
+                done(port)
+            } catch (error: Throwable) {
+                Log.e("CouchChaos", "The update could not be loaded", error)
             }
         }
     }

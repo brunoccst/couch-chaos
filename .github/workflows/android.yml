@@ -9,6 +9,8 @@ on:
         'packages/**',
         'content/**',
         'tools/build-packages/**',
+        'tools/publish-updates/**',
+        'apps/update-key.pem',
         'tests/android/**',
         'package-lock.json',
         '.github/workflows/android.yml',
@@ -20,6 +22,8 @@ on:
         'packages/**',
         'content/**',
         'tools/build-packages/**',
+        'tools/publish-updates/**',
+        'apps/update-key.pem',
         'tests/android/**',
         'package-lock.json',
         '.github/workflows/android.yml',
@@ -45,9 +49,6 @@ jobs:
           node-version: 24
           cache: npm
       - name: Build the pages and the game script
-        env:
-          # The version of the packages inside the app.
-          BUILD_NUMBER: ${{ github.run_number }}
         run: |
           npm ci
           npm run build:android
@@ -88,6 +89,10 @@ jobs:
         with:
           name: couch-chaos
           path: couch-chaos.apk
+      - uses: actions/upload-artifact@v7
+        with:
+          name: dist-packages
+          path: dist-packages
 
   emulator:
     needs: build
@@ -107,6 +112,10 @@ jobs:
       - uses: actions/download-artifact@v8
         with:
           name: couch-chaos
+      - uses: actions/download-artifact@v8
+        with:
+          name: dist-packages
+          path: dist-packages
       - name: Let the emulator use hardware acceleration
         run: |
           echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' |
@@ -147,6 +156,10 @@ jobs:
       - uses: actions/download-artifact@v8
         with:
           name: couch-chaos
+      - uses: actions/download-artifact@v8
+        with:
+          name: dist-packages
+          path: dist-packages
       - name: Let the emulator use hardware acceleration
         run: |
           echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' |
@@ -189,3 +202,44 @@ jobs:
           --repo "$GITHUB_REPOSITORY" --target "$GITHUB_SHA" --prerelease
           --title "Android test build ${{ github.run_number }}"
           --notes "The lobby, hosted on an Android tablet. No game yet."
+
+  # What installed apps download without a new installation. See docs/updates.md.
+  publish-updates:
+    needs: emulator
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    # One at a time, so that an older run cannot overwrite a newer list half way.
+    concurrency: publish-updates
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 24
+      - uses: actions/download-artifact@v8
+        with:
+          name: dist-packages
+          path: dist-packages
+      - name: Sign and publish the packages
+        env:
+          GH_TOKEN: ${{ github.token }}
+          KEYSTORE_BASE64: ${{ secrets.ANDROID_KEYSTORE_BASE64 }}
+          KEYSTORE_PASSWORD: ${{ secrets.ANDROID_KEYSTORE_PASSWORD }}
+        run: |
+          if [ -z "$KEYSTORE_BASE64" ]; then
+            echo "::warning::No signing key, so no updates are published."
+            exit 0
+          fi
+          umask 077
+          echo "$KEYSTORE_BASE64" | base64 --decode > "$RUNNER_TEMP/signing.p12"
+          openssl pkcs12 -in "$RUNNER_TEMP/signing.p12" -nocerts -nodes \
+            -passin env:KEYSTORE_PASSWORD -out "$RUNNER_TEMP/key.pem"
+          node tools/publish-updates/cli.ts "$RUNNER_TEMP/key.pem" out
+          rm "$RUNNER_TEMP/signing.p12" "$RUNNER_TEMP/key.pem"
+          gh release view updates >/dev/null 2>&1 ||
+            gh release create updates --target "$GITHUB_SHA" --prerelease \
+              --title "Updates" --notes "What installed apps download. Not for installing by hand."
+          # The list last, so that it never names a file that is not there yet.
+          gh release upload updates out/*.pack --clobber
+          gh release upload updates out/updates.json --clobber

@@ -64,9 +64,11 @@ private fun readPages(packages: Selection): Map<String, Pair<ContentType, ByteAr
     }
 
     val content = packages.content
-    for (name in content.files.filter { it.startsWith("web/") }) add(name.removePrefix("web"), content.read(name))
+    for ((name, bytes) in content.files) {
+        if (name.startsWith("web/")) add(name.removePrefix("web"), bytes)
+    }
     for (game in packages.games) {
-        for (name in game.files) add(game.path + name, game.read(name))
+        for ((name, bytes) in game.files) add(game.path + name, bytes)
     }
     pages["/"] = checkNotNull(pages["/index.html"]) { "No index.html in the app" }
     return pages

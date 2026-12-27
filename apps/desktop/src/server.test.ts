@@ -1,21 +1,19 @@
-import { mkdtempSync, rmSync, writeFileSync } from 'node:fs';
 import { request } from 'node:http';
-import { tmpdir } from 'node:os';
-import { join } from 'node:path';
 import { createBadAnswers, STARTER_PROMPTS } from '@couch-chaos/bad-answers';
 import { createHost } from '@couch-chaos/host-runtime';
 import { afterAll, beforeAll, describe, expect, it } from 'vitest';
 import { WebSocket } from 'ws';
 import { startServer, type GameServer } from './server.ts';
 
-let webRoot: string;
 let server: GameServer;
 
 beforeAll(async () => {
-  webRoot = mkdtempSync(join(tmpdir(), 'couch-chaos-web-'));
-  writeFileSync(join(webRoot, 'index.html'), '<title>phone</title>');
+  const index = Buffer.from('<title>phone</title>');
   server = await startServer({
-    webRoot,
+    pages: new Map([
+      ['/', index],
+      ['/index.html', index],
+    ]),
     ports: [0],
     heartbeatMs: 50,
     createHost: (ports) =>
@@ -35,7 +33,6 @@ beforeAll(async () => {
 
 afterAll(async () => {
   await server.close();
-  rmSync(webRoot, { recursive: true, force: true });
 });
 
 function status(path: string): Promise<number> {

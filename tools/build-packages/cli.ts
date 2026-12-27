@@ -1,7 +1,8 @@
 /**
  * Builds the shared content and the games into dist-packages/, one folder each, which the apps
- * carry inside them. Build the web package first. BUILD_NUMBER becomes the packages' version.
+ * carry inside them. Build the web package first.
  */
+import { execFileSync } from 'node:child_process';
 import { cpSync, mkdirSync, rmSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
 import preact from '@preact/preset-vite';
@@ -16,7 +17,14 @@ import {
 
 const root = join(import.meta.dirname, '../..');
 const out = join(root, 'dist-packages');
-const version = Number(process.env.BUILD_NUMBER ?? 1);
+/**
+ * When the sources were committed, in seconds, so that both apps and the published updates give
+ * the same sources the same version. BUILD_NUMBER overrides it.
+ */
+const version = Number(
+  process.env.BUILD_NUMBER ??
+    execFileSync('git', ['log', '-1', '--format=%ct'], { cwd: root }).toString().trim(),
+);
 
 /** Each game and the file, from the repository root, that holds its editable content. */
 const GAMES: Record<string, string> = { 'bad-answers': 'content/prompts.json' };

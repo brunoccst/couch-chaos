@@ -1,6 +1,6 @@
 import { networkInterfaces } from 'node:os';
 import { localAddresses } from './addresses.ts';
-import { findPackages, loadNewest } from './packages.ts';
+import { findPackages, loadNewest, type Downloaded } from './packages.ts';
 import { loadPrompts, promptProblem } from './prompts.ts';
 import { scriptHost, type ScriptHost } from './script-host.ts';
 import { startServer, type GameServer } from './server.ts';
@@ -13,8 +13,8 @@ const ADDRESS_CHECK_MS = 3000;
 export interface Folders {
   /** The packages that came with the app. */
   builtIn: string;
-  /** Where downloaded packages are kept. */
-  downloaded?: string;
+  /** Where downloaded packages are kept, and the key they are signed with. */
+  downloaded?: Downloaded;
   /** Where the host's own files are. */
   data?: string;
 }
@@ -30,8 +30,7 @@ export async function openGame(folders: Folders, ports: readonly number[]): Prom
     return next;
   });
   const server = await startServer({
-    webRoot: loaded.webRoot,
-    mounts: loaded.mounts,
+    pages: loaded.pages,
     ports,
     createHost: scriptHost(loaded.scripts),
   });

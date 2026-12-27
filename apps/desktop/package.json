@@ -18,6 +18,7 @@
     "@couch-chaos/core": "*",
     "@couch-chaos/host-runtime": "*",
     "@couch-chaos/packs": "*",
+    "@couch-chaos/publish-updates": "*",
     "@couch-chaos/protocol": "*",
     "ws": "^8.23.4"
   }

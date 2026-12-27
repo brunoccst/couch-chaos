@@ -2,32 +2,64 @@
  * Finds the packages that came with the app and those downloaded since, and loads the newest
  * ones that work. A download that fails to start is set aside for the version before it.
  */
+import { createHash, verify } from 'node:crypto';
 import { existsSync, readdirSync, readFileSync } from 'node:fs';
-import { join } from 'node:path';
+import { join, relative, sep } from 'node:path';
+import { gunzipSync } from 'node:zlib';
 import {
   CONTENT_ID,
   gamePath,
+  isSafeName,
   MANIFEST_FILE,
+  parseList,
   parseManifest,
   select,
   type Candidate,
+  type Listed,
   type Selection,
+  type SignedList,
+  type UpdateList,
 } from '@couch-chaos/packs';
 import type { Scripts } from './script-host.ts';
 
-/** Where one package's files are. */
-export interface Folder {
-  path: string;
+export type Files = Map<string, Buffer>;
+
+/** Where one version of a package's files come from. */
+export interface Source {
   builtIn: boolean;
+  /** All files by name, such as `web/index.html`. Throws if they are not what was published. */
+  files(): Files;
 }
 
-function read(path: string, builtIn: boolean): Candidate<Folder>[] {
+/** The names inside a downloaded version's folder. */
+export const PACK_FILE = 'package.pack';
+export const SIGNED_FILE = 'list.json';
+
+/** The list inside a signed file, or null if the signature is not ours. */
+export function verifyList(signed: string, publicKey: string): UpdateList | null {
   try {
-    const manifest = parseManifest(readFileSync(join(path, MANIFEST_FILE), 'utf8'));
-    return manifest ? [{ manifest, where: { path, builtIn } }] : [];
+    const { list, signature } = JSON.parse(signed) as SignedList;
+    const ok = verify('sha256', Buffer.from(list), publicKey, Buffer.from(signature, 'base64'));
+    return ok ? parseList(list) : null;
   } catch {
-    return [];
+    return null;
   }
+}
+
+/** The files in a package file, after checking it against its entry in the list. */
+export function unpack(pack: Buffer, entry: Listed): Files {
+  if (createHash('sha256').update(pack).digest('hex') !== entry.sha256) {
+    throw new Error(`${entry.id} ${entry.version} is not the file that was published.`);
+  }
+  const { files } = JSON.parse(gunzipSync(pack).toString('utf8')) as {
+    files: Record<string, string>;
+  };
+  return new Map(
+    Object.entries(files).map(([name, data]) => {
+      if (!isSafeName(name)) throw new Error(`Bad file name in ${entry.id}: ${name}`);
+      return [name, Buffer.from(data, 'base64')];
+    }),
+  );
 }
 
 const folders = (path: string): string[] =>
@@ -37,44 +69,91 @@ const folders = (path: string): string[] =>
         .map((entry) => join(path, entry.name))
     : [];
 
-/**
- * `builtIn` holds one folder per package. `downloaded` holds one per package too, with a
- * folder for each version in it.
- */
-export function findPackages(builtIn: string, downloaded?: string): Candidate<Folder>[] {
-  const later = downloaded ? folders(downloaded).flatMap(folders) : [];
-  return [
-    ...later.flatMap((path) => read(path, false)),
-    ...folders(builtIn).flatMap((path) => read(path, true)),
-  ];
+function readFolder(root: string): Files {
+  return new Map(
+    readdirSync(root, { recursive: true, withFileTypes: true })
+      .filter((entry) => entry.isFile())
+      .map((entry) => {
+        const file = join(entry.parentPath, entry.name);
+        return [relative(root, file).split(sep).join('/'), readFileSync(file)];
+      }),
+  );
+}
+
+function builtInPackage(path: string): Candidate<Source>[] {
+  try {
+    const manifest = parseManifest(readFileSync(join(path, MANIFEST_FILE), 'utf8'));
+    return manifest ? [{ manifest, where: { builtIn: true, files: () => readFolder(path) } }] : [];
+  } catch {
+    return [];
+  }
+}
+
+/** A download is listed only if the list beside it is signed and names it. */
+function downloadedPackage(path: string, publicKey: string): Candidate<Source>[] {
+  try {
+    const list = verifyList(readFileSync(join(path, SIGNED_FILE), 'utf8'), publicKey);
+    const [id, version] = path.split(sep).slice(-2);
+    const entry = list?.packages.find(
+      (listed) => listed.id === id && String(listed.version) === version,
+    );
+    if (!entry || !existsSync(join(path, PACK_FILE))) return [];
+    const files = () => unpack(readFileSync(join(path, PACK_FILE)), entry);
+    return [{ manifest: entry, where: { builtIn: false, files } }];
+  } catch {
+    return [];
+  }
+}
+
+export interface Downloaded {
+  /** Holds one folder per package, with a folder for each version in it. */
+  path: string;
+  publicKey: string;
+}
+
+/** `builtIn` holds one folder per package. Downloads come first, to win among equal versions. */
+export function findPackages(builtIn: string, downloaded?: Downloaded): Candidate<Source>[] {
+  const later = downloaded
+    ? folders(downloaded.path)
+        .flatMap(folders)
+        .flatMap((path) => downloadedPackage(path, downloaded.publicKey))
+    : [];
+  return [...later, ...folders(builtIn).flatMap(builtInPackage)];
 }
 
 export interface Loaded {
-  webRoot: string;
-  /** Address prefixes and the folders served under them. */
-  mounts: Record<string, string>;
+  /** Everything the server serves, by address. */
+  pages: Files;
   scripts: Scripts;
   /** The text of each game's content file. */
   content: Record<string, string>;
 }
 
-function open({ content, games }: Selection<Folder>): Loaded {
-  const file = (folder: Folder, name: string) => readFileSync(join(folder.path, name), 'utf8');
-  const data = Object.fromEntries(
-    games.map(({ manifest, where }) => [manifest.id, file(where, 'content.json')]),
-  );
+function open({ content, games }: Selection<Source>): Loaded {
+  const file = (files: Files, name: string): Buffer => {
+    const found = files.get(name);
+    if (!found) throw new Error(`A package has no ${name}.`);
+    return found;
+  };
+  const shared = content.where.files();
+  const pages: Files = new Map();
+  for (const [name, data] of shared) {
+    if (name.startsWith('web/')) pages.set(name.slice('web'.length), data);
+  }
+  pages.set('/', file(shared, 'web/index.html'));
+
+  const rules: string[] = [];
+  const data: Record<string, string> = {};
+  const listed = games.map(({ manifest, where }) => {
+    const files = where.files();
+    for (const [name, bytes] of files) pages.set(`${gamePath(manifest)}${name}`, bytes);
+    rules.push(file(files, 'rules.js').toString('utf8'));
+    data[manifest.id] = file(files, 'content.json').toString('utf8');
+    return { id: manifest.id, path: gamePath(manifest), content: data[manifest.id]! };
+  });
   return {
-    webRoot: join(content.where.path, 'web'),
-    mounts: Object.fromEntries(games.map((game) => [gamePath(game.manifest), game.where.path])),
-    scripts: {
-      host: file(content.where, 'host.js'),
-      rules: games.map(({ where }) => file(where, 'rules.js')),
-      games: games.map(({ manifest }) => ({
-        id: manifest.id,
-        path: gamePath(manifest),
-        content: data[manifest.id]!,
-      })),
-    },
+    pages,
+    scripts: { host: file(shared, 'host.js').toString('utf8'), rules, games: listed },
     content: data,
   };
 }
@@ -84,7 +163,7 @@ function open({ content, games }: Selection<Folder>): Loaded {
  * were in use, until only what came with the app is left.
  */
 export function loadNewest<Result>(
-  candidates: readonly Candidate<Folder>[],
+  candidates: readonly Candidate<Source>[],
   start: (loaded: Loaded) => Result,
 ): Result {
   let remaining = [...candidates];

@@ -26,7 +26,7 @@
     "render-audio": "node tools/render-audio/cli.ts",
     "preview-look": "node tools/preview-look/cli.ts",
     "build:android": "npm run build:packages && npm run build -w @couch-chaos/android",
-    "check:offline:android": "node tools/check-offline/cli.ts apps/android/dist",
+    "check:offline:android": "node tools/check-offline/cli.ts apps/android/dist apps/android/app/src/main/java dist-packages",
     "build:packages": "npm run build -w @couch-chaos/web && node tools/build-packages/cli.ts"
   },
   "devDependencies": {

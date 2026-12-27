@@ -1,9 +1,12 @@
 // Runs against the app installed on an emulator. Phones are browsers on this computer.
 import { execFileSync } from 'node:child_process';
-import { mkdtempSync, writeFileSync } from 'node:fs';
+import { generateKeyPairSync } from 'node:crypto';
+import { cpSync, mkdtempSync, readFileSync, writeFileSync } from 'node:fs';
+import { createServer, type Server } from 'node:http';
 import { tmpdir } from 'node:os';
 import { join as path } from 'node:path';
 import { expect, test, chromium, type Browser, type Page } from '@playwright/test';
+import { publish } from '../../tools/publish-updates/publish.ts';
 
 const APP = 'party.couchchaos.host';
 /** The app's own port on the emulator. */
@@ -17,6 +20,29 @@ const adb = (...args: string[]) => execFileSync('adb', args, { maxBuffer: 32 * 1
 const sleep = (ms: number) => new Promise((resolve) => setTimeout(resolve, ms));
 
 let browser: Browser;
+
+/*
+ * The app is pointed at a source of updates on this computer, so that no test depends on what
+ * is published. It serves nothing until a test puts a release there.
+ */
+const UPDATES_PORT = 18400;
+const keys = generateKeyPairSync('rsa', {
+  modulusLength: 2048,
+  publicKeyEncoding: { type: 'spki', format: 'pem' },
+  privateKeyEncoding: { type: 'pkcs8', format: 'pem' },
+});
+let updates: Server;
+let release: string | null = null;
+let asked: string[] = [];
+
+/** Puts a file into the app's own folder. */
+function give(name: string, content: string): void {
+  const file = path(mkdtempSync(path(tmpdir(), 'app-file-')), name);
+  writeFileSync(file, content);
+  adb('push', file, `/data/local/tmp/${name}`);
+  adb('shell', 'run-as', APP, 'mkdir', '-p', 'files');
+  adb('shell', 'run-as', APP, 'cp', `/data/local/tmp/${name}`, `files/${name}`);
+}
 
 const appAnswers = async () => {
   try {
@@ -98,10 +124,29 @@ test.beforeAll(async () => {
   adb('emu', 'redir', 'add', `tcp:15000:${APP_PORT}`);
   // A slow emulator reports its own launcher as not responding, on top of the app.
   adb('shell', 'settings', 'put', 'global', 'hide_error_dialogs', '1');
+
+  updates = createServer((request, response) => {
+    asked.push(request.url!);
+    if (!release) {
+      response.writeHead(404).end();
+      return;
+    }
+    try {
+      response.end(readFileSync(path(release, path('/', request.url!))));
+    } catch {
+      response.writeHead(404).end();
+    }
+  });
+  await new Promise<void>((resolve) => updates.listen(UPDATES_PORT, '127.0.0.1', resolve));
+  adb('reverse', `tcp:${UPDATES_PORT}`, `tcp:${UPDATES_PORT}`);
+  const url = `http://127.0.0.1:${UPDATES_PORT}/`;
+  give('update-source.json', JSON.stringify({ url, publicKey: keys.publicKey }));
 });
 
 test.afterAll(async () => {
   await browser.close();
+  updates.close();
+  adb('shell', 'run-as', APP, 'rm', 'files/update-source.json');
 });
 
 test.beforeEach(async () => {
@@ -329,6 +374,82 @@ test('closing an empty game does not ask', async () => {
   await sleep(3000);
   back();
   await expect.poll(appAnswers).toBe(false);
+});
+
+/** The packages in the APK, with a marked phone page and a later version. */
+function newRelease(title: string, sign = keys): string {
+  const sources = mkdtempSync(path(tmpdir(), 'packages-'));
+  cpSync('dist-packages', sources, { recursive: true });
+  const page = path(sources, 'content/web/index.html');
+  writeFileSync(
+    page,
+    readFileSync(page, 'utf8').replace(/<title>.*<\/title>/, `<title>${title}</title>`),
+  );
+  let issued = 0;
+  for (const id of ['content', 'bad-answers']) {
+    const file = path(sources, id, 'manifest.json');
+    const manifest = JSON.parse(readFileSync(file, 'utf8')) as { version: number };
+    issued = manifest.version += 1000;
+    writeFileSync(file, JSON.stringify(manifest));
+  }
+  const out = mkdtempSync(path(tmpdir(), 'release-'));
+  publish(sources, out, issued, sign);
+  return out;
+}
+
+const phonePage = async () => {
+  try {
+    return await (await fetch(`${PHONE_URL}/`, { signal: AbortSignal.timeout(2000) })).text();
+  } catch {
+    return '';
+  }
+};
+
+const restart = async () => {
+  adb('shell', 'am', 'force-stop', APP);
+  adb('logcat', '-c');
+  asked = [];
+  open();
+  await expect.poll(appAnswers, { timeout: 60_000 }).toBe(true);
+};
+
+const log = () => adb('logcat', '-d', '-s', 'CouchChaos:I').toString();
+
+test('updates itself, keeps the update offline and refuses what is not ours', async () => {
+  try {
+    // Signed with another key: asked for, and refused.
+    release = newRelease(
+      'Not ours',
+      generateKeyPairSync('rsa', {
+        modulusLength: 2048,
+        publicKeyEncoding: { type: 'spki', format: 'pem' },
+        privateKeyEncoding: { type: 'pkcs8', format: 'pem' },
+      }),
+    );
+    await restart();
+    await expect.poll(log, { timeout: 60_000 }).toContain('Looked for updates: FAILED');
+    expect(await phonePage()).not.toContain('Not ours');
+
+    release = newRelease('Updated from outside');
+    await restart();
+    await expect.poll(log, { timeout: 90_000 }).toContain('Looked for updates: UPDATED');
+    await expect.poll(phonePage, { timeout: 60_000 }).toContain('Updated from outside');
+    // The new version works: a phone joins and the shared screen shows it.
+    const screen = await sharedScreen();
+    await join(await phone(), 'Ana');
+    await expect(players(screen)).toHaveText(['Ana']);
+
+    // Without its source, the app keeps what it downloaded and asks for nothing that day.
+    release = null;
+    await restart();
+    await expect.poll(log, { timeout: 60_000 }).toContain('Looked for updates: NOT_DUE');
+    expect(await phonePage()).toContain('Updated from outside');
+    expect(asked).toEqual([]);
+  } finally {
+    release = null;
+    adb('shell', 'am', 'force-stop', APP);
+    adb('shell', 'run-as', APP, 'rm', '-r', 'files/packages');
+  }
 });
 
 test('stays up for a long evening', async () => {
