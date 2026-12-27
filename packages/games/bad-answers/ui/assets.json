@@ -27,5 +27,10 @@
       "audio/vote.mp3",
       "audio/win-sting.mp3"
     ]
+  },
+  {
+    "source": "Alfa Slab One by JM Solé, latin subset from the @fontsource/alfa-slab-one package",
+    "licence": "SIL Open Font License 1.1, see fonts/LICENSE-alfa-slab-one.md",
+    "files": ["fonts/alfa-slab-one-latin-400-normal.woff2"]
   }
 ]

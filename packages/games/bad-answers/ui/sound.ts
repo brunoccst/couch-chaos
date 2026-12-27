@@ -27,6 +27,11 @@ export const sound: GameSound = {
   layers: { answer: 'answer-snare' },
   // Points tick while the number counts up.
   echoes: { 'vote-land': { cue: 'point-tick', delaysMs: [150, 300, 450, 600] } },
+  // Each round starts with another section of the music in front.
+  musicStart: (view) => {
+    const game = view.game as ScreenGame | null;
+    return game ? (game.round - 1) * manifest.sectionSeconds : 0;
+  },
 
   music(view: ScreenView) {
     if (view.phase === 'intro') return 'intro';

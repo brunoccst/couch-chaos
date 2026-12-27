@@ -50,7 +50,7 @@ test('a full game, from the introduction to the final scoreboard', async ({
     await press(screen, 'Skip');
   }
 
-  await expect(screen.getByRole('heading', { name: 'Final scores' })).toBeVisible();
+  await expect(screen.getByRole('heading', { name: 'Take a bow!' })).toBeVisible();
   await expect(screen.getByTestId('standings').getByRole('listitem')).toHaveText([
     'Ben 600',
     'Cleo 300',
