@@ -34,7 +34,7 @@ jobs:
             exit 1
           fi
           cp apps/android/app/build/outputs/apk/debug/app-debug.apk couch-chaos-tablet-check.apk
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v7
         with:
           name: couch-chaos-tablet-check
           path: couch-chaos-tablet-check.apk
@@ -44,14 +44,14 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        api-level: [29, 31, 34]
+        api-level: [29, 31, 34, 35]
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v7
       - uses: actions/setup-node@v7
         with:
           node-version: 24
-      - uses: actions/download-artifact@v4
+      - uses: actions/download-artifact@v8
         with:
           name: couch-chaos-tablet-check
       - name: Let the emulator use hardware acceleration
@@ -67,7 +67,7 @@ jobs:
           arch: x86_64
           profile: pixel_c
           script: node apps/android/emulator-check.mjs couch-chaos-tablet-check.apk ${{ matrix.api-level }}
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v7
         if: always()
         with:
           name: emulator-api-${{ matrix.api-level }}
@@ -80,7 +80,7 @@ jobs:
     permissions:
       contents: write
     steps:
-      - uses: actions/download-artifact@v4
+      - uses: actions/download-artifact@v8
         with:
           name: couch-chaos-tablet-check
       - name: Publish a pre-release with a direct download link

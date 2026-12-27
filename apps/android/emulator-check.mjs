@@ -35,6 +35,7 @@ const annotate = (kind, text) =>
     `::${kind} title=Android API ${apiLevel}::${text.replaceAll('%', '%25').replaceAll('\n', '%0A')}`,
   );
 
+const passed = (section) => /OK +500 lobby updates/.test(section) && !section.includes('FAIL');
 const problems = [];
 const expect = (ok, what) => ok || problems.push(what);
 let report = '';
@@ -52,9 +53,9 @@ try {
 
   const google = report.split('QUICKJS ENGINE')[0].split('GOOGLE JAVASCRIPT ENGINE')[1] ?? '';
   const quickJs = report.split('PHONE TEST')[0].split('QUICKJS ENGINE')[1] ?? '';
-  expect(quickJs.includes('OK  500 lobby updates') && !quickJs.includes('FAIL'), 'QuickJS failed');
+  expect(passed(quickJs), 'QuickJS failed');
   // Older emulator images ship an old WebView, which a real tablet can update.
-  const googleWorks = google.includes('OK  500 lobby updates') && !google.includes('FAIL');
+  const googleWorks = passed(google);
   if (Number(apiLevel) >= 34) expect(googleWorks, "Google's engine failed");
 
   adb('forward', 'tcp:8080', 'tcp:8080');
