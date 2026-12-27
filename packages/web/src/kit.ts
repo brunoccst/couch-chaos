@@ -9,4 +9,4 @@ export { Standings } from './shared/standings.tsx';
 export { load, save } from './storage.ts';
 export type { GameSound, GameUi, PhoneProps, ScreenProps } from './game-ui.ts';
 export { AnswerCards, AnswerForm, ChoiceList, playerNames } from './shared/guessing.tsx';
-export { SILENT } from './game-ui.ts';
+export { guessingSound, type GuessingCues } from './shared/guessing-sound.ts';

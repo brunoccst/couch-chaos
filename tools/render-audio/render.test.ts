@@ -58,6 +58,14 @@ describe('rendered audio', () => {
       'answer-snare': -25,
       vote: -21,
       final: -17,
+      ...Object.fromEntries(
+        ['case', 'sketch'].flatMap((name) => [
+          [`${name}-intro`, -18],
+          [`${name}-write`, -20],
+          [`${name}-guess`, -21],
+          [`${name}-final`, -17],
+        ]),
+      ),
     };
     for (const [id, target] of Object.entries(targets)) {
       expect(Math.abs(loudness(decoded.get(id)!) - target), id).toBeLessThan(1);

@@ -2,6 +2,10 @@ import { Resvg } from '@resvg/resvg-js';
 import { describe, expect, it } from 'vitest';
 
 import { ballotBoxSvg, stageSvg } from '../packages/games/bad-answers/ui/art/stage.ts';
+import { introSvg as caseIntro } from '../packages/games/suspiciously-true/ui/art/intro.ts';
+import { stageSvg as caseStage } from '../packages/games/suspiciously-true/ui/art/stage.ts';
+import { introSvg as sketchIntro } from '../packages/games/thats-not-a-horse/ui/art/intro.ts';
+import { stageSvg as sketchStage } from '../packages/games/thats-not-a-horse/ui/art/stage.ts';
 import {
   CAST_SIZE,
   CAST_VIEW_BOX,
@@ -112,7 +116,18 @@ describe('the look', { timeout: 30_000 }, () => {
   }, 120_000);
 
   it('draws the scenes', () => {
-    for (const svg of [lobbySvg(), stageSvg(), ballotBoxSvg()]) {
+    const pictures = [
+      ...['lie', 'find', 'score', 'laugh'].map(caseIntro),
+      ...['draw', 'title', 'find', 'score'].map(sketchIntro),
+    ];
+    for (const svg of [
+      lobbySvg(),
+      stageSvg(),
+      ballotBoxSvg(),
+      caseStage(),
+      sketchStage(),
+      ...pictures,
+    ]) {
       expect(new Set(grey(svg)).size).toBeGreaterThan(20);
     }
   });
