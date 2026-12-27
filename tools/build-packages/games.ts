@@ -40,19 +40,19 @@ export const GAMES: Record<string, Game> = {
       de: 'Niemand verlässt den Dachboden',
       'pt-BR': 'Ninguém sai do sótão',
     },
-    ships: 'later',
+    ships: 'download',
   },
   'couch-court': {
     folder: 'packages/games/couch-court',
     content: 'content/couch-court/cases.json',
     names: { en: 'Couch Court', de: 'Das Sofagericht', 'pt-BR': 'Tribunal do Sofá' },
-    ships: 'later',
+    ships: 'download',
   },
   'i-saw-everything': {
     folder: 'packages/games/i-saw-everything',
     content: 'content/i-saw-everything/parade.json',
     names: { en: 'I Saw Everything', de: 'Ich hab alles gesehen', 'pt-BR': 'Eu vi tudo' },
-    ships: 'later',
+    ships: 'download',
   },
   'hands-off-the-cake': {
     folder: 'packages/games/hands-off-the-cake',

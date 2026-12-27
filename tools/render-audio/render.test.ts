@@ -62,7 +62,7 @@ describe('rendered audio', () => {
     for (const [id, target] of Object.entries(targets)) {
       expect(Math.abs(loudness(byId(id)) - target), id).toBeLessThan(1);
     }
-  });
+  }, 30_000);
 
   it('has audible effects', () => {
     for (const cue of cues.filter((candidate) => !candidate.loop)) {

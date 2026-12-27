@@ -1,5 +1,24 @@
 [
   {
+    "source": "Composed and synthesised for Couch Chaos by tools/render-audio",
+    "licence": "Original work, part of this project",
+    "files": [
+      "audio/ballot-drop.mp3",
+      "audio/card-deal.mp3",
+      "audio/card-slap.mp3",
+      "audio/countdown.mp3",
+      "audio/drum-roll.mp3",
+      "audio/fanfare.mp3",
+      "audio/page-flip.mp3",
+      "audio/parade-final.mp3",
+      "audio/parade-guess.mp3",
+      "audio/parade-intro.mp3",
+      "audio/parade-write.mp3",
+      "audio/player-done.mp3",
+      "audio/win-sting.mp3"
+    ]
+  },
+  {
     "source": "Bungee by The Bungee Project Authors, latin subset from the @fontsource/bungee 6.0.1 package",
     "licence": "SIL Open Font License 1.1, see fonts/LICENSE-bungee.md",
     "files": ["fonts/bungee-latin-400-normal.woff2"]

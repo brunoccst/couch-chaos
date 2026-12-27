@@ -3,8 +3,9 @@ import { fill, MESSAGES } from '@couch-chaos/i18n';
 import {
   cardsClass,
   Countdown,
-  Cushion,
+  DoneList,
   LANGUAGE_NAMES,
+  Play,
   playerNames,
   Standings,
   type ScreenProps,
@@ -21,8 +22,7 @@ export function Stage({ view }: ScreenProps) {
 
   if (game.stage === 'story') {
     return (
-      <>
-        <h2>{text.theEnd}</h2>
+      <Play label={text.theEnd} wide>
         <div lang={game.language} data-testid="story">
           <p>{game.opening}</p>
           {game.story.map((part, i) => (
@@ -31,57 +31,76 @@ export function Stage({ view }: ScreenProps) {
             </p>
           ))}
         </div>
-        <Standings view={view} />
-      </>
+        <div class="scores">
+          <Standings view={view} />
+        </div>
+      </Play>
     );
   }
 
   const last = game.story.at(-1);
+  const reading = game.lines.length > 0;
+  const prompt = acting && (
+    <h2 class="prompt" lang={game.language} data-testid="prompt">
+      {game.chapterStart}
+    </h2>
+  );
+  const tally = (game.stage === 'write' || game.stage === 'vote') && (
+    <p class="tally" data-testid="done">
+      {fill(MESSAGES[view.language].doneCount, {
+        done: String(game.done.length),
+        total: String(game.participants.length),
+      })}
+    </p>
+  );
+  const instruction =
+    game.stage === 'haunt'
+      ? text.haunting
+      : game.stage === 'write'
+        ? `${text.writeNow} ${fill(text.writeIn, { language: LANGUAGE_NAMES[game.language] })}`
+        : text.voteNow;
+  const timed = acting || game.stage === 'catch';
+
   return (
-    <>
-      <p>
-        {fill(text.chapterOf, { chapter: String(game.chapter), chapters: String(game.chapters) })}
-      </p>
-      <p lang={game.language} data-testid="last-line">
-        {last ? `${last.start} ${last.line}` : game.opening}
-      </p>
-      {acting && (
-        <h2 class="prompt" lang={game.language} data-testid="prompt">
-          {game.chapterStart}
-        </h2>
-      )}
-      {game.word !== null && <p data-testid="word">{fill(text.mustUse, { word: game.word })}</p>}
-      {acting && (
-        <div class="status">
-          {clock}
-          <p>
-            {game.stage === 'haunt'
-              ? text.haunting
-              : game.stage === 'write'
-                ? `${text.writeNow} ${fill(text.writeIn, { language: LANGUAGE_NAMES[game.language] })}`
-                : text.voteNow}
+    <Play
+      label={fill(text.chapterOf, {
+        chapter: String(game.chapter),
+        chapters: String(game.chapters),
+      })}
+      // The cards to read take the middle, so the sentence they finish moves over them.
+      heading={reading && prompt}
+      wide={reading}
+      left={
+        (timed || game.word !== null) && (
+          <>
+            {timed && clock}
+            {acting && <p class="instruction">{instruction}</p>}
+            {game.word !== null && (
+              <p class="instruction" data-testid="word">
+                {fill(text.mustUse, { word: game.word })}
+              </p>
+            )}
+          </>
+        )
+      }
+      right={
+        tally && (
+          <>
+            {tally}
+            <DoneList view={view} done={game.done} />
+          </>
+        )
+      }
+    >
+      {!reading && (
+        <>
+          <p lang={game.language} data-testid="last-line">
+            {last ? `${last.start} ${last.line}` : game.opening}
           </p>
-          {game.stage !== 'haunt' && (
-            <p data-testid="done">
-              {fill(MESSAGES[view.language].doneCount, {
-                done: String(game.done.length),
-                total: String(game.participants.length),
-              })}
-            </p>
-          )}
-          <ul class="done">
-            {view.players
-              .filter((player) => game.done.includes(player.id))
-              .map((player) => (
-                <li key={player.id}>
-                  <Cushion seat={player.seat} mood="done" class="small-cushion" />
-                  {player.name} ✓
-                </li>
-              ))}
-          </ul>
-        </div>
+          {prompt}
+        </>
       )}
-      {game.lines.length > 0 && (
+      {reading && (
         <ul class={cardsClass(game.lines.length)} data-testid="cards">
           {game.lines.map((line) => (
             <li key={line.id} class={line.id === game.winner ? 'winner' : ''}>
@@ -102,10 +121,7 @@ export function Stage({ view }: ScreenProps) {
       )}
       {game.revived !== null && <h2>{fill(text.revived, { name: name(game.revived) })}</h2>}
       {game.stage === 'catch' && game.catcher !== null && (
-        <>
-          <h2>{fill(text.catching, { name: name(game.catcher) })}</h2>
-          {clock}
-        </>
+        <h2>{fill(text.catching, { name: name(game.catcher) })}</h2>
       )}
       {game.caught !== null && (
         <h2 data-testid="caught">{fill(text.caught, { name: name(game.caught) })}</h2>
@@ -113,6 +129,6 @@ export function Stage({ view }: ScreenProps) {
       {game.ghosts.length > 0 && (
         <p data-testid="ghosts">{fill(text.ghosts, { names: playerNames(view, game.ghosts) })}</p>
       )}
-    </>
+    </Play>
   );
 }

@@ -1,0 +1,59 @@
+{
+  "bpm": 104,
+  "barSeconds": 1.1538321995464853,
+  "introStepSeconds": 6.922993197278911,
+  "sectionSeconds": 9.230657596371882,
+  "cues": {
+    "parade-intro": {
+      "file": "parade-intro.mp3"
+    },
+    "parade-write": {
+      "file": "parade-write.mp3",
+      "loop": {
+        "start": 1,
+        "end": 56.38394557823129
+      }
+    },
+    "parade-guess": {
+      "file": "parade-guess.mp3",
+      "loop": {
+        "start": 1,
+        "end": 56.38394557823129
+      }
+    },
+    "parade-final": {
+      "file": "parade-final.mp3",
+      "loop": {
+        "start": 1,
+        "end": 28.691972789115646
+      }
+    },
+    "card-slap": {
+      "file": "card-slap.mp3"
+    },
+    "card-deal": {
+      "file": "card-deal.mp3"
+    },
+    "player-done": {
+      "file": "player-done.mp3"
+    },
+    "ballot-drop": {
+      "file": "ballot-drop.mp3"
+    },
+    "drum-roll": {
+      "file": "drum-roll.mp3"
+    },
+    "win-sting": {
+      "file": "win-sting.mp3"
+    },
+    "fanfare": {
+      "file": "fanfare.mp3"
+    },
+    "countdown": {
+      "file": "countdown.mp3"
+    },
+    "page-flip": {
+      "file": "page-flip.mp3"
+    }
+  }
+}
