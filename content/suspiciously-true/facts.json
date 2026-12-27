@@ -126,12 +126,12 @@
     "en": {
       "text": "Octopuses that hunt together with fish sometimes ____ their hunting partners.",
       "truth": "punch",
-      "decoys": ["tickle", "hug", "spit ink at", "hide from"]
+      "decoys": ["tickle", "hug", "spit ink at", "ride"]
     },
     "de": {
       "text": "Kraken, die zusammen mit Fischen jagen, ____ ihre Jagdpartner manchmal.",
       "truth": "boxen",
-      "decoys": ["kitzeln", "umarmen", "bespucken", "ignorieren"]
+      "decoys": ["kitzeln", "umarmen", "bespucken", "reiten"]
     },
     "pt-BR": {
       "text": "Polvos que caçam junto com peixes às vezes ____.",
@@ -140,7 +140,7 @@
         "fazem cócegas nos parceiros",
         "abraçam os parceiros",
         "cospem tinta nos parceiros",
-        "se escondem dos parceiros"
+        "montam nos parceiros"
       ]
     }
   },
@@ -229,24 +229,19 @@
     "topic": "history",
     "source": "British Library",
     "en": {
-      "text": "In the Second World War, a Polish army unit had a bear that helped carry ____.",
-      "truth": "ammunition",
-      "decoys": ["the soldiers' mail", "wounded men", "barrels of beer", "the regimental piano"]
+      "text": "The badge of a Polish army company in the Second World War showed a bear carrying ____.",
+      "truth": "an artillery shell",
+      "decoys": ["a sack of mail", "a wounded soldier", "a barrel of beer", "a piano"]
     },
     "de": {
-      "text": "Im Zweiten Weltkrieg hatte eine polnische Einheit einen Bären, der half, ____ zu tragen.",
-      "truth": "Munition",
-      "decoys": ["die Feldpost", "Verwundete", "Bierfässer", "das Regimentsklavier"]
+      "text": "Das Abzeichen einer polnischen Kompanie im Zweiten Weltkrieg zeigte einen Bären, der ____ trug.",
+      "truth": "eine Granate",
+      "decoys": ["einen Postsack", "einen Verwundeten", "ein Bierfass", "ein Klavier"]
     },
     "pt-BR": {
-      "text": "Na Segunda Guerra, uma unidade polonesa tinha um urso que ajudava a carregar ____.",
-      "truth": "munição",
-      "decoys": [
-        "o correio dos soldados",
-        "os feridos",
-        "barris de cerveja",
-        "o piano do regimento"
-      ]
+      "text": "O emblema de uma companhia polonesa na Segunda Guerra mostrava um urso carregando ____.",
+      "truth": "um projétil de artilharia",
+      "decoys": ["um saco de cartas", "um soldado ferido", "um barril de cerveja", "um piano"]
     }
   },
   {
@@ -374,12 +369,12 @@
     "topic": "space",
     "source": "Space.com",
     "en": {
-      "text": "After coming back from the Moon, the Apollo 11 crew had to fill in a ____.",
+      "text": "There is a ____ in the names of the Apollo 11 crew that lists Moon rocks and Moon dust as cargo.",
       "truth": "customs form",
       "decoys": ["parking ticket", "lost property report", "tourist survey", "dog licence"]
     },
     "de": {
-      "text": "Nach der Rückkehr vom Mond musste die Crew von Apollo 11 ____ ausfüllen.",
+      "text": "Auf die Namen der Crew von Apollo 11 gibt es ____ mit Mondgestein und Mondstaub als Fracht.",
       "truth": "eine Zollerklärung",
       "decoys": [
         "einen Strafzettel",
@@ -389,7 +384,7 @@
       ]
     },
     "pt-BR": {
-      "text": "Ao voltar da Lua, a tripulação da Apollo 11 teve de preencher ____.",
+      "text": "Existe ____ no nome da tripulação da Apollo 11 que lista pedras e poeira da Lua como carga.",
       "truth": "uma declaração de alfândega",
       "decoys": [
         "uma multa de estacionamento",
@@ -480,48 +475,43 @@
     }
   },
   {
-    "id": "ketchup-medicine",
+    "id": "tomato-pills",
     "topic": "food",
-    "source": "Popular Science",
+    "source": "Atlas Obscura and Mental Floss",
     "en": {
-      "text": "In the 1830s, some people bought ketchup as ____.",
-      "truth": "medicine",
-      "decoys": ["shoe polish", "hair dye", "candle fuel", "a face cream"]
+      "text": "In the 1830s, sellers claimed that pills made from ____ could cure all sorts of illnesses.",
+      "truth": "tomatoes",
+      "decoys": ["cucumbers", "onions", "pineapples", "turnips"]
     },
     "de": {
-      "text": "In den 1830er-Jahren kauften manche Leute Ketchup als ____.",
-      "truth": "Medizin",
-      "decoys": ["Schuhcreme", "Haarfärbemittel", "Lampenöl", "Gesichtscreme"]
+      "text": "In den 1830er-Jahren behaupteten Händler, Pillen aus ____ könnten allerlei Krankheiten heilen.",
+      "truth": "Tomaten",
+      "decoys": ["Gurken", "Zwiebeln", "Ananas", "Rüben"]
     },
     "pt-BR": {
-      "text": "Na década de 1830, algumas pessoas compravam ketchup como ____.",
-      "truth": "remédio",
-      "decoys": ["graxa de sapato", "tintura de cabelo", "combustível de lamparina", "creme facial"]
+      "text": "Na década de 1830, vendedores diziam que pílulas de ____ curavam todo tipo de doença.",
+      "truth": "tomate",
+      "decoys": ["pepino", "cebola", "abacaxi", "nabo"]
     }
   },
   {
-    "id": "rented-pineapple",
+    "id": "iceland-beer",
     "topic": "food",
-    "source": "ianVisits",
+    "source": "SBS News and VOA",
     "en": {
-      "text": "In Georgian Britain, people who couldn't afford a pineapple could ____ one to show off.",
-      "truth": "rent",
-      "decoys": ["draw lots for", "sniff, for a fee,", "borrow from church", "knit"]
+      "text": "Iceland did not allow the sale of ____ until 1989.",
+      "truth": "strong beer",
+      "decoys": ["chewing gum", "chocolate", "garlic", "pizza"]
     },
     "de": {
-      "text": "Wer sich im georgianischen England keine Ananas leisten konnte, konnte zum Angeben eine ____.",
-      "truth": "mieten",
-      "decoys": [
-        "in der Lotterie gewinnen",
-        "gegen Geld beschnuppern",
-        "bei der Kirche ausleihen",
-        "aus Wolle stricken"
-      ]
+      "text": "Bis 1989 durfte in Island ____ nicht verkauft werden.",
+      "truth": "starkes Bier",
+      "decoys": ["Kaugummi", "Schokolade", "Knoblauch", "Pizza"]
     },
     "pt-BR": {
-      "text": "Na Inglaterra do século 18, quem não podia comprar um abacaxi podia ____ um para se exibir.",
-      "truth": "alugar",
-      "decoys": ["sortear", "pagar para cheirar", "pegar emprestado na igreja", "tricotar"]
+      "text": "Até 1989, a Islândia não permitia a venda de ____.",
+      "truth": "cerveja forte",
+      "decoys": ["chiclete", "chocolate", "alho", "pizza"]
     }
   },
   {
@@ -545,23 +535,23 @@
     }
   },
   {
-    "id": "child-popsicle",
+    "id": "banana-berry",
     "topic": "food",
-    "source": "Lemelson-MIT",
+    "source": "Live Science and University of California",
     "en": {
-      "text": "The American ice lolly called the Popsicle was invented by ____.",
-      "truth": "an 11-year-old boy",
-      "decoys": ["a dentist", "a fisherman", "a retired clown", "a train driver"]
+      "text": "To a botanist, a banana is a kind of ____.",
+      "truth": "berry",
+      "decoys": ["nut", "root", "mushroom", "pod"]
     },
     "de": {
-      "text": "Das amerikanische Eis am Stiel namens Popsicle wurde von ____ erfunden.",
-      "truth": "einem elfjährigen Jungen",
-      "decoys": ["einem Zahnarzt", "einem Fischer", "einem Clown im Ruhestand", "einem Lokführer"]
+      "text": "Für Botaniker ist die Banane ____.",
+      "truth": "eine Beere",
+      "decoys": ["eine Nuss", "eine Wurzel", "ein Pilz", "eine Schote"]
     },
     "pt-BR": {
-      "text": "O picolé americano chamado Popsicle foi inventado por ____.",
-      "truth": "um menino de 11 anos",
-      "decoys": ["um dentista", "um pescador", "um palhaço aposentado", "um maquinista"]
+      "text": "Para a botânica, a banana é ____.",
+      "truth": "uma baga",
+      "decoys": ["uma noz", "uma raiz", "um cogumelo", "uma vagem"]
     }
   },
   {
@@ -731,12 +721,12 @@
     "en": {
       "text": "The first thing ever sold on eBay was a broken ____.",
       "truth": "laser pointer",
-      "decoys": ["toaster", "garden gnome", "alarm clock", "typewriter"]
+      "decoys": ["fan", "garden gnome", "alarm clock", "video recorder"]
     },
     "de": {
       "text": "Das Erste, was je auf eBay verkauft wurde, war ein kaputter ____.",
       "truth": "Laserpointer",
-      "decoys": ["Toaster", "Gartenzwerg", "Wecker", "Videorekorder"]
+      "decoys": ["Ventilator", "Gartenzwerg", "Wecker", "Videorekorder"]
     },
     "pt-BR": {
       "text": "A primeira coisa vendida no eBay foi um ____ quebrado.",
@@ -749,12 +739,12 @@
     "topic": "places",
     "source": "National Trust for Scotland",
     "en": {
-      "text": "The official national animal of Scotland is ____.",
+      "text": "Scotland's national animal is ____.",
       "truth": "the unicorn",
       "decoys": ["the Highland cow", "the puffin", "the sheep", "the Loch Ness monster"]
     },
     "de": {
-      "text": "Das offizielle Nationaltier Schottlands ist ____.",
+      "text": "Schottlands Nationaltier ist ____.",
       "truth": "das Einhorn",
       "decoys": [
         "das Hochlandrind",
@@ -764,7 +754,7 @@
       ]
     },
     "pt-BR": {
-      "text": "O animal nacional oficial da Escócia é ____.",
+      "text": "O animal nacional da Escócia é ____.",
       "truth": "o unicórnio",
       "decoys": [
         "a vaca das Terras Altas",
@@ -779,17 +769,17 @@
     "topic": "places",
     "source": "Wanted in Rome",
     "en": {
-      "text": "In Vatican City, there are cash machines that can give instructions in ____.",
+      "text": "In Vatican City, a cash machine has offered instructions in ____.",
       "truth": "Latin",
       "decoys": ["Gregorian chant", "Ancient Greek", "rhyming verse", "Morse code"]
     },
     "de": {
-      "text": "Im Vatikan gibt es Geldautomaten, die Anweisungen ____ geben können.",
+      "text": "Im Vatikan hat ein Geldautomat schon Anweisungen ____ gegeben.",
       "truth": "auf Latein",
       "decoys": ["als gregorianischen Gesang", "auf Altgriechisch", "in Reimen", "im Morsecode"]
     },
     "pt-BR": {
-      "text": "No Vaticano, há caixas eletrônicos que dão instruções ____.",
+      "text": "No Vaticano, um caixa eletrônico já deu instruções ____.",
       "truth": "em latim",
       "decoys": ["em canto gregoriano", "em grego antigo", "em versos rimados", "em código Morse"]
     }
@@ -801,7 +791,7 @@
     "en": {
       "text": "Bolivia has no coast, but it does have ____.",
       "truth": "a navy",
-      "decoys": ["a whale police", "a surfing ministry", "a state cruise liner", "a national beach"]
+      "decoys": ["a whale police", "a surfing ministry", "a state cruise liner", "a lobster fleet"]
     },
     "de": {
       "text": "Bolivien hat keine Küste, aber ____.",
@@ -810,7 +800,7 @@
         "eine Walschutzpolizei",
         "ein Surfministerium",
         "ein staatliches Kreuzfahrtschiff",
-        "einen Nationalstrand"
+        "eine Hummerflotte"
       ]
     },
     "pt-BR": {
@@ -820,7 +810,7 @@
         "uma polícia das baleias",
         "um ministério do surfe",
         "um navio de cruzeiro estatal",
-        "uma praia nacional"
+        "uma frota lagosteira"
       ]
     }
   },
@@ -829,17 +819,17 @@
     "topic": "places",
     "source": "The Brussels Times",
     "en": {
-      "text": "In the Belgian-Dutch town of Baarle, the position of a house's ____ decides where its owner pays taxes.",
+      "text": "In the Belgian-Dutch town of Baarle, the position of a house's ____ decides which country its address is in.",
       "truth": "front door",
       "decoys": ["chimney", "letterbox", "toilet", "doorbell"]
     },
     "de": {
-      "text": "Im belgisch-niederländischen Ort Baarle entscheidet die Lage ____ eines Hauses, wo man Steuern zahlt.",
+      "text": "Im belgisch-niederländischen Ort Baarle entscheidet die Lage ____ eines Hauses, in welchem Land seine Adresse ist.",
       "truth": "der Haustür",
       "decoys": ["des Schornsteins", "des Briefkastens", "der Toilette", "der Türklingel"]
     },
     "pt-BR": {
-      "text": "Na cidade belga-holandesa de Baarle, a posição ____ de uma casa decide onde o dono paga impostos.",
+      "text": "Na cidade belga-holandesa de Baarle, a posição ____ de uma casa decide em que país fica o endereço dela.",
       "truth": "da porta da frente",
       "decoys": ["da chaminé", "da caixa de correio", "do vaso sanitário", "da campainha"]
     }
@@ -853,7 +843,7 @@
       "truth": "feeding pigeons",
       "decoys": [
         "singing on a bridge",
-        "wearing a mask",
+        "wearing a striped shirt",
         "whistling at a gondola",
         "carrying a balloon"
       ]
@@ -863,7 +853,7 @@
       "truth": "Tauben füttert",
       "decoys": [
         "auf einer Brücke singt",
-        "eine Maske trägt",
+        "ein Ringelshirt trägt",
         "einer Gondel nachpfeift",
         "einen Luftballon trägt"
       ]
@@ -873,7 +863,7 @@
       "truth": "alimentar pombos",
       "decoys": [
         "cantar numa ponte",
-        "usar máscara",
+        "usar camisa listrada",
         "assobiar para uma gôndola",
         "carregar um balão"
       ]
@@ -1070,23 +1060,23 @@
     }
   },
   {
-    "id": "rabbit-ambush",
+    "id": "pig-war",
     "topic": "history",
-    "source": "Mental Floss",
+    "source": "US National Park Service",
     "en": {
-      "text": "At a hunt, Napoleon was once overrun by a crowd of ____.",
-      "truth": "rabbits",
-      "decoys": ["geese", "piglets", "ducks", "poodles"]
+      "text": "In 1859, a border crisis between the United States and Britain began when someone shot ____.",
+      "truth": "a pig",
+      "decoys": ["a goose", "a beaver", "a weather vane", "a top hat"]
     },
     "de": {
-      "text": "Bei einer Jagd wurde Napoleon einmal von einer Schar ____ überrannt.",
-      "truth": "Kaninchen",
-      "decoys": ["Gänse", "Ferkel", "Enten", "Pudel"]
+      "text": "1859 begann eine Grenzkrise zwischen den USA und Großbritannien, weil jemand ____ erschoss.",
+      "truth": "ein Schwein",
+      "decoys": ["eine Gans", "einen Biber", "einen Wetterhahn", "einen Zylinderhut"]
     },
     "pt-BR": {
-      "text": "Numa caçada, Napoleão foi cercado por um bando de ____.",
-      "truth": "coelhos",
-      "decoys": ["gansos", "leitões", "patos", "poodles"]
+      "text": "Em 1859, uma crise de fronteira entre os EUA e o Reino Unido começou quando alguém atirou em ____.",
+      "truth": "um porco",
+      "decoys": ["um ganso", "um castor", "um cata-vento", "uma cartola"]
     }
   },
   {
@@ -1406,7 +1396,7 @@
     "en": {
       "text": "In 1759, Arthur Guinness rented his Dublin brewery site on a lease lasting ____.",
       "truth": "9,000 years",
-      "decoys": ["999 days", "until the Liffey freezes", "two weeks", "as long as his beard grows"]
+      "decoys": ["999 days", "until the Liffey freezes", "two weeks", "as long as his dog lives"]
     },
     "de": {
       "text": "1759 mietete Arthur Guinness sein Brauereigelände in Dublin mit einem Vertrag über ____.",
@@ -1676,17 +1666,17 @@
     "en": {
       "text": "The Pacific island country of Nauru has no official ____.",
       "truth": "capital city",
-      "decoys": ["flag", "currency", "anthem", "postage stamps"]
+      "decoys": ["flag", "anthem", "postage stamps", "constitution"]
     },
     "de": {
       "text": "Der Inselstaat Nauru im Pazifik hat offiziell keine ____.",
       "truth": "Hauptstadt",
-      "decoys": ["Nationalflagge", "eigene Zeitzone", "Nationalhymne", "Briefmarke"]
+      "decoys": ["Nationalflagge", "Nationalhymne", "Briefmarken", "Verfassung"]
     },
     "pt-BR": {
       "text": "Nauru, um país insular do Pacífico, não tem ____ oficial.",
       "truth": "capital",
-      "decoys": ["bandeira", "moeda", "hino", "língua"]
+      "decoys": ["bandeira", "hino", "selo postal", "constituição"]
     }
   },
   {
@@ -1718,7 +1708,7 @@
       "truth": "Central Park in New York",
       "decoys": [
         "a football pitch",
-        "a village pond",
+        "St. Peter's Square",
         "one city block",
         "the Eiffel Tower's footprint"
       ]
@@ -1831,12 +1821,12 @@
     "de": {
       "text": "Ein Hügel in Neuseeland hat einen Namen, der ____ lang ist.",
       "truth": "85 Buchstaben",
-      "decoys": ["einen Buchstaben", "40 Wörter", "500 Buchstaben", "genau 26 Buchstaben"]
+      "decoys": ["einen Buchstaben", "genau 9 Buchstaben", "500 Buchstaben", "genau 26 Buchstaben"]
     },
     "pt-BR": {
       "text": "Um morro da Nova Zelândia tem um nome com ____.",
       "truth": "85 letras",
-      "decoys": ["uma letra só", "40 palavras", "500 letras", "exatamente 26 letras"]
+      "decoys": ["uma letra só", "exatamente 9 letras", "500 letras", "exatamente 26 letras"]
     }
   },
   {
@@ -1860,38 +1850,23 @@
     }
   },
   {
-    "id": "dog-walks",
+    "id": "saucer-ban",
     "topic": "laws",
-    "source": "The Week",
+    "source": "The Local France and VinePair",
     "en": {
-      "text": "In 2005, the Italian city of Turin made it a rule to ____ at least three times a day.",
-      "truth": "walk your dog",
-      "decoys": [
-        "water your basil",
-        "greet your neighbours",
-        "sweep your doorstep",
-        "feed your grandparents"
-      ]
+      "text": "In 1954, a French wine town banned ____ from landing in its vineyards.",
+      "truth": "flying saucers",
+      "decoys": ["hot air balloons", "parachutists", "flocks of geese", "hang gliders"]
     },
     "de": {
-      "text": "2005 schrieb die italienische Stadt Turin vor, mindestens dreimal täglich ____.",
-      "truth": "mit dem Hund Gassi zu gehen",
-      "decoys": [
-        "das Basilikum zu gießen",
-        "die Nachbarn zu grüßen",
-        "die Haustür zu fegen",
-        "die Großeltern zu bekochen"
-      ]
+      "text": "1954 verbot ein französischer Weinort ____, in seinen Weinbergen zu landen.",
+      "truth": "fliegenden Untertassen",
+      "decoys": ["Heißluftballons", "Fallschirmspringern", "Gänseschwärmen", "Drachenfliegern"]
     },
     "pt-BR": {
-      "text": "Em 2005, a cidade italiana de Turim tornou obrigatório ____ pelo menos três vezes por dia.",
-      "truth": "passear com o cachorro",
-      "decoys": [
-        "regar o manjericão",
-        "cumprimentar os vizinhos",
-        "varrer a porta de casa",
-        "dar comida aos avós"
-      ]
+      "text": "Em 1954, uma cidade vinícola francesa proibiu que ____ pousassem nos seus vinhedos.",
+      "truth": "discos voadores",
+      "decoys": ["balões de ar quente", "paraquedistas", "bandos de gansos", "asas-deltas"]
     }
   },
   {
@@ -2050,27 +2025,32 @@
     }
   },
   {
-    "id": "floating-saturn",
+    "id": "first-earth-photo",
     "topic": "space",
-    "source": "BBC Sky at Night Magazine",
+    "source": "Universe Today and Smithsonian Magazine",
     "en": {
-      "text": "With a big enough bathtub, the planet Saturn would ____.",
-      "truth": "float",
-      "decoys": ["fizz", "turn the water red", "ring like a bell", "dissolve"]
+      "text": "In 1946, the first photo of Earth from space was taken by a camera riding on ____.",
+      "truth": "a captured German rocket",
+      "decoys": ["a weather balloon", "a spy plane", "a giant kite", "a carrier pigeon"]
     },
     "de": {
-      "text": "In einer ausreichend großen Badewanne würde der Planet Saturn ____.",
-      "truth": "schwimmen",
-      "decoys": ["sprudeln", "das Wasser rot färben", "wie eine Glocke klingen", "sich auflösen"]
+      "text": "1946 entstand das erste Foto der Erde aus dem All mit einer Kamera, die an ____ befestigt war.",
+      "truth": "einer erbeuteten deutschen Rakete",
+      "decoys": [
+        "einem Wetterballon",
+        "einem Spionageflugzeug",
+        "einem Riesendrachen",
+        "einer Brieftaube"
+      ]
     },
     "pt-BR": {
-      "text": "Numa banheira grande o bastante, o planeta Saturno ____.",
-      "truth": "boiaria",
+      "text": "Em 1946, a primeira foto da Terra vista do espaço foi feita por uma câmera presa a ____.",
+      "truth": "um foguete alemão capturado",
       "decoys": [
-        "faria espuma",
-        "deixaria a água vermelha",
-        "tocaria como um sino",
-        "se dissolveria"
+        "um balão meteorológico",
+        "um avião espião",
+        "uma pipa gigante",
+        "um pombo-correio"
       ]
     }
   },
@@ -2085,7 +2065,7 @@
         "a vacuum cleaner",
         "a football crowd singing",
         "a cuckoo clock shop",
-        "bagpipes at a funeral"
+        "a dentist's drill"
       ]
     },
     "de": {
@@ -2095,7 +2075,7 @@
         "einem Staubsauger",
         "singenden Fußballfans",
         "einem Kuckucksuhrenladen",
-        "Dudelsäcken"
+        "einem Zahnarztbohrer"
       ]
     },
     "pt-BR": {
@@ -2105,7 +2085,7 @@
         "um aspirador de pó",
         "uma torcida de futebol",
         "uma loja de relógios cuco",
-        "gaitas de foles"
+        "uma broca de dentista"
       ]
     }
   },
