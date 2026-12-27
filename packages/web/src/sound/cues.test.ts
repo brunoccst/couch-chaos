@@ -1,0 +1,101 @@
+import type { ScreenGame, ScreenView } from '@couch-chaos/protocol';
+import { describe, expect, it } from 'vitest';
+
+import { effectsFor, musicFor } from './cues.ts';
+
+const view = (over: Partial<ScreenView> = {}): ScreenView => ({
+  phase: 'lobby',
+  turn: 0,
+  clock: null,
+  pause: null,
+  intro: null,
+  language: 'en',
+  players: [],
+  rounds: 3,
+  standings: [],
+  canStart: false,
+  game: null,
+  joinUrl: null,
+  addresses: [],
+  selectedAddress: null,
+  canControl: true,
+  ...over,
+});
+
+const game = (over: Partial<ScreenGame> = {}): ScreenGame => ({
+  stage: 'answer',
+  round: 1,
+  rounds: 3,
+  prompt: { en: 'p', de: 'p', 'pt-BR': 'p' },
+  participants: ['a', 'b'],
+  done: [],
+  cards: [],
+  reveal: { step: 0, totalSteps: 0 },
+  ...over,
+});
+
+const playing = (over: Partial<ScreenGame> = {}) => view({ phase: 'playing', game: game(over) });
+
+const card = (id: string, votes: number | null, winner = false) => ({
+  id,
+  text: id,
+  result: votes === null ? null : { author: id, playerId: id, votes, winner },
+});
+
+describe('music', () => {
+  it('follows the stage and stops for a pause', () => {
+    expect(musicFor(view())).toBe('lobby');
+    expect(musicFor(view({ phase: 'intro' }))).toBe('intro');
+    expect(musicFor(playing({ stage: 'prompt' }))).toBeNull();
+    expect(musicFor(playing())).toBe('answer');
+    expect(musicFor(playing({ stage: 'vote' }))).toBe('vote');
+    expect(musicFor(playing({ stage: 'results' }))).toBeNull();
+    expect(musicFor(view({ phase: 'final' }))).toBe('final');
+    expect(musicFor(view({ pause: 'host' }))).toBeNull();
+  });
+});
+
+describe('effects', () => {
+  it('plays nothing for the first view, such as after a reload', () => {
+    expect(effectsFor(null, playing({ stage: 'results', cards: [card('a', 1, true)] }))).toEqual(
+      [],
+    );
+  });
+
+  it('pops once for each new player, in the sound of their seat', () => {
+    const ana = { id: 'a', name: 'Ana', seat: 0, connected: true };
+    const ben = { id: 'b', name: 'Ben', seat: 1, connected: true };
+    expect(effectsFor(view({ players: [ana] }), view({ players: [ana, ben] }))).toEqual(['pop-2']);
+    expect(effectsFor(view({ players: [ana] }), view({ players: [ana] }))).toEqual([]);
+  });
+
+  it('marks a new prompt, finished players and the vote', () => {
+    expect(effectsFor(view(), playing({ stage: 'prompt' }))).toEqual(['fanfare', 'card-slap']);
+    expect(effectsFor(playing(), playing({ done: ['a'] }))).toEqual(['player-done']);
+    expect(effectsFor(playing(), playing({ stage: 'vote' }))).toEqual(['card-deal']);
+    const vote = playing({ stage: 'vote' });
+    expect(effectsFor(vote, playing({ stage: 'vote', done: ['a'] }))).toEqual(['ballot-drop']);
+  });
+
+  it('turns cards over, then plays a win or a tie', () => {
+    const results = (step: number, cards: ScreenGame['cards']) =>
+      playing({ stage: 'results', reveal: { step, totalSteps: 2 }, cards });
+    const hidden = results(0, [card('a', null), card('b', null)]);
+    const first = results(1, [card('a', 0), card('b', null)]);
+    expect(effectsFor(hidden, first)).toEqual(['card-turn', 'sad-trombone']);
+    expect(effectsFor(first, results(2, [card('a', 0), card('b', 2, true)]))).toEqual([
+      'card-turn',
+      'vote-land',
+      'win-sting',
+    ]);
+    expect(effectsFor(hidden, results(2, [card('a', 1, true), card('b', 1, true)]))).toEqual([
+      'card-turn',
+      'vote-land',
+      'tie-sting',
+    ]);
+  });
+
+  it('cheers on the final scoreboard', () => {
+    expect(effectsFor(playing(), view({ phase: 'final' }))).toEqual(['cheer']);
+  });
+});

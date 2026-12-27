@@ -80,6 +80,11 @@ export const en = {
   introAnonymous: 'Everyone’s answers appear without names.',
   introVote: 'Vote for your favourite. You can’t pick your own.',
   introScore: 'Each vote is worth 100 points. Most points after the last round wins.',
+
+  soundOn: 'Turn sound on',
+  mute: 'Mute',
+  music: 'Music',
+  effects: 'Effects',
 };
 
 export type Messages = typeof en;
