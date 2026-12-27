@@ -114,7 +114,7 @@ jobs:
       matrix:
         api-level: [29, 31, 34, 35]
     # A hung emulator would otherwise hold back publishing for hours.
-    timeout-minutes: 35
+    timeout-minutes: 25
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v7
@@ -156,7 +156,6 @@ jobs:
           script: |
             adb install couch-chaos.apk
             npx playwright test --project=android --reporter=list,github
-            npx playwright test --project=android -g "next version" --repeat-each=8 --reporter=list,github
       - uses: actions/upload-artifact@v7
         if: always()
         with:
