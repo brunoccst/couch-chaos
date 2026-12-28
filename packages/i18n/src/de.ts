@@ -83,6 +83,7 @@ export const de: Messages = {
   chooseGame: 'Wähle ein Spiel',
   getGame: '{name} herunterladen ({size} MB)',
   removeGame: '{name} entfernen',
+  downloadGame: 'Herunterladen ({size} MB)',
   needsNewApp: '{name}: zuerst die App aktualisieren',
   downloadAll: 'Alle herunterladen ({size} MB)',
   downloadingAll: 'Wird heruntergeladen: {done} von {total}…',

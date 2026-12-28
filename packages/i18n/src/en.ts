@@ -82,6 +82,7 @@ export const en = {
   chooseGame: 'Choose a game',
   getGame: 'Download {name} ({size} MB)',
   removeGame: 'Remove {name}',
+  downloadGame: 'Download ({size} MB)',
   needsNewApp: '{name}: update the app first',
   downloadAll: 'Download all ({size} MB)',
   downloadingAll: 'Downloading {done} of {total}…',

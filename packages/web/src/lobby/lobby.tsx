@@ -171,7 +171,7 @@ export function Lobby({
               onClick={() => setOpen('games')}
             >
               {/* The loaded screens may still be the previous game's. */}
-              {game.icon && game.id === selected?.id && <GameIcon game={game} seat={0} />}
+              {game.icon && game.id === selected?.id && <GameIcon svg={game.icon()} seat={0} />}
               {selected && <GameName game={selected} language={view.language} />}
               {noGame && text.chooseGame}
             </button>
