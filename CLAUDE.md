@@ -6,10 +6,14 @@ Create our own names, rules, prompts, art, sounds and look. Don't copy text, cha
 
 ## Show every change
 
-- Every change that can be seen or heard comes with images, animations and sounds. Show them to me and wait for my approval before merging. A change with nothing to see or hear says so in one line.
-- Put the same images and animations, and links to the sounds, in the pull request.
-- Each feature and game has its own pictures in `docs/features` or `docs/games`, showing how it is used. Add or update them in the same pull request as the change.
-- Animations are animated WebP, not GIF. `npm run showcase` films them (`tools/showcase`).
+- Every change comes with images, animations and, where it has sound, a video with sound. Show them to me and wait for my approval before merging. A change with nothing to see or hear says so in one line.
+- Every pull request includes the same media, so a reviewer can check the change from the pull request alone.
+- Every feature has a demo in the documentation. Add demos to the existing pages (`docs/features`, `docs/games`), not a new page per feature.
+- Pictures are WebP or PNG. Animations are animated WebP, not GIF, stored in the repository and linked. Sound comes as MP4 video, played by the page in `docs/index.html` (GitHub Pages). Keep files small and tell me their sizes.
+- Use our own images, animations and sounds, or ones we have the right to publish. For anything owned by someone else, make a mock that looks and sounds very similar and never commit the original. If you can't tell who owns something, ask me.
+- No personal or sensitive data in any picture, video or sound.
+- The scripts that make the demos live in `tools/showcase` (`npm run showcase`). Change them with the feature.
+- Tell me what you could not test yourself, such as how the sound plays on a real phone.
 
 ## How we work
 

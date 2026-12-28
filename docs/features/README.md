@@ -4,6 +4,7 @@ Each feature, filmed with simulated players. The wide picture is the **shared sc
 
 The games themselves are on [the games page](../games/README.md).
 
+- [Play a round](#play-a-round)
 - [Join a game](#join-a-game)
 - [Come back after losing the connection](#come-back-after-losing-the-connection)
 - [Choose a game](#choose-a-game)
@@ -14,6 +15,14 @@ The games themselves are on [the games page](../games/README.md).
 - [A second screen](#a-second-screen)
 - [Your own prompts](#your-own-prompts)
 - [Update the app](#update-the-app)
+
+## Play a round
+
+Players join, read how to play, write an answer, vote, and see who won. This is Bad Answers Only; [the games page](../games/README.md) has the others.
+
+<a href="https://brunoccst.github.io/couch-chaos/#play-a-round"><img src="../demos/play-a-round.webp" width="800" alt="One round, from joining to the winner: the shared screen beside a phone"></a>
+
+▶ **[Watch it with sound](https://brunoccst.github.io/couch-chaos/#play-a-round)** (38 seconds, 1 MB)
 
 ## Join a game
 
@@ -86,4 +95,4 @@ npm run build
 npm run showcase
 ```
 
-It needs [ffmpeg](https://ffmpeg.org/). `npm run showcase -- features` films only this page's pictures. The import prompts and update pictures use stand-ins, so that no Android device or published release is needed. The second screen is another browser on the same computer.
+It needs [ffmpeg](https://ffmpeg.org/). `npm run showcase -- features` films only this page's pictures, and `npm run showcase -- demos` the videos with sound. The import prompts and update pictures use stand-ins, so that no Android device or published release is needed. The second screen is another browser on the same computer.
