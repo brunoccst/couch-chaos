@@ -7,6 +7,7 @@ import { mkdtempSync, rmSync, statSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import type { BrowserContext, CDPSession, Page } from '@playwright/test';
+import { wait as pause } from './reel.ts';
 
 const FPS = 20;
 
@@ -198,5 +199,33 @@ export class Film {
     rmSync(this.folder, { recursive: true, force: true });
     const size = (file: string) => `${Math.round(statSync(file).size / 1024)} KB`;
     return `${seconds.toFixed(0)} s: mp4 ${size(`${path}.mp4`)}, webp ${size(`${path}.webp`)}`;
+  }
+}
+
+/** A film that begins with the first thing worth seeing and runs on until it is saved. */
+export class Tape {
+  private readonly film: Film;
+  private rolling = false;
+
+  constructor(...pages: Page[]) {
+    this.film = new Film(...pages);
+  }
+
+  async start(): Promise<void> {
+    if (this.rolling) return;
+    this.rolling = true;
+    await this.film.start();
+  }
+
+  /** Films while `action` runs, or for that many milliseconds. */
+  async roll(action: number | (() => Promise<unknown>)): Promise<void> {
+    await this.start();
+    await (typeof action === 'number' ? pause(action) : action());
+  }
+
+  /** Keeps the last picture on screen for a moment, saves, and says how large it came out. */
+  async save(path: string, holdMs = 2500): Promise<void> {
+    await pause(holdMs);
+    console.log(await this.film.save(path));
   }
 }

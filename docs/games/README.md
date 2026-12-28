@@ -1,6 +1,6 @@
 # The games
 
-All the games in Couch Chaos, filmed from the shared screen with simulated players. 3 to 8 people play on their phones, in English, German or Brazilian Portuguese.
+All the games in Couch Chaos, filmed with simulated players: the shared screen beside one phone. 3 to 8 people play on their phones, in English, German or Brazilian Portuguese.
 
 **About sound:** GitHub cannot play audio inside a page. A ▶ link opens the MP3 itself, which your browser plays or downloads.
 
@@ -55,7 +55,9 @@ _Verdächtig wahr_ · _Suspeito, mas verdade_ · in the app
 
 Hide your lie next to a strange true fact, and see who falls for it.
 
-<img src="media/suspiciously-true.webp" width="640" alt="Suspiciously True: one round on the shared screen">
+<a href="https://brunoccst.github.io/couch-chaos/#suspiciously-true"><img src="../demos/suspiciously-true.webp" width="640" alt="Suspiciously True: one round, the shared screen beside a phone"></a>
+
+▶ **[Watch it with sound](https://brunoccst.github.io/couch-chaos/#suspiciously-true)** (28 seconds, 0.8 MB)
 
 |                                          On a phone                                          | How to play                                                                                                                                                                                                                                                                                                              |
 | :------------------------------------------------------------------------------------------: | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
@@ -80,7 +82,9 @@ _Das ist kein Pferd_ · _Isso não é um cavalo_ · in the app
 
 Draw with your finger, then invent titles for each other’s drawings.
 
-<img src="media/thats-not-a-horse.webp" width="640" alt="That’s Not a Horse: one round on the shared screen">
+<a href="https://brunoccst.github.io/couch-chaos/#thats-not-a-horse"><img src="../demos/thats-not-a-horse.webp" width="640" alt="That’s Not a Horse: one round, the shared screen beside a phone"></a>
+
+▶ **[Watch it with sound](https://brunoccst.github.io/couch-chaos/#thats-not-a-horse)** (30 seconds, 0.8 MB)
 
 |                                          On a phone                                           | How to play                                                                                                                                                                                                                                                                                          |
 | :-------------------------------------------------------------------------------------------: | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
@@ -105,7 +109,9 @@ _Finger weg vom Kuchen_ · _Tira a mão do bolo_ · downloaded in the lobby
 
 Bargain over the treats on the table, then grab one in secret.
 
-<img src="media/hands-off-the-cake.webp" width="640" alt="Hands Off the Cake: one round on the shared screen">
+<a href="https://brunoccst.github.io/couch-chaos/#hands-off-the-cake"><img src="../demos/hands-off-the-cake.webp" width="640" alt="Hands Off the Cake: one round, the shared screen beside a phone"></a>
+
+▶ **[Watch it with sound](https://brunoccst.github.io/couch-chaos/#hands-off-the-cake)** (15 seconds, 0.4 MB)
 
 |                                           On a phone                                           | How to play                                                                                                                                                                                                                                                                                                                       |
 | :--------------------------------------------------------------------------------------------: | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
@@ -130,7 +136,9 @@ _Das war ich nicht_ · _Não fui eu_ · downloaded in the lobby
 
 Answer honestly, but write like a friend so they get the blame.
 
-<img src="media/that-wasnt-me.webp" width="640" alt="That Wasn’t Me: one round on the shared screen">
+<a href="https://brunoccst.github.io/couch-chaos/#that-wasnt-me"><img src="../demos/that-wasnt-me.webp" width="640" alt="That Wasn’t Me: one round, the shared screen beside a phone"></a>
+
+▶ **[Watch it with sound](https://brunoccst.github.io/couch-chaos/#that-wasnt-me)** (32 seconds, 0.6 MB)
 
 |                                      On a phone                                       | How to play                                                                                                                                                                                                                                                                                                                |
 | :-----------------------------------------------------------------------------------: | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |

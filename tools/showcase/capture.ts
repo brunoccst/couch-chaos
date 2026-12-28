@@ -1,16 +1,29 @@
 /**
- * Plays one round of every game with simulated phones and writes the pictures that
- * docs/games/README.md shows. Run with `npm run showcase` after `npm run build`. Needs ffmpeg.
+ * Plays one round of every game with simulated phones and writes what docs/games/README.md
+ * shows: a video with sound of each, in docs/demos, and the pictures beside it. Run with `npm run showcase` after `npm run build`. Needs ffmpeg.
  */
 import { mkdirSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 import type { Page } from '@playwright/test';
 import { expect, join, test } from '../../tests/e2e/fixtures.ts';
 import { writeArt } from './art.ts';
+import { listen, Tape } from './film.ts';
 import { Reel, wait } from './reel.ts';
+import { showTaps } from './taps.ts';
 
 const media = fileURLToPath(new URL('../../docs/games/media', import.meta.url));
 mkdirSync(media, { recursive: true });
+const videos = fileURLToPath(new URL('../../docs/demos', import.meta.url));
+
+test.use({ launchOptions: { args: ['--autoplay-policy=no-user-gesture-required'] } });
+
+/** The shared screen with its sound being recorded. */
+async function heard(screen: Page): Promise<void> {
+  await listen(screen.context());
+  await showTaps(screen.context());
+  await shared(screen);
+  await screen.reload();
+}
 
 const press = (page: Page, name: string) => page.getByRole('button', { name, exact: true }).click();
 const NAMES = ['Ana', 'Ben', 'Cleo', 'Dan'];
@@ -28,6 +41,8 @@ async function seat(openPhone: () => Promise<Page>): Promise<Page[]> {
   const phones: Page[] = [];
   for (const name of NAMES) {
     const phone = await openPhone();
+    await showTaps(phone.context());
+    await phone.reload();
     await join(phone, name);
     await expect(phone.getByText('You’re in!')).toBeVisible();
     phones.push(phone);
@@ -37,7 +52,7 @@ async function seat(openPhone: () => Promise<Page>): Promise<Page[]> {
 
 /** Chooses the game, seats four phones and leaves the introduction. */
 async function begin(screen: Page, openPhone: () => Promise<Page>, game: string) {
-  await shared(screen);
+  await heard(screen);
   await choose(screen, game);
   const phones = await seat(openPhone);
   await press(screen, 'Start');
@@ -76,9 +91,9 @@ test('lobby', async ({ screen, openPhone }) => {
 });
 
 test('bad-answers', async ({ screen, openPhone }) => {
-  await shared(screen);
+  await heard(screen);
   const phones = await seat(openPhone);
-  const reel = new Reel(screen);
+  const reel = new Tape(screen, phones[0]!);
   await reel.roll(async () => {
     await press(screen, 'Start');
     await wait(3000);
@@ -110,13 +125,12 @@ test('bad-answers', async ({ screen, openPhone }) => {
     await expect(screen.getByTestId('cards')).toContainText('Winner', { timeout: 40_000 });
     await wait(1500);
   });
-  reel.hold(2500);
-  reel.save(`${media}/bad-answers.webp`);
+  await reel.save(`${videos}/bad-answers`, 2500);
 });
 
 test('suspiciously-true', async ({ screen, openPhone }) => {
   const phones = await begin(screen, openPhone, 'Suspiciously True');
-  const reel = new Reel(screen);
+  const reel = new Tape(screen, phones[0]!);
   await expect(phones[0]!.getByText('Pick the topic')).toBeVisible();
   await reel.roll(1500);
   await phones[0]!.locator('.choices button').first().click();
@@ -134,8 +148,7 @@ test('suspiciously-true', async ({ screen, openPhone }) => {
     await expect(screen.getByTestId('cards')).toContainText('The truth', { timeout: 40_000 });
     await wait(1500);
   });
-  reel.hold(2500);
-  reel.save(`${media}/suspiciously-true.webp`);
+  await reel.save(`${videos}/suspiciously-true`, 2500);
 });
 
 /** Draws one stroke across the pad. Points are shares of its width. */
@@ -204,11 +217,12 @@ test('thats-not-a-horse', async ({ screen, openPhone }) => {
   const phones = await begin(screen, openPhone, 'That’s Not a Horse');
   await expect(phones[0]!.getByTestId('prompt')).toBeVisible();
   // Every phone draws it, so whichever drawing comes up first is worth seeing.
+  const reel = new Tape(screen, phones[0]!);
+  await reel.start();
   for (const [i, phone] of phones.entries()) {
     for (const line of HORSE) await stroke(phone, line);
     if (i === 0) await pocket(phone, 'thats-not-a-horse');
   }
-  const reel = new Reel(screen);
   await reel.roll(async () => {
     for (const phone of phones) await press(phone, 'Done');
     await wait(5000);
@@ -229,8 +243,7 @@ test('thats-not-a-horse', async ({ screen, openPhone }) => {
     await expect(screen.getByTestId('cards')).toContainText('The real title', { timeout: 40_000 });
     await wait(1500);
   });
-  reel.hold(2500);
-  reel.save(`${media}/thats-not-a-horse.webp`);
+  await reel.save(`${videos}/thats-not-a-horse`, 2500);
 });
 
 test.describe('hands off the cake', () => {
@@ -240,7 +253,7 @@ test.describe('hands off the cake', () => {
     const treat = (phone: Page, n: number) => phone.locator('.choices button').nth(n);
     await expect(phones[0]!.getByTestId('craving')).toBeVisible();
     await pocket(phones[0]!, 'hands-off-the-cake');
-    const reel = new Reel(screen);
+    const reel = new Tape(screen, phones[0]!);
     await reel.roll(async () => {
       for (const [i, phone] of phones.entries()) {
         await treat(phone, [0, 1, 1, 2][i]!).click();
@@ -256,8 +269,7 @@ test.describe('hands off the cake', () => {
       }
       await wait(6000);
     });
-    reel.hold(2500);
-    reel.save(`${media}/hands-off-the-cake.webp`);
+    await reel.save(`${videos}/hands-off-the-cake`, 2500);
   });
 });
 
@@ -267,7 +279,7 @@ test.describe('that wasnt me', () => {
     const phones = await begin(screen, openPhone, 'That Wasn’t Me');
     await expect(phones[0]!.getByTestId('frame')).toBeVisible();
     await pocket(phones[0]!, 'that-wasnt-me');
-    const reel = new Reel(screen);
+    const reel = new Tape(screen, phones[0]!);
     await reel.roll(1500);
     await reel.roll(() =>
       type(phones, 'Your true answer', [
@@ -293,8 +305,7 @@ test.describe('that wasnt me', () => {
       });
       await wait(1500);
     });
-    reel.hold(2500);
-    reel.save(`${media}/that-wasnt-me.webp`);
+    await reel.save(`${videos}/that-wasnt-me`, 2500);
   });
 });
 
@@ -304,7 +315,7 @@ test.describe('the attic', () => {
     const phones = await begin(screen, openPhone, 'Nobody Leaves the Attic');
     await expect(phones[0]!.getByLabel('Your line')).toBeVisible();
     await pocket(phones[0]!, 'nobody-leaves-the-attic');
-    const reel = new Reel(screen);
+    const reel = new Tape(screen, phones[0]!);
     await reel.roll(1500);
     await reel.roll(() =>
       type(phones, 'Your line', [
@@ -325,8 +336,7 @@ test.describe('the attic', () => {
     });
     await press(screen, 'Skip');
     await reel.roll(3000);
-    reel.hold(2000);
-    reel.save(`${media}/nobody-leaves-the-attic.webp`);
+    await reel.save(`${videos}/nobody-leaves-the-attic`, 2000);
   });
 });
 
@@ -334,7 +344,7 @@ test.describe('the court', () => {
   test.use({ laterGame: 'couch-court' });
   test('film', async ({ screen, openPhone }) => {
     const phones = await begin(screen, openPhone, 'Couch Court');
-    const reel = new Reel(screen);
+    const reel = new Tape(screen, phones[0]!);
     await reel.roll(2500);
     const jury: Page[] = [];
     for (const phone of phones) {
@@ -357,8 +367,7 @@ test.describe('the court', () => {
       await expect(screen.getByTestId('verdict')).toBeVisible();
       await wait(4000);
     });
-    reel.hold(2500);
-    reel.save(`${media}/couch-court.webp`);
+    await reel.save(`${videos}/couch-court`, 2500);
   });
 });
 
@@ -366,7 +375,7 @@ test.describe('the parade', () => {
   test.use({ laterGame: 'i-saw-everything' });
   test('film', async ({ screen, openPhone }) => {
     const phones = await begin(screen, openPhone, 'I Saw Everything');
-    const reel = new Reel(screen);
+    const reel = new Tape(screen, phones[0]!);
     await reel.roll(async () => {
       await expect(screen.getByTestId('parade')).toHaveAttribute('data-walkers', '6', {
         timeout: 10_000,
@@ -396,7 +405,6 @@ test.describe('the parade', () => {
       await expect(screen.getByTestId('right')).toBeVisible();
       await wait(4000);
     });
-    reel.hold(2500);
-    reel.save(`${media}/i-saw-everything.webp`);
+    await reel.save(`${videos}/i-saw-everything`, 2500);
   });
 });
