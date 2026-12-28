@@ -8,6 +8,7 @@ export type Instrument =
   | 'organ'
   | 'vibes'
   | 'bass'
+  | 'deep'
   | 'trombone'
   | 'snap'
   | 'kick'
@@ -115,6 +116,7 @@ export function voice(note: Note, seed: number): Float32Array {
   const tail: Record<Instrument, number> = {
     organ: 0.12,
     vibes: 0.9,
+    deep: 0.18,
     bass: 0.12,
     trombone: 0.14,
     snap: 0.2,
@@ -200,6 +202,25 @@ export function voice(note: Note, seed: number): Float32Array {
         line[i % size] = 0.497 * (value + previous);
         previous = value;
         out[i] = 1.8 * value * hold(t, length, 0.003, 0.1);
+      }
+      break;
+    }
+    case 'deep': {
+      // The bass under the music: nearly a pure tone, swelling in without a pluck.
+      const hz = frequency(midi);
+      const partials = [
+        [1, 1, 0.9],
+        [2, 0.18, 2.5],
+        [3, 0.04, 5],
+      ] as const;
+      for (let i = 0; i < out.length; i++) {
+        const t = i / SAMPLE_RATE;
+        let value = 0;
+        for (const [h, level, decay] of partials) {
+          value += level * Math.sin(TAU * hz * h * t) * Math.exp(-t * decay);
+        }
+        const swell = t < 0.04 ? 0.5 - 0.5 * Math.cos((Math.PI * t) / 0.04) : 1;
+        out[i] = value * swell * Math.max(0, 1 - Math.max(0, t - length) / 0.18);
       }
       break;
     }

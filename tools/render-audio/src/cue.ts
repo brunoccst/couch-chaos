@@ -1,7 +1,7 @@
 /** What every score is turned into, and the steps that turn notes into it. */
 import { EFFECTS } from './effects.ts';
 import { loudness, peak } from './loudness.ts';
-import { mix, SAMPLE_RATE, type Note, type Stereo } from './synth.ts';
+import { mix, SAMPLE_RATE, type Instrument, type Note, type Stereo } from './synth.ts';
 
 /** Extra music on both sides of the loop points, to hide the MP3 encoder's silence. */
 export const LOOP_PAD = 1;
@@ -30,16 +30,17 @@ export interface GameScore {
   cues(): Cue[];
 }
 
-/** How loud the bass instruments are in music, next to what the scores write. */
-const BASS_LEVEL = 0.5;
+/**
+ * In music, the scores' bass instruments all play the same deep, smooth bass. These are the
+ * levels it takes over at. Sound effects keep their own instruments.
+ */
+const BASS_LEVELS: Partial<Record<Instrument, number>> = { bass: 0.265, tuba: 0.55 };
 
-/** Turns the bass down under the rest. Sound effects keep it. */
-const balance = (notes: Note[]): Note[] =>
-  notes.map((note) =>
-    note.instrument === 'bass' || note.instrument === 'tuba'
-      ? { ...note, volume: (note.volume ?? 1) * BASS_LEVEL }
-      : note,
-  );
+const deepen = (notes: Note[]): Note[] =>
+  notes.map((note) => {
+    const level = BASS_LEVELS[note.instrument];
+    return level ? { ...note, instrument: 'deep', volume: (note.volume ?? 1) * level } : note;
+  });
 
 /** Scales to the target and rounds off anything that would clip. */
 export function master(channels: Stereo, gain: number): Stereo {
@@ -63,7 +64,7 @@ export function loopCue(
   seconds: number,
 ): Cue {
   const length = Math.round(seconds * SAMPLE_RATE);
-  const raw = mix(balance(notes), length, { circular: true, seed });
+  const raw = mix(deepen(notes), length, { circular: true, seed });
   const mastered = master(raw, 10 ** ((target - loudness(raw)) / 20));
   const pad = LOOP_PAD * SAMPLE_RATE;
   const channels = mastered.map((channel) => {
@@ -85,7 +86,7 @@ export function onceCue(
   seed: number,
   seconds: number,
 ): Cue {
-  const raw = mix(balance(notes), Math.round(seconds * SAMPLE_RATE), { seed });
+  const raw = mix(deepen(notes), Math.round(seconds * SAMPLE_RATE), { seed });
   return { id, pack, channels: master(raw, 10 ** ((target - loudness(raw)) / 20)) };
 }
 
