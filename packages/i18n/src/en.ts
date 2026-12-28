@@ -109,6 +109,19 @@ export const en = {
   saveChanges: 'Save',
   saveQuestion: 'Save your changes?',
   dontSave: 'Don’t save',
+
+  // The remote on a phone
+  hasRemote: 'Has the remote',
+  youHaveRemote: 'You have the remote',
+  remoteButton: 'Remote',
+  muteTv: 'Mute TV',
+  unmuteTv: 'Unmute TV',
+  passRemote: 'Pass the remote',
+  giveRemote: 'Give the remote',
+  pausedBy: 'Paused by {name}',
+  screenLanguage: 'Language of the shared screen',
+  tapToEndGame: 'Tap again to end the game',
+  tapToRemove: 'Tap again to remove',
 };
 
 export type Messages = typeof en;

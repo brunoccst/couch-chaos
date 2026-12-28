@@ -110,4 +110,17 @@ export const de: Messages = {
   saveChanges: 'Speichern',
   saveQuestion: 'Änderungen speichern?',
   dontSave: 'Nicht speichern',
+
+  // The remote on a phone
+  hasRemote: 'Hat die Fernbedienung',
+  youHaveRemote: 'Du hast die Fernbedienung',
+  remoteButton: 'Fernbedienung',
+  muteTv: 'Fernseher stumm',
+  unmuteTv: 'Fernseher laut',
+  passRemote: 'Fernbedienung weitergeben',
+  giveRemote: 'Fernbedienung geben',
+  pausedBy: 'Pausiert von {name}',
+  screenLanguage: 'Sprache des gemeinsamen Bildschirms',
+  tapToEndGame: 'Nochmal tippen beendet das Spiel',
+  tapToRemove: 'Nochmal tippen entfernt',
 };

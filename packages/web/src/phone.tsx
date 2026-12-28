@@ -133,7 +133,10 @@ function Phone() {
   const playing = state.at === 'seated' && state.view.phase !== 'lobby' && game;
 
   return (
-    <main class="phone" {...(playing ? gameLook(playing) : {})}>
+    <main
+      class={state.at === 'seated' && state.view.remote ? 'phone holding' : 'phone'}
+      {...(playing ? gameLook(playing) : {})}
+    >
       {playing && <div class="phone-backdrop" aria-hidden="true" />}
       <h1>{text.appName}</h1>
       {!online && state.at !== 'replaced' && state.at !== 'removed' && (

@@ -11,6 +11,7 @@ import { Art, Cushion } from './shared/art/art.tsx';
 import { Fit } from './shared/fit.tsx';
 import { GameSlot } from './shared/game-slot.tsx';
 import { HowToList } from './shared/how-to.tsx';
+import { RemoteIcon } from './shared/remote-icon.tsx';
 import { Standings } from './shared/standings.tsx';
 
 type Send = (message: ClientMessage) => void;
@@ -18,7 +19,12 @@ type Send = (message: ClientMessage) => void;
 const CONFIRM_MS = 4000;
 
 /** Asks for a second press, so that one stray click or button cannot end anything. */
-export function ConfirmButton(props: { label: string; confirm: string; action: () => void }) {
+export function ConfirmButton(props: {
+  label: string;
+  confirm: string;
+  class?: string;
+  action: () => void;
+}) {
   const [asking, setAsking] = useState(false);
   useEffect(() => {
     if (!asking) return;
@@ -28,6 +34,7 @@ export function ConfirmButton(props: { label: string; confirm: string; action: (
   return (
     <button
       type="button"
+      class={props.class}
       onClick={() => {
         if (asking) props.action();
         setAsking(!asking);
@@ -36,6 +43,12 @@ export function ConfirmButton(props: { label: string; confirm: string; action: (
       {asking ? props.confirm : props.label}
     </button>
   );
+}
+
+/** Why the clock stands still. */
+export function pauseText(view: Pick<ScreenView, 'pause' | 'pausedBy'>, text: Messages): string {
+  if (view.pause !== 'host') return fill(text.tooFew, { min: String(MIN_PLAYERS) });
+  return view.pausedBy ? fill(text.pausedBy, { name: view.pausedBy }) : text.paused;
 }
 
 /** Tells a second screen how to get the controls. */
@@ -93,6 +106,19 @@ export function ManagePlayers({
           <li key={player.id}>
             <Cushion seat={player.seat} class="tiny" />
             <span class="name">{player.name}</span>{' '}
+            {player.id === view.remote ? (
+              <RemoteIcon label={text.hasRemote} />
+            ) : (
+              <button
+                type="button"
+                disabled={!player.connected}
+                onClick={() =>
+                  send({ type: 'pass-remote', id: newCommandId(), playerId: player.id })
+                }
+              >
+                {text.giveRemote}
+              </button>
+            )}{' '}
             <ConfirmButton
               label={text.remove}
               confirm={text.confirmRemove}
@@ -141,9 +167,7 @@ export function Game({
             {view.pause && (
               <p class="banner" role="status">
                 <Cushion seat={0} mood="asleep" class="small-cushion" />
-                {view.pause === 'host'
-                  ? text.paused
-                  : fill(text.tooFew, { min: String(MIN_PLAYERS) })}
+                {pauseText(view, text)}
               </p>
             )}
             {view.intro && intro && (

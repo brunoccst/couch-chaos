@@ -14,7 +14,7 @@ import { gameName, GameName } from './names.tsx';
  * One game to choose: its icon, name and how it is played, the first and last told by that
  * game's own screens once they have loaded.
  */
-function Choice(props: {
+export function Choice(props: {
   game: ScreenView['games'][number];
   language: Language;
   seat: number;

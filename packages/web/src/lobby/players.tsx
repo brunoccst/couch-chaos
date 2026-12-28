@@ -5,6 +5,7 @@ import { useState } from 'preact/hooks';
 import { newCommandId } from '../connection.ts';
 import { OtherScreens } from '../screen-game.tsx';
 import { Cushion } from '../shared/art/art.tsx';
+import { RemoteIcon } from '../shared/remote-icon.tsx';
 import { Card } from './card.tsx';
 
 export function PlayersCard({
@@ -19,6 +20,10 @@ export function PlayersCard({
   close(): void;
 }) {
   const [marked, setMarked] = useState<ReadonlySet<string>>(new Set());
+  const [holder, setHolder] = useState<string | null>(null);
+  // Someone who left meanwhile gets nothing.
+  const heir = view.players.find((player) => player.id === holder && player.connected);
+  const shown = heir && !marked.has(heir.id) ? heir.id : view.remote;
   // Someone who left meanwhile needs no removing.
   const leaving = view.players.filter((player) => marked.has(player.id));
   const toggle = (id: string) => {
@@ -32,8 +37,11 @@ export function PlayersCard({
       title={text.playerSettings}
       text={text}
       close={close}
-      dirty={leaving.length > 0}
+      dirty={leaving.length > 0 || shown !== view.remote}
       save={() => {
+        if (shown && shown !== view.remote) {
+          send({ type: 'pass-remote', id: newCommandId(), playerId: shown });
+        }
         for (const player of leaving) {
           send({ type: 'remove-player', id: newCommandId(), playerId: player.id });
         }
@@ -44,7 +52,16 @@ export function PlayersCard({
         {view.players.map((player) => (
           <li key={player.id} class={marked.has(player.id) ? 'tile leaving' : 'tile'}>
             <Cushion seat={player.seat} />
-            <span class="name">{player.name}</span>
+            <span class="name">
+              {player.id === shown && <RemoteIcon label={text.hasRemote} />} {player.name}
+            </span>
+            <button
+              type="button"
+              disabled={player.id === shown || !player.connected || marked.has(player.id)}
+              onClick={() => setHolder(player.id)}
+            >
+              {text.giveRemote}
+            </button>
             <button type="button" onClick={() => toggle(player.id)}>
               {marked.has(player.id) ? text.keep : text.remove}
             </button>

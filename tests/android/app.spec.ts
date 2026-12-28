@@ -205,7 +205,7 @@ test.afterEach(async ({}, info) => {
   }
 });
 
-test('phones join, keep their seats after a reload, and cannot control the game', async () => {
+test('phones join, keep their seats after a reload, and only the first has the remote', async () => {
   const screen = await sharedScreen();
   await expect(screen.getByTestId('join-url')).toContainText(`:${APP_PORT}`);
   const ana = await phone();
@@ -216,6 +216,8 @@ test('phones join, keep their seats after a reload, and cannot control the game'
 
   await ana.reload();
   await expect(ana.getByText('You’re in!')).toBeVisible();
+  await expect(ana.getByTestId('remote')).toBeVisible();
+  await expect(ben.getByTestId('remote')).toHaveCount(0);
   await screen.reload();
   await expect(players(screen)).toHaveText(['Ana', 'Ben']);
 

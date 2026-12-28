@@ -2,6 +2,7 @@
 import type { Messages } from '@couch-chaos/i18n';
 import type { ComponentChildren } from 'preact';
 import { useLayoutEffect, useRef, useState } from 'preact/hooks';
+import './card.css';
 
 export function Card(props: {
   title: string;
