@@ -61,7 +61,8 @@ export function GamesCard({
     idle: null,
     checking: text.checking,
     downloading: text.downloading,
-    'up-to-date': text.upToDate,
+    // With nothing installed there is nothing to be up to date.
+    'up-to-date': view.games.length === 0 ? null : text.upToDate,
     failed: text.updateFailed,
   }[library?.state ?? 'idle'];
   // Only one game takes a file of the host's own.

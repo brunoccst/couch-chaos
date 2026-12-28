@@ -24,6 +24,18 @@ Apps from before this carried Bad Answers Only, Suspiciously True and That's Not
 
 **Settings** has **Check for app updates**, which looks only for a newer app, and the switch for checking automatically once a day.
 
+Downloading every game:
+
+![Downloading every game from the lobby](media/games/download.gif)
+
+Removing games:
+
+![Removing two games](media/games/uninstall.gif)
+
+| A new install                                                       | The list before any download                                |
+| ------------------------------------------------------------------- | ----------------------------------------------------------- |
+| ![The lobby with no game installed](media/games/lobby-no-games.png) | ![The list with Download all](media/games/download-all.png) |
+
 ## The app itself
 
 A newer version of the app is announced by a dot on the lobby's **Settings** button, and offered inside it. It is never installed without a tap, and only while nobody has joined.
