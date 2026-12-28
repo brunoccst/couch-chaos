@@ -494,6 +494,10 @@ test('updates itself, keeps the update offline and refuses what is not ours', as
     await expect
       .poll(log, { timeout: 90_000 })
       .toMatch(/Looked for updates: UPDATED[\s\S]*Looked for updates: UPDATED/);
+    // The page is loaded again for the new game, and its list is still open.
+    await expect(screen.getByRole('button', { name: 'Tap First', exact: true })).toBeVisible({
+      timeout: 30_000,
+    });
 
     // Without its source, the app keeps what it downloaded and asks for nothing that day.
     release = null;
