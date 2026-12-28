@@ -30,6 +30,17 @@ export interface GameScore {
   cues(): Cue[];
 }
 
+/** How loud the bass instruments are in music, next to what the scores write. */
+const BASS_LEVEL = 0.5;
+
+/** Turns the bass down under the rest. Sound effects keep it. */
+const balance = (notes: Note[]): Note[] =>
+  notes.map((note) =>
+    note.instrument === 'bass' || note.instrument === 'tuba'
+      ? { ...note, volume: (note.volume ?? 1) * BASS_LEVEL }
+      : note,
+  );
+
 /** Scales to the target and rounds off anything that would clip. */
 export function master(channels: Stereo, gain: number): Stereo {
   return channels.map((channel) =>
@@ -52,7 +63,7 @@ export function loopCue(
   seconds: number,
 ): Cue {
   const length = Math.round(seconds * SAMPLE_RATE);
-  const raw = mix(notes, length, { circular: true, seed });
+  const raw = mix(balance(notes), length, { circular: true, seed });
   const mastered = master(raw, 10 ** ((target - loudness(raw)) / 20));
   const pad = LOOP_PAD * SAMPLE_RATE;
   const channels = mastered.map((channel) => {
@@ -74,7 +85,7 @@ export function onceCue(
   seed: number,
   seconds: number,
 ): Cue {
-  const raw = mix(notes, Math.round(seconds * SAMPLE_RATE), { seed });
+  const raw = mix(balance(notes), Math.round(seconds * SAMPLE_RATE), { seed });
   return { id, pack, channels: master(raw, 10 ** ((target - loudness(raw)) / 20)) };
 }
 
