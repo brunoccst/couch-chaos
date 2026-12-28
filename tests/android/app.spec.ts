@@ -200,6 +200,8 @@ function installGames(): void {
   }
   adb('shell', 'rm', '-rf', '/data/local/tmp/games');
   adb('push', store, '/data/local/tmp/games');
+  // adb makes folders that the app may pass through, but not list.
+  adb('shell', 'chmod', '-R', 'a+rX', '/data/local/tmp/games');
   adb('shell', 'run-as', APP, 'mkdir', '-p', 'files/packages');
   adb('shell', 'run-as', APP, 'cp', '-r', '/data/local/tmp/games/.', 'files/packages/');
 }
