@@ -1,6 +1,14 @@
 /** The parade and the questions about it, on the shared screen. */
 import { fill, MESSAGES } from '@couch-chaos/i18n';
-import { Art, cardsClass, Countdown, playerNames, type ScreenProps } from '@couch-chaos/web/kit';
+import {
+  Art,
+  cardsClass,
+  Countdown,
+  DoneList,
+  Play,
+  playerNames,
+  type ScreenProps,
+} from '@couch-chaos/web/kit';
 import type { ScreenGame } from '../src/index.ts';
 import { TEXTS } from '../src/texts.ts';
 import { walkerSvg } from './art/walkers.ts';
@@ -10,17 +18,13 @@ export function Stage({ view }: ScreenProps) {
   const game = view.game as ScreenGame;
   const text = TEXTS[view.language];
   const clock = <Countdown clock={view.clock} paused={view.pause !== null} />;
-  const heading = (
-    <p>{fill(text.paradeOf, { round: String(game.round), rounds: String(game.rounds) })}</p>
-  );
+  const parade = fill(text.paradeOf, { round: String(game.round), rounds: String(game.rounds) });
 
   if (game.stage === 'ready') {
     return (
-      <>
-        {heading}
+      <Play label={parade} left={clock}>
         <h2 class="prompt">{text.eyes}</h2>
-        {clock}
-      </>
+      </Play>
     );
   }
   if (game.stage === 'parade') {
@@ -33,22 +37,55 @@ export function Stage({ view }: ScreenProps) {
   const right = result
     ? Object.keys(result.picks).filter((id) => result.picks[id] === result.truth)
     : [];
+  const asked = fill(text.questionOf, {
+    number: String(game.number),
+    questions: String(game.questions),
+  });
   return (
-    <>
-      {heading}
-      <p>
-        {fill(text.questionOf, {
-          number: String(game.number),
-          questions: String(game.questions),
-        })}
-      </p>
-      {question && (
-        <h2 class="prompt" lang={game.language} data-testid="prompt">
-          {fill(TEXTS[game.language][`ask_${question.ask}`], { x: question.about })}
-        </h2>
-      )}
-      {!result && clock}
-      {game.stage === 'testify' && <p>{fill(text.testifying, { name: witness })}</p>}
+    <Play
+      label={`${parade} · ${asked}`}
+      heading={
+        question && (
+          <h2 class="prompt" lang={game.language} data-testid="prompt">
+            {fill(TEXTS[game.language][`ask_${question.ask}`], { x: question.about })}
+          </h2>
+        )
+      }
+      wide={game.stage === 'testify'}
+      left={
+        result ? (
+          <p class="instruction" data-testid="right">
+            {right.length > 0
+              ? fill(text.rightOnes, { names: playerNames(view, right) })
+              : text.nobody}
+          </p>
+        ) : (
+          <>
+            {clock}
+            <p class="instruction">
+              {game.stage === 'testify' ? fill(text.testifying, { name: witness }) : text.pickNow}
+            </p>
+            {game.stage === 'answer' && (
+              <p class="tally" data-testid="done">
+                {fill(MESSAGES[view.language].doneCount, {
+                  done: String(game.done.length),
+                  total: String(game.participants.length - (game.witness === null ? 0 : 1)),
+                })}
+              </p>
+            )}
+          </>
+        )
+      }
+      right={
+        result
+          ? witness !== '' && (
+              <p class="instruction">
+                {fill(text.witnessGets, { name: witness, points: String(result.witnessPoints) })}
+              </p>
+            )
+          : game.stage === 'answer' && <DoneList view={view} done={game.done} />
+      }
+    >
       {game.stage !== 'testify' && witness !== '' && (
         <h2 data-testid="claim">
           {game.claim === null
@@ -56,44 +93,30 @@ export function Stage({ view }: ScreenProps) {
             : fill(text.claims, { name: witness, x: nameOf(game.claim) })}
         </h2>
       )}
-      <ul class={cardsClass(game.answers.length)} data-testid="cards">
-        {game.answers.map((answer) => (
-          <li key={answer.id} class={result?.truth === answer.id ? 'winner' : ''}>
-            <p class="answer" lang={game.language}>
-              {answer.name}
-            </p>
-          </li>
-        ))}
-      </ul>
-      {game.stage === 'answer' && (
-        <>
-          <p>{text.pickNow}</p>
-          <p data-testid="done">
-            {fill(MESSAGES[view.language].doneCount, {
-              done: String(game.done.length),
-              total: String(game.participants.length - (game.witness === null ? 0 : 1)),
-            })}
-          </p>
-        </>
-      )}
-      {result && (
-        <>
-          <div style={{ width: '10em', margin: '0 auto' }}>
+      {result ? (
+        // The one they asked about steps out, large, over the right answer.
+        <ul class={cardsClass(1)} data-testid="cards">
+          <li class="winner">
             <Art
-              class="intro-art"
+              class="walker"
               svg={walkerSvg(result.walker.figure, result.walker.hat, result.walker.object)}
             />
-          </div>
-          <p data-testid="right">
-            {right.length > 0
-              ? fill(text.rightOnes, { names: playerNames(view, right) })
-              : text.nobody}
-          </p>
-          {witness !== '' && (
-            <p>{fill(text.witnessGets, { name: witness, points: String(result.witnessPoints) })}</p>
-          )}
-        </>
+            <p class="answer" lang={game.language}>
+              {nameOf(result.truth)}
+            </p>
+          </li>
+        </ul>
+      ) : (
+        <ul class={cardsClass(game.answers.length)} data-testid="cards">
+          {game.answers.map((answer) => (
+            <li key={answer.id}>
+              <p class="answer" lang={game.language}>
+                {answer.name}
+              </p>
+            </li>
+          ))}
+        </ul>
       )}
-    </>
+    </Play>
   );
 }

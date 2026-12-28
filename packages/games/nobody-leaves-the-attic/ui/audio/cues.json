@@ -1,0 +1,59 @@
+{
+  "bpm": 60,
+  "barSeconds": 2,
+  "introStepSeconds": 6,
+  "sectionSeconds": 16,
+  "cues": {
+    "attic-intro": {
+      "file": "attic-intro.mp3"
+    },
+    "attic-write": {
+      "file": "attic-write.mp3",
+      "loop": {
+        "start": 1,
+        "end": 65
+      }
+    },
+    "attic-guess": {
+      "file": "attic-guess.mp3",
+      "loop": {
+        "start": 1,
+        "end": 65
+      }
+    },
+    "attic-final": {
+      "file": "attic-final.mp3",
+      "loop": {
+        "start": 1,
+        "end": 33
+      }
+    },
+    "card-slap": {
+      "file": "card-slap.mp3"
+    },
+    "card-deal": {
+      "file": "card-deal.mp3"
+    },
+    "player-done": {
+      "file": "player-done.mp3"
+    },
+    "ballot-drop": {
+      "file": "ballot-drop.mp3"
+    },
+    "drum-roll": {
+      "file": "drum-roll.mp3"
+    },
+    "win-sting": {
+      "file": "win-sting.mp3"
+    },
+    "fanfare": {
+      "file": "fanfare.mp3"
+    },
+    "countdown": {
+      "file": "countdown.mp3"
+    },
+    "page-flip": {
+      "file": "page-flip.mp3"
+    }
+  }
+}

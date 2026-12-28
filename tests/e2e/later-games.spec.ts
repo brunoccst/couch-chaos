@@ -1,4 +1,4 @@
-/** One stretch of each game that is not released yet, with real pages. */
+/** One stretch of each of these games that the app does not carry, with real pages. */
 import type { Page } from '@playwright/test';
 import { expect, join, test } from './fixtures.ts';
 

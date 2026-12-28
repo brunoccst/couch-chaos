@@ -1,0 +1,59 @@
+{
+  "bpm": 72,
+  "barSeconds": 1.6666666666666667,
+  "introStepSeconds": 6.666666666666667,
+  "sectionSeconds": 13.333333333333334,
+  "cues": {
+    "court-intro": {
+      "file": "court-intro.mp3"
+    },
+    "court-write": {
+      "file": "court-write.mp3",
+      "loop": {
+        "start": 1,
+        "end": 54.333333333333336
+      }
+    },
+    "court-guess": {
+      "file": "court-guess.mp3",
+      "loop": {
+        "start": 1,
+        "end": 54.333333333333336
+      }
+    },
+    "court-final": {
+      "file": "court-final.mp3",
+      "loop": {
+        "start": 1,
+        "end": 27.666666666666668
+      }
+    },
+    "card-slap": {
+      "file": "card-slap.mp3"
+    },
+    "card-deal": {
+      "file": "card-deal.mp3"
+    },
+    "player-done": {
+      "file": "player-done.mp3"
+    },
+    "ballot-drop": {
+      "file": "ballot-drop.mp3"
+    },
+    "drum-roll": {
+      "file": "drum-roll.mp3"
+    },
+    "win-sting": {
+      "file": "win-sting.mp3"
+    },
+    "fanfare": {
+      "file": "fanfare.mp3"
+    },
+    "countdown": {
+      "file": "countdown.mp3"
+    },
+    "page-flip": {
+      "file": "page-flip.mp3"
+    }
+  }
+}

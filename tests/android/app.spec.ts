@@ -420,15 +420,11 @@ test('closing an empty game does not ask', async () => {
 });
 
 /** The packages in the APK, with a marked phone page and a later version. */
-function newRelease(title: string, sign = keys, later: readonly string[] = []): string {
+function newRelease(title: string, sign = keys): string {
   const sources = mkdtempSync(path(tmpdir(), 'packages-'));
   cpSync('dist-packages', sources, { recursive: true });
   // A game that was never in the app.
   cpSync('dist-test-packages', sources, { recursive: true });
-  // Games that are not released yet.
-  for (const id of later) {
-    cpSync(path('dist-later-packages', id), path(sources, id), { recursive: true });
-  }
   const page = path(sources, 'content/web/index.html');
   writeFileSync(
     page,
@@ -523,7 +519,7 @@ test('the parade passes on the tablet without freezing it', async ({ browserName
   void browserName;
   test.setTimeout(5 * 60_000);
   try {
-    release = newRelease('With a parade', keys, ['i-saw-everything']);
+    release = newRelease('With a parade');
     await restart();
     await expect.poll(log, { timeout: 90_000 }).toContain('Looked for updates: UPDATED');
     // The app serves the new pages only after it has switched to them.
