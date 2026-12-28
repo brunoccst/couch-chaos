@@ -72,7 +72,7 @@ test('lobby', async ({ screen, openPhone }) => {
     await wait(1200);
   });
   reel.hold(2000);
-  reel.save(`${media}/lobby.gif`);
+  reel.save(`${media}/lobby.webp`);
 });
 
 test('bad-answers', async ({ screen, openPhone }) => {
@@ -111,7 +111,7 @@ test('bad-answers', async ({ screen, openPhone }) => {
     await wait(1500);
   });
   reel.hold(2500);
-  reel.save(`${media}/bad-answers.gif`);
+  reel.save(`${media}/bad-answers.webp`);
 });
 
 test('suspiciously-true', async ({ screen, openPhone }) => {
@@ -135,7 +135,7 @@ test('suspiciously-true', async ({ screen, openPhone }) => {
     await wait(1500);
   });
   reel.hold(2500);
-  reel.save(`${media}/suspiciously-true.gif`);
+  reel.save(`${media}/suspiciously-true.webp`);
 });
 
 /** Draws one stroke across the pad. Points are shares of its width. */
@@ -230,7 +230,7 @@ test('thats-not-a-horse', async ({ screen, openPhone }) => {
     await wait(1500);
   });
   reel.hold(2500);
-  reel.save(`${media}/thats-not-a-horse.gif`);
+  reel.save(`${media}/thats-not-a-horse.webp`);
 });
 
 test.describe('hands off the cake', () => {
@@ -257,7 +257,7 @@ test.describe('hands off the cake', () => {
       await wait(6000);
     });
     reel.hold(2500);
-    reel.save(`${media}/hands-off-the-cake.gif`);
+    reel.save(`${media}/hands-off-the-cake.webp`);
   });
 });
 
@@ -294,7 +294,7 @@ test.describe('that wasnt me', () => {
       await wait(1500);
     });
     reel.hold(2500);
-    reel.save(`${media}/that-wasnt-me.gif`);
+    reel.save(`${media}/that-wasnt-me.webp`);
   });
 });
 
@@ -326,7 +326,7 @@ test.describe('the attic', () => {
     await press(screen, 'Skip');
     await reel.roll(3000);
     reel.hold(2000);
-    reel.save(`${media}/nobody-leaves-the-attic.gif`);
+    reel.save(`${media}/nobody-leaves-the-attic.webp`);
   });
 });
 
@@ -358,7 +358,7 @@ test.describe('the court', () => {
       await wait(4000);
     });
     reel.hold(2500);
-    reel.save(`${media}/couch-court.gif`);
+    reel.save(`${media}/couch-court.webp`);
   });
 });
 
@@ -397,6 +397,6 @@ test.describe('the parade', () => {
       await wait(4000);
     });
     reel.hold(2500);
-    reel.save(`${media}/i-saw-everything.gif`);
+    reel.save(`${media}/i-saw-everything.webp`);
   });
 });

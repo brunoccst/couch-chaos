@@ -19,7 +19,7 @@ All the games in Couch Chaos, filmed from the shared screen with simulated playe
 
 Players scan the QR code and each gets a cushion character.
 
-<img src="media/lobby.gif" width="640" alt="Eight cushion characters joining the lobby">
+<img src="media/lobby.webp" width="640" alt="Eight cushion characters joining the lobby">
 
 ▶ [Lobby theme](../../packages/web/src/shared/audio/lobby.mp3?raw=true) · [cheer](../../packages/web/src/shared/audio/cheer.mp3?raw=true) · [page flip](../../packages/web/src/shared/audio/page-flip.mp3?raw=true)
 
@@ -29,7 +29,7 @@ _Nur schlechte Antworten_ · _Só respostas ruins_ · in the app
 
 Get a prompt, write the funniest wrong answer, and vote for the best.
 
-<img src="media/bad-answers.gif" width="640" alt="Bad Answers Only: one round on the shared screen">
+<img src="media/bad-answers.webp" width="640" alt="Bad Answers Only: one round on the shared screen">
 
 |                                      On a phone                                       | How to play                                                                                                                                                                                                                                                 |
 | :-----------------------------------------------------------------------------------: | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
@@ -55,7 +55,7 @@ _Verdächtig wahr_ · _Suspeito, mas verdade_ · in the app
 
 Hide your lie next to a strange true fact, and see who falls for it.
 
-<img src="media/suspiciously-true.gif" width="640" alt="Suspiciously True: one round on the shared screen">
+<img src="media/suspiciously-true.webp" width="640" alt="Suspiciously True: one round on the shared screen">
 
 |                                          On a phone                                          | How to play                                                                                                                                                                                                                                                                                                              |
 | :------------------------------------------------------------------------------------------: | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
@@ -80,7 +80,7 @@ _Das ist kein Pferd_ · _Isso não é um cavalo_ · in the app
 
 Draw with your finger, then invent titles for each other’s drawings.
 
-<img src="media/thats-not-a-horse.gif" width="640" alt="That’s Not a Horse: one round on the shared screen">
+<img src="media/thats-not-a-horse.webp" width="640" alt="That’s Not a Horse: one round on the shared screen">
 
 |                                          On a phone                                           | How to play                                                                                                                                                                                                                                                                                          |
 | :-------------------------------------------------------------------------------------------: | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
@@ -105,7 +105,7 @@ _Finger weg vom Kuchen_ · _Tira a mão do bolo_ · downloaded in the lobby
 
 Bargain over the treats on the table, then grab one in secret.
 
-<img src="media/hands-off-the-cake.gif" width="640" alt="Hands Off the Cake: one round on the shared screen">
+<img src="media/hands-off-the-cake.webp" width="640" alt="Hands Off the Cake: one round on the shared screen">
 
 |                                           On a phone                                           | How to play                                                                                                                                                                                                                                                                                                                       |
 | :--------------------------------------------------------------------------------------------: | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
@@ -130,7 +130,7 @@ _Das war ich nicht_ · _Não fui eu_ · downloaded in the lobby
 
 Answer honestly, but write like a friend so they get the blame.
 
-<img src="media/that-wasnt-me.gif" width="640" alt="That Wasn’t Me: one round on the shared screen">
+<img src="media/that-wasnt-me.webp" width="640" alt="That Wasn’t Me: one round on the shared screen">
 
 |                                      On a phone                                       | How to play                                                                                                                                                                                                                                                                                                                |
 | :-----------------------------------------------------------------------------------: | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
@@ -155,7 +155,7 @@ _Niemand verlässt den Dachboden_ · _Ninguém sai do sótão_ · downloaded in 
 
 Write a horror story together, one line at a time, and try to stay alive.
 
-<img src="media/nobody-leaves-the-attic.gif" width="640" alt="Nobody Leaves the Attic: one round on the shared screen">
+<img src="media/nobody-leaves-the-attic.webp" width="640" alt="Nobody Leaves the Attic: one round on the shared screen">
 
 |                                                On a phone                                                | How to play                                                                                                                                                                                                                                                                                                                        |
 | :------------------------------------------------------------------------------------------------------: | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
@@ -180,7 +180,7 @@ _Das Sofagericht_ · _Tribunal do Sofá_ · downloaded in the lobby
 
 Two players argue a silly case out loud, and everyone else is the jury.
 
-<img src="media/couch-court.gif" width="640" alt="Couch Court: one round on the shared screen">
+<img src="media/couch-court.webp" width="640" alt="Couch Court: one round on the shared screen">
 
 |                                    On a phone                                    | How to play                                                                                                                                                                                                                                                                                                              |
 | :------------------------------------------------------------------------------: | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
@@ -205,7 +205,7 @@ _Ich hab alles gesehen_ · _Eu vi tudo_ · downloaded in the lobby
 
 Watch a parade go by once, then decide whether to believe the witness.
 
-<img src="media/i-saw-everything.gif" width="640" alt="I Saw Everything: one round on the shared screen">
+<img src="media/i-saw-everything.webp" width="640" alt="I Saw Everything: one round on the shared screen">
 
 |                                         On a phone                                         | How to play                                                                                                                                                                                                                                                                          |
 | :----------------------------------------------------------------------------------------: | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
