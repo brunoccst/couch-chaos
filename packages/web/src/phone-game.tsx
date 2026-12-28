@@ -1,7 +1,9 @@
-import { MIN_PLAYERS, type Language } from '@couch-chaos/core';
+import type { Language } from '@couch-chaos/core';
 import { fill, type Messages } from '@couch-chaos/i18n';
 import type { ClientMessage, PlayerView } from '@couch-chaos/protocol';
 import { newCommandId } from './connection.ts';
+import { Remote } from './remote/remote.tsx';
+import { pauseText } from './screen-game.tsx';
 import type { GameUi } from './game-ui.ts';
 import { Art, Cushion } from './shared/art/art.tsx';
 import { GameSlot } from './shared/game-slot.tsx';
@@ -26,7 +28,7 @@ export function Seated(props: Props) {
         <h2>{text.youAreIn}</h2>
         <Cushion seat={view.seat} class="mine" />
         <p class="name">{view.name}</p>
-        <p>{text.lookAtScreen}</p>
+        {view.remote ? <Remote {...props} /> : <p>{text.lookAtScreen}</p>}
       </section>
     );
   }
@@ -41,7 +43,7 @@ export function Seated(props: Props) {
       <p class="name">{view.name}</p>
       {view.pause && (
         <p class="banner" role="status">
-          {view.pause === 'host' ? text.paused : fill(text.tooFew, { min: String(MIN_PLAYERS) })}
+          {pauseText(view, text)}
         </p>
       )}
       {view.intro && intro && (
@@ -68,6 +70,7 @@ export function Seated(props: Props) {
       {view.phase !== 'intro' && (
         <p data-testid="score">{fill(text.yourScore, { score: String(view.score) })}</p>
       )}
+      {view.remote && <Remote {...props} />}
     </section>
   );
 }

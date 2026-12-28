@@ -9,6 +9,7 @@ import type { Motion } from '../motion/motion.tsx';
 import { qrPath } from '../qr.ts';
 import { ViewOnly } from '../screen-game.tsx';
 import { Backdrop, Cushion } from '../shared/art/art.tsx';
+import { RemoteIcon } from '../shared/remote-icon.tsx';
 import { lobbySvg } from '../shared/art/lobby.ts';
 import type { Sound } from '../sound/sound.tsx';
 import { GameIcon } from './game-icon.tsx';
@@ -129,6 +130,7 @@ export function Lobby({
               <li key={player.id} class={player.connected ? '' : 'away'}>
                 <Cushion seat={player.seat} mood={player.connected ? 'idle' : 'asleep'} />
                 <span class="who">
+                  {player.id === view.remote && <RemoteIcon label={text.hasRemote} />}
                   <span class="name">{player.name}</span>
                   {!player.connected && <small> ({text.away})</small>}
                 </span>

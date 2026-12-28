@@ -93,7 +93,11 @@ test('players are removed only on Save, and Back asks about changes', async ({
   const players = screen.getByTestId('players').getByRole('listitem');
   const open = () => button(screen, 'Player settings').click();
   const markBen = () =>
-    card(screen).getByRole('listitem').filter({ hasText: 'Ben' }).getByRole('button').click();
+    card(screen)
+      .getByRole('listitem')
+      .filter({ hasText: 'Ben' })
+      .getByRole('button', { name: 'Remove' })
+      .click();
 
   await open();
   await markBen();

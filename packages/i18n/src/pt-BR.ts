@@ -110,4 +110,17 @@ export const ptBR: Messages = {
   saveChanges: 'Salvar',
   saveQuestion: 'Salvar as alterações?',
   dontSave: 'Não salvar',
+
+  // The remote on a phone
+  hasRemote: 'Está com o controle',
+  youHaveRemote: 'O controle está com você',
+  remoteButton: 'Controle',
+  muteTv: 'Silenciar a TV',
+  unmuteTv: 'Ativar som da TV',
+  passRemote: 'Passar o controle',
+  giveRemote: 'Dar o controle',
+  pausedBy: 'Pausado por {name}',
+  screenLanguage: 'Idioma da tela principal',
+  tapToEndGame: 'Toque de novo para encerrar o jogo',
+  tapToRemove: 'Toque de novo para remover',
 };

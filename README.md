@@ -6,6 +6,8 @@ Players join the same Wi-Fi, scan the QR code on the shared screen and enter the
 
 The first game is **Bad Answers Only**: get a prompt, write a funny answer, then vote anonymously for the best one.
 
+The first player to join holds the remote: their phone can also work the lobby, pause, mute, skip quiet moments and end a game, while they play like everyone else.
+
 ## Status
 
 In development. The lobby and Bad Answers Only can be played, and have not yet been tried in a real game night.

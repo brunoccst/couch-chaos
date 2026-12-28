@@ -1,0 +1,251 @@
+/* The remote on a phone: a panel on the page, a sheet over it, and full-page cards. */
+.phone.holding {
+  position: relative;
+}
+
+/* Room beside the name of the app for the button. */
+.phone.holding h1 {
+  margin: 0;
+  padding-inline: 3.2rem;
+  font-size: 1.6rem;
+  line-height: 3rem;
+  white-space: nowrap;
+}
+
+/* The panel takes room that the holder's character has to spare. */
+.phone.holding:has(.remote-panel) .cushion.mine {
+  width: 6.5rem;
+  height: 6.5rem;
+}
+
+.phone.holding:has(.remote-panel) h2 {
+  margin: 0;
+}
+
+.phone .remote-open {
+  position: absolute;
+  top: 1rem;
+  right: 1rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 3rem;
+  font-size: 1.5rem;
+  padding: 0;
+  background: var(--paper);
+}
+
+.phone button.plain,
+.phone .sheet button.plain,
+.phone .card button {
+  background: var(--paper);
+  color: var(--ink);
+}
+
+.remote-panel,
+.sheet-body {
+  color-scheme: light;
+  display: flex;
+  flex-direction: column;
+  gap: 0.8rem;
+  padding: 0.9rem;
+  border: 0.25rem solid var(--ink);
+  border-radius: var(--wonky);
+  background: var(--paper);
+  color: var(--ink);
+  box-shadow: var(--shadow);
+}
+
+.phone :is(.remote-panel, .sheet-body) h3 {
+  display: flex;
+  justify-content: center;
+  gap: 0.5rem;
+  margin: 0;
+  font-family: 'Fredoka', system-ui, sans-serif;
+  font-size: 1.1rem;
+}
+
+.remote-picks {
+  display: grid;
+  grid-template-columns: max-content minmax(0, 1fr);
+  align-items: center;
+  gap: 0.6rem;
+  text-align: left;
+}
+
+.remote-picks button {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.4rem;
+}
+
+.remote-picks .game-icon {
+  width: 2rem;
+  height: 2rem;
+}
+
+.phone .remote-panel button.go {
+  min-height: 4rem;
+  font-size: 1.6rem;
+}
+
+.remote-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.7rem;
+}
+
+.phone .sheet button.ending {
+  background: #e8b4a8;
+}
+
+.remote-grid .wide {
+  grid-column: 1 / -1;
+}
+
+/* The whole window, so that a tap above the panel can be told from one on it. */
+.sheet {
+  width: 100%;
+  max-width: 100%;
+  height: 100%;
+  max-height: 100%;
+  margin: 0;
+  padding: 0.5rem;
+  border: 0;
+  background: transparent;
+}
+
+.sheet[open] {
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  align-items: center;
+}
+
+.sheet::backdrop {
+  background: #1a1330b0;
+}
+
+.sheet-body {
+  width: min(100%, 24rem);
+  max-height: 100%;
+  overflow: auto;
+  text-align: center;
+}
+
+.phone .card {
+  color-scheme: light;
+  width: calc(100% - 1rem);
+  max-width: calc(100% - 1rem);
+  padding: 0.8rem;
+  text-align: center;
+}
+
+.phone .card.full {
+  height: calc(100% - 1rem);
+  max-height: calc(100% - 1rem);
+}
+
+.phone .card h2 {
+  flex: 1;
+  margin: 0;
+  font-size: 1.2rem;
+}
+
+.phone .card :is(.tiles, .people) {
+  display: flex;
+  flex-direction: column;
+  gap: 0.8rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.phone .card .tile {
+  padding: 0.6rem;
+  border: 0.15rem solid var(--ink);
+  border-radius: 1em;
+}
+
+.phone .card .choice {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.phone .card .pick {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  width: 100%;
+}
+
+.phone .card .people li {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 0.3rem 0.6rem;
+}
+
+.phone .card .people .cushion {
+  grid-row: span 2;
+  width: 3.2rem;
+  height: 3.2rem;
+}
+
+.phone .card .people .name {
+  grid-column: 2 / -1;
+  display: flex;
+  justify-content: center;
+  gap: 0.3rem;
+}
+
+.phone .card .people button:only-of-type {
+  grid-column: 2 / -1;
+}
+
+.phone .card .tile.chosen {
+  border-width: 0.3rem;
+  background: #f2b13459;
+}
+
+.phone .card .game-icon {
+  width: 5rem;
+  height: 5rem;
+}
+
+.phone .card .choice ol {
+  text-align: left;
+}
+
+.phone .card .people .name {
+  font-size: 1.3rem;
+}
+
+.phone .card section {
+  display: flex;
+  flex-direction: column;
+  gap: 0.6rem;
+}
+
+.phone .card h3 {
+  margin: 0;
+  font-family: 'Fredoka', system-ui, sans-serif;
+}
+
+.phone .card label {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 0.8rem;
+}
+
+.phone .card label.check {
+  justify-content: flex-start;
+}
+
+.phone .card input[type='range'] {
+  flex: 0 1 12rem;
+}

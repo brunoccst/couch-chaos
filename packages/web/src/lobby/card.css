@@ -1,0 +1,71 @@
+/* Cards, on the shared screen and on a phone with the remote. */
+.card {
+  max-width: 92vw;
+  max-height: 90vh;
+  max-height: 90dvh;
+  padding: 1em 1.6em;
+  border: 0.25rem solid var(--ink);
+  border-radius: var(--wonky);
+  background: var(--paper);
+  color: var(--ink);
+  box-shadow: var(--shadow);
+  overflow: hidden;
+}
+
+.card[open] {
+  display: flex;
+  flex-direction: column;
+  gap: 0.8em;
+}
+
+.card.full {
+  width: 92vw;
+  height: 90vh;
+  height: 90dvh;
+}
+
+.card.fit {
+  width: max-content;
+  min-width: min(26em, 92vw);
+  height: fit-content;
+}
+
+.card::backdrop {
+  background: #1a1330b0;
+}
+
+.card header,
+.card footer {
+  display: flex;
+  align-items: center;
+  gap: 1em;
+}
+
+.screen .card h2 {
+  margin: 0;
+}
+
+.card footer {
+  justify-content: flex-end;
+}
+
+.card footer button {
+  min-width: 8em;
+}
+
+.screen .card button.save,
+.screen .card button[aria-pressed='true'] {
+  background: var(--mustard);
+}
+
+/* Only the content scrolls, so that the buttons stay in view. */
+.card-body {
+  flex: 1 1 auto;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.8em;
+  overflow: auto;
+  /* Room for the outline of whatever has the focus. */
+  padding: 0.4em;
+}

@@ -212,6 +212,13 @@ input[type='range'] {
   object-fit: cover;
 }
 
+.remote-icon {
+  width: 0.7em;
+  height: 1.28em;
+  flex: none;
+  align-self: center;
+}
+
 /* Phones */
 
 .phone {
