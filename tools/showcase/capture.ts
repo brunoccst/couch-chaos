@@ -1,0 +1,402 @@
+/**
+ * Plays one round of every game with simulated phones and writes the pictures that
+ * docs/games/README.md shows. Run with `npm run showcase` after `npm run build`. Needs ffmpeg.
+ */
+import { mkdirSync } from 'node:fs';
+import { fileURLToPath } from 'node:url';
+import type { Page } from '@playwright/test';
+import { expect, join, test } from '../../tests/e2e/fixtures.ts';
+import { writeArt } from './art.ts';
+import { Reel, wait } from './reel.ts';
+
+const media = fileURLToPath(new URL('../../docs/games/media', import.meta.url));
+mkdirSync(media, { recursive: true });
+
+const press = (page: Page, name: string) => page.getByRole('button', { name, exact: true }).click();
+const NAMES = ['Ana', 'Ben', 'Cleo', 'Dan'];
+const shared = (screen: Page) => screen.setViewportSize({ width: 1280, height: 800 });
+const pocket = (phone: Page, id: string) =>
+  phone.screenshot({ path: `${media}/${id}-phone.png`, scale: 'css' });
+
+async function choose(screen: Page, game: string): Promise<void> {
+  await screen.getByTestId('game').click();
+  await screen.getByRole('button', { name: game, exact: true }).click();
+  await screen.getByRole('button', { name: 'Save' }).click();
+}
+
+async function seat(openPhone: () => Promise<Page>): Promise<Page[]> {
+  const phones: Page[] = [];
+  for (const name of NAMES) {
+    const phone = await openPhone();
+    await join(phone, name);
+    await expect(phone.getByText('You’re in!')).toBeVisible();
+    phones.push(phone);
+  }
+  return phones;
+}
+
+/** Chooses the game, seats four phones and leaves the introduction. */
+async function begin(screen: Page, openPhone: () => Promise<Page>, game: string) {
+  await shared(screen);
+  await choose(screen, game);
+  const phones = await seat(openPhone);
+  await press(screen, 'Start');
+  for (const phone of phones) await press(phone, 'Got it');
+  return phones;
+}
+
+/** Each phone types its line and sends it, a beat apart. */
+async function type(phones: Page[], label: string | null, lines: string[]): Promise<void> {
+  for (const [i, phone] of phones.entries()) {
+    const box = label === null ? phone.getByRole('textbox') : phone.getByLabel(label);
+    await box.fill(lines[i]!);
+    await press(phone, 'Send');
+    await wait(500);
+  }
+}
+
+test('cast and pictures', () => {
+  writeArt(media);
+});
+
+test('lobby', async ({ screen, openPhone }) => {
+  await shared(screen);
+  await expect(screen.getByTestId('game')).toBeVisible();
+  const reel = new Reel(screen);
+  await reel.roll(async () => {
+    await wait(1000);
+    for (const name of [...NAMES, 'Eva', 'Fil', 'Gil', 'Hana']) {
+      await join(await openPhone(), name);
+      await wait(350);
+    }
+    await wait(1200);
+  });
+  reel.hold(2000);
+  reel.save(`${media}/lobby.gif`);
+});
+
+test('bad-answers', async ({ screen, openPhone }) => {
+  await shared(screen);
+  const phones = await seat(openPhone);
+  const reel = new Reel(screen);
+  await reel.roll(async () => {
+    await press(screen, 'Start');
+    await wait(3000);
+  });
+  for (const phone of phones) await press(phone, 'Got it');
+  await press(screen, 'Skip');
+  await expect(phones[0]!.getByLabel('Your answer')).toBeVisible();
+  await pocket(phones[0]!, 'bad-answers');
+  await reel.roll(() =>
+    type(phones, 'Your answer', [
+      'We are now flying mostly by vibes',
+      'Has anyone seen the left wing?',
+      'I learned this from a video',
+      'Free hugs in the cockpit',
+    ]),
+  );
+  await reel.roll(1500);
+  const picks = [
+    'Has anyone seen the left wing?',
+    'I learned this from a video',
+    'Has anyone seen the left wing?',
+    'Has anyone seen the left wing?',
+  ];
+  await reel.roll(async () => {
+    for (const [i, phone] of phones.entries()) {
+      await press(phone, picks[i]!);
+      await wait(400);
+    }
+    await expect(screen.getByTestId('cards')).toContainText('Winner', { timeout: 40_000 });
+    await wait(1500);
+  });
+  reel.hold(2500);
+  reel.save(`${media}/bad-answers.gif`);
+});
+
+test('suspiciously-true', async ({ screen, openPhone }) => {
+  const phones = await begin(screen, openPhone, 'Suspiciously True');
+  const reel = new Reel(screen);
+  await expect(phones[0]!.getByText('Pick the topic')).toBeVisible();
+  await reel.roll(1500);
+  await phones[0]!.locator('.choices button').first().click();
+  await expect(phones[0]!.getByLabel('Your lie')).toBeVisible();
+  await pocket(phones[0]!, 'suspiciously-true');
+  const lies = ['a committee', 'seven spoons', 'the moon', 'a small hat'];
+  await reel.roll(() => type(phones, 'Your lie', lies));
+  await expect(screen.getByTestId('cards').getByRole('listitem')).toHaveCount(5);
+  await reel.roll(async () => {
+    await wait(1500);
+    for (const [i, phone] of phones.entries()) {
+      await press(phone, lies[(i + 1) % lies.length]!);
+      await wait(400);
+    }
+    await expect(screen.getByTestId('cards')).toContainText('The truth', { timeout: 40_000 });
+    await wait(1500);
+  });
+  reel.hold(2500);
+  reel.save(`${media}/suspiciously-true.gif`);
+});
+
+/** Draws one stroke across the pad. Points are shares of its width. */
+async function stroke(phone: Page, points: [number, number][]): Promise<void> {
+  const box = (await phone.getByRole('img', { name: 'Drawing pad' }).boundingBox())!;
+  const at = ([x, y]: [number, number]) => [box.x + x * box.width, box.y + y * box.height] as const;
+  await phone.mouse.move(...at(points[0]!));
+  await phone.mouse.down();
+  for (const point of points.slice(1)) await phone.mouse.move(...at(point), { steps: 4 });
+  await phone.mouse.up();
+}
+
+/** A very bad horse: body, neck and head, legs, tail, mane and an eye. */
+const HORSE: [number, number][][] = [
+  [
+    [0.25, 0.45],
+    [0.68, 0.45],
+    [0.68, 0.64],
+    [0.25, 0.64],
+    [0.25, 0.45],
+  ],
+  [
+    [0.6, 0.45],
+    [0.7, 0.2],
+    [0.9, 0.26],
+    [0.87, 0.36],
+    [0.74, 0.34],
+    [0.68, 0.48],
+  ],
+  [
+    [0.3, 0.64],
+    [0.27, 0.86],
+  ],
+  [
+    [0.4, 0.64],
+    [0.42, 0.86],
+  ],
+  [
+    [0.56, 0.64],
+    [0.53, 0.86],
+  ],
+  [
+    [0.64, 0.64],
+    [0.68, 0.86],
+  ],
+  [
+    [0.25, 0.47],
+    [0.13, 0.55],
+    [0.17, 0.66],
+    [0.11, 0.74],
+  ],
+  [
+    [0.7, 0.2],
+    [0.62, 0.22],
+    [0.66, 0.28],
+    [0.59, 0.31],
+    [0.64, 0.36],
+  ],
+  [
+    [0.78, 0.25],
+    [0.79, 0.26],
+  ],
+];
+
+test('thats-not-a-horse', async ({ screen, openPhone }) => {
+  const phones = await begin(screen, openPhone, 'That’s Not a Horse');
+  await expect(phones[0]!.getByTestId('prompt')).toBeVisible();
+  // Every phone draws it, so whichever drawing comes up first is worth seeing.
+  for (const [i, phone] of phones.entries()) {
+    for (const line of HORSE) await stroke(phone, line);
+    if (i === 0) await pocket(phone, 'thats-not-a-horse');
+  }
+  const reel = new Reel(screen);
+  await reel.roll(async () => {
+    for (const phone of phones) await press(phone, 'Done');
+    await wait(5000);
+  });
+  const artistLabel = await screen
+    .getByRole('img', { name: /^A drawing by / })
+    .getAttribute('aria-label');
+  const others = phones.filter((_, i) => !artistLabel!.endsWith(NAMES[i]!));
+  const titles = ['A table with ambitions', 'Giraffe on a budget', 'My uncle, jogging'];
+  await reel.roll(() => type(others, 'Your title', titles));
+  await expect(screen.getByTestId('cards').getByRole('listitem')).toHaveCount(5);
+  await reel.roll(async () => {
+    await wait(1500);
+    for (const [i, phone] of others.entries()) {
+      await phone.locator('.choices button', { hasText: titles[(i + 1) % 3]! }).click();
+      await wait(400);
+    }
+    await expect(screen.getByTestId('cards')).toContainText('The real title', { timeout: 40_000 });
+    await wait(1500);
+  });
+  reel.hold(2500);
+  reel.save(`${media}/thats-not-a-horse.gif`);
+});
+
+test.describe('hands off the cake', () => {
+  test.use({ laterGame: 'hands-off-the-cake' });
+  test('film', async ({ screen, openPhone }) => {
+    const phones = await begin(screen, openPhone, 'Hands Off the Cake');
+    const treat = (phone: Page, n: number) => phone.locator('.choices button').nth(n);
+    await expect(phones[0]!.getByTestId('craving')).toBeVisible();
+    await pocket(phones[0]!, 'hands-off-the-cake');
+    const reel = new Reel(screen);
+    await reel.roll(async () => {
+      for (const [i, phone] of phones.entries()) {
+        await treat(phone, [0, 1, 1, 2][i]!).click();
+        await wait(500);
+      }
+      await wait(2500);
+    });
+    await press(screen, 'Skip');
+    await reel.roll(async () => {
+      for (const [i, phone] of phones.entries()) {
+        await treat(phone, [0, 2, 2, 3][i]!).click();
+        await wait(400);
+      }
+      await wait(6000);
+    });
+    reel.hold(2500);
+    reel.save(`${media}/hands-off-the-cake.gif`);
+  });
+});
+
+test.describe('that wasnt me', () => {
+  test.use({ laterGame: 'that-wasnt-me' });
+  test('film', async ({ screen, openPhone }) => {
+    const phones = await begin(screen, openPhone, 'That Wasn’t Me');
+    await expect(phones[0]!.getByTestId('frame')).toBeVisible();
+    await pocket(phones[0]!, 'that-wasnt-me');
+    const reel = new Reel(screen);
+    await reel.roll(1500);
+    await reel.roll(() =>
+      type(phones, 'Your true answer', [
+        'Cold pizza at midnight',
+        'A very long nap',
+        'Singing to the plants',
+        'Alphabetising my socks',
+      ]),
+    );
+    await expect(screen.getByTestId('cards').getByRole('listitem')).toHaveCount(5);
+    await reel.roll(2500);
+    for (const phone of phones) {
+      const selects = phone.locator('.choices select');
+      await expect(selects.first()).toBeVisible();
+      for (let n = 0; n < (await selects.count()); n += 1) {
+        await selects.nth(n).selectOption({ index: 1 + (n % 3) });
+      }
+    }
+    await reel.roll(async () => {
+      for (const phone of phones) await press(phone, 'Done');
+      await expect(screen.getByTestId('cards').getByText('wrote this.')).toHaveCount(4, {
+        timeout: 40_000,
+      });
+      await wait(1500);
+    });
+    reel.hold(2500);
+    reel.save(`${media}/that-wasnt-me.gif`);
+  });
+});
+
+test.describe('the attic', () => {
+  test.use({ laterGame: 'nobody-leaves-the-attic' });
+  test('film', async ({ screen, openPhone }) => {
+    const phones = await begin(screen, openPhone, 'Nobody Leaves the Attic');
+    await expect(phones[0]!.getByLabel('Your line')).toBeVisible();
+    await pocket(phones[0]!, 'nobody-leaves-the-attic');
+    const reel = new Reel(screen);
+    await reel.roll(1500);
+    await reel.roll(() =>
+      type(phones, 'Your line', [
+        'The wardrobe politely coughs',
+        'Grandma’s portrait asks for snacks',
+        'A sock crawls out, alone',
+        'Someone has ironed the spider',
+      ]),
+    );
+    await expect(screen.getByTestId('cards').getByRole('listitem')).toHaveCount(4);
+    await reel.roll(async () => {
+      await wait(1500);
+      for (const phone of phones) {
+        await phone.locator('.choices button:enabled').first().click();
+        await wait(400);
+      }
+      await wait(5000);
+    });
+    await press(screen, 'Skip');
+    await reel.roll(3000);
+    reel.hold(2000);
+    reel.save(`${media}/nobody-leaves-the-attic.gif`);
+  });
+});
+
+test.describe('the court', () => {
+  test.use({ laterGame: 'couch-court' });
+  test('film', async ({ screen, openPhone }) => {
+    const phones = await begin(screen, openPhone, 'Couch Court');
+    const reel = new Reel(screen);
+    await reel.roll(2500);
+    const jury: Page[] = [];
+    for (const phone of phones) {
+      await expect(phone.getByTestId('prompt')).toBeVisible();
+      if (await phone.getByRole('textbox').count()) jury.push(phone);
+    }
+    await pocket(jury[0]!, 'couch-court');
+    await reel.roll(() => type(jury, null, ['a suspicious rubber boot', 'half a birthday candle']));
+    await press(screen, 'Skip');
+    await expect(screen.getByTestId('speaking')).toBeVisible();
+    await reel.roll(3000);
+    await press(screen, 'Skip');
+    await reel.roll(2000);
+    await press(screen, 'Skip');
+    await reel.roll(async () => {
+      for (const phone of jury) {
+        await phone.locator('.choices button').first().click();
+        await wait(500);
+      }
+      await expect(screen.getByTestId('verdict')).toBeVisible();
+      await wait(4000);
+    });
+    reel.hold(2500);
+    reel.save(`${media}/couch-court.gif`);
+  });
+});
+
+test.describe('the parade', () => {
+  test.use({ laterGame: 'i-saw-everything' });
+  test('film', async ({ screen, openPhone }) => {
+    const phones = await begin(screen, openPhone, 'I Saw Everything');
+    const reel = new Reel(screen);
+    await reel.roll(async () => {
+      await expect(screen.getByTestId('parade')).toHaveAttribute('data-walkers', '6', {
+        timeout: 10_000,
+      });
+      await wait(4000);
+    });
+    await press(screen, 'Skip');
+    await expect(screen.getByTestId('prompt')).toBeVisible();
+    let witness = phones[0]!;
+    for (const phone of phones) {
+      await expect(phone.getByTestId('prompt')).toBeVisible();
+      if (await phone.getByTestId('truth').count()) witness = phone;
+    }
+    await pocket(witness, 'i-saw-everything');
+    await reel.roll(async () => {
+      await wait(1500);
+      await witness.locator('.choices button').first().click();
+      await expect(screen.getByTestId('claim')).toBeVisible();
+      await wait(2000);
+      for (const [i, phone] of phones.filter((p) => p !== witness).entries()) {
+        await phone
+          .locator('.choices button')
+          .nth(i % 2)
+          .click();
+        await wait(400);
+      }
+      await expect(screen.getByTestId('right')).toBeVisible();
+      await wait(4000);
+    });
+    reel.hold(2500);
+    reel.save(`${media}/i-saw-everything.gif`);
+  });
+});
