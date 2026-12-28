@@ -29,7 +29,9 @@ _Nur schlechte Antworten_ · _Só respostas ruins_ · in the app
 
 Get a prompt, write the funniest wrong answer, and vote for the best.
 
-<img src="media/bad-answers.webp" width="640" alt="Bad Answers Only: one round on the shared screen">
+<a href="https://brunoccst.github.io/couch-chaos/#bad-answers"><img src="../demos/bad-answers.webp" width="640" alt="Bad Answers Only: one round, the shared screen beside a phone"></a>
+
+▶ **[Watch it with sound](https://brunoccst.github.io/couch-chaos/#bad-answers)** (23 seconds, 0.8 MB)
 
 |                                      On a phone                                       | How to play                                                                                                                                                                                                                                                 |
 | :-----------------------------------------------------------------------------------: | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
@@ -163,7 +165,9 @@ _Niemand verlässt den Dachboden_ · _Ninguém sai do sótão_ · downloaded in 
 
 Write a horror story together, one line at a time, and try to stay alive.
 
-<img src="media/nobody-leaves-the-attic.webp" width="640" alt="Nobody Leaves the Attic: one round on the shared screen">
+<a href="https://brunoccst.github.io/couch-chaos/#nobody-leaves-the-attic"><img src="../demos/nobody-leaves-the-attic.webp" width="640" alt="Nobody Leaves the Attic: one round, the shared screen beside a phone"></a>
+
+▶ **[Watch it with sound](https://brunoccst.github.io/couch-chaos/#nobody-leaves-the-attic)** (17 seconds, 0.5 MB)
 
 |                                                On a phone                                                | How to play                                                                                                                                                                                                                                                                                                                        |
 | :------------------------------------------------------------------------------------------------------: | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
@@ -188,7 +192,9 @@ _Das Sofagericht_ · _Tribunal do Sofá_ · downloaded in the lobby
 
 Two players argue a silly case out loud, and everyone else is the jury.
 
-<img src="media/couch-court.webp" width="640" alt="Couch Court: one round on the shared screen">
+<a href="https://brunoccst.github.io/couch-chaos/#couch-court"><img src="../demos/couch-court.webp" width="640" alt="Couch Court: one round, the shared screen beside a phone"></a>
+
+▶ **[Watch it with sound](https://brunoccst.github.io/couch-chaos/#couch-court)** (16 seconds, 0.4 MB)
 
 |                                    On a phone                                    | How to play                                                                                                                                                                                                                                                                                                              |
 | :------------------------------------------------------------------------------: | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
@@ -213,7 +219,9 @@ _Ich hab alles gesehen_ · _Eu vi tudo_ · downloaded in the lobby
 
 Watch a parade go by once, then decide whether to believe the witness.
 
-<img src="media/i-saw-everything.webp" width="640" alt="I Saw Everything: one round on the shared screen">
+<a href="https://brunoccst.github.io/couch-chaos/#i-saw-everything"><img src="../demos/i-saw-everything.webp" width="640" alt="I Saw Everything: one round, the shared screen beside a phone"></a>
+
+▶ **[Watch it with sound](https://brunoccst.github.io/couch-chaos/#i-saw-everything)** (20 seconds, 0.6 MB)
 
 |                                         On a phone                                         | How to play                                                                                                                                                                                                                                                                          |
 | :----------------------------------------------------------------------------------------: | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
