@@ -1,0 +1,40 @@
+/* "Download all" and the download that is going on, in the header of "Choose a game". */
+.downloads {
+  display: flex;
+  align-items: center;
+  gap: 1em;
+}
+
+.downloads .fetched {
+  width: min(14em, 50vw);
+}
+
+.screen .card .downloads .fetched p {
+  display: flex;
+  justify-content: space-between;
+  gap: 0.8em;
+  font-variant-numeric: tabular-nums;
+}
+
+.downloads .what {
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+
+.downloads .bar {
+  height: 0.9em;
+  border: 0.15rem solid var(--ink);
+  border-radius: 1em;
+  overflow: hidden;
+}
+
+.downloads .bar div {
+  height: 100%;
+  background: var(--mustard);
+  transition: width 0.25s linear;
+}
+
+:root:is([data-motion='calm'], [data-motion='simple']) .downloads .bar div {
+  transition: none;
+}

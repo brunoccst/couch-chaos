@@ -35,10 +35,41 @@
 }
 
 .card header,
+.card header .title,
 .card footer {
   display: flex;
   align-items: center;
   gap: 1em;
+}
+
+/* The middle is centred on the card, whatever stands at its sides. */
+.card header.spread {
+  display: grid;
+  grid-template-columns: minmax(max-content, 1fr) auto minmax(0, 1fr);
+}
+
+.card header .middle {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 3.6em;
+}
+
+.card header .end {
+  text-align: right;
+}
+
+/* Where there is no room beside the title, the middle and the end take a line of their own. */
+@media (max-width: 1180px) {
+  .card header.spread {
+    grid-template-columns: minmax(0, 1fr);
+    justify-items: center;
+    row-gap: 0.4em;
+  }
+
+  .card header.spread .title {
+    justify-self: start;
+  }
 }
 
 .screen .card h2 {
