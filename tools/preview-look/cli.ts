@@ -1,4 +1,7 @@
-/** Writes out/preview.html: the look and all the audio on one page that works offline. */
+/**
+ * Writes out/preview: the look and all the audio, as a page that works offline. The audio is in
+ * one script file per game beside it, loaded when one of its sounds is first pressed.
+ */
 import { mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
 
@@ -11,6 +14,27 @@ import { colours as officeColours } from '../../packages/games/suspiciously-true
 import { iconSvg as studioIcon } from '../../packages/games/thats-not-a-horse/ui/art/icon.ts';
 import { stageSvg as studioStage } from '../../packages/games/thats-not-a-horse/ui/art/stage.ts';
 import { colours as studioColours } from '../../packages/games/thats-not-a-horse/ui/colours.ts';
+import { iconSvg as cakeIcon } from '../../packages/games/hands-off-the-cake/ui/art/icon.ts';
+import { stageSvg as cakeStage } from '../../packages/games/hands-off-the-cake/ui/art/stage.ts';
+import { colours as cakeColours } from '../../packages/games/hands-off-the-cake/ui/colours.ts';
+import { iconSvg as masksIcon } from '../../packages/games/that-wasnt-me/ui/art/icon.ts';
+import { stageSvg as masksStage } from '../../packages/games/that-wasnt-me/ui/art/stage.ts';
+import { colours as masksColours } from '../../packages/games/that-wasnt-me/ui/colours.ts';
+import {
+  backdrop as atticStage,
+  icon as atticIcon,
+} from '../../packages/games/nobody-leaves-the-attic/ui/art.ts';
+import { colours as atticColours } from '../../packages/games/nobody-leaves-the-attic/ui/colours.ts';
+import {
+  backdrop as courtStage,
+  icon as courtIcon,
+} from '../../packages/games/couch-court/ui/art.ts';
+import { colours as courtColours } from '../../packages/games/couch-court/ui/colours.ts';
+import {
+  backdrop as paradeStage,
+  icon as paradeIcon,
+} from '../../packages/games/i-saw-everything/ui/art.ts';
+import { colours as paradeColours } from '../../packages/games/i-saw-everything/ui/colours.ts';
 import {
   castName,
   castSvg,
@@ -28,18 +52,34 @@ const font = (family: string, file: string, weight: number): string =>
   `@font-face{font-family:'${family}';font-weight:${weight};src:url(data:font/woff2;base64,${base64(`shared/fonts/${file}`)}) format('woff2')}`;
 
 type Cues = Record<string, { file: string; loop?: { start: number; end: number } }>;
+/** The audio of each folder, which becomes one script file beside the page. */
+const packs = new Map<string, Record<string, string>>();
+
 /** The sounds in one cue list, with paths from the pages' folder. */
-function sounds(folder: string, labels: Record<string, string> = {}) {
+function sounds(pack: string, folder: string, labels: Record<string, string> = {}) {
   const list = JSON.parse(readFileSync(join(source, folder, 'cues.json'), 'utf8')) as {
     cues: Cues;
   };
-  return Object.entries(list.cues).map(([id, cue]) => ({
-    id: `${folder} ${id}`,
-    label: labels[id] ?? id.replaceAll('-', ' '),
-    loop: cue.loop ?? null,
-    data: base64(`${folder}/${cue.file}`),
-  }));
+  const data: Record<string, string> = {};
+  packs.set(pack, data);
+  return Object.entries(list.cues).map(([id, cue]) => {
+    data[id] = base64(`${folder}/${cue.file}`);
+    return {
+      pack,
+      id,
+      label: labels[id] ?? id.replaceAll('-', ' '),
+      loop: cue.loop ?? null,
+    };
+  });
 }
+
+/** What the four pieces of music of a game are for, where its cue ids start with `name`. */
+const music = (name: string, making: string, choosing: string): Record<string, string> => ({
+  [`${name}-intro`]: 'Introduction',
+  [`${name}-write`]: `${making} (loop)`,
+  [`${name}-guess`]: `${choosing} (loop)`,
+  [`${name}-final`]: 'Final scoreboard (loop)',
+});
 
 /** Every game with its own look, in the order of the lobby. A new game adds a line. */
 const GAMES = [
@@ -84,16 +124,66 @@ const GAMES = [
     question: 'What is it meant to be?',
     labels: {} as Record<string, string>,
   },
+  {
+    id: 'hands-off-the-cake',
+    title: 'Hands Off the Cake: the pastry shop',
+    icon: cakeIcon(),
+    stage: cakeStage(),
+    colours: cakeColours,
+    font: 'pacifico-latin-400-normal.woff2',
+    question: 'Who took a slice?',
+    labels: music('cake', 'Choosing a treat', 'Looking for the thief'),
+  },
+  {
+    id: 'that-wasnt-me',
+    title: 'That Wasn’t Me: the masked ball',
+    icon: masksIcon(),
+    stage: masksStage(),
+    colours: masksColours,
+    font: 'dancing-script-latin-700-normal.woff2',
+    question: 'Who said that?',
+    labels: music('masks', 'Writing answers', 'Unmasking'),
+  },
+  {
+    id: 'nobody-leaves-the-attic',
+    title: 'Nobody Leaves the Attic: the haunted attic',
+    icon: atticIcon(),
+    stage: atticStage(),
+    colours: atticColours,
+    font: 'creepster-latin-400-normal.woff2',
+    question: 'Something is knocking inside the wardrobe.',
+    labels: music('attic', 'Writing the story', 'Voting'),
+  },
+  {
+    id: 'couch-court',
+    title: 'Couch Court: the courtroom',
+    icon: courtIcon(),
+    stage: courtStage(),
+    colours: courtColours,
+    font: 'cinzel-latin-700-normal.woff2',
+    question: 'Who ate the last biscuit?',
+    labels: music('court', 'Gathering evidence', 'Pleading and voting'),
+  },
+  {
+    id: 'i-saw-everything',
+    title: 'I Saw Everything: the witness parade',
+    icon: paradeIcon(),
+    stage: paradeStage(),
+    colours: paradeColours,
+    font: 'bungee-latin-400-normal.woff2',
+    question: 'Who was carrying the umbrella?',
+    labels: music('parade', 'Watching the parade', 'Questioning the witness'),
+  },
 ].map((game) => ({
   ...game,
-  sounds: sounds(`../../games/${game.id}/ui/audio`, game.labels),
+  sounds: sounds(game.id, `../../games/${game.id}/ui/audio`, game.labels),
   face: `@font-face{font-family:'${game.id}';src:url(data:font/woff2;base64,${base64(`../../games/${game.id}/ui/fonts/${game.font}`)}) format('woff2')}`,
 }));
 
-const shared = sounds('shared/audio', { lobby: 'Lobby theme (loop)' });
+const shared = sounds('shared', 'shared/audio', { lobby: 'Lobby theme (loop)' });
 const audio = [...shared, ...GAMES.flatMap((game) => game.sounds)];
-const buttons = (list: { id: string }[]) =>
-  `<div class="sounds">${list.map((cue) => `<span data-cue="${cue.id}"></span>`).join('')}</div>`;
+const buttons = (list: { pack: string; id: string }[]) =>
+  `<div class="sounds">${list.map((cue) => `<span data-cue="${cue.pack} ${cue.id}"></span>`).join('')}</div>`;
 
 const seats = Array.from({ length: CAST_SIZE }, (_, seat) => seat);
 const cast = seats
@@ -188,27 +278,43 @@ const CUES = ${JSON.stringify(audio)};
 let context;
 const playing = new Map();
 const decoded = new Map();
+const loaded = new Map();
+/** A script rather than a fetch, so that the page also works opened from a folder. */
+function load(pack) {
+  if (!loaded.has(pack)) {
+    loaded.set(pack, new Promise((done, failed) => {
+      const script = document.createElement('script');
+      script.src = 'sounds/' + pack + '.js';
+      script.onload = done;
+      script.onerror = () => { loaded.delete(pack); failed(new Error(pack)); };
+      document.body.append(script);
+    }));
+  }
+  return loaded.get(pack);
+}
 for (const cue of CUES) {
   const button = document.createElement('button');
   button.textContent = cue.label;
   button.setAttribute('aria-pressed', 'false');
-  document.querySelector('[data-cue="' + cue.id + '"]').replaceWith(button);
+  document.querySelector('[data-cue="' + cue.pack + ' ' + cue.id + '"]').replaceWith(button);
   button.onclick = async () => {
     context ??= new AudioContext();
     await context.resume();
-    const current = playing.get(cue.id);
-    if (current) { current.stop(); playing.delete(cue.id); button.setAttribute('aria-pressed', 'false'); return; }
-    if (!decoded.has(cue.id)) {
-      const bytes = Uint8Array.from(atob(cue.data), (c) => c.charCodeAt(0));
-      decoded.set(cue.id, await context.decodeAudioData(bytes.buffer));
+    const key = cue.pack + ' ' + cue.id;
+    const current = playing.get(key);
+    if (current) { current.stop(); playing.delete(key); button.setAttribute('aria-pressed', 'false'); return; }
+    if (!decoded.has(key)) {
+      await load(cue.pack);
+      const bytes = Uint8Array.from(atob(window.SOUNDS[cue.pack][cue.id]), (c) => c.charCodeAt(0));
+      decoded.set(key, await context.decodeAudioData(bytes.buffer));
     }
     const node = context.createBufferSource();
-    node.buffer = decoded.get(cue.id);
+    node.buffer = decoded.get(key);
     if (cue.loop) { node.loop = true; node.loopStart = cue.loop.start; node.loopEnd = cue.loop.end; }
     node.connect(context.destination);
-    node.onended = () => { if (playing.get(cue.id) === node) { playing.delete(cue.id); button.setAttribute('aria-pressed', 'false'); } };
+    node.onended = () => { if (playing.get(key) === node) { playing.delete(key); button.setAttribute('aria-pressed', 'false'); } };
     node.start(0, cue.loop ? cue.loop.start : 0);
-    playing.set(cue.id, node);
+    playing.set(key, node);
     button.setAttribute('aria-pressed', 'true');
   };
 }
@@ -222,6 +328,15 @@ grey.onclick = () => {
 </html>
 `;
 
-mkdirSync(join(root, 'out'), { recursive: true });
-writeFileSync(join(root, 'out/preview.html'), html);
-console.log(`out/preview.html  ${(html.length / 1024 / 1024).toFixed(2)} MB`);
+const out = join(root, 'out/preview');
+mkdirSync(join(out, 'sounds'), { recursive: true });
+writeFileSync(join(out, 'index.html'), html);
+let bytes = html.length;
+for (const [pack, data] of packs) {
+  const script = `(window.SOUNDS ??= {})[${JSON.stringify(pack)}] = ${JSON.stringify(data)};\n`;
+  writeFileSync(join(out, 'sounds', `${pack}.js`), script);
+  bytes += script.length;
+}
+console.log(
+  `out/preview/index.html and ${packs.size} sound files, ${(bytes / 1024 / 1024).toFixed(2)} MB`,
+);
