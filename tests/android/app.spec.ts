@@ -642,8 +642,8 @@ test('an update from an app with games fetches them, and every game can go', asy
     await expect(empty.getByTestId('join-url')).toHaveCount(0);
 
     await empty.getByTestId('game').click({ timeout: 30_000 });
-    // The list is asked for again, as the day's look for updates is over.
-    await empty.getByRole('button', { name: 'Check for game updates' }).click({ timeout: 30_000 });
+    // Offered from the list that was kept. A press on "Check for game updates" just before would
+    // still be running, and this one would be ignored.
     await empty.getByRole('button', { name: /^Download all/ }).click({ timeout: 60_000 });
     const all = empty.getByRole('dialog');
     await expect(all.getByRole('button', { name: 'Tap First', exact: true })).toBeVisible({
