@@ -2,6 +2,7 @@ import { createServer, type Server } from 'node:http';
 import type { AddressInfo } from 'node:net';
 import { fileURLToPath } from 'node:url';
 import { _electron, expect, test, type ElectronApplication, type Page } from '@playwright/test';
+import { addGames } from './games.ts';
 
 const appFolder = fileURLToPath(new URL('../../apps/desktop', import.meta.url));
 /** Set to test a packaged build instead of the source folder. */
@@ -17,6 +18,7 @@ let internet: Server;
 const outside: string[] = [];
 
 test.beforeAll(async () => {
+  await addGames(packaged);
   // Chromium's sandbox needs a user account that CI containers on Linux do not offer.
   const sandbox = process.platform === 'linux' ? ['--no-sandbox'] : [];
   internet = createServer((request, response) => {

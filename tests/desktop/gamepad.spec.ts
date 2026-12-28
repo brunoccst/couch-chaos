@@ -2,6 +2,7 @@ import { spawn, type ChildProcessWithoutNullStreams } from 'node:child_process';
 import { createInterface } from 'node:readline';
 import { fileURLToPath } from 'node:url';
 import { _electron, expect, test, type ElectronApplication, type Page } from '@playwright/test';
+import { addGames } from './games.ts';
 
 const appFolder = fileURLToPath(new URL('../../apps/desktop', import.meta.url));
 const packaged = process.env.COUCH_CHAOS_EXECUTABLE;
@@ -17,6 +18,7 @@ let app: ElectronApplication;
 let window: Page;
 
 test.beforeAll(async () => {
+  await addGames(packaged);
   const script = fileURLToPath(new URL('virtual_pad.py', import.meta.url));
   pad = spawn('/usr/bin/python3', [script, virtualPad!]);
   pad.stderr.pipe(process.stderr);

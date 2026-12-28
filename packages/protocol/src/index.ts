@@ -61,7 +61,7 @@ export type ControlMessage = Exclude<
 >;
 
 export type LibraryRequest =
-  | { do: 'check' | 'check-app' | 'update-app' }
+  | { do: 'check' | 'check-app' | 'update-app' | 'download-all' }
   | { do: 'download' | 'remove'; game: string }
   | { do: 'set-auto'; on: boolean };
 
@@ -75,6 +75,16 @@ export interface Library {
    * the `check-app` request, so that its screens ask it to `check` instead.
    */
   appCheck?: 'idle' | 'checking' | 'up-to-date' | 'failed';
+  /**
+   * How "Download all" is going, or how many games the last one could not fetch. Null if
+   * there is nothing to say. Left out by an app that is too old to know `download-all`.
+   */
+  batch?: {
+    /** The game being fetched, counted from 1. */
+    done: number;
+    total: number;
+    failed: number;
+  } | null;
   /** Games that are published but not installed. */
   available: {
     id: string;
@@ -120,7 +130,7 @@ interface SessionView {
   intro: { step: number; stepId: string; totalSteps: number; ready: PlayerId[] } | null;
 }
 
-export type ErrorCode = JoinRefusal['code'] | 'unknown-player' | 'not-allowed';
+export type ErrorCode = JoinRefusal['code'] | 'no-game' | 'unknown-player' | 'not-allowed';
 
 export interface PlayerView extends SessionView {
   playerId: PlayerId;
@@ -305,7 +315,12 @@ function parseScreenSettings(data: unknown): Partial<ScreenSettings> | null {
 function parseLibraryRequest(data: unknown): LibraryRequest | null {
   if (typeof data !== 'object' || data === null) return null;
   const { do: action, game, on } = data as Record<string, unknown>;
-  if (action === 'check' || action === 'check-app' || action === 'update-app') {
+  if (
+    action === 'check' ||
+    action === 'check-app' ||
+    action === 'update-app' ||
+    action === 'download-all'
+  ) {
     return { do: action };
   }
   if (action === 'set-auto') return typeof on === 'boolean' ? { do: action, on } : null;

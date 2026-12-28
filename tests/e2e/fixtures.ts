@@ -4,10 +4,11 @@ import { join as path } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { test as base, expect, type Page } from '@playwright/test';
 import { openGame, type Game } from '../../apps/desktop/src/shell.ts';
+import { appWithGames } from '../with-games.ts';
 
 export { expect };
 
-const builtIn = fileURLToPath(new URL('../../apps/desktop/dist/packages', import.meta.url));
+const builtIn = appWithGames();
 
 /** Where the games that the app does not carry are built: unreleased ones, then published ones. */
 const extraGames = ['../../dist-later-packages', '../../dist-packages'].map((folder) =>

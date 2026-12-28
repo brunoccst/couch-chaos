@@ -7,8 +7,10 @@ import {
   availableGames,
   checkApp,
   downloadApp,
+  installAll,
   installGame,
   removeGame,
+  restorable,
   setAutoUpdates,
   update,
   type Outcome,
@@ -37,6 +39,9 @@ export function librarian(
   let state: Library['state'] = 'idle';
   let appCheck: NonNullable<Library['appCheck']> = 'idle';
   let working = false;
+  let batch: NonNullable<Library['batch']> | null = null;
+  /** The offers as "Download all" found them, so that they stay until the games appear. */
+  let offered: Library['available'] | null = null;
 
   const current = (): Library => {
     const app = appUpdate(settings);
@@ -44,7 +49,8 @@ export function librarian(
       auto: autoUpdates(settings.store),
       state,
       appCheck,
-      available: availableGames(settings),
+      batch,
+      available: offered ?? availableGames(settings),
       ...(app && { app }),
     };
   };
@@ -70,6 +76,7 @@ export function librarian(
   const work = (during: Library['state'], task: () => Promise<Outcome>) =>
     alone(
       async () => {
+        batch = null;
         show(during);
         const outcome = await task();
         if (outcome === 'updated') await events.installed();
@@ -78,6 +85,21 @@ export function librarian(
       (outcome) =>
         show(outcome === 'failed' ? 'failed' : outcome === 'up-to-date' ? 'up-to-date' : 'idle'),
     );
+
+  const downloadAll = () =>
+    work('downloading', async () => {
+      offered = availableGames(settings);
+      try {
+        const { outcome, failed } = await installAll(settings, (done, total) => {
+          batch = { done, total, failed: 0 };
+          events.changed(current());
+        });
+        batch = failed ? { done: 0, total: 0, failed } : null;
+        return outcome;
+      } finally {
+        offered = null;
+      }
+    });
 
   /** Its outcome is kept apart, so that it is not mistaken for the games' own. */
   const lookForApp = () =>
@@ -96,7 +118,8 @@ export function librarian(
 
   return {
     current,
-    start: () => work('idle', () => update(settings)),
+    // Decided now, so that screens see games on their way back.
+    start: () => work(restorable(settings).length ? 'downloading' : 'idle', () => update(settings)),
     async handle(request) {
       switch (request.do) {
         case 'set-auto':
@@ -117,6 +140,8 @@ export function librarian(
           });
         case 'download':
           return work('downloading', () => installGame(settings, request.game));
+        case 'download-all':
+          return downloadAll();
         case 'remove':
           if (!settings.idle()) return;
           return work('idle', () =>

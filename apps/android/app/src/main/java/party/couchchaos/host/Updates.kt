@@ -210,23 +210,112 @@ class Updates(private val context: Context, private val idle: () -> Boolean) {
             Outcome.FAILED
         }
 
+    /** True if the app was installed over an earlier version of itself. */
+    private val upgraded: Boolean
+        get() =
+            context.packageManager.getPackageInfo(context.packageName, 0).let { it.lastUpdateTime > it.firstInstallTime }
+
+    /**
+     * The games this host is still to get back, after updating from an app that carried them.
+     * The first call decides which those are, so it comes before anything else is downloaded.
+     */
+    fun restorable(): List<String> {
+        val saved = state().optJSONArray("restore")
+        val wantedBack =
+            if (saved != null) {
+                (0 until saved.length()).map { saved.getString(it) }
+            } else if (upgraded) {
+                FIRST_GAMES
+            } else {
+                emptyList()
+            }
+        val installed = installed().map { it.id }.toSet()
+        val missing = wantedBack.filter { it !in installed }
+        if (saved == null || missing.size != saved.length()) remember("restore", JSONArray(missing))
+        return missing
+    }
+
+    /**
+     * Downloads each of these packages, going on past one that fails. Returns how many did.
+     * Someone who joins ends it.
+     */
+    private fun keepEach(
+        source: UpdateSource,
+        signed: String,
+        entries: List<Listed>,
+        starting: (Int) -> Unit = {},
+    ): Int {
+        var failed = 0
+        for ((index, entry) in entries.withIndex()) {
+            starting(index + 1)
+            try {
+                keep(source, signed, entry)
+            } catch (error: Busy) {
+                throw error
+            } catch (error: Exception) {
+                Log.w("CouchChaos", "${entry.id} could not be downloaded", error)
+                failed += 1
+            }
+        }
+        return failed
+    }
+
+    /** The listed games that are not installed and that this app can run. */
+    private fun missingGames(list: UpdateList): List<Listed> {
+        val installed = installed().map { it.id }.toSet()
+        return list.packages.filter { it.id != CONTENT_ID && it.id !in installed && it.shell <= SHELL_API }
+    }
+
+    /**
+     * Downloads every game that is not installed, along with anything newer that is. `progress`
+     * is told which of how many games is being fetched. Returns how many could not be fetched.
+     */
+    fun installAll(progress: (Int, Int) -> Unit): Pair<Outcome, Int> {
+        var failed = 0
+        val outcome =
+            attempt {
+                val source = updateSource(context)
+                val (signed, list) = fetchList(source)
+                val newer = wanted(list)
+                val games = missingGames(list)
+                val failedUpdates = keepEach(source, signed, newer)
+                val failedGames = keepEach(source, signed, games) { progress(it, games.size) }
+                restorable()
+                failed = failedUpdates + failedGames
+                if (newer.size + games.size == failed) {
+                    if (failed > 0) Outcome.FAILED else Outcome.UP_TO_DATE
+                } else {
+                    prune()
+                    Outcome.UPDATED
+                }
+            }
+        return outcome to failed
+    }
+
     /** Looks for newer versions of the installed packages and downloads them. */
     fun run(force: Boolean = false): Outcome {
         val now = System.currentTimeMillis()
-        if (!force && (!auto || now - state().optLong("checkedAt") in 0 until DAY_MILLIS)) return Outcome.NOT_DUE
+        val back = restorable()
+        val due = auto && now - state().optLong("checkedAt") !in 0 until DAY_MILLIS
+        // Games that are to come back are tried at every start, until they are there.
+        if (!force && !due && back.isEmpty()) return Outcome.NOT_DUE
         return attempt {
             val source = updateSource(context)
             val (signed, list) = fetchList(source)
             val missing = wanted(list)
             for (entry in missing) keep(source, signed, entry)
+            val returning = missingGames(list).filter { it.id in back }
+            val failed = keepEach(source, signed, returning)
+            val returned = returning.size - failed
+            restorable()
             // Its own list, and the packages are in place whether or not it can be read.
             attempt {
                 fetchAppList(source)
                 Outcome.UP_TO_DATE
             }
             remember("checkedAt", now)
-            if (missing.isEmpty()) {
-                Outcome.UP_TO_DATE
+            if (missing.isEmpty() && returned == 0) {
+                if (failed > 0) Outcome.FAILED else Outcome.UP_TO_DATE
             } else {
                 prune()
                 Outcome.UPDATED
@@ -302,7 +391,13 @@ class Updates(private val context: Context, private val idle: () -> Boolean) {
     fun remove(id: String): Boolean {
         val found = installed().filter { it.id == id }
         if (found.isEmpty() || id == CONTENT_ID || found.any { it.builtIn }) return false
-        return File(store, id).deleteRecursively()
+        if (!File(store, id).deleteRecursively()) return false
+        // A removed game stays removed.
+        state().optJSONArray("restore")?.let { saved ->
+            val others = (0 until saved.length()).map { saved.getString(it) }.filter { it != id }
+            remember("restore", JSONArray(others))
+        }
+        return true
     }
 
     /** The published games that are not installed, as the last list had them. */

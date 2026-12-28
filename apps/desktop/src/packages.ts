@@ -186,7 +186,7 @@ export function loadNewest<Result>(
   );
   for (;;) {
     const chosen = select(remaining);
-    if (!chosen || !chosen.games.length) throw new Error(`No usable ${CONTENT_ID} and game.`);
+    if (!chosen) throw new Error(`No usable ${CONTENT_ID}.`);
     try {
       return start(open(chosen, builtIn));
     } catch (error) {

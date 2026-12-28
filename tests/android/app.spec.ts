@@ -1,11 +1,12 @@
 // Runs against the app installed on an emulator. Phones are browsers on this computer.
 import { execFileSync } from 'node:child_process';
 import { generateKeyPairSync } from 'node:crypto';
-import { cpSync, existsSync, mkdtempSync, readFileSync, writeFileSync } from 'node:fs';
+import { cpSync, existsSync, mkdirSync, mkdtempSync, readFileSync, writeFileSync } from 'node:fs';
 import { createServer, type Server } from 'node:http';
 import { tmpdir } from 'node:os';
 import { join as path } from 'node:path';
 import { expect, test, chromium, type Browser, type Page } from '@playwright/test';
+import { FIRST_GAMES, LIST_FILE, packName } from '../../packages/packs/src/index.ts';
 import { publish, publishApp } from '../../tools/publish-updates/publish.ts';
 
 const APP = 'party.couchchaos.host';
@@ -174,8 +175,40 @@ test.afterAll(async () => {
   adb('shell', 'run-as', APP, 'rm', 'files/update-source.json');
 });
 
+/**
+ * The app carries no games, so the first three are put where its downloads go, signed with the
+ * key of the tests. Does nothing to games that are there already.
+ */
+function installGames(): void {
+  const there = adb('shell', 'run-as', APP, 'sh', '-c', "'ls files/packages 2>/dev/null || true'")
+    .toString()
+    .split(/\s+/);
+  const missing = FIRST_GAMES.filter((id) => !there.includes(id));
+  if (!missing.length) return;
+  const sources = mkdtempSync(path(tmpdir(), 'games-'));
+  for (const id of missing) {
+    cpSync(path('dist-packages', id), path(sources, id), { recursive: true });
+  }
+  const out = mkdtempSync(path(tmpdir(), 'games-release-'));
+  const list = publish(sources, out, 1, keys);
+  const store = mkdtempSync(path(tmpdir(), 'games-store-'));
+  for (const entry of list.packages) {
+    const folder = path(store, entry.id, String(entry.version));
+    mkdirSync(folder, { recursive: true });
+    cpSync(path(out, packName(entry)), path(folder, 'package.pack'));
+    cpSync(path(out, LIST_FILE), path(folder, 'list.json'));
+  }
+  adb('shell', 'rm', '-rf', '/data/local/tmp/games');
+  adb('push', store, '/data/local/tmp/games');
+  // adb makes folders that the app may pass through, but not list.
+  adb('shell', 'chmod', '-R', 'a+rX', '/data/local/tmp/games');
+  adb('shell', 'run-as', APP, 'mkdir', '-p', 'files/packages');
+  adb('shell', 'run-as', APP, 'cp', '-r', '/data/local/tmp/games/.', 'files/packages/');
+}
+
 test.beforeEach(async () => {
   adb('shell', 'am', 'force-stop', APP);
+  installGames();
   adb('logcat', '-c');
   open();
   await expect.poll(appAnswers, { timeout: 60_000 }).toBe(true);
@@ -568,6 +601,57 @@ test('the parade passes on the tablet without freezing it', async ({ browserName
     // It still draws, and Android did not report it as stuck.
     await shows('Question 1 of 3');
     expect(adb('logcat', '-d').toString()).not.toContain(`ANR in ${APP}`);
+  } finally {
+    release = null;
+    adb('shell', 'am', 'force-stop', APP);
+    adb('shell', 'run-as', APP, 'rm', '-rf', 'files/packages');
+  }
+});
+
+test('an update from an app with games fetches them, and every game can go', async () => {
+  test.setTimeout(8 * 60_000);
+  const first = ['Bad Answers Only', 'Suspiciously True', 'That’s Not a Horse'];
+  try {
+    release = newRelease('Without games');
+    adb('shell', 'am', 'force-stop', APP);
+    // As the app before left it: nothing downloaded, and now installed over itself.
+    adb('shell', 'run-as', APP, 'rm', '-rf', 'files/packages');
+    adb('install', '-r', 'couch-chaos.apk');
+    await restart();
+    await expect.poll(log, { timeout: 120_000 }).toContain('Looked for updates: UPDATED');
+    await expect.poll(phonePage, { timeout: 60_000 }).toContain('Without games');
+    const screen = await sharedScreen();
+    await screen.getByTestId('game').click({ timeout: 30_000 });
+    // In the list only: the button behind it names the chosen game too.
+    const list = screen.getByRole('dialog');
+    for (const name of first) {
+      await expect(list.getByRole('button', { name, exact: true })).toBeVisible({
+        timeout: 60_000,
+      });
+    }
+
+    for (const name of first) {
+      const remove = screen.getByRole('button', { name: `Remove ${name}` });
+      await remove.click({ timeout: 60_000 });
+      await expect(remove).toHaveCount(0, { timeout: 60_000 });
+    }
+    // Removed games stay removed, and nobody is asked to join a host without one.
+    await restart();
+    const empty = await sharedScreen();
+    await expect(empty.getByTestId('no-game')).toBeVisible({ timeout: 30_000 });
+    await expect(empty.getByTestId('join-url')).toHaveCount(0);
+
+    await empty.getByTestId('game').click({ timeout: 30_000 });
+    // Offered from the list that was kept. A press on "Check for game updates" just before would
+    // still be running, and this one would be ignored.
+    await empty.getByRole('button', { name: /^Download all/ }).click({ timeout: 60_000 });
+    const all = empty.getByRole('dialog');
+    await expect(all.getByRole('button', { name: 'Tap First', exact: true })).toBeVisible({
+      timeout: 180_000,
+    });
+    for (const name of first) {
+      await expect(all.getByRole('button', { name, exact: true })).toBeVisible();
+    }
   } finally {
     release = null;
     adb('shell', 'am', 'force-stop', APP);
