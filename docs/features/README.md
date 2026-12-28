@@ -7,6 +7,7 @@ The games themselves are on [the games page](../games/README.md).
 - [Play a round](#play-a-round)
 - [Join a game](#join-a-game)
 - [Come back after losing the connection](#come-back-after-losing-the-connection)
+- [Download and remove games](#download-and-remove-games)
 - [Choose a game](#choose-a-game)
 - [Lobby settings and players](#lobby-settings-and-players)
 - [The remote: the first player's phone](#the-remote-the-first-players-phone)
@@ -41,6 +42,14 @@ If a phone locks, reloads or drops off the Wi-Fi, its character falls asleep and
 <a href="https://brunoccst.github.io/couch-chaos/#reconnect"><img src="../demos/reconnect.webp" width="800" alt="A phone locks and returns, then takes its seat back with That’s me"></a>
 
 ▶ **[Watch it with sound](https://brunoccst.github.io/couch-chaos/#reconnect)** (21 seconds, 0.5 MB)
+
+## Download and remove games
+
+A new install has no games. With internet, the card for choosing a game downloads one or **all** of them, and removes any you do not want. More in [Updates](../updates.md).
+
+<a href="https://brunoccst.github.io/couch-chaos/#downloads"><img src="../demos/downloads.webp" width="800" alt="A new install downloads every game, removes two and chooses one"></a>
+
+▶ **[Watch it with sound](https://brunoccst.github.io/couch-chaos/#downloads)** (25 seconds, 0.5 MB)
 
 ## Choose a game
 

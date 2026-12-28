@@ -2,10 +2,16 @@
  * Films the videos with sound for docs/demos, which docs/index.html plays. Run with
  * `npm run showcase -- demos` after `npm run build`. Needs ffmpeg.
  */
-import { mkdirSync } from 'node:fs';
+import { generateKeyPairSync } from 'node:crypto';
+import { cpSync, mkdirSync, mkdtempSync, readFileSync, rmSync } from 'node:fs';
+import { tmpdir } from 'node:os';
+import { join as path } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import type { Page } from '@playwright/test';
+import { librarian } from '../../apps/desktop/src/librarian.ts';
+import { openGame, type Game } from '../../apps/desktop/src/shell.ts';
 import { expect, join, test } from '../../tests/e2e/fixtures.ts';
+import { publish } from '../publish-updates/publish.ts';
 import { Film, listen } from './film.ts';
 import { wait } from './reel.ts';
 import { showTaps } from './taps.ts';
@@ -225,4 +231,99 @@ test('lobby-settings', async ({ screen, openPhone }) => {
   );
   await wait(2000);
   console.log(await film.save(`${media}/lobby-settings`));
+});
+
+/** A new install, whose games all wait in a release made and signed here. */
+const newInstall = test.extend({
+  // Playwright wants the pattern, also with no fixture in it.
+  // eslint-disable-next-line no-empty-pattern
+  game: async ({}, use) => {
+    const folder = mkdtempSync(path(tmpdir(), 'couch-chaos-demo-'));
+    const published = fileURLToPath(new URL('../../dist-packages', import.meta.url));
+    const app = path(folder, 'app');
+    cpSync(path(published, 'content'), path(app, 'content'), { recursive: true });
+    const keys = generateKeyPairSync('rsa', {
+      modulusLength: 2048,
+      publicKeyEncoding: { type: 'spki', format: 'pem' },
+      privateKeyEncoding: { type: 'pkcs8', format: 'pem' },
+    });
+    const served = path(folder, 'served');
+    publish(published, served, 1, keys);
+    const folders = {
+      builtIn: app,
+      downloaded: { path: path(folder, 'store'), publicKey: keys.publicKey },
+    };
+    let game: Game;
+    const books = librarian(
+      {
+        url: 'https://updates.invalid/',
+        publicKey: keys.publicKey,
+        builtIn: app,
+        store: folders.downloaded.path,
+        fetch: async (url: string) => {
+          // Slow enough to see the count go up.
+          await wait(600);
+          return new Response(readFileSync(path(served, url.slice(url.lastIndexOf('/') + 1))));
+        },
+        idle: () => game.host.status().playerCount === 0,
+      },
+      {
+        changed: (library) => game.host.setLibrary(library),
+        async installed() {
+          const settings = game.host.settings();
+          const { port } = game;
+          await game.close();
+          game = await openGame(folders, [port], { ...start(), settings });
+          game.host.setAddresses(['192.168.1.20']);
+        },
+      },
+    );
+    const start = () => ({
+      library: books.current(),
+      onRequest: (request: Parameters<typeof books.handle>[0]) => void books.handle(request),
+    });
+    game = await openGame(folders, [0], start());
+    game.host.setAddresses(['192.168.1.20']);
+    // The host is replaced after each install, so this follows the current one.
+    await use({
+      get port() {
+        return game.port;
+      },
+      get host() {
+        return game.host;
+      },
+      close: () => game.close(),
+    } as Game);
+    await game.close();
+    rmSync(folder, { recursive: true, force: true });
+  },
+});
+
+newInstall('downloads', async ({ screen }) => {
+  await shared(screen);
+  await showTaps(screen.context());
+  await screen.reload();
+  await expect(screen.getByTestId('no-game')).toBeVisible();
+  const remove = (name: string) => async () => {
+    const button = screen.getByRole('button', { name: `Remove ${name}` });
+    await button.click();
+    await expect(button).toHaveCount(0, { timeout: 30_000 });
+  };
+
+  const film = new Film(screen);
+  await film.start();
+  await steps(
+    () => screen.getByTestId('game').click(),
+    () => press(screen, 'Check for game updates'),
+    async () => {
+      await screen.getByRole('button', { name: /^Download all/ }).click();
+      await expect(screen.locator('.games .pick')).toHaveCount(8, { timeout: 60_000 });
+    },
+    remove('Couch Court'),
+    remove('I Saw Everything'),
+    () => screen.getByRole('button', { name: 'Hands Off the Cake', exact: true }).click(),
+    () => press(screen, 'Save'),
+  );
+  await wait(2000);
+  console.log(await film.save(`${media}/downloads`));
 });

@@ -13,20 +13,33 @@ const FPS = 20;
 interface Recording {
   /** When it began, in milliseconds since 1970. */
   from: number;
-  /** The recorded sound, as base64. */
-  data: string;
+  parts: Buffer[];
 }
 
-type Ears = Window & { stopListening?: () => Promise<Recording[]> };
+type Ears = Window & {
+  /** Hands a piece of recorded sound to this process, as base64. */
+  heard(id: string, from: number, data: string): Promise<void>;
+  stopListening?: () => Promise<unknown>;
+};
+
+/** What each context has played, kept here so that it outlives a reload of the page. */
+const sounds = new WeakMap<BrowserContext, Map<string, Recording>>();
 
 /**
  * Records everything that any page of this context sends to its speakers. Call it before the
  * page loads.
  */
 export async function listen(context: BrowserContext): Promise<void> {
+  const recordings = new Map<string, Recording>();
+  sounds.set(context, recordings);
+  await context.exposeBinding('heard', (_, id: string, from: number, data: string) => {
+    const recording = recordings.get(id) ?? { from, parts: [] };
+    recording.parts.push(Buffer.from(data, 'base64'));
+    recordings.set(id, recording);
+  });
   await context.addInitScript(() => {
     const taps = new Map<BaseAudioContext, MediaStreamAudioDestinationNode>();
-    const stops: (() => Promise<{ from: number; data: string }>)[] = [];
+    const stops: (() => Promise<void>)[] = [];
     const connect = AudioNode.prototype.connect as (...args: unknown[]) => AudioNode;
     const tap = (context: AudioContext): MediaStreamAudioDestinationNode => {
       const found = taps.get(context);
@@ -34,21 +47,30 @@ export async function listen(context: BrowserContext): Promise<void> {
       const out = context.createMediaStreamDestination();
       taps.set(context, out);
       const recorder = new MediaRecorder(out.stream, { audioBitsPerSecond: 160_000 });
-      const parts: Blob[] = [];
+      const id = crypto.randomUUID();
       let from = 0;
-      recorder.ondataavailable = (event) => parts.push(event.data);
+      let sent = Promise.resolve();
+      recorder.ondataavailable = (event) => {
+        sent = sent.then(
+          () =>
+            new Promise<void>((done) => {
+              const reader = new FileReader();
+              reader.onload = () =>
+                void (window as unknown as Ears)
+                  .heard(id, from, String(reader.result).split(',')[1] ?? '')
+                  .then(done);
+              reader.readAsDataURL(event.data);
+            }),
+        );
+      };
       recorder.onstart = () => (from = Date.now());
-      recorder.start();
+      // In short pieces, so that little is lost when the page reloads.
+      recorder.start(250);
       stops.push(
         () =>
           new Promise((done) => {
-            const finish = () => {
-              const reader = new FileReader();
-              reader.onload = () => done({ from, data: String(reader.result).split(',')[1] ?? '' });
-              reader.readAsDataURL(new Blob(parts));
-            };
-            if (recorder.state === 'inactive') return finish();
-            recorder.onstop = finish;
+            if (recorder.state === 'inactive') return void sent.then(done);
+            recorder.onstop = () => void sent.then(done);
             recorder.stop();
           }),
       );
@@ -60,7 +82,7 @@ export async function listen(context: BrowserContext): Promise<void> {
       }
       return connect.apply(this, args);
     } as AudioNode['connect'];
-    (window as Ears).stopListening = () => Promise.all(stops.map((stop) => stop()));
+    (window as unknown as Ears).stopListening = () => Promise.all(stops.map((stop) => stop()));
   });
 }
 
@@ -116,7 +138,8 @@ export class Film {
   async save(path: string, height = 600): Promise<string> {
     const to = Date.now();
     for (const session of this.sessions) await session.send('Page.stopScreencast');
-    const recordings = await this.pages[0]!.evaluate(() => (window as Ears).stopListening!());
+    await this.pages[0]!.evaluate(() => (window as unknown as Ears).stopListening!());
+    const recordings = [...(sounds.get(this.pages[0]!.context())?.values() ?? [])];
     const seconds = (to - this.from) / 1000;
 
     const inputs: string[] = [];
@@ -144,9 +167,9 @@ export class Film {
     );
 
     if (!recordings.length) throw new Error('The page played nothing that could be recorded.');
-    for (const [i, { from, data }] of recordings.entries()) {
+    for (const [i, { from, parts }] of recordings.entries()) {
       const file = join(this.folder, `sound-${i}.webm`);
-      writeFileSync(file, Buffer.from(data, 'base64'));
+      writeFileSync(file, Buffer.concat(parts));
       const late = Math.round(from - this.from);
       // Cut or delayed, so that it starts where the picture does.
       const shift =
@@ -154,8 +177,8 @@ export class Film {
       filters.push(`[${this.pages.length + i}:a]${shift}[a${i}]`);
       inputs.push('-i', file);
     }
-    const sounds = recordings.map((_, i) => `[a${i}]`).join('');
-    filters.push(`${sounds}amix=inputs=${recordings.length}:normalize=0,apad[a]`);
+    const mixed = recordings.map((_, i) => `[a${i}]`).join('');
+    filters.push(`${mixed}amix=inputs=${recordings.length}:normalize=0,apad[a]`);
 
     execFileSync('ffmpeg', [
       ...['-v', 'error', '-y', ...inputs, '-filter_complex', filters.join(';')],
