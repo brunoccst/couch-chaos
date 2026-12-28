@@ -1,0 +1,89 @@
+# How Couch Chaos works
+
+Each feature, filmed with simulated players. The wide picture is the **shared screen** (a TV or monitor), and the narrow one beside it is a **phone**. A pink ring shows a tap or a click.
+
+The games themselves are on [the games page](../games/README.md).
+
+- [Join a game](#join-a-game)
+- [Come back after losing the connection](#come-back-after-losing-the-connection)
+- [Choose a game](#choose-a-game)
+- [Lobby settings and players](#lobby-settings-and-players)
+- [The remote: the first player's phone](#the-remote-the-first-players-phone)
+- [While a game runs](#while-a-game-runs)
+- [Play with a controller or keys](#play-with-a-controller-or-keys)
+- [A second screen](#a-second-screen)
+- [Your own prompts](#your-own-prompts)
+- [Update the app](#update-the-app)
+
+## Join a game
+
+Scan the QR code, type a name and tap **Join**. No app or account is needed. Each player gets a character.
+
+<img src="media/join.webp" width="800" alt="A phone joins, and its character appears on the shared screen">
+
+Sounds: ▶ [lobby music](../../packages/web/src/shared/audio/lobby.mp3?raw=true), and a pop for each seat: ▶ [1](../../packages/web/src/shared/audio/pop-1.mp3?raw=true) · [2](../../packages/web/src/shared/audio/pop-2.mp3?raw=true) · [3](../../packages/web/src/shared/audio/pop-3.mp3?raw=true) · [4](../../packages/web/src/shared/audio/pop-4.mp3?raw=true) · [5](../../packages/web/src/shared/audio/pop-5.mp3?raw=true) · [6](../../packages/web/src/shared/audio/pop-6.mp3?raw=true) · [7](../../packages/web/src/shared/audio/pop-7.mp3?raw=true) · [8](../../packages/web/src/shared/audio/pop-8.mp3?raw=true)
+
+## Come back after losing the connection
+
+If a phone locks, reloads or drops off the Wi-Fi, its character falls asleep and keeps the seat. Opening the page again brings the player back.
+
+<img src="media/reconnect.webp" width="800" alt="A phone leaves and returns, and keeps its seat">
+
+## Choose a game
+
+Press the button beside **Selected game**, pick one and save.
+
+<img src="media/choose-game.webp" width="640" alt="Choosing another game in the lobby">
+
+## Lobby settings and players
+
+**Settings** has the sound, the language of the shared screen and calmer animations. **Player settings** can remove someone or pass on the remote. The number of rounds is chosen beside **Start**.
+
+<img src="media/lobby-settings.webp" width="640" alt="Changing rounds, animations and language, then removing a player">
+
+## The remote: the first player's phone
+
+The first player to join can run the lobby and the game from their phone: choose, start, pause, mute, skip and end. They play like everyone else.
+
+<img src="media/remote.webp" width="800" alt="The first player's phone starts, pauses, mutes and ends a game">
+
+## While a game runs
+
+The shared screen can pause, skip and, under **Settings**, end the game. Ending asks twice.
+
+<img src="media/during-a-game.webp" width="640" alt="Pausing, resuming, skipping and ending a game on the shared screen">
+
+Sound: ▶ [page flip, as the introduction moves on](../../packages/web/src/shared/audio/page-flip.mp3?raw=true)
+
+## Play with a controller or keys
+
+A controller's direction pad and **A**, or the arrow keys and **Enter**, work the shared screen. The picture follows a controller.
+
+<img src="media/controller.webp" width="640" alt="A controller moves between buttons, changes the rounds, starts and pauses">
+
+## A second screen
+
+Another device can open the shared screen's address followed by `screen.html`. It only watches until the host allows it under **Player settings**.
+
+<img src="media/second-screen.webp" width="800" alt="The host, left, allows a second screen, right, to control the game">
+
+## Your own prompts
+
+In the Android app, **Import prompts** takes your own file. On a computer you edit `prompts.json` instead. See [Android](../android.md#change-the-prompts) and [Windows](../windows.md#change-the-prompts). Android's file picker is not shown here.
+
+<img src="media/import-prompts.png" width="640" alt="The Import prompts button on the game list">
+
+## Update the app
+
+A dot on **Settings** says that there is a newer app. It is installed only when you press the button, and only while nobody has joined. [More about updates](../updates.md).
+
+<img src="media/app-update.webp" width="640" alt="Checking for an app update and starting it">
+
+## Making these pictures
+
+```powershell
+npm run build
+npm run showcase
+```
+
+It needs [ffmpeg](https://ffmpeg.org/). `npm run showcase -- features` films only this page's pictures. The import prompts and update pictures use stand-ins, so that no Android device or published release is needed. The second screen is another browser on the same computer.
