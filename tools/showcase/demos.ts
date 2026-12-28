@@ -4,10 +4,11 @@
  */
 import { generateKeyPairSync } from 'node:crypto';
 import { cpSync, mkdirSync, mkdtempSync, readFileSync, rmSync } from 'node:fs';
-import { tmpdir } from 'node:os';
+import { networkInterfaces, tmpdir } from 'node:os';
 import { join as path } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import type { Page } from '@playwright/test';
+import { WebSocket } from 'ws';
 import { librarian } from '../../apps/desktop/src/librarian.ts';
 import { openGame, type Game } from '../../apps/desktop/src/shell.ts';
 import { expect, join, test } from '../../tests/e2e/fixtures.ts';
@@ -26,6 +27,7 @@ test.use({ launchOptions: { args: ['--autoplay-policy=no-user-gesture-required']
 /** The shared screen, at the size it is filmed, with its sound being recorded. */
 async function shared(screen: Page): Promise<void> {
   await listen(screen.context());
+  await showTaps(screen.context());
   await screen.setViewportSize({ width: 1280, height: 800 });
   await screen.reload();
   await expect(screen.getByTestId('game')).toBeVisible();
@@ -180,8 +182,6 @@ async function steps(...actions: (() => Promise<unknown>)[]): Promise<void> {
 
 test('choose-game', async ({ screen, openPhone }) => {
   await shared(screen);
-  await showTaps(screen.context());
-  await screen.reload();
   // Ana joins first and holds the remote, so their phone shows the choice too.
   const [ana] = await seat(openPhone, ['Ana', 'Ben', 'Cleo']);
   const pick = (name: string) => () => press(screen, name);
@@ -203,8 +203,6 @@ test('choose-game', async ({ screen, openPhone }) => {
 
 test('lobby-settings', async ({ screen, openPhone }) => {
   await shared(screen);
-  await showTaps(screen.context());
-  await screen.reload();
   const [, , , dan] = await seat(openPhone, ['Ana', 'Ben', 'Cleo', 'Dan']);
   const save = () => screen.locator('dialog .save').click();
   const tile = (name: string, button: string) => () =>
@@ -301,8 +299,6 @@ const newInstall = test.extend({
 
 newInstall('downloads', async ({ screen }) => {
   await shared(screen);
-  await showTaps(screen.context());
-  await screen.reload();
   await expect(screen.getByTestId('no-game')).toBeVisible();
   const remove = (name: string) => async () => {
     const button = screen.getByRole('button', { name: `Remove ${name}` });
@@ -326,4 +322,132 @@ newInstall('downloads', async ({ screen }) => {
   );
   await wait(2000);
   console.log(await film.save(`${media}/downloads`));
+});
+
+test('remote', async ({ screen, openPhone }) => {
+  await shared(screen);
+  const phones = await seat(openPhone, ['Ana', 'Ben', 'Cleo']);
+  const [ana] = phones;
+  const sheet = ana!.getByRole('dialog', { name: 'You have the remote' });
+  const tap = (name: string) => () => press(ana!, name);
+  const inSheet = (name: string) => () => sheet.getByRole('button', { name, exact: true }).click();
+
+  const film = new Film(screen, ana!);
+  await film.start();
+  await steps(
+    () => ana!.getByLabel('Rounds').selectOption('3'),
+    tap('Start'),
+    async () => {
+      for (const page of phones) await press(page, 'Got it');
+      await press(screen, 'Skip');
+      await expect(ana!.getByLabel('Your answer')).toBeVisible();
+    },
+    tap('Remote'),
+    inSheet('Pause'),
+    inSheet('Resume'),
+    inSheet('Mute TV'),
+    inSheet('Unmute TV'),
+    inSheet('End game'),
+    inSheet('Tap again to end the game'),
+  );
+  await wait(2000);
+  console.log(await film.save(`${media}/remote`));
+});
+
+test('during-a-game', async ({ screen, openPhone }) => {
+  await shared(screen);
+  const [ana] = await seat(openPhone, ['Ana', 'Ben', 'Cleo']);
+
+  const film = new Film(screen, ana!);
+  await film.start();
+  await steps(
+    () => press(screen, 'Start'),
+    () => press(screen, 'Pause'),
+    () => press(screen, 'Resume'),
+    () => press(screen, 'Skip'),
+    () => screen.locator('.toolbar').getByRole('button', { name: 'Settings' }).click(),
+    () => press(screen, 'End game'),
+    () => press(screen, 'Press again to end the game'),
+  );
+  await wait(2000);
+  console.log(await film.save(`${media}/during-a-game`));
+});
+
+test('controller', async ({ screen, openPhone }) => {
+  await shared(screen);
+  // Stands in for a controller, which a test browser does not have.
+  await screen.addInitScript(() => {
+    const pressed = new Set<number>();
+    Object.assign(window, { pressed });
+    navigator.getGamepads = () => [
+      {
+        axes: [0, 0],
+        buttons: Array.from({ length: 16 }, (_, i) => ({ pressed: pressed.has(i) })),
+      } as unknown as Gamepad,
+    ];
+  });
+  await screen.reload();
+  await seat(openPhone, ['Ana', 'Ben', 'Cleo']);
+  const button = (code: number) => async () => {
+    const set = (down: boolean) =>
+      screen.evaluate(
+        ([b, on]) => {
+          const { pressed } = window as unknown as { pressed: Set<number> };
+          if (on) pressed.add(b as number);
+          else pressed.delete(b as number);
+        },
+        [code, down] as const,
+      );
+    await set(true);
+    await wait(120);
+    await set(false);
+  };
+  const [A, DOWN, LEFT, RIGHT, UP] = [0, 13, 14, 15, 12];
+
+  const film = new Film(screen);
+  await film.start();
+  await steps(...[DOWN, LEFT, DOWN, LEFT, UP, RIGHT, A, DOWN, RIGHT, A].map(button));
+  await wait(2000);
+  console.log(await film.save(`${media}/controller`));
+});
+
+test('second-screen', async ({ screen, openPhone, browser, game }) => {
+  await shared(screen);
+  await seat(openPhone, ['Ana', 'Ben', 'Cleo']);
+  // A screen on the network's own address is another device to the host.
+  const address = Object.values(networkInterfaces())
+    .flat()
+    .find((entry) => entry?.family === 'IPv4' && !entry.internal)!.address;
+  const context = await browser.newContext({
+    locale: 'en-GB',
+    viewport: { width: 1280, height: 800 },
+  });
+  await showTaps(context);
+  const other = await context.newPage();
+  const origin = `http://${address}:${game.port}`;
+  // Its socket is carried by this process, as a test browser may be kept from other addresses.
+  await other.routeWebSocket(/\/ws$/, (page) => {
+    const server = new WebSocket(`ws://${address}:${game.port}/ws`, { origin });
+    const early: string[] = [];
+    page.onMessage((message) => {
+      if (server.readyState === WebSocket.OPEN) server.send(message);
+      else early.push(String(message));
+    });
+    server.on('open', () => early.forEach((message) => server.send(message)));
+    server.on('message', (message) => page.send(String(message)));
+  });
+  await other.goto(`${origin}/screen.html`);
+  await expect(other.getByText('Scan to join')).toBeVisible();
+
+  const film = new Film(screen, other);
+  await film.start();
+  await steps(
+    () => press(screen, 'Player settings'),
+    () => screen.locator('dialog .screens button').click(),
+    () => screen.locator('dialog .save').click(),
+    () => other.getByLabel('Rounds').selectOption('3'),
+  );
+  await wait(2000);
+  console.log(await film.save(`${media}/second-screen`));
+  await context.close();
 });
