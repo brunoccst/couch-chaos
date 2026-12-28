@@ -7,10 +7,10 @@ export interface Game {
   content: string;
   names: Record<string, string>;
   /**
-   * `app`: carried inside the apps and published. `download`: only published, so players get it
-   * from the lobby's list. `later`: still being made, so neither; only the tests see it.
+   * `download`: published, so players get it from the lobby's list. `later`: still being made,
+   * so only the tests see it. The apps carry no games.
    */
-  ships: 'app' | 'download' | 'later';
+  ships: 'download' | 'later';
 }
 
 export const GAMES: Record<string, Game> = {
@@ -18,19 +18,19 @@ export const GAMES: Record<string, Game> = {
     folder: 'packages/games/bad-answers',
     content: 'content/prompts.json',
     names: { en: 'Bad Answers Only', de: 'Nur schlechte Antworten', 'pt-BR': 'Só respostas ruins' },
-    ships: 'app',
+    ships: 'download',
   },
   'suspiciously-true': {
     folder: 'packages/games/suspiciously-true',
     content: 'content/suspiciously-true/facts.json',
     names: { en: 'Suspiciously True', de: 'Verdächtig wahr', 'pt-BR': 'Suspeito, mas verdade' },
-    ships: 'app',
+    ships: 'download',
   },
   'thats-not-a-horse': {
     folder: 'packages/games/thats-not-a-horse',
     content: 'content/thats-not-a-horse/prompts.json',
     names: { en: 'That’s Not a Horse', de: 'Das ist kein Pferd', 'pt-BR': 'Isso não é um cavalo' },
-    ships: 'app',
+    ships: 'download',
   },
   'nobody-leaves-the-attic': {
     folder: 'packages/games/nobody-leaves-the-attic',
@@ -67,6 +67,3 @@ export const GAMES: Record<string, Game> = {
     ships: 'download',
   },
 };
-
-/** The ids of the games that the apps carry. */
-export const APP_GAMES = Object.keys(GAMES).filter((id) => GAMES[id]!.ships === 'app');

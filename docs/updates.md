@@ -4,7 +4,7 @@ New games, game fixes and changes to the lobby, the phone pages and the scoreboa
 
 ## What the app does
 
-When it starts and nobody has joined, the app looks for newer packages, at most once a day. It downloads them, checks them and carries on with them. Once someone has joined, it asks for nothing until the next start. Without internet, everything works as before.
+When it starts and nobody has joined, the app looks for newer packages, at most once a day. It downloads them, checks them and carries on with them. Once someone has joined, it asks for nothing until the next start. Without internet, the games that are installed work as before.
 
 This is the only time the app reaches outside the local network. It asks this project's releases on GitHub and nowhere else, and it sends no names, answers or details about the device. GitHub sees the device's internet address, as with any download.
 
@@ -14,13 +14,27 @@ Downloads are kept in the app's own folder. Uninstalling the app on Android remo
 
 ## Where a game comes from
 
-`tools/build-packages/games.ts` says for each game how it ships. `app` games are inside the apps and are also published, so fixes reach them. `download` games are only published: they appear in the lobby's list with a **Download** button. `later` games are still being made and reach nobody; the tests build and play them.
+`tools/build-packages/games.ts` says for each game how it ships. The apps carry no games, so a new install needs internet once before anything can be played. `download` games are published: they appear in the lobby's list with a **Download** button. `later` games are still being made and reach nobody; the tests build and play them.
 
 ## In the lobby
 
-The button beside **Selected game** names the chosen game. Its card lists the installed games and how each is played. Published games that are not installed have a **Download** button, and downloaded games can be removed. Bad Answers Only comes with the app and stays. The same card has **Check for game updates**. Downloading works while nobody has joined.
+The button beside **Selected game** names the chosen game. Its card lists the installed games and how each is played. Published games that are not installed have a **Download** button, and **Download all** appears when two or more are missing. If one of them fails, the others go on, and the list says how many failed. Every installed game can be removed, and stays removed. With no game installed, the lobby shows no join code and nothing can be started.
+
+Apps from before this carried Bad Answers Only, Suspiciously True and That's Not a Horse. A host who updates from one gets those three downloaded again by itself, and the app keeps trying at each start until they are there. The same card has **Check for game updates**. Downloading works while nobody has joined.
 
 **Settings** has **Check for app updates**, which looks only for a newer app, and the switch for checking automatically once a day.
+
+Downloading every game:
+
+![Downloading every game from the lobby](media/games/download.gif)
+
+Removing games:
+
+![Removing two games](media/games/uninstall.gif)
+
+| A new install                                                       | The list before any download                                |
+| ------------------------------------------------------------------- | ----------------------------------------------------------- |
+| ![The lobby with no game installed](media/games/lobby-no-games.png) | ![The list with Download all](media/games/download-all.png) |
 
 ## The app itself
 

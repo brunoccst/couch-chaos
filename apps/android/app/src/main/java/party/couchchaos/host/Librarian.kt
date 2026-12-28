@@ -4,6 +4,7 @@ import android.content.Context
 import android.util.Log
 import java.util.concurrent.Executors
 import java.util.concurrent.atomic.AtomicBoolean
+import org.json.JSONArray
 import org.json.JSONObject
 
 /**
@@ -26,19 +27,29 @@ class Librarian(
 
     @Volatile private var appCheck = "idle"
 
+    @Volatile private var batch: JSONObject? = null
+
+    /** The offers as "Download all" found them, so that they stay until the games appear. */
+    @Volatile private var offered: JSONArray? = null
+
     fun current(): JSONObject {
         val library =
             JSONObject()
                 .put("auto", updates.auto)
                 .put("state", state)
                 .put("appCheck", appCheck)
-                .put("available", updates.available())
+                .put("batch", batch ?: JSONObject.NULL)
+                .put("available", offered ?: updates.available())
         updates.appUpdate()?.let { library.put("app", it) }
         return library
     }
 
     /** Looks for updates if that is on and due. */
-    fun start() = work("idle") { updates.run() }
+    fun start() {
+        // Decided now, so that screens see games on their way back.
+        val during = if (updates.restorable().isEmpty()) "idle" else "downloading"
+        work(during) { updates.run() }
+    }
 
     /** `request` is a LibraryRequest of the protocol. */
     fun handle(request: JSONObject) {
@@ -53,6 +64,7 @@ class Librarian(
             "update-app" ->
                 if (idle()) work("downloading") { updates.updateApp { installApp(context, it) } }
             "download" -> work("downloading") { updates.install(request.getString("game")) }
+            "download-all" -> downloadAll()
             "remove" ->
                 if (idle()) {
                     work("idle") { if (updates.remove(request.getString("game"))) Outcome.UPDATED else Outcome.FAILED }
@@ -63,6 +75,25 @@ class Librarian(
     fun stop() {
         thread.shutdown()
     }
+
+    private fun downloadAll() =
+        work("downloading") {
+            offered = updates.available()
+            try {
+                val (outcome, failed) =
+                    updates.installAll { done, total ->
+                        batch = batchOf(done, total, 0)
+                        changed(current())
+                    }
+                batch = if (failed > 0) batchOf(0, 0, failed) else null
+                outcome
+            } finally {
+                offered = null
+            }
+        }
+
+    private fun batchOf(done: Int, total: Int, failed: Int) =
+        JSONObject().put("done", done).put("total", total).put("failed", failed)
 
     /** Its outcome is kept apart, so that it is not mistaken for the games' own. */
     private fun lookForApp() =
@@ -82,6 +113,7 @@ class Librarian(
 
     private fun work(during: String, task: () -> Outcome) =
         alone {
+            batch = null
             state = during
             changed(current())
             val outcome = task()

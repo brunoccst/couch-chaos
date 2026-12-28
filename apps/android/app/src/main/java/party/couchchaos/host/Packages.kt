@@ -15,6 +15,12 @@ import org.json.JSONObject
 /** What this app offers the packages: how it loads and calls them. */
 const val SHELL_API = 1
 
+/**
+ * The games that the app carried before it came without any. A host who updates from such a
+ * version gets them downloaded again, once. The same list as in packages/packs/src/index.ts.
+ */
+val FIRST_GAMES = listOf("bad-answers", "suspiciously-true", "thats-not-a-horse")
+
 const val CONTENT_ID = "content"
 const val PACKAGES = "packages"
 
@@ -109,7 +115,7 @@ class Pack private constructor(
         fun <Result> loadNewest(candidates: List<Pack>, start: (Selection) -> Result): Pair<Selection, Result> {
             var remaining = candidates
             while (true) {
-                val chosen = checkNotNull(select(remaining)?.takeIf { it.games.isNotEmpty() }) { "No usable game." }
+                val chosen = checkNotNull(select(remaining)) { "No usable content." }
                 try {
                     return chosen to start(chosen)
                 } catch (error: Exception) {

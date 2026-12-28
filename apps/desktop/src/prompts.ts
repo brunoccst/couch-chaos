@@ -3,7 +3,7 @@ import { join } from 'node:path';
 
 export const PROMPTS_FILE = 'prompts.json';
 /** What was written there last, to tell an untouched file from an edited one. */
-const WRITTEN_FILE = 'prompts.built-in.json';
+export const PROMPTS_WRITTEN_FILE = 'prompts.built-in.json';
 
 /**
  * The host's own copy of the prompts, which they may edit. It is written on the first start.
@@ -12,7 +12,7 @@ const WRITTEN_FILE = 'prompts.built-in.json';
  */
 export function loadPrompts(folder: string, builtIn: string): { json?: string; problem?: string } {
   const file = join(folder, PROMPTS_FILE);
-  const written = join(folder, WRITTEN_FILE);
+  const written = join(folder, PROMPTS_WRITTEN_FILE);
   try {
     const read = (path: string) => (existsSync(path) ? readFileSync(path, 'utf8') : null);
     const current = read(file);

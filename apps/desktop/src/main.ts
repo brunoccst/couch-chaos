@@ -1,8 +1,9 @@
-import { readFileSync } from 'node:fs';
+import { existsSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { app, BrowserWindow, dialog, session } from 'electron';
 import type { LibraryRequest } from '@couch-chaos/protocol';
 import { librarian, type Librarian } from './librarian.ts';
+import { PROMPTS_WRITTEN_FILE } from './prompts.ts';
 import { buildNumber, replaceAppImage, runInstaller, selfUpdatePlatform } from './self-update.ts';
 import { startGame, type Folders, type Game } from './shell.ts';
 import { UPDATES_URL } from './updates.ts';
@@ -91,6 +92,8 @@ async function run(folders: Required<Pick<Folders, 'builtIn' | 'downloaded' | 'd
       store: downloaded.path,
       fetch: (url, init) => internet.fetch(url, { ...init, credentials: 'omit' }),
       idle: () => server.host.status().playerCount === 0,
+      // Apps that carried games wrote this file on their first start.
+      upgraded: existsSync(join(folders.data, PROMPTS_WRITTEN_FILE)),
       // Builds that are not numbered, as on a developer's machine, are left alone.
       ...(buildNumber(app.getVersion()) && {
         app: {

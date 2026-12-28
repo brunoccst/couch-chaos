@@ -54,6 +54,7 @@ export function Lobby({
   const close = () => setOpen(null);
   const qr = view.joinUrl === null ? null : qrPath(view.joinUrl);
   const selected = view.games.find(({ id }) => id === view.selectedGame);
+  const noGame = view.games.length === 0;
   const manageable = view.players.length > 0 || view.otherScreens.length > 0;
 
   return (
@@ -71,7 +72,10 @@ export function Lobby({
       <div class="boards">
         <section class="join">
           <h2>{text.scanToJoin}</h2>
-          {qr ? (
+          {noGame ? (
+            // No code to scan: whoever joined would keep the host from downloading a game.
+            <p data-testid="no-game">{text.noGameYet}</p>
+          ) : qr ? (
             <>
               <svg
                 class="qr"
@@ -169,25 +173,30 @@ export function Lobby({
               {/* The loaded screens may still be the previous game's. */}
               {game.icon && game.id === selected?.id && <GameIcon game={game} seat={0} />}
               {selected && <GameName game={selected} language={view.language} />}
+              {noGame && text.chooseGame}
             </button>
-            <label for="rounds">{game.lengthLabel?.(view.language) ?? text.rounds}</label>
-            <select
-              id="rounds"
-              value={view.rounds}
-              onChange={(event) =>
-                send({
-                  type: 'set-rounds',
-                  id: newCommandId(),
-                  rounds: Number(event.currentTarget.value),
-                })
-              }
-            >
-              {view.roundChoices.map((rounds) => (
-                <option key={rounds} value={rounds}>
-                  {game.lengthName?.(rounds, view.language) ?? rounds}
-                </option>
-              ))}
-            </select>
+            {!noGame && (
+              <>
+                <label for="rounds">{game.lengthLabel?.(view.language) ?? text.rounds}</label>
+                <select
+                  id="rounds"
+                  value={view.rounds}
+                  onChange={(event) =>
+                    send({
+                      type: 'set-rounds',
+                      id: newCommandId(),
+                      rounds: Number(event.currentTarget.value),
+                    })
+                  }
+                >
+                  {view.roundChoices.map((rounds) => (
+                    <option key={rounds} value={rounds}>
+                      {game.lengthName?.(rounds, view.language) ?? rounds}
+                    </option>
+                  ))}
+                </select>
+              </>
+            )}
           </div>
           <button
             type="button"
@@ -196,7 +205,7 @@ export function Lobby({
             onClick={() => send({ type: 'start', id: newCommandId() })}
           >
             {text.start}
-            {!view.canStart && (
+            {!view.canStart && !noGame && (
               <small>{fill(text.needPlayers, { min: String(MIN_PLAYERS) })}</small>
             )}
           </button>

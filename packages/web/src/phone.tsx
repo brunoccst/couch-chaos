@@ -124,6 +124,7 @@ function Phone() {
 
   function problemText({ code, suggestion = '' }: Problem): string {
     if (code === 'game-full') return text.gameFull;
+    if (code === 'no-game') return text.hostHasNoGame;
     if (code === 'name-taken') return fill(text.nameTaken, { suggestion });
     if (code === 'name-away') return text.nameAway;
     return text.badName;

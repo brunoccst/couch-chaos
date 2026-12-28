@@ -84,6 +84,12 @@ export const de: Messages = {
   getGame: '{name} herunterladen ({size} MB)',
   removeGame: '{name} entfernen',
   needsNewApp: '{name}: zuerst die App aktualisieren',
+  downloadAll: 'Alle herunterladen ({size} MB)',
+  downloadingAll: 'Wird heruntergeladen: {done} von {total}…',
+  someFailed: 'Nicht heruntergeladen: {count}. Bitte noch einmal versuchen.',
+  noGameYet:
+    'Noch kein Spiel installiert. Verbinde dieses Gerät mit dem Internet und lade eines herunter.',
+  hostHasNoGame: 'Auf dem Gastgeber ist noch kein Spiel.',
   checkUpdates: 'Nach Spiele-Updates suchen',
   autoUpdates: 'Automatisch suchen, einmal am Tag',
   checking: 'Wird gesucht…',

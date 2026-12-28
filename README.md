@@ -4,7 +4,7 @@ An original party game for 3 to 8 players in one room, with one shared screen. G
 
 Players join the same Wi-Fi, scan the QR code on the shared screen and enter their name. They need no app, account or room code. Everything runs on the local network, with no internet connection needed.
 
-The first game is **Bad Answers Only**: get a prompt, write a funny answer, then vote anonymously for the best one.
+Games are downloaded from the lobby, so a new install needs internet once. The first game is **Bad Answers Only**: get a prompt, write a funny answer, then vote anonymously for the best one.
 
 The first player to join holds the remote: their phone can also work the lobby, pause, mute, skip quiet moments and end a game, while they play like everyone else.
 

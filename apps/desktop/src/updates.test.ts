@@ -11,8 +11,10 @@ import {
   availableGames,
   checkApp,
   downloadApp,
+  installAll,
   installGame,
   removeGame,
+  restorable,
   setAutoUpdates,
   update,
   type UpdateSettings,
@@ -255,5 +257,91 @@ describe('a new version of the app', () => {
     expect(await downloadApp(appSettings(), join(folder, 'app-update'))).toBe('failed');
     joined = true;
     expect(await downloadApp(appSettings(), join(folder, 'app-update'))).toBe('busy');
+  });
+});
+
+describe('a host without games', () => {
+  /** Publishes the content and these games, and leaves the app with the content alone. */
+  function games(...ids: string[]) {
+    const sources = join(folder, 'sources');
+    build(sources, 2);
+    rmSync(join(sources, 'quiz'), { recursive: true });
+    for (const id of ids) {
+      mkdirSync(join(sources, id));
+      const manifest = { id, version: 2, shell: 1, content: 1 };
+      writeFileSync(join(sources, id, 'manifest.json'), JSON.stringify(manifest));
+      writeFileSync(join(sources, id, 'rules.js'), '');
+      writeFileSync(join(sources, id, 'content.json'), '[]');
+    }
+    publish(sources, served, 2, keys);
+    rmSync(join(builtIn(), 'quiz'), { recursive: true });
+  }
+  const installed = () =>
+    loadNewest(findPackages(builtIn(), { path: store(), publicKey: keys.publicKey }), (loaded) =>
+      loaded.scripts.games.map(({ id }) => id),
+    );
+  const failing = (name: string): UpdateSettings => {
+    const all = settings();
+    return {
+      ...all,
+      fetch: (url, init) =>
+        url.includes(name) ? Promise.reject(new Error('offline')) : all.fetch(url, init),
+    };
+  };
+
+  it('starts with none', () => {
+    games('one');
+    expect(installed()).toEqual([]);
+    expect(restorable(settings())).toEqual([]);
+  });
+
+  it('downloads them all, going on past one that fails', async () => {
+    games('one', 'three', 'two');
+    const seen: number[][] = [];
+    expect(await installAll(failing('three'), (done, total) => seen.push([done, total]))).toEqual({
+      outcome: 'updated',
+      failed: 1,
+    });
+    expect(seen).toEqual([
+      [1, 3],
+      [2, 3],
+      [3, 3],
+    ]);
+    expect(installed()).toEqual(['one', 'two']);
+    expect(await installAll(settings())).toEqual({ outcome: 'updated', failed: 0 });
+    expect(installed()).toEqual(['one', 'three', 'two']);
+  });
+
+  it('stops when someone joins, and keeps what is done', async () => {
+    games('one', 'two');
+    expect(
+      await installAll(settings(), (done) => {
+        joined = done === 2;
+      }),
+    ).toEqual({ outcome: 'busy', failed: 0 });
+    expect(installed()).toEqual(['one']);
+  });
+
+  it('gets the games back that the app before carried, once', async () => {
+    games('bad-answers', 'suspiciously-true', 'thats-not-a-horse', 'other');
+    const upgraded = (name = 'nothing') => ({ ...failing(name), upgraded: true });
+    // Looking is off and was done moments ago, and the games are fetched all the same.
+    setAutoUpdates(store(), false);
+    expect(await update(upgraded('updates.json'))).toBe('failed');
+    expect(await update(upgraded('suspiciously'))).toBe('updated');
+    expect(restorable(upgraded())).toEqual(['suspiciously-true']);
+    expect(await update(upgraded())).toBe('updated');
+    expect(installed()).toEqual(['bad-answers', 'suspiciously-true', 'thats-not-a-horse']);
+    expect(await update(upgraded())).toBe('not-due');
+    removeGame(upgraded(), 'bad-answers');
+    expect(await update(upgraded())).toBe('not-due');
+  });
+
+  it('does not bring back a game removed before the others arrived', async () => {
+    games('bad-answers', 'suspiciously-true', 'thats-not-a-horse');
+    const upgraded = { ...failing('suspiciously'), upgraded: true };
+    await update(upgraded);
+    removeGame(upgraded, 'bad-answers');
+    expect(restorable(upgraded)).toEqual(['suspiciously-true']);
   });
 });

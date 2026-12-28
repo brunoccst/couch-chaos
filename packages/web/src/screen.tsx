@@ -4,8 +4,10 @@ import { render } from 'preact';
 import { useEffect, useRef, useState } from 'preact/hooks';
 import { connect, newCommandId, type Connection } from './connection.ts';
 import { startNavigation } from './input/navigation.ts';
+import type { GameUi } from './game-ui.ts';
 import { Lobby } from './lobby/lobby.tsx';
 import { useMotion } from './motion/motion.tsx';
+import { NO_GAME } from './no-game.ts';
 import { Game, ViewOnly } from './screen-game.tsx';
 import { Backdrop } from './shared/art/art.tsx';
 import { gameLook, SceneChange } from './shared/game-look.tsx';
@@ -36,7 +38,11 @@ function Screen() {
   const connection = useRef<Connection | null>(null);
   const language = view?.language ?? pickLanguage(navigator.languages);
   const text = MESSAGES[language];
-  const game = useGame(view?.gamePath, view?.phase === 'lobby');
+  const loaded = useGame(view?.gamePath, view?.phase === 'lobby');
+  const last = useRef<GameUi | null>(null);
+  // While the first game's screens load, the lobby stays as it is, with its open card.
+  const game = view && view.games.length === 0 ? NO_GAME : (loaded ?? last.current);
+  last.current = game;
   const ownSound = useSound(view, game?.sound ?? null);
   const ownMotion = useMotion(
     `${view?.phase} ${view && game?.moment(view)} ${view?.players.length}`,
