@@ -257,9 +257,12 @@ test('back closes an open card, and offers to close the app when none is open', 
   // On the tablet itself, since "back" reaches no other screen.
   await shows('Ana');
   await shows('Bad Answers Only');
-  const button = middleOf(onScreen(), 'Bad Answers Only');
-  if (!button) throw new Error('No button for the game on screen');
-  adb('shell', 'input', 'tap', ...button);
+  // A slow emulator can fail to tell what is on screen just then, so it is asked until it does.
+  let button: string[] | null = null;
+  await expect
+    .poll(() => (button = middleOf(onScreen(), 'Bad Answers Only')), { timeout: 30_000 })
+    .not.toBeNull();
+  adb('shell', 'input', 'tap', ...button!);
   await shows('Choose a game');
 
   back();
