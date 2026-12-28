@@ -1,7 +1,8 @@
 {
-  "bpm": 104.00125776275449,
-  "barSeconds": 2.3076643990929706,
-  "introStepSeconds": 5.769160997732427,
+  "bpm": 126,
+  "barSeconds": 1.9047619047619047,
+  "introStepSeconds": 3.8095238095238093,
+  "sectionSeconds": 15.238095238095237,
   "cues": {
     "intro": {
       "file": "intro.mp3"
@@ -10,28 +11,28 @@
       "file": "answer.mp3",
       "loop": {
         "start": 1,
-        "end": 37.92263038548753
+        "end": 61.95238095238095
       }
     },
     "answer-snare": {
       "file": "answer-snare.mp3",
       "loop": {
         "start": 1,
-        "end": 37.92263038548753
+        "end": 61.95238095238095
       }
     },
     "vote": {
       "file": "vote.mp3",
       "loop": {
         "start": 1,
-        "end": 37.92263038548753
+        "end": 46.714285714285715
       }
     },
     "final": {
       "file": "final.mp3",
       "loop": {
         "start": 1,
-        "end": 37.92263038548753
+        "end": 31.476190476190474
       }
     },
     "card-slap": {

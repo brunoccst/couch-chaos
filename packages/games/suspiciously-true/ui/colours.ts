@@ -1,5 +1,5 @@
 /** The detective's office: dark green walls, lamp light and old paper. */
-import type { GameColours } from '@couch-chaos/web/kit';
+import type { GameColours } from '@couch-chaos/web/theme';
 
 export const colours: GameColours = {
   strip: '#f7ecc9',

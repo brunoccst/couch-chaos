@@ -50,3 +50,21 @@ shared one with the same id, such as `countdown` or `page-flip`.
 
 Large live drawings and clip paths froze the Android app. Draw scenery only through
 `backdrop()`, and keep what moves to a few flat shapes.
+
+## Adding a game
+
+Decide these from what the game is about, and check that no other game has the same place, main
+colour or musical style:
+
+1. The place the game happens in, and its icon.
+2. Colours and the lettering for the question.
+3. What the question and the answers are written on, and how one screen gives way to the next.
+4. The musical style, a signature sound and a running gag.
+
+Then:
+
+- Draw each running phase with `Play` (see Layout), so it can be read from the couch.
+- Make the writing music long: at least three sections of eight bars with another instrument in
+  front, and set `sectionSeconds` and `musicStart` so each round starts somewhere else.
+- Add the game to `tools/preview-look/cli.ts` and run `npm run preview-look`.
+- Look at it with eight players, long answers and all three languages, at 1280x660 and 1920x1080.

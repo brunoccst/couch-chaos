@@ -8,75 +8,114 @@ const box = (x: number, y: number, w: number, h: number): string =>
 const repeat = (count: number, make: (i: number) => string): string =>
   Array.from({ length: count }, (_, i) => make(i)).join('');
 
-/** A curtain gathered by a cord. `side` is -1 for left and 1 for right. */
+/** A velvet curtain gathered by a gold cord with a tassel. `side` is -1 for left and 1 for right. */
 function curtain(side: -1 | 1): string {
   const x = (distance: number) => (side < 0 ? distance : 1280 - distance);
   const edge: Point[] = [
     [x(-30), -30],
-    [x(190), -30],
-    [x(170), 180],
-    [x(105), 370],
-    [x(72), 430],
-    [x(120), 500],
-    [x(175), 680],
-    [x(-30), 690],
+    [x(200), -30],
+    [x(178), 190],
+    [x(105), 390],
+    [x(68), 462],
+    [x(112), 540],
+    [x(164), 780],
+    [x(-30), 800],
   ];
-  const fold = (from: number, to: number) =>
+  const fold = (top: number, waist: number) =>
     brush(
       [
-        [x(from), 0],
-        [x(to), 250],
-        [x(30), 430],
-        [x(to + 8), 560],
-        [x(from), 680],
+        [x(top), -10],
+        [x(waist + 18), 210],
+        [x(waist * 0.55 + 10), 450],
+        [x(waist * 0.7 + 10), 590],
+        [x(top * 0.75 + 10), 770],
       ],
-      14,
-      '#6c1f2d',
+      17,
+      '#5f0c1a',
     );
   return (
-    painted(smooth(edge, true, 9), '#a8384a', fold(60, 55) + fold(125, 100)) +
+    painted(smooth(edge, true, 9), '#8f1626') +
+    fold(36, 26) +
+    fold(90, 52) +
+    fold(150, 82) +
     brush(
       [
-        [x(-10), 418],
-        [x(40), 448],
-        [x(86), 424],
+        [x(-10), 438],
+        [x(40), 480],
+        [x(84), 450],
       ],
-      20,
-      '#ffc857',
+      24,
+      '#ffc21f',
     ) +
-    oval(x(84), 426, 13, 13, '#ffc857', 5)
+    painted(
+      `M${x(74)} 466L${x(62)} 530L${x(102)} 530L${x(92)} 466Z`,
+      '#ffc21f',
+      line(`M${x(76)} 478L${x(72)} 526M${x(87)} 478L${x(89)} 526`, INK, 3),
+    ) +
+    oval(x(82), 454, 16, 16, '#ffc21f', 5)
+  );
+}
+
+/** A thrown tomato that stayed where it landed, with its juice. */
+function splat(x: number, y: number, size: number, seed: number): string {
+  const points: Point[] = [];
+  for (let i = 0; i < 7; i++) {
+    const angle = (i / 7) * Math.PI * 2 + seed;
+    const reach = 1 + 0.22 * Math.sin(i * 2.7 * seed);
+    for (const [turn, far] of [
+      [-0.17, reach * 0.97],
+      [0, reach * 1.1],
+      [0.17, reach * 0.97],
+      [0.45, 0.6],
+    ] as const) {
+      points.push([
+        x + Math.cos(angle + turn) * size * far,
+        y + Math.sin(angle + turn) * size * far * 0.9,
+      ]);
+    }
+  }
+  return (
+    painted(smooth(points, true, 5), '#e23b26') +
+    oval(x + size * 1.5, y - size * 0.75, size * 0.14, size * 0.14, '#e23b26', 4) +
+    oval(x - size * 1.4, y + size * 0.8, size * 0.17, size * 0.15, '#e23b26', 4) +
+    oval(x - size * 0.3, y - size * 0.3, size * 0.2, size * 0.11, '#ff9d85', 0)
   );
 }
 
 export function stageSvg(): string {
-  const boards =
-    `<rect width="1280" height="800" fill="#3b2b58"/>` +
-    painted(box(150, 100, 980, 560), '#2f6f86', sunburst()) +
-    // Two painted spotlights.
-    `<path d="M250 0L330 0L520 660L160 660Z" fill="#fff6e5" opacity="0.13"/>` +
-    `<path d="M950 0L1030 0L1120 660L760 660Z" fill="#fff6e5" opacity="0.13"/>`;
+  const wall =
+    `<rect width="1280" height="800" fill="#a92a2b"/>` +
+    sunburst() +
+    splat(262, 238, 30, 1) +
+    splat(1036, 500, 24, 2);
 
   const pelmet =
-    painted(`M130 -20H1150V70${repeat(10, () => 'q-51 62 -102 0')}Z`, '#8e2f3c') +
-    repeat(21, (i) =>
-      oval(212 + i * 43, 58 + (i % 2) * 3, 10, 10, i % 2 ? '#fff6e5' : '#ffc857', 4),
-    );
+    painted(`M-20 -30H1300V58${repeat(12, () => 'q-55 72 -110 0')}Z`, '#b01f31') +
+    repeat(12, (i) => line(`M${1245 - i * 110} -10V78`, '#7c1222', 6)) +
+    repeat(36, (i) => oval(10 + i * 36, 18, 11, 11, i % 2 ? '#fff3c4' : '#ffc21f', 4));
 
   const floor =
-    painted(box(-30, 642, 1340, 190), '#b77b45') +
-    line(
-      'M0 690H1280M0 744H1280M180 642L120 800M420 642L390 800M860 642L890 800M1100 642L1160 800',
-      '#8c5a30',
-      5,
+    painted(box(-30, 646, 1340, 190), '#a85a2a') +
+    line('M0 694H1280M0 748H1280', '#7a3c18', 5) +
+    repeat(8, (i) => line(`M${i * 172 + 60} ${i % 2 ? 694 : 648}v48`, '#7a3c18', 5));
+
+  const footlights = repeat(9, (i) => {
+    const x = 130 + i * 127;
+    return painted(
+      `M${x - 34} 812Q${x - 34} 764 ${x} 764Q${x + 34} 764 ${x + 34} 812Z`,
+      '#d99a18',
+      oval(x, 778, 17, 7, '#fff3c4', 0),
     );
+  });
 
   return (
     `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 800" preserveAspectRatio="xMidYMid slice" aria-hidden="true">` +
-    boards +
+    wall +
     floor +
-    pelmet +
+    footlights +
     curtain(-1) +
     curtain(1) +
+    pelmet +
     `</svg>`
   );
 }
@@ -85,14 +124,12 @@ export function stageSvg(): string {
 function sunburst(): string {
   const point = (turn: number) => {
     const angle = turn * Math.PI * 2;
-    return `${(640 + Math.cos(angle) * 900).toFixed(0)} ${(420 + Math.sin(angle) * 900).toFixed(0)}`;
+    return `${(640 + Math.cos(angle) * 950).toFixed(0)} ${(380 + Math.sin(angle) * 950).toFixed(0)}`;
   };
-  const rays = repeat(
-    14,
-    (i) => `<path d="M640 420L${point(i / 14)}L${point((i + 0.5) / 14)}Z" fill="#3a839b"/>`,
+  return repeat(
+    12,
+    (i) => `<path d="M640 380L${point(i / 12)}L${point((i + 0.5) / 12)}Z" fill="#b83532"/>`,
   );
-  // Their own viewport cuts them off at the edge of the backdrop.
-  return `<svg x="150" y="100" width="980" height="560" viewBox="150 100 980 560">${rays}</svg>`;
 }
 
 /** The box the votes drop into. `id` must be unique on the page. */
