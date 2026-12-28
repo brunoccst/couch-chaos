@@ -105,19 +105,25 @@ Another device can open the shared screen's address followed by `screen.html`. I
 
 In the Android app, **Import prompts** takes your own file. On a computer you edit `prompts.json` instead. See [Android](../android.md#change-the-prompts) and [Windows](../windows.md#change-the-prompts). Android's file picker is not shown here.
 
+<a href="https://brunoccst.github.io/couch-chaos/#own-prompts"><img src="../demos/own-prompts.webp" width="800" alt="A prompt the host wrote appears in a round"></a>
+
+▶ **[Watch it with sound](https://brunoccst.github.io/couch-chaos/#own-prompts)** (9 seconds, 0.3 MB)
+
 <img src="media/import-prompts.png" width="640" alt="The Import prompts button on the game list">
 
 ## Update the app
 
 A dot on **Settings** says that there is a newer app. It is installed only when you press the button, and only while nobody has joined. [More about updates](../updates.md).
 
-<img src="media/app-update.webp" width="640" alt="Checking for an app update and starting it">
+<a href="https://brunoccst.github.io/couch-chaos/#app-update"><img src="../demos/app-update.webp" width="800" alt="Checking for an app update and starting it"></a>
 
-## Making these pictures
+▶ **[Watch it with sound](https://brunoccst.github.io/couch-chaos/#app-update)** (11 seconds, 0.2 MB)
+
+## Making these videos
 
 ```powershell
 npm run build
 npm run showcase
 ```
 
-It needs [ffmpeg](https://ffmpeg.org/). `npm run showcase -- features` films only this page's pictures, and `npm run showcase -- demos` the videos with sound. The import prompts and update pictures use stand-ins, so that no Android device or published release is needed. The second screen is another browser on the same computer.
+It needs [ffmpeg](https://ffmpeg.org/). `npm run showcase -- demos` makes only the videos with sound. The downloads, the app update and the controller use stand-ins, so that no published release, Android device or controller is needed. The second screen is another browser on the same computer.

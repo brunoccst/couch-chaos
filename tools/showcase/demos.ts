@@ -3,7 +3,7 @@
  * `npm run showcase -- demos` after `npm run build`. Needs ffmpeg.
  */
 import { generateKeyPairSync } from 'node:crypto';
-import { cpSync, mkdirSync, mkdtempSync, readFileSync, rmSync } from 'node:fs';
+import { cpSync, mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import { networkInterfaces, tmpdir } from 'node:os';
 import { join as path } from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -12,7 +12,8 @@ import { WebSocket } from 'ws';
 import { librarian } from '../../apps/desktop/src/librarian.ts';
 import { openGame, type Game } from '../../apps/desktop/src/shell.ts';
 import { expect, join, test } from '../../tests/e2e/fixtures.ts';
-import { publish } from '../publish-updates/publish.ts';
+import { appWithGames } from '../../tests/with-games.ts';
+import { publish, publishApp } from '../publish-updates/publish.ts';
 import { Film, listen } from './film.ts';
 import { wait } from './reel.ts';
 import { showTaps } from './taps.ts';
@@ -450,4 +451,111 @@ test('second-screen', async ({ screen, openPhone, browser, game }) => {
   await wait(2000);
   console.log(await film.save(`${media}/second-screen`));
   await context.close();
+});
+
+/** A host that is told of a newer app, from a release made and signed here. */
+const withNewApp = test.extend({
+  // Playwright wants the pattern, also with no fixture in it.
+  // eslint-disable-next-line no-empty-pattern
+  game: async ({}, use) => {
+    const folder = mkdtempSync(path(tmpdir(), 'couch-chaos-release-'));
+    const builtIn = appWithGames();
+    const keys = generateKeyPairSync('rsa', {
+      modulusLength: 2048,
+      publicKeyEncoding: { type: 'spki', format: 'pem' },
+      privateKeyEncoding: { type: 'pkcs8', format: 'pem' },
+    });
+    const served = path(folder, 'served');
+    mkdirSync(served);
+    const installer = path(folder, 'CouchChaos-Setup.exe');
+    writeFileSync(installer, Buffer.alloc(3 * 1024 * 1024));
+    publishApp('desktop', 2, { windows: installer }, served, keys);
+
+    const game = await openGame({ builtIn }, [0], {
+      library: { auto: true, state: 'idle', appCheck: 'idle', available: [] },
+      onRequest: (request) => void books.handle(request),
+    });
+    const books = librarian(
+      {
+        url: 'https://updates.invalid/',
+        publicKey: keys.publicKey,
+        builtIn,
+        store: path(folder, 'store'),
+        idle: () => true,
+        app: { build: 1, platform: 'windows' as const },
+        fetch: async (url: string) => {
+          // Slow enough to see that something is happening.
+          await wait(1500);
+          return new Response(readFileSync(path(served, url.slice(url.lastIndexOf('/') + 1))));
+        },
+      },
+      { changed: (library) => game.host.setLibrary(library), installed: async () => {} },
+    );
+    game.host.setAddresses(['192.168.1.20']);
+    await use(game);
+    await game.close();
+    rmSync(folder, { recursive: true, force: true });
+    rmSync(builtIn, { recursive: true, force: true });
+  },
+});
+
+withNewApp('app-update', async ({ screen }) => {
+  await shared(screen);
+
+  const film = new Film(screen);
+  await film.start();
+  await steps(
+    () => screen.locator('.top button').click(),
+    () => press(screen, 'Check for app updates'),
+    () => screen.getByRole('button', { name: /^Update the app/ }).click(),
+  );
+  await wait(3000);
+  console.log(await film.save(`${media}/app-update`));
+});
+
+/** Made up for the demo, as a host might write them about their own evening. */
+const OWN_PROMPTS = [
+  'The real reason the pizza is late.',
+  'What our Wi-Fi password should be.',
+  'A rule for this sofa that everyone will hate.',
+  'The title of a film about this evening.',
+  'Something never to say to the host.',
+  'The worst snack to bring next time.',
+].map((en, i) => ({ id: `ours-${i + 1}`, en }));
+
+/** A host whose owner has written prompts of their own. */
+const withOwnPrompts = test.extend({
+  // Playwright wants the pattern, also with no fixture in it.
+  // eslint-disable-next-line no-empty-pattern
+  game: async ({}, use) => {
+    const data = mkdtempSync(path(tmpdir(), 'couch-chaos-prompts-'));
+    const builtIn = appWithGames();
+    writeFileSync(path(data, 'prompts.json'), JSON.stringify(OWN_PROMPTS, null, 2));
+    const game = await openGame({ builtIn, data }, [0]);
+    expect(game.promptProblem).toBeUndefined();
+    game.host.setAddresses(['192.168.1.20']);
+    await use(game);
+    await game.close();
+    rmSync(data, { recursive: true, force: true });
+    rmSync(builtIn, { recursive: true, force: true });
+  },
+});
+
+withOwnPrompts('own-prompts', async ({ screen, openPhone }) => {
+  await shared(screen);
+  const phones = await seat(openPhone, ['Ana', 'Ben', 'Cleo']);
+  const [ana] = phones;
+
+  const film = new Film(screen, ana!);
+  await film.start();
+  await steps(
+    () => press(screen, 'Start'),
+    async () => {
+      for (const page of phones) await press(page, 'Got it');
+      await press(screen, 'Skip');
+      await expect(ana!.getByLabel('Your answer')).toBeVisible();
+    },
+  );
+  await wait(3000);
+  console.log(await film.save(`${media}/own-prompts`));
 });
