@@ -1,9 +1,7 @@
 /** A game's picture in the lobby, or a cushion for one without its own. */
-import type { GameUi } from '../game-ui.ts';
 import { Cushion } from '../shared/art/art.tsx';
 
-export function GameIcon({ game, seat }: { game: GameUi | null; seat: number }) {
-  const svg = game?.icon?.();
+export function GameIcon({ svg, seat }: { svg: string | undefined; seat: number }) {
   if (!svg) return <Cushion seat={seat} />;
   // As a picture, so that the names inside one game's drawing never meet another's.
   return (

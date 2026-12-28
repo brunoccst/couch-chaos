@@ -1,6 +1,8 @@
 /** The lobby never scrolls, and everything else opens in cards that can be saved or left. */
 import type { Page } from '@playwright/test';
+import { FIRST_GAMES } from '../../packages/packs/src/index.ts';
 import type { Library } from '../../packages/protocol/src/index.ts';
+import { GAMES } from '../../tools/build-packages/games.ts';
 import { expect, join, setLanguage, test } from './fixtures.ts';
 
 const SIZES = [
@@ -205,4 +207,80 @@ test('the game list is still open after the page is loaded again', async ({ scre
   await screen.reload();
   await expect(screen.getByTestId('game')).toBeVisible();
   await expect(card(screen)).toHaveCount(0);
+});
+
+/** The published games, as an update check lists them for a host that lacks them. */
+const OFFERS = Object.entries(GAMES)
+  .filter(([, game]) => game.ships !== 'later')
+  .map(([id, game]) => ({ id, names: game.names, size: 2.1 * 1024 * 1024, needsNewApp: false }));
+
+const offering = (installed: readonly string[]): Library => ({
+  ...library,
+  available: OFFERS.filter((offer) => !installed.includes(offer.id)),
+});
+
+const OFFERED = [
+  { when: 'three games are installed', noGames: false, installed: FIRST_GAMES },
+  { when: 'no game is installed', noGames: true, installed: [] },
+];
+
+for (const { when, noGames, installed } of OFFERED) {
+  test.describe(`when ${when}`, () => {
+    test.use({ noGames });
+
+    test('the other games are shown grayed out, with their steps', async ({ game, screen }) => {
+      game.host.setLibrary(offering(installed));
+      for (const language of ['de', 'pt-BR', 'en']) {
+        await setLanguage(screen, language);
+        await screen.getByTestId('game').click();
+        const gray = card(screen).locator('.games .offer');
+        await expect(gray).toHaveCount(OFFERS.length - installed.length);
+        for (let index = 0; index < (await gray.count()); index += 1) {
+          await expect(gray.nth(index).locator('ol li')).toHaveCount(4);
+          await expect(gray.nth(index).locator('img.game-icon')).toHaveCount(1);
+          await expect(gray.nth(index).getByRole('button')).toContainText('2');
+        }
+        for (const size of SIZES) {
+          await screen.setViewportSize(size);
+          expect.soft(await overflow(screen), `${language} at ${size.width}`).toEqual([0, 0, 0]);
+        }
+        await screen.screenshot({
+          path: `test-results/cards/${language}-offers-${installed.length}.png`,
+        });
+        await screen.locator('dialog [data-back]').click();
+      }
+    });
+  });
+}
+
+test('only the button of a grayed-out game downloads it', async ({ game, screen }) => {
+  const sent: string[] = [];
+  screen.on('websocket', (socket) =>
+    socket.on('framesent', ({ payload }) => sent.push(String(payload))),
+  );
+  game.host.setLibrary(offering(FIRST_GAMES));
+  await screen.reload();
+  await screen.getByTestId('game').click();
+  const gray = card(screen).locator('.games .offer').first();
+  await gray.locator('.about').click();
+  await gray.click({ position: { x: 4, y: 4 } });
+  await gray
+    .getByRole('button', { name: /^Download Nobody Leaves the Attic \(2\.1 MB\)$/ })
+    .click();
+  await expect.poll(() => sent.filter((frame) => frame.includes('"download"'))).toHaveLength(1);
+});
+
+test('a game the catalogue lacks has its name and button, and no blank box', async ({
+  game,
+  screen,
+}) => {
+  const unknown = { id: 'brand-new', names: { en: 'Brand New' }, size: 1e6, needsNewApp: false };
+  game.host.setLibrary({ ...library, available: [unknown] });
+  await screen.getByTestId('game').click();
+  const gray = card(screen).locator('.games .offer');
+  await expect(gray).toContainText('Brand New');
+  await expect(gray.getByRole('button', { name: /^Download Brand New/ })).toBeVisible();
+  await expect(gray.locator('ol')).toHaveCount(0);
+  const height = (await gray.boundingBox())!.height;
+  expect(height).toBeLessThan(200);
 });

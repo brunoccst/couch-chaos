@@ -19,14 +19,21 @@ const extraGames = ['../../dist-later-packages', '../../dist-packages'].map((fol
 export const test = base.extend<{
   /** The id of a game that the app does not carry, to have it installed for a test. */
   laterGame: string | null;
+  /** Start with no game installed, as a new app does. */
+  noGames: boolean;
   game: Game;
   screen: Page;
   openPhone: (locale?: string) => Promise<Page>;
 }>({
   laterGame: [null, { option: true }],
+  noGames: [false, { option: true }],
 
-  game: async ({ laterGame }, use) => {
+  game: async ({ laterGame, noGames }, use) => {
     let folder = builtIn;
+    if (noGames) {
+      folder = mkdtempSync(path(tmpdir(), 'couch-chaos-bare-'));
+      cpSync(path(builtIn, 'content'), path(folder, 'content'), { recursive: true });
+    }
     if (laterGame !== null) {
       folder = mkdtempSync(path(tmpdir(), 'couch-chaos-later-'));
       cpSync(builtIn, folder, { recursive: true });

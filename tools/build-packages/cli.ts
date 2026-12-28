@@ -15,6 +15,7 @@ import {
   MANIFEST_FILE,
   SHELL_API,
 } from '../../packages/packs/src/index.ts';
+import { catalogue } from './catalogue.ts';
 import { GAMES, type Game } from './games.ts';
 
 const root = join(import.meta.dirname, '../..');
@@ -31,7 +32,7 @@ const version = Number(
 );
 
 /** Never published. The tests use it to show that a new game arrives without an installation. */
-const TEST_GAMES: Record<string, Omit<Game, 'ships'>> = {
+const TEST_GAMES: Record<string, Omit<Game, 'ships' | 'icon'>> = {
   'tap-first': {
     folder: 'tests/games/tap-first',
     content: 'tests/games/tap-first/content.json',
@@ -63,13 +64,15 @@ rmSync(out, { recursive: true, force: true });
 const content = join(out, CONTENT_ID);
 mkdirSync(content, { recursive: true });
 cpSync(join(root, 'packages/web/dist'), join(content, 'web'), { recursive: true });
+// What the lobby shows of a game that is not installed yet.
+writeFileSync(join(content, 'web/catalogue.json'), JSON.stringify(await catalogue(root, GAMES)));
 await script('packages/android-host/src/main.ts', join(content, 'host.js'));
 manifest(content, CONTENT_ID);
 
 async function buildGame(
   into: string,
   id: string,
-  { folder, content, names }: Omit<Game, 'ships'>,
+  { folder, content, names }: Omit<Game, 'ships' | 'icon'>,
 ) {
   const game = join(into, id);
   await vite({

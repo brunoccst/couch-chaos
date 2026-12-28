@@ -268,13 +268,56 @@
   font-size: 1.3em;
 }
 
+.offer .about {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.5em;
+  width: 100%;
+}
+
+/* The same place and size as a game's name has on its button. */
+.screen .offer .title {
+  padding: 0.3em 0;
+  font-family: 'Fredoka', system-ui, sans-serif;
+  font-size: 1.3em;
+  font-weight: 600;
+}
+
+/*
+ * A game that is not installed: grayed out, but readable, with its button in full colour.
+ * The two colours of the text and card are checked for contrast in tools/offer-colours.test.ts.
+ */
+.screen .games .tile.offer {
+  border: 0.15rem dashed #8d8290;
+  background: #f1e8da;
+  color: #5c5266;
+}
+
+.offer .game-icon {
+  filter: grayscale(1);
+  opacity: 0.5;
+}
+
+/* Without steps, as when the catalogue lacks a game, rows are only as tall as their cards. */
+.screen .tiles.games:has(.offer.bare) {
+  grid-auto-rows: auto;
+  align-content: start;
+}
+
 /* A line between the game's name and how it is played. */
-.screen .choice ol {
+.screen .choice ol,
+.screen .offer ol {
   width: 100%;
   margin: 0;
   padding: 0.6em 0 0 1.3em;
   border-top: 0.15rem solid var(--ink);
   text-align: left;
+}
+
+.screen .offer ol {
+  border-top-color: #b9aeb4;
 }
 
 .tiles .cushion {
