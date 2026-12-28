@@ -1,0 +1,235 @@
+# The games
+
+All the games in Couch Chaos, filmed from the shared screen with simulated players. 3 to 8 people play on their phones, in English, German or Brazilian Portuguese.
+
+**About sound:** GitHub cannot play audio inside a page. A ▶ link opens the MP3 itself, which your browser plays or downloads.
+
+|                                                                      | Game                                                | Where                  | In one line                                                               |
+| :------------------------------------------------------------------: | --------------------------------------------------- | ---------------------- | ------------------------------------------------------------------------- |
+|       <img src="media/bad-answers-icon.svg" width="40" alt="">       | [Bad Answers Only](#bad-answers-only)               | The comedy theatre     | Get a prompt, write the funniest wrong answer, and vote for the best.     |
+|    <img src="media/suspiciously-true-icon.svg" width="40" alt="">    | [Suspiciously True](#suspiciously-true)             | The detective’s office | Hide your lie next to a strange true fact, and see who falls for it.      |
+|    <img src="media/thats-not-a-horse-icon.svg" width="40" alt="">    | [That’s Not a Horse](#thats-not-a-horse)            | The painter’s studio   | Draw with your finger, then invent titles for each other’s drawings.      |
+|   <img src="media/hands-off-the-cake-icon.svg" width="40" alt="">    | [Hands Off the Cake](#hands-off-the-cake)           | The pastry shop        | Bargain over the treats on the table, then grab one in secret.            |
+|      <img src="media/that-wasnt-me-icon.svg" width="40" alt="">      | [That Wasn’t Me](#that-wasnt-me)                    | The masked ball        | Answer honestly, but write like a friend so they get the blame.           |
+| <img src="media/nobody-leaves-the-attic-icon.svg" width="40" alt=""> | [Nobody Leaves the Attic](#nobody-leaves-the-attic) | The haunted attic      | Write a horror story together, one line at a time, and try to stay alive. |
+|       <img src="media/couch-court-icon.svg" width="40" alt="">       | [Couch Court](#couch-court)                         | The courtroom          | Two players argue a silly case out loud, and everyone else is the jury.   |
+|    <img src="media/i-saw-everything-icon.svg" width="40" alt="">     | [I Saw Everything](#i-saw-everything)               | The witness parade     | Watch a parade go by once, then decide whether to believe the witness.    |
+
+## The lobby
+
+Players scan the QR code and each gets a cushion character.
+
+<img src="media/lobby.webp" width="640" alt="Eight cushion characters joining the lobby">
+
+▶ [Lobby theme](../../packages/web/src/shared/audio/lobby.mp3?raw=true) · [cheer](../../packages/web/src/shared/audio/cheer.mp3?raw=true) · [page flip](../../packages/web/src/shared/audio/page-flip.mp3?raw=true)
+
+## Bad Answers Only
+
+_Nur schlechte Antworten_ · _Só respostas ruins_ · in the app
+
+Get a prompt, write the funniest wrong answer, and vote for the best.
+
+<img src="media/bad-answers.webp" width="640" alt="Bad Answers Only: one round on the shared screen">
+
+|                                      On a phone                                       | How to play                                                                                                                                                                                                                                                 |
+| :-----------------------------------------------------------------------------------: | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| <img src="media/bad-answers-phone.png" width="200" alt="Bad Answers Only on a phone"> | 1. You get a prompt. Write the worst helpful answer you can.<br><br>2. Everyone’s answers appear without names.<br><br>3. Vote for your favourite. You can’t pick your own.<br><br>4. Each vote is worth 100 points. Most points after the last round wins. |
+
+**Scenery: the comedy theatre**
+
+<img src="media/bad-answers-scenery.svg" width="480" alt="The comedy theatre">
+
+**Soundtrack:** A swinging oom-pah variety band.
+
+- ▶ [The band warms up](../../packages/games/bad-answers/ui/audio/intro.mp3?raw=true)
+- ▶ [Writing answers](../../packages/games/bad-answers/ui/audio/answer.mp3?raw=true)
+- ▶ [Snare for the last 10 seconds](../../packages/games/bad-answers/ui/audio/answer-snare.mp3?raw=true)
+- ▶ [Voting](../../packages/games/bad-answers/ui/audio/vote.mp3?raw=true)
+- ▶ [Curtain call](../../packages/games/bad-answers/ui/audio/final.mp3?raw=true)
+
+**Effects:** [card slap](../../packages/games/bad-answers/ui/audio/card-slap.mp3?raw=true) · [player done](../../packages/games/bad-answers/ui/audio/player-done.mp3?raw=true) · [countdown](../../packages/games/bad-answers/ui/audio/countdown.mp3?raw=true) · [ballot drop](../../packages/games/bad-answers/ui/audio/ballot-drop.mp3?raw=true) · [card deal](../../packages/games/bad-answers/ui/audio/card-deal.mp3?raw=true) · [card turn](../../packages/games/bad-answers/ui/audio/card-turn.mp3?raw=true) · [vote land](../../packages/games/bad-answers/ui/audio/vote-land.mp3?raw=true) · [point tick](../../packages/games/bad-answers/ui/audio/point-tick.mp3?raw=true) · [drum roll](../../packages/games/bad-answers/ui/audio/drum-roll.mp3?raw=true) · [whistle](../../packages/games/bad-answers/ui/audio/whistle.mp3?raw=true) · [slam](../../packages/games/bad-answers/ui/audio/slam.mp3?raw=true) · [spring](../../packages/games/bad-answers/ui/audio/spring.mp3?raw=true) · [birds](../../packages/games/bad-answers/ui/audio/birds.mp3?raw=true) · [stretch](../../packages/games/bad-answers/ui/audio/stretch.mp3?raw=true) · [skid](../../packages/games/bad-answers/ui/audio/skid.mp3?raw=true) · [fanfare](../../packages/games/bad-answers/ui/audio/fanfare.mp3?raw=true) · [win sting](../../packages/games/bad-answers/ui/audio/win-sting.mp3?raw=true) · [tie sting](../../packages/games/bad-answers/ui/audio/tie-sting.mp3?raw=true)
+
+## Suspiciously True
+
+_Verdächtig wahr_ · _Suspeito, mas verdade_ · in the app
+
+Hide your lie next to a strange true fact, and see who falls for it.
+
+<img src="media/suspiciously-true.webp" width="640" alt="Suspiciously True: one round on the shared screen">
+
+|                                          On a phone                                          | How to play                                                                                                                                                                                                                                                                                                              |
+| :------------------------------------------------------------------------------------------: | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| <img src="media/suspiciously-true-phone.png" width="200" alt="Suspiciously True on a phone"> | 1. A strange true fact appears with a gap. Write a lie that sounds true.<br><br>2. All answers appear together. Find the true one. You can’t pick your own.<br><br>3. Score for finding the truth and for each player your lie fools.<br><br>4. Give one laugh to an answer you enjoyed. Later questions are worth more. |
+
+**Scenery: the detective’s office**
+
+<img src="media/suspiciously-true-scenery.svg" width="480" alt="The detective’s office">
+
+**Soundtrack:** Slow, sneaky jazz.
+
+- ▶ [Introduction](../../packages/games/suspiciously-true/ui/audio/case-intro.mp3?raw=true)
+- ▶ [Writing lies](../../packages/games/suspiciously-true/ui/audio/case-write.mp3?raw=true)
+- ▶ [Finding the truth](../../packages/games/suspiciously-true/ui/audio/case-guess.mp3?raw=true)
+- ▶ [Final scoreboard](../../packages/games/suspiciously-true/ui/audio/case-final.mp3?raw=true)
+
+**Effects:** [card slap](../../packages/games/suspiciously-true/ui/audio/card-slap.mp3?raw=true) · [card deal](../../packages/games/suspiciously-true/ui/audio/card-deal.mp3?raw=true) · [card turn](../../packages/games/suspiciously-true/ui/audio/card-turn.mp3?raw=true) · [player done](../../packages/games/suspiciously-true/ui/audio/player-done.mp3?raw=true) · [ballot drop](../../packages/games/suspiciously-true/ui/audio/ballot-drop.mp3?raw=true) · [vote land](../../packages/games/suspiciously-true/ui/audio/vote-land.mp3?raw=true) · [point tick](../../packages/games/suspiciously-true/ui/audio/point-tick.mp3?raw=true) · [drum roll](../../packages/games/suspiciously-true/ui/audio/drum-roll.mp3?raw=true) · [win sting](../../packages/games/suspiciously-true/ui/audio/win-sting.mp3?raw=true) · [fanfare](../../packages/games/suspiciously-true/ui/audio/fanfare.mp3?raw=true) · [countdown](../../packages/games/suspiciously-true/ui/audio/countdown.mp3?raw=true) · [page flip](../../packages/games/suspiciously-true/ui/audio/page-flip.mp3?raw=true)
+
+## That’s Not a Horse
+
+_Das ist kein Pferd_ · _Isso não é um cavalo_ · in the app
+
+Draw with your finger, then invent titles for each other’s drawings.
+
+<img src="media/thats-not-a-horse.webp" width="640" alt="That’s Not a Horse: one round on the shared screen">
+
+|                                          On a phone                                           | How to play                                                                                                                                                                                                                                                                                          |
+| :-------------------------------------------------------------------------------------------: | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| <img src="media/thats-not-a-horse-phone.png" width="200" alt="That’s Not a Horse on a phone"> | 1. Your phone gives you something odd to draw. No eraser, no undo.<br><br>2. Each drawing is shown. Everyone else writes a title that sounds right.<br><br>3. Find the real title among the made-up ones.<br><br>4. Score for finding it, for having it found, and for each player your title fools. |
+
+**Scenery: the painter’s studio**
+
+<img src="media/thats-not-a-horse-scenery.svg" width="480" alt="The painter’s studio">
+
+**Soundtrack:** A waltz with accordion, small guitar and coconut hooves.
+
+- ▶ [Introduction](../../packages/games/thats-not-a-horse/ui/audio/sketch-intro.mp3?raw=true)
+- ▶ [Drawing and writing titles](../../packages/games/thats-not-a-horse/ui/audio/sketch-write.mp3?raw=true)
+- ▶ [Choosing](../../packages/games/thats-not-a-horse/ui/audio/sketch-guess.mp3?raw=true)
+- ▶ [Final scoreboard](../../packages/games/thats-not-a-horse/ui/audio/sketch-final.mp3?raw=true)
+
+**Effects:** [card slap](../../packages/games/thats-not-a-horse/ui/audio/card-slap.mp3?raw=true) · [card deal](../../packages/games/thats-not-a-horse/ui/audio/card-deal.mp3?raw=true) · [card turn](../../packages/games/thats-not-a-horse/ui/audio/card-turn.mp3?raw=true) · [player done](../../packages/games/thats-not-a-horse/ui/audio/player-done.mp3?raw=true) · [ballot drop](../../packages/games/thats-not-a-horse/ui/audio/ballot-drop.mp3?raw=true) · [vote land](../../packages/games/thats-not-a-horse/ui/audio/vote-land.mp3?raw=true) · [point tick](../../packages/games/thats-not-a-horse/ui/audio/point-tick.mp3?raw=true) · [drum roll](../../packages/games/thats-not-a-horse/ui/audio/drum-roll.mp3?raw=true) · [win sting](../../packages/games/thats-not-a-horse/ui/audio/win-sting.mp3?raw=true) · [fanfare](../../packages/games/thats-not-a-horse/ui/audio/fanfare.mp3?raw=true) · [countdown](../../packages/games/thats-not-a-horse/ui/audio/countdown.mp3?raw=true) · [page flip](../../packages/games/thats-not-a-horse/ui/audio/page-flip.mp3?raw=true)
+
+## Hands Off the Cake
+
+_Finger weg vom Kuchen_ · _Tira a mão do bolo_ · downloaded in the lobby
+
+Bargain over the treats on the table, then grab one in secret.
+
+<img src="media/hands-off-the-cake.webp" width="640" alt="Hands Off the Cake: one round on the shared screen">
+
+|                                           On a phone                                           | How to play                                                                                                                                                                                                                                                                                                                       |
+| :--------------------------------------------------------------------------------------------: | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| <img src="media/hands-off-the-cake-phone.png" width="200" alt="Hands Off the Cake on a phone"> | 1. Treats are on the table. Your phone shows your secret craving, worth double to you.<br><br>2. Everyone says which treat they want. Then talk. Lying is allowed.<br><br>3. Grab one in secret. Alone, it is yours. If two grab it, it is squashed.<br><br>4. Keep your word for 50 extra. Your fork wins one squabble per game. |
+
+**Scenery: the pastry shop**
+
+<img src="media/hands-off-the-cake-scenery.svg" width="480" alt="The pastry shop">
+
+**Soundtrack:** Tiptoeing plucked strings that turn into a chase.
+
+- ▶ [Introduction](../../packages/games/hands-off-the-cake/ui/audio/cake-intro.mp3?raw=true)
+- ▶ [Choosing a treat](../../packages/games/hands-off-the-cake/ui/audio/cake-write.mp3?raw=true)
+- ▶ [Looking for the thief](../../packages/games/hands-off-the-cake/ui/audio/cake-guess.mp3?raw=true)
+- ▶ [Final scoreboard](../../packages/games/hands-off-the-cake/ui/audio/cake-final.mp3?raw=true)
+
+**Effects:** [card slap](../../packages/games/hands-off-the-cake/ui/audio/card-slap.mp3?raw=true) · [card deal](../../packages/games/hands-off-the-cake/ui/audio/card-deal.mp3?raw=true) · [card turn](../../packages/games/hands-off-the-cake/ui/audio/card-turn.mp3?raw=true) · [player done](../../packages/games/hands-off-the-cake/ui/audio/player-done.mp3?raw=true) · [ballot drop](../../packages/games/hands-off-the-cake/ui/audio/ballot-drop.mp3?raw=true) · [vote land](../../packages/games/hands-off-the-cake/ui/audio/vote-land.mp3?raw=true) · [point tick](../../packages/games/hands-off-the-cake/ui/audio/point-tick.mp3?raw=true) · [drum roll](../../packages/games/hands-off-the-cake/ui/audio/drum-roll.mp3?raw=true) · [win sting](../../packages/games/hands-off-the-cake/ui/audio/win-sting.mp3?raw=true) · [fanfare](../../packages/games/hands-off-the-cake/ui/audio/fanfare.mp3?raw=true) · [countdown](../../packages/games/hands-off-the-cake/ui/audio/countdown.mp3?raw=true) · [page flip](../../packages/games/hands-off-the-cake/ui/audio/page-flip.mp3?raw=true)
+
+## That Wasn’t Me
+
+_Das war ich nicht_ · _Não fui eu_ · downloaded in the lobby
+
+Answer honestly, but write like a friend so they get the blame.
+
+<img src="media/that-wasnt-me.webp" width="640" alt="That Wasn’t Me: one round on the shared screen">
+
+|                                      On a phone                                       | How to play                                                                                                                                                                                                                                                                                                                |
+| :-----------------------------------------------------------------------------------: | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| <img src="media/that-wasnt-me-phone.png" width="200" alt="That Wasn’t Me on a phone"> | 1. A personal question appears. Answer it truthfully on your phone.<br><br>2. Your phone names a friend. Word your answer as they would, to frame them.<br><br>3. All answers appear without names. Match each one to a player.<br><br>4. 100 for each right match, and 100 for each player who blames your framed friend. |
+
+**Scenery: the masked ball**
+
+<img src="media/that-wasnt-me-scenery.svg" width="480" alt="The masked ball">
+
+**Soundtrack:** A sneaky tango for violin, clarinet and piano.
+
+- ▶ [Introduction](../../packages/games/that-wasnt-me/ui/audio/masks-intro.mp3?raw=true)
+- ▶ [Writing answers](../../packages/games/that-wasnt-me/ui/audio/masks-write.mp3?raw=true)
+- ▶ [Unmasking](../../packages/games/that-wasnt-me/ui/audio/masks-guess.mp3?raw=true)
+- ▶ [Final scoreboard](../../packages/games/that-wasnt-me/ui/audio/masks-final.mp3?raw=true)
+
+**Effects:** [card slap](../../packages/games/that-wasnt-me/ui/audio/card-slap.mp3?raw=true) · [card deal](../../packages/games/that-wasnt-me/ui/audio/card-deal.mp3?raw=true) · [card turn](../../packages/games/that-wasnt-me/ui/audio/card-turn.mp3?raw=true) · [player done](../../packages/games/that-wasnt-me/ui/audio/player-done.mp3?raw=true) · [ballot drop](../../packages/games/that-wasnt-me/ui/audio/ballot-drop.mp3?raw=true) · [vote land](../../packages/games/that-wasnt-me/ui/audio/vote-land.mp3?raw=true) · [point tick](../../packages/games/that-wasnt-me/ui/audio/point-tick.mp3?raw=true) · [drum roll](../../packages/games/that-wasnt-me/ui/audio/drum-roll.mp3?raw=true) · [win sting](../../packages/games/that-wasnt-me/ui/audio/win-sting.mp3?raw=true) · [fanfare](../../packages/games/that-wasnt-me/ui/audio/fanfare.mp3?raw=true) · [countdown](../../packages/games/that-wasnt-me/ui/audio/countdown.mp3?raw=true) · [page flip](../../packages/games/that-wasnt-me/ui/audio/page-flip.mp3?raw=true)
+
+## Nobody Leaves the Attic
+
+_Niemand verlässt den Dachboden_ · _Ninguém sai do sótão_ · downloaded in the lobby
+
+Write a horror story together, one line at a time, and try to stay alive.
+
+<img src="media/nobody-leaves-the-attic.webp" width="640" alt="Nobody Leaves the Attic: one round on the shared screen">
+
+|                                                On a phone                                                | How to play                                                                                                                                                                                                                                                                                                                        |
+| :------------------------------------------------------------------------------------------------------: | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| <img src="media/nobody-leaves-the-attic-phone.png" width="200" alt="Nobody Leaves the Attic on a phone"> | 1. A horror story, five chapters long. Write the next line, then vote for the best.<br><br>2. The winning line joins the story, and its author picks who gets caught.<br><br>3. Caught? You are a ghost. Ghosts pick a word the living must use.<br><br>4. A ghost who wins comes back to life. Stay alive to the end for a bonus. |
+
+**Scenery: the haunted attic**
+
+<img src="media/nobody-leaves-the-attic-scenery.svg" width="480" alt="The haunted attic">
+
+**Soundtrack:** A slow lullaby on a wheezy organ and a music box.
+
+- ▶ [Introduction](../../packages/games/nobody-leaves-the-attic/ui/audio/attic-intro.mp3?raw=true)
+- ▶ [Writing the story](../../packages/games/nobody-leaves-the-attic/ui/audio/attic-write.mp3?raw=true)
+- ▶ [Voting](../../packages/games/nobody-leaves-the-attic/ui/audio/attic-guess.mp3?raw=true)
+- ▶ [Final scoreboard](../../packages/games/nobody-leaves-the-attic/ui/audio/attic-final.mp3?raw=true)
+
+**Effects:** [card slap](../../packages/games/nobody-leaves-the-attic/ui/audio/card-slap.mp3?raw=true) · [card deal](../../packages/games/nobody-leaves-the-attic/ui/audio/card-deal.mp3?raw=true) · [player done](../../packages/games/nobody-leaves-the-attic/ui/audio/player-done.mp3?raw=true) · [ballot drop](../../packages/games/nobody-leaves-the-attic/ui/audio/ballot-drop.mp3?raw=true) · [drum roll](../../packages/games/nobody-leaves-the-attic/ui/audio/drum-roll.mp3?raw=true) · [win sting](../../packages/games/nobody-leaves-the-attic/ui/audio/win-sting.mp3?raw=true) · [fanfare](../../packages/games/nobody-leaves-the-attic/ui/audio/fanfare.mp3?raw=true) · [countdown](../../packages/games/nobody-leaves-the-attic/ui/audio/countdown.mp3?raw=true) · [page flip](../../packages/games/nobody-leaves-the-attic/ui/audio/page-flip.mp3?raw=true)
+
+## Couch Court
+
+_Das Sofagericht_ · _Tribunal do Sofá_ · downloaded in the lobby
+
+Two players argue a silly case out loud, and everyone else is the jury.
+
+<img src="media/couch-court.webp" width="640" alt="Couch Court: one round on the shared screen">
+
+|                                    On a phone                                    | How to play                                                                                                                                                                                                                                                                                                              |
+| :------------------------------------------------------------------------------: | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| <img src="media/couch-court-phone.png" width="200" alt="Couch Court on a phone"> | 1. Each trial has a silly charge and two lawyers: one accuses, one defends.<br><br>2. Everyone else is the jury, and names one object found at the scene.<br><br>3. The lawyers argue out loud, and must use the objects they are given.<br><br>4. The jury votes. Votes are points, and the best object earns some too. |
+
+**Scenery: the courtroom**
+
+<img src="media/couch-court-scenery.svg" width="480" alt="The courtroom">
+
+**Soundtrack:** A march far too grand for the case.
+
+- ▶ [Introduction](../../packages/games/couch-court/ui/audio/court-intro.mp3?raw=true)
+- ▶ [Gathering evidence](../../packages/games/couch-court/ui/audio/court-write.mp3?raw=true)
+- ▶ [Pleading and voting](../../packages/games/couch-court/ui/audio/court-guess.mp3?raw=true)
+- ▶ [Final scoreboard](../../packages/games/couch-court/ui/audio/court-final.mp3?raw=true)
+
+**Effects:** [card slap](../../packages/games/couch-court/ui/audio/card-slap.mp3?raw=true) · [card deal](../../packages/games/couch-court/ui/audio/card-deal.mp3?raw=true) · [player done](../../packages/games/couch-court/ui/audio/player-done.mp3?raw=true) · [ballot drop](../../packages/games/couch-court/ui/audio/ballot-drop.mp3?raw=true) · [drum roll](../../packages/games/couch-court/ui/audio/drum-roll.mp3?raw=true) · [win sting](../../packages/games/couch-court/ui/audio/win-sting.mp3?raw=true) · [fanfare](../../packages/games/couch-court/ui/audio/fanfare.mp3?raw=true) · [countdown](../../packages/games/couch-court/ui/audio/countdown.mp3?raw=true) · [page flip](../../packages/games/couch-court/ui/audio/page-flip.mp3?raw=true)
+
+## I Saw Everything
+
+_Ich hab alles gesehen_ · _Eu vi tudo_ · downloaded in the lobby
+
+Watch a parade go by once, then decide whether to believe the witness.
+
+<img src="media/i-saw-everything.webp" width="640" alt="I Saw Everything: one round on the shared screen">
+
+|                                         On a phone                                         | How to play                                                                                                                                                                                                                                                                          |
+| :----------------------------------------------------------------------------------------: | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| <img src="media/i-saw-everything-phone.png" width="200" alt="I Saw Everything on a phone"> | 1. A parade passes by, once. Watch closely!<br><br>2. One of you is the star witness, who sees the right answer and may lie.<br><br>3. Everyone else picks an answer. Believe the witness, or not.<br><br>4. Right answers score. The witness scores for everyone who gets it wrong. |
+
+**Scenery: the witness parade**
+
+<img src="media/i-saw-everything-scenery.svg" width="480" alt="The witness parade">
+
+**Soundtrack:** A street samba with a deep drum, shaker, bells and a whistle.
+
+- ▶ [Introduction](../../packages/games/i-saw-everything/ui/audio/parade-intro.mp3?raw=true)
+- ▶ [Watching the parade](../../packages/games/i-saw-everything/ui/audio/parade-write.mp3?raw=true)
+- ▶ [Questioning the witness](../../packages/games/i-saw-everything/ui/audio/parade-guess.mp3?raw=true)
+- ▶ [Final scoreboard](../../packages/games/i-saw-everything/ui/audio/parade-final.mp3?raw=true)
+
+**Effects:** [card slap](../../packages/games/i-saw-everything/ui/audio/card-slap.mp3?raw=true) · [card deal](../../packages/games/i-saw-everything/ui/audio/card-deal.mp3?raw=true) · [player done](../../packages/games/i-saw-everything/ui/audio/player-done.mp3?raw=true) · [ballot drop](../../packages/games/i-saw-everything/ui/audio/ballot-drop.mp3?raw=true) · [drum roll](../../packages/games/i-saw-everything/ui/audio/drum-roll.mp3?raw=true) · [win sting](../../packages/games/i-saw-everything/ui/audio/win-sting.mp3?raw=true) · [fanfare](../../packages/games/i-saw-everything/ui/audio/fanfare.mp3?raw=true) · [countdown](../../packages/games/i-saw-everything/ui/audio/countdown.mp3?raw=true) · [page flip](../../packages/games/i-saw-everything/ui/audio/page-flip.mp3?raw=true)
+
+## Updating this page
+
+The pictures are made by playing each game with simulated phones. After changing how a game looks, or adding one, edit `tools/showcase` and this page, then run (needs [ffmpeg](https://ffmpeg.org/)):
+
+```powershell
+npm run build
+npx playwright install chromium
+npm run showcase
+```

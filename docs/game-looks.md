@@ -67,4 +67,5 @@ Then:
 - Make the writing music long: at least three sections of eight bars with another instrument in
   front, and set `sectionSeconds` and `musicStart` so each round starts somewhere else.
 - Add the game to `tools/preview-look/cli.ts` and run `npm run preview-look`.
+- Add it to `tools/showcase` and `docs/games/README.md`, then run `npm run showcase`.
 - Look at it with eight players, long answers and all three languages, at 1280x660 and 1920x1080.

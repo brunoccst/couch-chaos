@@ -8,6 +8,8 @@ Games are downloaded from the lobby, so a new install needs internet once. The f
 
 The first player to join holds the remote: their phone can also work the lobby, pause, mute, skip quiet moments and end a game, while they play like everyone else.
 
+**[See how it works](docs/features/README.md)**, feature by feature, and **[see all the games](docs/games/README.md)**, with animations, scenery and music.
+
 ## Status
 
 In development. The lobby and Bad Answers Only can be played, and have not yet been tried in a real game night.
@@ -38,6 +40,15 @@ npm run package            # Windows installer and portable app in apps/desktop/
 ```
 
 `npm run test:desktop` tests the desktop app itself. It needs a build first.
+
+## Pictures in the docs
+
+The animations on [How Couch Chaos works](docs/features/README.md) and [the games page](docs/games/README.md) are filmed from the built app. After a change that can be seen, film them again and commit them. This needs ffmpeg.
+
+```powershell
+npm run build
+npm run showcase
+```
 
 ## Music and sound effects
 
