@@ -56,27 +56,29 @@ const DRAWINGS: Record<string, () => string> = {
       ],
       '#e9e0d0',
     ),
-  pretzel: () =>
-    line(
-      'M38 90C4 66 14 26 40 30C62 34 68 66 88 88M82 90C116 66 106 26 80 30C58 34 52 66 32 88',
-      INK,
-      19,
-    ) +
-    line(
-      'M38 90C4 66 14 26 40 30C62 34 68 66 88 88M82 90C116 66 106 26 80 30C58 34 52 66 32 88',
-      '#c77d32',
-      11,
-    ) +
-    dots(
-      [
-        [30, 40],
-        [90, 40],
-        [60, 64],
-        [22, 62],
-        [98, 62],
-      ],
-      '#fff',
-    ),
+  // One rope of dough: two round loops, twisted once, with both ends pressed onto the bottom.
+  pretzel: () => {
+    const rope = (d: string) => line(d, INK, 19) + line(d, '#c77d32', 11);
+    return (
+      rope(
+        'M80 90C70 74 58 62 46 42C38 28 20 24 14 42C6 66 30 96 60 96C90 96 114 66 106 42C100 24 82 28 74 42C62 62 50 74 40 90',
+      ) +
+      // The second end lies over the first where they cross.
+      line('M68 52C62 61 56 68 50 75', INK, 19) +
+      line('M72 46C63 60 54 70 46 82', '#c77d32', 11) +
+      dots(
+        [
+          [24, 33],
+          [96, 33],
+          [14, 60],
+          [106, 60],
+          [50, 96],
+          [72, 95],
+        ],
+        '#fff',
+      )
+    );
+  },
   waffle: () =>
     shape(
       'M28 30H92V90H28Z',

@@ -171,3 +171,16 @@
   font-size: 2rem;
   line-height: 1.1;
 }
+
+/* With the wall clear, the words at the sides get wider and larger beside the drawing. */
+.screen[data-game='thats-not-a-horse'] .play.sided:not(.wide) {
+  grid-template-columns: minmax(0, 1.5fr) minmax(0, 2.3fr) minmax(0, 1.5fr);
+}
+
+.screen[data-game='thats-not-a-horse'] .play .instruction {
+  font-size: 2.3em;
+}
+
+.screen[data-game='thats-not-a-horse'] .play .tally {
+  font-size: 2em;
+}
