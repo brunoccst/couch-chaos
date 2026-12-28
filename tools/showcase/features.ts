@@ -63,44 +63,6 @@ function save(reel: Reel, name: string, width = 800): void {
   reel.save(`${media}/${name}.webp`, width);
 }
 
-test('lobby-settings', async ({ screen, openPhone }) => {
-  await prepare(screen);
-  await seat(openPhone, ['Ana', 'Ben', 'Cleo', 'Dan']);
-  const reel = new Reel(screen);
-  await reel.roll(() =>
-    steps(
-      () => screen.getByLabel('Rounds').selectOption('5'),
-      () => button(screen, 'Settings').click(),
-      () => screen.getByLabel('Calm animations').check(),
-      () => screen.locator('dialog select').selectOption('de'),
-      () => screen.locator('dialog .save').click(),
-      () => button(screen, 'Spieler verwalten').click(),
-      () =>
-        screen
-          .getByRole('listitem')
-          .filter({ hasText: 'Dan' })
-          .getByRole('button', { name: 'Entfernen' })
-          .click(),
-      () => screen.locator('dialog .save').click(),
-    ),
-  );
-  save(reel, 'lobby-settings', 640);
-});
-
-test('choose-game', async ({ screen, openPhone }) => {
-  await prepare(screen);
-  await seat(openPhone, ['Ana', 'Ben', 'Cleo']);
-  const reel = new Reel(screen);
-  await reel.roll(() =>
-    steps(
-      () => screen.getByTestId('game').click(),
-      () => screen.getByRole('button', { name: 'Suspiciously True', exact: true }).click(),
-      () => button(screen, 'Save').click(),
-    ),
-  );
-  save(reel, 'choose-game', 640);
-});
-
 test('remote', async ({ screen, openPhone }) => {
   await prepare(screen);
   const [ana] = await seat(openPhone, ['Ana', 'Ben', 'Cleo']);
