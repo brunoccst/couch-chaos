@@ -622,8 +622,10 @@ test('an update from an app with games fetches them, and every game can go', asy
     await expect.poll(phonePage, { timeout: 60_000 }).toContain('Without games');
     const screen = await sharedScreen();
     await screen.getByTestId('game').click({ timeout: 30_000 });
+    // In the list only: the button behind it names the chosen game too.
+    const list = screen.getByRole('dialog');
     for (const name of first) {
-      await expect(screen.getByRole('button', { name, exact: true })).toBeVisible({
+      await expect(list.getByRole('button', { name, exact: true })).toBeVisible({
         timeout: 60_000,
       });
     }
@@ -643,11 +645,12 @@ test('an update from an app with games fetches them, and every game can go', asy
     // The list is asked for again, as the day's look for updates is over.
     await empty.getByRole('button', { name: 'Check for game updates' }).click({ timeout: 30_000 });
     await empty.getByRole('button', { name: /^Download all/ }).click({ timeout: 60_000 });
-    await expect(empty.getByRole('button', { name: 'Tap First', exact: true })).toBeVisible({
+    const all = empty.getByRole('dialog');
+    await expect(all.getByRole('button', { name: 'Tap First', exact: true })).toBeVisible({
       timeout: 180_000,
     });
     for (const name of first) {
-      await expect(empty.getByRole('button', { name, exact: true })).toBeVisible();
+      await expect(all.getByRole('button', { name, exact: true })).toBeVisible();
     }
   } finally {
     release = null;
