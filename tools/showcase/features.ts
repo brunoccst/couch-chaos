@@ -63,36 +63,6 @@ function save(reel: Reel, name: string, width = 800): void {
   reel.save(`${media}/${name}.webp`, width);
 }
 
-test('join', async ({ screen, openPhone }) => {
-  await prepare(screen);
-  await seat(openPhone, ['Ben', 'Cleo']);
-  const phone = await phoneWithTaps(openPhone);
-  const reel = new Reel(screen, phone);
-  await reel.roll(() =>
-    steps(
-      () => phone.getByRole('textbox').pressSequentially('Ana', { delay: 180 }),
-      () => button(phone, 'Join').click(),
-      () => wait(1200),
-    ),
-  );
-  save(reel, 'join');
-});
-
-test('reconnect', async ({ screen, openPhone }) => {
-  await prepare(screen);
-  const [ana] = await seat(openPhone, ['Ana', 'Ben', 'Cleo']);
-  const reel = new Reel(screen, ana!);
-  await reel.roll(() =>
-    steps(
-      () => ana!.goto('about:blank'),
-      () => wait(1500),
-      () => ana!.goBack(),
-      () => wait(1500),
-    ),
-  );
-  save(reel, 'reconnect');
-});
-
 test('lobby-settings', async ({ screen, openPhone }) => {
   await prepare(screen);
   await seat(openPhone, ['Ana', 'Ben', 'Cleo', 'Dan']);

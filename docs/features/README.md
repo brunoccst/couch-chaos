@@ -26,17 +26,21 @@ Players join, read how to play, write an answer, vote, and see who won. This is 
 
 ## Join a game
 
-Scan the QR code, type a name and tap **Join**. No app or account is needed. Each player gets a character.
+Scan the QR code, type a name and tap **Join**. No app or account is needed. Each player gets a character. If the name is taken, the phone offers another.
 
-<img src="media/join.webp" width="800" alt="A phone joins, and its character appears on the shared screen">
+<a href="https://brunoccst.github.io/couch-chaos/#join"><img src="../demos/join.webp" width="800" alt="Three phones join, the last one as Ben 2, and their characters appear on the shared screen"></a>
+
+▶ **[Watch it with sound](https://brunoccst.github.io/couch-chaos/#join)** (14 seconds, 0.3 MB)
 
 Sounds: ▶ [lobby music](../../packages/web/src/shared/audio/lobby.mp3?raw=true), and a pop for each seat: ▶ [1](../../packages/web/src/shared/audio/pop-1.mp3?raw=true) · [2](../../packages/web/src/shared/audio/pop-2.mp3?raw=true) · [3](../../packages/web/src/shared/audio/pop-3.mp3?raw=true) · [4](../../packages/web/src/shared/audio/pop-4.mp3?raw=true) · [5](../../packages/web/src/shared/audio/pop-5.mp3?raw=true) · [6](../../packages/web/src/shared/audio/pop-6.mp3?raw=true) · [7](../../packages/web/src/shared/audio/pop-7.mp3?raw=true) · [8](../../packages/web/src/shared/audio/pop-8.mp3?raw=true)
 
 ## Come back after losing the connection
 
-If a phone locks, reloads or drops off the Wi-Fi, its character falls asleep and keeps the seat. Opening the page again brings the player back.
+If a phone locks, reloads or drops off the Wi-Fi, its character falls asleep and keeps the seat. Opening the page again brings the player back. A phone that has forgotten its player, or a different one, can type the same name and tap **That’s me**.
 
-<img src="media/reconnect.webp" width="800" alt="A phone leaves and returns, and keeps its seat">
+<a href="https://brunoccst.github.io/couch-chaos/#reconnect"><img src="../demos/reconnect.webp" width="800" alt="A phone locks and returns, then takes its seat back with That’s me"></a>
+
+▶ **[Watch it with sound](https://brunoccst.github.io/couch-chaos/#reconnect)** (21 seconds, 0.5 MB)
 
 ## Choose a game
 

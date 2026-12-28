@@ -17,25 +17,32 @@ const press = (page: Page, name: string) => page.getByRole('button', { name, exa
 
 test.use({ launchOptions: { args: ['--autoplay-policy=no-user-gesture-required'] } });
 
-test('play-a-round', async ({ screen, openPhone }) => {
+/** The shared screen, at the size it is filmed, with its sound being recorded. */
+async function shared(screen: Page): Promise<void> {
   await listen(screen.context());
   await screen.setViewportSize({ width: 1280, height: 800 });
   await screen.reload();
   await expect(screen.getByTestId('game')).toBeVisible();
+}
 
-  const phone = async () => {
-    const page = await openPhone();
-    await showTaps(page.context());
-    await page.reload();
-    return page;
-  };
+/** A phone that rings where it is tapped. */
+async function phoneWithTaps(openPhone: () => Promise<Page>): Promise<Page> {
+  const page = await openPhone();
+  await showTaps(page.context());
+  await page.reload();
+  return page;
+}
+
+test('play-a-round', async ({ screen, openPhone }) => {
+  await shared(screen);
+
   const others: Page[] = [];
   for (const name of ['Ben', 'Cleo']) {
-    const page = await phone();
+    const page = await phoneWithTaps(openPhone);
     await join(page, name);
     others.push(page);
   }
-  const ana = await phone();
+  const ana = await phoneWithTaps(openPhone);
   const all = [ana, ...others];
 
   const film = new Film(screen, ana);
@@ -75,4 +82,71 @@ test('play-a-round', async ({ screen, openPhone }) => {
   await expect(screen.getByTestId('cards')).toContainText('Winner', { timeout: 40_000 });
   await wait(6000);
   console.log(await film.save(`${media}/play-a-round`));
+});
+
+test('join', async ({ screen, openPhone }) => {
+  await shared(screen);
+  const ben = await phoneWithTaps(openPhone);
+  const cleo = await phoneWithTaps(openPhone);
+  const phone = await phoneWithTaps(openPhone);
+
+  const film = new Film(screen, phone);
+  await film.start();
+  await wait(2500);
+  await join(ben, 'Ben');
+  await wait(1500);
+  await join(cleo, 'Cleo');
+  await wait(2000);
+  // A name that is already at the table, so the phone offers another.
+  await phone.getByRole('textbox').pressSequentially('Ben', { delay: 250 });
+  await wait(500);
+  await press(phone, 'Join');
+  await wait(2500);
+  await press(phone, 'Join as “Ben 2”');
+  await expect(phone.getByText('You’re in!')).toBeVisible();
+  await wait(3500);
+  console.log(await film.save(`${media}/join`));
+});
+
+test('reconnect', async ({ screen, openPhone }) => {
+  await shared(screen);
+  const phones: Page[] = [];
+  for (const name of ['Ana', 'Ben', 'Cleo']) {
+    const page = await phoneWithTaps(openPhone);
+    await join(page, name);
+    await expect(page.getByText('You’re in!')).toBeVisible();
+    phones.push(page);
+  }
+  const ana = phones[0]!;
+  const address = ana.url();
+  // Leaving the page drops the connection, as a locked phone does. A dark picture stands for it.
+  const lock = async () => {
+    await ana.goto('about:blank');
+    await ana.evaluate(() => {
+      document.body.style.background = '#000';
+    });
+  };
+
+  const film = new Film(screen, ana);
+  await film.start();
+  await wait(2500);
+  await lock();
+  await wait(4000);
+  await ana.goto(address);
+  await expect(ana.getByText('You’re in!')).toBeVisible();
+  await wait(3500);
+
+  // The same again, but the phone has forgotten who it was, like a different phone would.
+  await ana.evaluate(() => localStorage.clear());
+  await lock();
+  await wait(2500);
+  await ana.goto(address);
+  await wait(1500);
+  await ana.getByRole('textbox').pressSequentially('Ana', { delay: 250 });
+  await press(ana, 'Join');
+  await wait(2500);
+  await press(ana, 'That’s me');
+  await expect(ana.getByText('You’re in!')).toBeVisible();
+  await wait(3500);
+  console.log(await film.save(`${media}/reconnect`));
 });
