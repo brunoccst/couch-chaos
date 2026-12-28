@@ -135,6 +135,24 @@ export function addLaughs(
   return next;
 }
 
+/**
+ * True if no player here can still give a laugh. Only players who picked an answer, and those
+ * in `alsoMay`, ever can.
+ */
+export function laughsAreIn(
+  state: { participants: readonly PlayerId[]; laughs: Record<PlayerId, string> },
+  players: readonly { id: PlayerId; connected: boolean }[],
+  cards: readonly Choice[],
+): boolean {
+  return players.every(
+    ({ id, connected }) =>
+      !connected ||
+      !state.participants.includes(id) ||
+      state.laughs[id] !== undefined ||
+      cards.every((card) => card.authors.includes(id)),
+  );
+}
+
 /** A record without the entries of players who are no longer there. */
 export function onlyPlayers<Value>(
   record: Record<PlayerId, Value>,

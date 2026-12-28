@@ -1,9 +1,14 @@
 import {
+  holdRemote,
+  leaveRemote,
+  NO_REMOTE,
+  passRemote,
   Session,
   type GameModule,
   type Language,
   type Player,
   type PlayerId,
+  type Remote,
 } from '@couch-chaos/core';
 import {
   parseClientMessage,
@@ -14,6 +19,7 @@ import {
   type Library,
   type LibraryRequest,
   type PlayerView,
+  type ScreenSettings,
   type ScreenView,
 } from '@couch-chaos/protocol';
 
@@ -84,6 +90,10 @@ interface Saved {
   selected: string | null;
   game: string;
   library: Library | null;
+  remote: Remote;
+  pausedBy: string | null;
+  screen: ScreenSettings | null;
+  screenRev: number;
 }
 
 /** A game that can be chosen in the lobby. */
@@ -139,6 +149,21 @@ export function createHost(ports: HostPorts, options: HostOptions): Host {
   let addresses: string[] = [];
   let selected: string | null = null;
   let wakingAt: number | null = null;
+  let remote: Remote = NO_REMOTE;
+  /** Who may use the remote now, and when that changes by itself. */
+  let holder: PlayerId | null = null;
+  let remoteWakeAt: number | null = null;
+  let pausedBy: string | null = null;
+  /** How the host device's own screen sounds and moves. */
+  let screen: ScreenSettings | null = null;
+  let screenRev = 0;
+
+  function syncRemote(): void {
+    const held = holdRemote(remote, session.players, ports.now());
+    remote = held.remote;
+    holder = held.holder;
+    remoteWakeAt = held.wakeAt;
+  }
 
   function sessionView() {
     const intro =
@@ -155,6 +180,7 @@ export function createHost(ports: HostPorts, options: HostOptions): Host {
       turn: session.turn,
       clock: session.clock(),
       pause: session.pause,
+      pausedBy: session.pause === 'host' ? pausedBy : null,
       intro,
     };
   }
@@ -182,26 +208,29 @@ export function createHost(ports: HostPorts, options: HostOptions): Host {
     return [...keys].map((key) => ({ code: codeFor(key), allowed: allowedScreens.has(key) }));
   }
 
+  const screenPlayers = () =>
+    session.players.map(({ id, name, seat, connected }) => ({ id, name, seat, connected }));
+
+  const installed = () =>
+    [...games.values()].map(({ module, names = {}, removable = false, path }) => ({
+      id: module.id,
+      names,
+      removable,
+      ...(path && { path }),
+    }));
+
   function screenView(connection: Connection): ScreenView {
     const controls = canControl(connection);
     const { local, screenKey } = connection;
     return {
       ...sessionView(),
       language: session.language,
-      players: session.players.map(({ id, name, seat, connected }) => ({
-        id,
-        name,
-        seat,
-        connected,
-      })),
+      players: screenPlayers(),
+      remote: holder,
+      screenSettings: local ? { rev: screenRev, values: screen } : null,
       rounds: session.rounds,
       roundChoices: session.roundChoices(),
-      games: [...games.values()].map(({ module, names = {}, removable = false, path }) => ({
-        id: module.id,
-        names,
-        removable,
-        ...(path && { path }),
-      })),
+      games: installed(),
       selectedGame: chosen.module.id,
       library: controls ? library : null,
       standings: session.standings(),
@@ -229,6 +258,20 @@ export function createHost(ports: HostPorts, options: HostOptions): Host {
       rank: session.phase === 'final' ? standing.rank : null,
       gamePath: chosen.path ?? '',
       game: session.playerGame(player.id),
+      remote:
+        player.id === holder
+          ? {
+              canSkip: session.skipIsHarmless(),
+              canStart: session.canStart(),
+              language: session.language,
+              players: screenPlayers(),
+              games: installed(),
+              selectedGame: chosen.module.id,
+              rounds: session.rounds,
+              roundChoices: session.roundChoices(),
+              screen,
+            }
+          : null,
     };
   }
 
@@ -242,12 +285,14 @@ export function createHost(ports: HostPorts, options: HostOptions): Host {
   }
 
   function updateAll(): void {
+    syncRemote();
     for (const [id, connection] of connections) update(id, connection);
     scheduleWake();
   }
 
   function scheduleWake(): void {
-    const next = session.wakeAt();
+    const times = [session.wakeAt(), remoteWakeAt].filter((time) => time !== null);
+    const next = times.length > 0 ? Math.min(...times) : null;
     if (next === wakingAt) return;
     wakingAt = next;
     ports.wakeAt(next);
@@ -324,8 +369,58 @@ export function createHost(ports: HostPorts, options: HostOptions): Host {
     seat(id, connection, player);
   }
 
-  /** Returns true if something visible changed. */
-  function control(message: ControlMessage): boolean {
+  /** What the player with the remote may ask for, at this moment. */
+  function remoteMay(playerId: PlayerId, message: ControlMessage): boolean {
+    syncRemote();
+    if (playerId !== holder) return false;
+    switch (message.type) {
+      case 'set-language':
+      case 'set-rounds':
+      case 'select-game':
+      case 'start':
+        return session.phase === 'lobby';
+      case 'remove-player':
+        return session.phase === 'lobby' && message.playerId !== playerId;
+      case 'play-again':
+        return session.phase === 'final';
+      case 'skip':
+        return session.skipIsHarmless();
+      case 'pause':
+      case 'resume':
+      case 'to-lobby':
+      case 'pass-remote':
+      case 'set-screen':
+        return true;
+      // Downloads, updates, the network and other screens stay on the shared screen.
+      case 'library':
+      case 'select-address':
+      case 'allow-screen':
+        return false;
+    }
+  }
+
+  /** `by` is the player with the remote, or null for a shared screen. */
+  function changeScreen(settings: Partial<ScreenSettings>, by: Player | null): boolean {
+    const { music, effects, muted, calm } = { ...screen, ...settings };
+    // The screen itself sends all of them first.
+    if (music === undefined || effects === undefined) return false;
+    if (muted === undefined || calm === undefined) return false;
+    screen = { music, effects, muted, calm };
+    if (by) screenRev += 1;
+    return true;
+  }
+
+  function handRemote(playerId: PlayerId): boolean {
+    if (!session.players.some((player) => player.id === playerId && player.connected)) return false;
+    remote = passRemote(playerId);
+    return true;
+  }
+
+  /**
+   * Returns true if something visible changed. `by` is the player with the remote, or null
+   * for a shared screen.
+   */
+  function control(message: ControlMessage, by: Player | null): boolean {
     switch (message.type) {
       case 'set-language':
         return session.setLanguage(message.language);
@@ -353,8 +448,11 @@ export function createHost(ports: HostPorts, options: HostOptions): Host {
         return session.playAgain();
       case 'skip':
         return session.skip(message.turn);
-      case 'pause':
-        return session.setPaused(true);
+      case 'pause': {
+        const paused = session.setPaused(true);
+        if (paused) pausedBy = by?.name ?? null;
+        return paused;
+      }
       case 'resume':
         return session.setPaused(false);
       case 'to-lobby':
@@ -363,6 +461,10 @@ export function createHost(ports: HostPorts, options: HostOptions): Host {
         return removePlayer(message.playerId);
       case 'allow-screen':
         return allowScreen(message.code, message.allowed);
+      case 'pass-remote':
+        return handRemote(message.playerId);
+      case 'set-screen':
+        return changeScreen(message.settings, by);
     }
   }
 
@@ -381,6 +483,7 @@ export function createHost(ports: HostPorts, options: HostOptions): Host {
       ports.send(id, { type: 'removed' });
       ports.close(id);
     }
+    remote = leaveRemote(remote, session.players, playerId);
     return session.remove(playerId);
   }
 
@@ -416,14 +519,21 @@ export function createHost(ports: HostPorts, options: HostOptions): Host {
           if (connection.playerId === undefined) return;
           if (session.command(connection.playerId, message.command)) updateAll();
           return;
-        default:
-          if (!canControl(connection) || (message.type === 'allow-screen' && !connection.local)) {
-            refuse(id, message.id, 'not-allowed');
-          } else if (control(message)) {
-            updateAll();
-          } else {
-            update(id, connection);
-          }
+        default: {
+          const by =
+            connection.playerId === undefined
+              ? null
+              : (session.players.find((player) => player.id === connection.playerId) ?? null);
+          const allowed = by
+            ? remoteMay(by.id, message)
+            : canControl(connection) &&
+              (message.type !== 'allow-screen' || connection.local) &&
+              // A second screen has its own sound and animations.
+              (message.type !== 'set-screen' || connection.local);
+          if (!allowed) refuse(id, message.id, 'not-allowed');
+          else if (control(message, by)) updateAll();
+          else update(id, connection);
+        }
       }
     },
 
@@ -440,7 +550,8 @@ export function createHost(ports: HostPorts, options: HostOptions): Host {
     wake() {
       // A timer that fires early is set again.
       wakingAt = null;
-      if (session.wake()) updateAll();
+      const changed = session.wake();
+      if (changed || (remoteWakeAt !== null && ports.now() >= remoteWakeAt)) updateAll();
       else scheduleWake();
     },
 
@@ -455,6 +566,10 @@ export function createHost(ports: HostPorts, options: HostOptions): Host {
         selected,
         game: chosen.module.id,
         library,
+        remote,
+        pausedBy,
+        screen,
+        screenRev,
       };
       return JSON.stringify(saved);
     },
@@ -471,6 +586,11 @@ export function createHost(ports: HostPorts, options: HostOptions): Host {
       for (const [key, code] of saved.screenCodes) screenCodes.set(key, code);
       addresses = saved.addresses;
       selected = saved.selected;
+      remote = saved.remote ?? NO_REMOTE;
+      pausedBy = saved.pausedBy ?? null;
+      screen = saved.screen ?? null;
+      screenRev = saved.screenRev ?? 0;
+      syncRemote();
       scheduleWake();
     },
 

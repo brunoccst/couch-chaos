@@ -349,6 +349,8 @@ export function createBadAnswers(
       }
     },
 
+    nobodyBusy: (state) => state.stage === 'prompt' || state.stage === 'results',
+
     screenView(state, context) {
       const done = state.stage === 'answer' ? state.submitted : state.votes;
       const hidden = state.stage === 'prompt' || state.stage === 'answer';

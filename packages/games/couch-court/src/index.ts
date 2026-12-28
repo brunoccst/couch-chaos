@@ -411,6 +411,8 @@ export function createCourt(content: Content): GameModule<State, Command, Screen
       }
     },
 
+    nobodyBusy: (state) => state.stage === 'verdict' || state.stage === 'closed',
+
     screenView(state, context) {
       const judged = ['verdict', 'exhibit', 'closed'].includes(state.stage);
       const shown = (object: Evidence): ShownEvidence => ({

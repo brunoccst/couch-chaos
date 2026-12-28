@@ -57,6 +57,8 @@ function Phone() {
           setState({ at: 'seated', view: message.view });
           return;
         case 'error': {
+          // A press of the remote that came too late. The next view shows how things stand.
+          if (message.code === 'not-allowed') return;
           pending.current = null;
           // The host restarted or no longer knows this phone.
           if (message.code === 'unknown-player') save('token', null);

@@ -4,6 +4,7 @@ import {
   answerText,
   cardsOfPlayers,
   cleanText,
+  laughsAreIn,
   makeChoices,
   nearlySame,
   onlyPlayers,
@@ -526,6 +527,12 @@ export function createThatsNotAHorse(
           return next(state, context, true);
       }
     },
+
+    nobodyBusy: (state, context) =>
+      state.stage === 'laughs' ||
+      // Skipping the reveal shows every card. After that, someone may still want to laugh.
+      (state.stage === 'reveal' &&
+        (!complete(state) || laughsAreIn(state, context.players, state.cards))),
 
     screenView(state, context) {
       const showing =

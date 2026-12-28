@@ -161,9 +161,11 @@ describe('screens', () => {
     expect(lobby().language).toBe('en');
   });
 
-  it('does not let a phone control the game', () => {
+  it('does not let a phone without the remote control the game', () => {
     phone('a', 'Ana');
-    send('a', { type: 'set-language', id: '1', language: 'de' });
-    expect(last('a', 'error')).toMatchObject({ code: 'not-allowed' });
+    phone('b', 'Ben');
+    send('b', { type: 'set-language', id: '1', language: 'de' });
+    expect(last('b', 'error')).toMatchObject({ code: 'not-allowed' });
+    expect(lobby().language).toBe('en');
   });
 });

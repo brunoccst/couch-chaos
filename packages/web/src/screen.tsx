@@ -9,6 +9,7 @@ import { useMotion } from './motion/motion.tsx';
 import { Game, ViewOnly } from './screen-game.tsx';
 import { Backdrop } from './shared/art/art.tsx';
 import { gameLook, SceneChange } from './shared/game-look.tsx';
+import { useHostScreen } from './sound/host-screen.ts';
 import { SoundControls, useSound } from './sound/sound.tsx';
 import { useGame } from './shared/use-game.ts';
 import { load, save } from './storage.ts';
@@ -36,8 +37,13 @@ function Screen() {
   const language = view?.language ?? pickLanguage(navigator.languages);
   const text = MESSAGES[language];
   const game = useGame(view?.gamePath, view?.phase === 'lobby');
-  const sound = useSound(view, game?.sound ?? null);
-  const motion = useMotion(`${view?.phase} ${view && game?.moment(view)} ${view?.players.length}`);
+  const ownSound = useSound(view, game?.sound ?? null);
+  const ownMotion = useMotion(
+    `${view?.phase} ${view && game?.moment(view)} ${view?.players.length}`,
+  );
+  const { sound, motion } = useHostScreen(view, ownSound, ownMotion, (message) =>
+    connection.current?.send(message),
+  );
 
   useEffect(() => {
     const current = connect({

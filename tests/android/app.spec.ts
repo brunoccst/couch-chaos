@@ -137,6 +137,9 @@ async function sharedScreen(url = HOST_URL): Promise<Page> {
 const players = (screen: Page) => screen.getByTestId('players').getByRole('listitem');
 
 test.beforeAll(async () => {
+  // Updates are unpacked in memory, so a failure is easier to read with the app's limit at hand.
+  const limit = (name: string) => adb('shell', 'getprop', `dalvik.vm.${name}`).toString().trim();
+  console.log(`App heap: ${limit('heapsize')}, without largeHeap ${limit('heapgrowthlimit')}`);
   browser = await chromium.launch();
   // Needed to end the engine's process. This restarts adb, so it comes before the forwarding.
   // adb sometimes refuses the first time on a freshly started emulator.
@@ -257,9 +260,12 @@ test('back closes an open card, and offers to close the app when none is open', 
   // On the tablet itself, since "back" reaches no other screen.
   await shows('Ana');
   await shows('Bad Answers Only');
-  const button = middleOf(onScreen(), 'Bad Answers Only');
-  if (!button) throw new Error('No button for the game on screen');
-  adb('shell', 'input', 'tap', ...button);
+  // A slow emulator can fail to tell what is on screen just then, so it is asked until it does.
+  let button: string[] | null = null;
+  await expect
+    .poll(() => (button = middleOf(onScreen(), 'Bad Answers Only')), { timeout: 30_000 })
+    .not.toBeNull();
+  adb('shell', 'input', 'tap', ...button!);
   await shows('Choose a game');
 
   back();

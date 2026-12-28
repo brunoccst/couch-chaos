@@ -275,6 +275,8 @@ export function createHandsOffTheCake(
       }
     },
 
+    nobodyBusy: (state) => state.stage === 'reveal',
+
     screenView(state, context) {
       const acted = state.stage === 'announce' ? state.announced : state.grabs;
       return {

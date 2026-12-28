@@ -50,6 +50,11 @@ export interface GameModule<State, Command, ScreenGame, PlayerGame> {
   parseCommand(data: unknown): Command | null;
   start(context: GameContext): GameStep<State>;
   handle(state: State, event: GameEvent<Command>, context: GameContext): GameStep<State>;
+  /**
+   * True while nobody has anything to do or to memorise, so that the player with the remote
+   * may skip. Left out, that player can only skip the introduction.
+   */
+  nobodyBusy?(state: State, context: GameContext): boolean;
   /** Must not contain anything that players may not see yet. */
   screenView(state: State, context: GameContext): ScreenGame;
   playerView(state: State, playerId: PlayerId, context: GameContext): PlayerGame;

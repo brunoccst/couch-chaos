@@ -1,5 +1,12 @@
 import { describe, expect, it } from 'vitest';
-import { answerText, comparable, makeChoices, MIN_CHOICES, nearlySame } from './guessing.ts';
+import {
+  answerText,
+  comparable,
+  laughsAreIn,
+  makeChoices,
+  MIN_CHOICES,
+  nearlySame,
+} from './guessing.ts';
 
 describe('comparing answers', () => {
   it.each([
@@ -62,5 +69,22 @@ describe('the cards to choose from', () => {
   it('adds no decoy that reads like an answer already there', () => {
     const texts = make(['chese']).map((card) => card.text);
     expect(texts).not.toContain('cheese');
+  });
+});
+
+describe('waiting for laughs', () => {
+  const players = [
+    { id: 'a', connected: true },
+    { id: 'b', connected: true },
+    { id: 'gone', connected: false },
+  ];
+  const cards = [{ id: '1', text: 'x', kind: 'lie' as const, authors: ['a'] }];
+  const done = (laughs: Record<string, string>) =>
+    laughsAreIn({ participants: ['a', 'b', 'gone'], laughs }, players, cards);
+
+  it('ends once everyone who could laugh has', () => {
+    expect(done({})).toBe(false);
+    // Nobody laughs at their own answer, and nobody waits for a lost phone.
+    expect(done({ b: '1' })).toBe(true);
   });
 });

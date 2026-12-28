@@ -364,6 +364,8 @@ export function createThatWasntMe(
       }
     },
 
+    nobodyBusy: (state) => state.stage === 'reveal',
+
     screenView(state, context) {
       const acted = state.stage === 'write' ? state.submitted : state.locked;
       return {
