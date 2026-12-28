@@ -50,6 +50,17 @@ notepad "$env:APPDATA\Couch Chaos\prompts.json"
 
 Each prompt has an `id` and its text in `en`, `de` and `pt-BR`. If you give only one language, the others show that text. Delete the file to get the built-in prompts back.
 
+Players who tap **Need an idea?** are offered ready-made answers. A prompt of yours can bring its own, one list for each language in the same order (12 is enough for eight players):
+
+```json
+{
+  "en": "Name a cloud.",
+  "ideas": { "en": ["Kevin", "Big Wet"], "de": ["Kevin", "Dicke Suppe"] }
+}
+```
+
+Without `ideas`, players get general ones that fit most prompts. Built-in prompts that you leave unchanged keep theirs.
+
 ## Phones cannot connect
 
 - Phones must be on the same Wi-Fi as the computer, not on mobile data.

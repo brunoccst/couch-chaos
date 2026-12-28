@@ -29,6 +29,8 @@ The app asks for no permissions while you use it.
 2. Edit it in a text editor. Each prompt has an `id` and its text in `en`, `de` and `pt-BR`. If you give only one language, the others show that text.
 3. In the lobby, tap the button beside **Selected game**, then **Import prompts**, and pick your file.
 
+A prompt of yours can carry its own answers for **Need an idea?**, [as on Windows](windows.md#change-the-prompts).
+
 The app keeps your prompts until you choose **Use the built-in prompts** in the message after an import.
 
 ## If the game stops while the tablet does something else

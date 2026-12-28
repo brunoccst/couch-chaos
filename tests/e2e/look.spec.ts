@@ -44,9 +44,28 @@ for (const language of ['en', 'de', 'pt-BR'] as const) {
     await next();
     await checkScreen(screen, `${language}-answer`);
     await check(phones[0]!, `${language}-phone-answer`);
+
+    // An idea, on a small phone: Cancel changes nothing, Select fills the field.
+    const stuck = phones[0]!;
+    const dialog = stuck.getByRole('dialog');
+    await stuck.setViewportSize({ width: 320, height: 568 });
+    await stuck.locator('.idea-button').click();
+    await dialog.locator('.ideas-body > button').first().click();
+    await check(stuck, `${language}-phone-idea`);
+    await dialog.locator('.ideas-actions button').first().click();
+    await expect(dialog).toHaveCount(0);
+    await expect(stuck.locator('textarea')).toHaveValue('');
+    await stuck.locator('.idea-button').click();
+    await expect(dialog.locator('.ideas-actions button').last()).toBeDisabled();
+    const idea = await dialog.locator('.ideas-body > button').last().innerText();
+    await dialog.locator('.ideas-body > button').last().click();
+    await dialog.locator('.ideas-actions button').last().click();
+    await expect(stuck.locator('textarea')).toHaveValue(idea);
+    await stuck.setViewportSize({ width: 375, height: 740 });
+
     for (const phone of phones) {
       await phone.locator('textarea').fill('A very long and thoroughly unhelpful answer indeed');
-      await phone.locator('form button').click();
+      await phone.locator('form button[type=submit]').click();
     }
     await expect(screen.getByTestId('cards').getByRole('listitem')).toHaveCount(3);
     await checkScreen(screen, `${language}-vote`);
