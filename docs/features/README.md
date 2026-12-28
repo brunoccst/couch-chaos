@@ -46,13 +46,17 @@ If a phone locks, reloads or drops off the Wi-Fi, its character falls asleep and
 
 Press the button beside **Selected game**, pick one and save.
 
-<img src="media/choose-game.webp" width="640" alt="Choosing another game in the lobby">
+<a href="https://brunoccst.github.io/couch-chaos/#choose-game"><img src="../demos/choose-game.webp" width="800" alt="The shared screen picks another game, and the first player’s phone follows"></a>
+
+▶ **[Watch it with sound](https://brunoccst.github.io/couch-chaos/#choose-game)** (15 seconds, 0.5 MB)
 
 ## Lobby settings and players
 
-**Settings** has the sound, the language of the shared screen and calmer animations. **Player settings** can remove someone or pass on the remote. The number of rounds is chosen beside **Start**.
+**Settings** has the sound, the language of the shared screen and calmer animations. **Player settings** can remove someone or pass on the remote. The number of rounds is chosen beside **Start**. Each phone picks its own language: English, German or Brazilian Portuguese.
 
-<img src="media/lobby-settings.webp" width="640" alt="Changing rounds, animations and language, then removing a player">
+<a href="https://brunoccst.github.io/couch-chaos/#lobby-settings"><img src="../demos/lobby-settings.webp" width="800" alt="Changing rounds, animations and both languages, then passing on the remote and removing a player"></a>
+
+▶ **[Watch it with sound](https://brunoccst.github.io/couch-chaos/#lobby-settings)** (22 seconds, 0.5 MB)
 
 ## The remote: the first player's phone
 

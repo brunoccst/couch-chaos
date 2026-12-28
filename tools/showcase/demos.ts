@@ -150,3 +150,79 @@ test('reconnect', async ({ screen, openPhone }) => {
   await wait(3500);
   console.log(await film.save(`${media}/reconnect`));
 });
+
+/** Seats these players, each on a phone of their own. */
+async function seat(openPhone: () => Promise<Page>, names: string[]): Promise<Page[]> {
+  const phones: Page[] = [];
+  for (const name of names) {
+    const page = await phoneWithTaps(openPhone);
+    await join(page, name);
+    await expect(page.getByText('You’re in!')).toBeVisible();
+    phones.push(page);
+  }
+  return phones;
+}
+
+/** Each step, followed by a pause to see what it did. */
+async function steps(...actions: (() => Promise<unknown>)[]): Promise<void> {
+  await wait(2000);
+  for (const action of actions) {
+    await action();
+    await wait(1800);
+  }
+}
+
+test('choose-game', async ({ screen, openPhone }) => {
+  await shared(screen);
+  await showTaps(screen.context());
+  await screen.reload();
+  // Ana joins first and holds the remote, so their phone shows the choice too.
+  const [ana] = await seat(openPhone, ['Ana', 'Ben', 'Cleo']);
+  const pick = (name: string) => () => press(screen, name);
+  const open = () => screen.getByTestId('game').click();
+
+  const film = new Film(screen, ana!);
+  await film.start();
+  await steps(
+    open,
+    pick('Suspiciously True'),
+    pick('Save'),
+    open,
+    pick('That’s Not a Horse'),
+    pick('Save'),
+  );
+  await wait(2000);
+  console.log(await film.save(`${media}/choose-game`));
+});
+
+test('lobby-settings', async ({ screen, openPhone }) => {
+  await shared(screen);
+  await showTaps(screen.context());
+  await screen.reload();
+  const [, , , dan] = await seat(openPhone, ['Ana', 'Ben', 'Cleo', 'Dan']);
+  const save = () => screen.locator('dialog .save').click();
+  const tile = (name: string, button: string) => () =>
+    screen
+      .locator('dialog li')
+      .filter({ has: screen.getByText(name, { exact: true }) })
+      .getByRole('button', { name: button, exact: true })
+      .click();
+
+  const film = new Film(screen, dan!);
+  await film.start();
+  await steps(
+    () => screen.getByLabel('Rounds').selectOption('3'),
+    () => press(screen, 'Settings'),
+    () => screen.getByLabel('Calm animations').check(),
+    () => screen.locator('dialog select').selectOption('de'),
+    save,
+    // Each phone has a language of its own.
+    () => dan!.locator('select').last().selectOption('pt-BR'),
+    () => press(screen, 'Spieler verwalten'),
+    tile('Ben', 'Fernbedienung geben'),
+    tile('Dan', 'Entfernen'),
+    save,
+  );
+  await wait(2000);
+  console.log(await film.save(`${media}/lobby-settings`));
+});
