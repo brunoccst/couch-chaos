@@ -137,6 +137,9 @@ async function sharedScreen(url = HOST_URL): Promise<Page> {
 const players = (screen: Page) => screen.getByTestId('players').getByRole('listitem');
 
 test.beforeAll(async () => {
+  // Updates are unpacked in memory, so a failure is easier to read with the app's limit at hand.
+  const limit = (name: string) => adb('shell', 'getprop', `dalvik.vm.${name}`).toString().trim();
+  console.log(`App heap: ${limit('heapsize')}, without largeHeap ${limit('heapgrowthlimit')}`);
   browser = await chromium.launch();
   // Needed to end the engine's process. This restarts adb, so it comes before the forwarding.
   // adb sometimes refuses the first time on a freshly started emulator.
