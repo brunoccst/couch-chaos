@@ -16,6 +16,7 @@ export default tseslint.config(
   {
     ignores: [
       '**/dist/**',
+      'out/**',
       'dist-packages/**',
       'dist-test-packages/**',
       'dist-later-packages/**',

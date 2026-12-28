@@ -53,5 +53,5 @@ The cut-paper art lives in `packages/web/src` and each game's `ui` folder as cod
 
 ```powershell
 npm run preview-look
-start out\preview.html
+start out\preview\index.html
 ```

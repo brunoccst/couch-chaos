@@ -1,5 +1,5 @@
 /** This game's colours, checked for contrast by a test. */
-import type { GameColours } from '@couch-chaos/web/kit';
+import type { GameColours } from '@couch-chaos/web/theme';
 
 export const colours: GameColours = {
   strip: '#4a2f22',
