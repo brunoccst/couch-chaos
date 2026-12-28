@@ -481,6 +481,9 @@ export function createAttic(content: Content): GameModule<State, Command, Screen
       }
     },
 
+    nobodyBusy: (state) =>
+      state.stage === 'result' || state.stage === 'caught' || state.stage === 'story',
+
     screenView(state, context) {
       const text = state.opening[state.language];
       const counted = state.stage === 'result';

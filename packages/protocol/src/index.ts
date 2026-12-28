@@ -29,6 +29,10 @@ export type ClientMessage =
   | { type: 'remove-player'; id: string; playerId: PlayerId }
   /** Only the host device itself may give another screen the controls. */
   | { type: 'allow-screen'; id: string; code: string; allowed: boolean }
+  /** Hands the remote to another player. */
+  | { type: 'pass-remote'; id: string; playerId: PlayerId }
+  /** Sound and animations of the host device's own screen. */
+  | { type: 'set-screen'; id: string; settings: Partial<ScreenSettings> }
   /** Chooses the game to play, from those that are installed. Only in the lobby. */
   | { type: 'select-game'; id: string; game: string }
   /** Asks the app to look for, download or remove games. Only while nobody has joined. */
@@ -38,7 +42,19 @@ export type ClientMessage =
   /** A command of the running game, which the game checks itself. */
   | { type: 'game'; id: string; command: unknown };
 
-/** Messages only a shared screen that may control the game can send. */
+/** How the host device's own screen sounds and moves. */
+export interface ScreenSettings {
+  /** From 0 to 1. */
+  music: number;
+  effects: number;
+  muted: boolean;
+  calm: boolean;
+}
+
+/**
+ * Messages only a shared screen that may control the game can send, and some of them the
+ * phone of the player with the remote.
+ */
 export type ControlMessage = Exclude<
   ClientMessage,
   { type: 'watch' | 'join' | 'claim' | 'rejoin' | 'ready' | 'game' }
@@ -99,6 +115,8 @@ interface SessionView {
   /** Null in the lobby and on the final scoreboard. */
   clock: Clock | null;
   pause: Pause | null;
+  /** The player who paused the game, if it was one. */
+  pausedBy: string | null;
   intro: { step: number; stepId: string; totalSteps: number; ready: PlayerId[] } | null;
 }
 
@@ -116,6 +134,24 @@ export interface PlayerView extends SessionView {
   gamePath: string;
   /** Whatever the running game shows this player. Only the game's own screens read it. */
   game: unknown;
+  /** Only for the player who holds the remote. */
+  remote: RemoteView | null;
+}
+
+/** What the remote shows. It holds nothing about the running game. */
+export interface RemoteView {
+  /** True while skipping takes nothing from anyone. */
+  canSkip: boolean;
+  canStart: boolean;
+  /** The language of the shared screen. */
+  language: Language;
+  players: ScreenPlayer[];
+  games: InstalledGame[];
+  selectedGame: string;
+  rounds: number;
+  roundChoices: readonly number[];
+  /** Null until the host device's own screen has told the host. */
+  screen: ScreenSettings | null;
 }
 
 export interface ScreenPlayer {
@@ -128,6 +164,13 @@ export interface ScreenPlayer {
 export interface ScreenView extends SessionView {
   language: Language;
   players: ScreenPlayer[];
+  /** Who holds the remote. */
+  remote: PlayerId | null;
+  /**
+   * Null except on the host device itself. `rev` changes when a phone changed `values`, and
+   * `values` is null until this screen has sent its own.
+   */
+  screenSettings: { rev: number; values: ScreenSettings | null } | null;
   rounds: number;
   roundChoices: readonly number[];
   games: InstalledGame[];
@@ -196,6 +239,7 @@ export function parseClientMessage(raw: string): ClientMessage | null {
     allowed,
     game,
     request,
+    settings,
   } = data as Record<string, unknown>;
   if (type === 'watch') return isText(key, MAX_ID_LENGTH) ? { type, key } : { type };
   if (!isText(id, MAX_ID_LENGTH)) return null;
@@ -223,6 +267,10 @@ export function parseClientMessage(raw: string): ClientMessage | null {
       return isText(code, MAX_ID_LENGTH) && typeof allowed === 'boolean'
         ? { type, id, code, allowed }
         : null;
+    case 'set-screen': {
+      const parsed = parseScreenSettings(settings);
+      return parsed && { type, id, settings: parsed };
+    }
     case 'select-game':
       return isText(game, MAX_ID_LENGTH) ? { type, id, game } : null;
     case 'library': {
@@ -232,12 +280,26 @@ export function parseClientMessage(raw: string): ClientMessage | null {
     case 'skip':
       return typeof turn === 'number' ? { type, id, turn } : null;
     case 'remove-player':
+    case 'pass-remote':
       return isText(playerId, MAX_ID_LENGTH) ? { type, id, playerId } : null;
     case 'game':
       return { type, id, command };
     default:
       return null;
   }
+}
+
+function parseScreenSettings(data: unknown): Partial<ScreenSettings> | null {
+  if (typeof data !== 'object' || data === null) return null;
+  const { music, effects, muted, calm } = data as Record<string, unknown>;
+  const settings: Partial<ScreenSettings> = {};
+  const isVolume = (value: unknown): value is number =>
+    typeof value === 'number' && value >= 0 && value <= 1;
+  if (isVolume(music)) settings.music = music;
+  if (isVolume(effects)) settings.effects = effects;
+  if (typeof muted === 'boolean') settings.muted = muted;
+  if (typeof calm === 'boolean') settings.calm = calm;
+  return Object.keys(settings).length > 0 ? settings : null;
 }
 
 function parseLibraryRequest(data: unknown): LibraryRequest | null {

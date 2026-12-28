@@ -376,6 +376,8 @@ export function createParade(content: Content): GameModule<State, Command, Scree
       }
     },
 
+    nobodyBusy: (state) => state.stage === 'reveal',
+
     screenView(state, context) {
       const done = state.stage === 'reveal';
       const asked = state.questions[state.question];

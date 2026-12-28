@@ -215,6 +215,14 @@ export class Session<State, Command, ScreenGame, PlayerGame> {
     return true;
   }
 
+  /** Whether skipping now would take nothing from anyone. */
+  skipIsHarmless(): boolean {
+    if (this.pause) return false;
+    if (this.phase === 'intro') return true;
+    if (this.phase !== 'playing' || this.game === null) return false;
+    return this.module.nobodyBusy?.(this.game, this.context()) ?? false;
+  }
+
   /** Ends the introduction, or moves the game on. `turn` is the stage the sender saw. */
   skip(turn: number): boolean {
     if (turn !== this.turn || this.pause) return false;

@@ -30,9 +30,19 @@ export function SettingsCard({
   const [language, setLanguage] = useState<Language | null>(null);
   const [auto, setAuto] = useState<boolean | null>(null);
   const saved = useRef(false);
+  /** Whether sound or animations were changed here, and not only by a phone. */
+  const touched = useRef(false);
   const restore = useRef(() => {});
 
-  const { volumes, change } = sound;
+  const { volumes } = sound;
+  const change: Sound['change'] = (next) => {
+    touched.current = true;
+    sound.change(next);
+  };
+  const setCalm = (calm: boolean) => {
+    touched.current = true;
+    motion.setCalm(calm);
+  };
   const { library } = view;
   const soundChanged =
     volumes.music !== before.volumes.music ||
@@ -40,7 +50,8 @@ export function SettingsCard({
     volumes.muted !== before.volumes.muted;
   const calmChanged = motion.calm !== before.calm;
   restore.current = () => {
-    if (soundChanged) change(before.volumes);
+    if (!touched.current) return;
+    if (soundChanged) sound.change(before.volumes);
     if (calmChanged) motion.setCalm(before.calm);
   };
   // However the card closes, what was not saved is undone, also if the game starts.
@@ -80,7 +91,11 @@ export function SettingsCard({
       title={text.settings}
       text={text}
       close={close}
-      dirty={soundChanged || calmChanged || newLanguage !== null || newAuto !== null}
+      dirty={
+        (touched.current && (soundChanged || calmChanged)) ||
+        newLanguage !== null ||
+        newAuto !== null
+      }
       save={save}
     >
       <div class="sections">
@@ -104,7 +119,7 @@ export function SettingsCard({
               <input
                 type="checkbox"
                 checked={motion.calm}
-                onChange={(event) => motion.setCalm(event.currentTarget.checked)}
+                onChange={(event) => setCalm(event.currentTarget.checked)}
               />
               {text.calm}
             </label>

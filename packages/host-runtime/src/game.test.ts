@@ -8,6 +8,7 @@ import {
   type PlayerGame,
   type ScreenGame,
 } from '@couch-chaos/bad-answers';
+import { STAND_IN_MS } from '@couch-chaos/core';
 import type { ClientMessage, HostMessage } from '@couch-chaos/protocol';
 import { beforeEach, describe, expect, it } from 'vitest';
 import { createHost, type Host } from './index.ts';
@@ -129,8 +130,8 @@ describe('starting', () => {
     send('screen', { type: 'start' });
     expect(screen().phase).toBe('lobby');
     join('Cleo');
-    send('Ana', { type: 'start' });
-    expect(last('Ana', 'error')).toMatchObject({ code: 'not-allowed' });
+    send('Ben', { type: 'start' });
+    expect(last('Ben', 'error')).toMatchObject({ code: 'not-allowed' });
     send('screen', { type: 'start' });
     expect(screen().phase).toBe('intro');
   });
@@ -550,5 +551,174 @@ describe('losing the connection at any moment', () => {
     open('new');
     send('new', { type: 'claim', name: 'dan' });
     expect(last('new', 'player-view')!.view.playerId).toBe(before.playerId);
+  });
+});
+
+describe('the remote', () => {
+  const view = (name: string) => phone(name).remote!;
+  const refused = (name: string) => last(name, 'error')?.code === 'not-allowed';
+
+  /** Asks for something with the phone, and says whether the host took it. */
+  function press(name: string, message: Parameters<typeof send>[1]): boolean {
+    inbox.get(name)!.length = 0;
+    send(name, message);
+    return !refused(name);
+  }
+
+  const onScreen = (name: string) => screen().players.find((player) => player.name === name)!.id;
+
+  const settings = { music: 0.7, effects: 0.8, muted: false, calm: false };
+
+  it('goes to the first player, and to no other phone', () => {
+    join('Ana', 'Ben', 'Cleo');
+    expect(screen().remote).toBe(onScreen('Ana'));
+    expect(view('Ana')).toMatchObject({ canStart: true, language: 'en', rounds: 5 });
+    expect(phone('Ben').remote).toBeNull();
+  });
+
+  it('works the lobby', () => {
+    join('Ana', 'Ben', 'Cleo');
+    expect(press('Ana', { type: 'set-rounds', rounds: 3 })).toBe(true);
+    expect(press('Ana', { type: 'set-language', language: 'de' })).toBe(true);
+    expect(press('Ana', { type: 'select-game', game: 'bad-answers' })).toBe(true);
+    expect(screen()).toMatchObject({ rounds: 3, language: 'de' });
+    expect(press('Ana', { type: 'remove-player', playerId: onScreen('Ana') })).toBe(false);
+    expect(press('Ana', { type: 'remove-player', playerId: onScreen('Cleo') })).toBe(true);
+    expect(screen().players.map((player) => player.name)).toEqual(['Ana', 'Ben']);
+  });
+
+  it('never does what only the shared screen may', () => {
+    join('Ana', 'Ben', 'Cleo');
+    expect(press('Ana', { type: 'select-address', address: '10.0.0.1' })).toBe(false);
+    expect(press('Ana', { type: 'allow-screen', code: '1234', allowed: true })).toBe(false);
+    expect(press('Ana', { type: 'library', request: { do: 'set-auto', on: false } })).toBe(false);
+  });
+
+  it('refuses every control from another player', () => {
+    join('Ana', 'Ben', 'Cleo');
+    for (const message of [
+      { type: 'start' },
+      { type: 'set-rounds', rounds: 3 },
+      { type: 'pass-remote', playerId: onScreen('Ben') },
+      { type: 'set-screen', settings: { muted: true } },
+    ] as const) {
+      expect(press('Ben', message)).toBe(false);
+    }
+    expect(screen()).toMatchObject({ phase: 'lobby', rounds: 5, remote: onScreen('Ana') });
+  });
+
+  it('skips only while nobody has anything to do', () => {
+    join('Ana', 'Ben', 'Cleo');
+    expect(press('Ana', { type: 'start' })).toBe(true);
+    const skip = () => press('Ana', { type: 'skip', turn: screen().turn });
+    // The introduction, then the prompt.
+    expect(view('Ana').canSkip).toBe(true);
+    expect(skip()).toBe(true);
+    expect(game().stage).toBe('prompt');
+    expect(skip()).toBe(true);
+    expect(game().stage).toBe('answer');
+    expect(view('Ana').canSkip).toBe(false);
+    expect(skip()).toBe(false);
+    expect(game().stage).toBe('answer');
+  });
+
+  it('pauses in the player’s name, and ends a game', () => {
+    join('Ana', 'Ben', 'Cleo');
+    press('Ana', { type: 'start' });
+    expect(press('Ana', { type: 'set-rounds', rounds: 3 })).toBe(false);
+    expect(press('Ana', { type: 'remove-player', playerId: onScreen('Ben') })).toBe(false);
+    expect(press('Ana', { type: 'pause' })).toBe(true);
+    expect(screen()).toMatchObject({ pause: 'host', pausedBy: 'Ana' });
+    expect(phone('Ben').pausedBy).toBe('Ana');
+    expect(view('Ana').canSkip).toBe(false);
+    expect(press('Ana', { type: 'resume' })).toBe(true);
+    expect(screen().pausedBy).toBeNull();
+    host.receive('screen', JSON.stringify({ type: 'pause', id: 'by-screen' }));
+    expect(screen()).toMatchObject({ pause: 'host', pausedBy: null });
+    expect(press('Ana', { type: 'to-lobby' })).toBe(true);
+    expect(screen().phase).toBe('lobby');
+  });
+
+  it('waits half a minute for its holder before another stands in', () => {
+    join('Ana', 'Ben', 'Cleo');
+    host.disconnect('Ana');
+    expect(screen().remote).toBe(onScreen('Ana'));
+    expect(due).toBe(now + STAND_IN_MS);
+    pass();
+    expect(screen().remote).toBe(onScreen('Ben'));
+    expect(view('Ben').canStart).toBe(false);
+
+    const token = last('Ana', 'seated')!.token;
+    open('Ana2');
+    send('Ana2', { type: 'rejoin', token });
+    expect(screen().remote).toBe(onScreen('Ana'));
+    expect(phone('Ben').remote).toBeNull();
+  });
+
+  it('can be passed on, by its holder or the shared screen', () => {
+    join('Ana', 'Ben', 'Cleo');
+    expect(press('Ana', { type: 'pass-remote', playerId: onScreen('Cleo') })).toBe(true);
+    expect(screen().remote).toBe(onScreen('Cleo'));
+    expect(press('Ana', { type: 'start' })).toBe(false);
+    host.receive(
+      'screen',
+      JSON.stringify({ type: 'pass-remote', id: 'back', playerId: onScreen('Ben') }),
+    );
+    expect(screen().remote).toBe(onScreen('Ben'));
+    host.receive(
+      'screen',
+      JSON.stringify({ type: 'remove-player', id: 'gone', playerId: onScreen('Ben') }),
+    );
+    expect(screen().remote).toBe(onScreen('Cleo'));
+  });
+
+  it('sets the sound of the host device’s own screen', () => {
+    join('Ana', 'Ben', 'Cleo');
+    const own = (values: object) =>
+      host.receive(
+        'screen',
+        JSON.stringify({ type: 'set-screen', id: `s${(command += 1)}`, settings: values }),
+      );
+    // Until that screen has said how it is set, there is nothing to change.
+    press('Ana', { type: 'set-screen', settings: { muted: true } });
+    expect(view('Ana').screen).toBeNull();
+    own(settings);
+    expect(screen().screenSettings).toEqual({ rev: 0, values: settings });
+    press('Ana', { type: 'set-screen', settings: { muted: true } });
+    expect(screen().screenSettings).toEqual({ rev: 1, values: { ...settings, muted: true } });
+    own({ music: 0.2 });
+    expect(view('Ana').screen).toEqual({ ...settings, muted: true, music: 0.2 });
+  });
+
+  it('keeps a second screen’s sound to itself', () => {
+    open('tv');
+    host.receive('tv', JSON.stringify({ type: 'watch', key: 'tv-key' }));
+    const code = last('tv', 'screen-view')!.view.screenCode!;
+    host.receive('screen', JSON.stringify({ type: 'allow-screen', id: 'a', code, allowed: true }));
+    host.receive('tv', JSON.stringify({ type: 'set-screen', id: 'b', settings }));
+    expect(last('tv', 'error')).toMatchObject({ code: 'not-allowed' });
+    expect(last('tv', 'screen-view')!.view.screenSettings).toBeNull();
+  });
+
+  it('survives a new host, as after a restart of the engine', () => {
+    join('Ana', 'Ben', 'Cleo');
+    press('Ana', { type: 'pass-remote', playerId: onScreen('Ben') });
+    press('Ben', { type: 'start' });
+    press('Ben', { type: 'pause' });
+    const saved = host.snapshot();
+    host = createHost(
+      {
+        port: 8321,
+        newSecret: () => `new-${(command += 1)}`,
+        send: (id, message) => inbox.get(id)!.push(message),
+        close: () => {},
+        now: () => now,
+        wakeAt: (time) => (due = time),
+      },
+      { games: [{ module: createBadAnswers(prompts) }] },
+    );
+    host.restore(saved);
+    expect(press('Ben', { type: 'resume' })).toBe(true);
+    expect(screen().remote).toBe(onScreen('Ben'));
   });
 });
