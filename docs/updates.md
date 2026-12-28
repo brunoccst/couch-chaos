@@ -24,17 +24,9 @@ Apps from before this carried Bad Answers Only, Suspiciously True and That's Not
 
 **Settings** has **Check for app updates**, which looks only for a newer app, and the switch for checking automatically once a day.
 
-Downloading every game:
+<a href="https://brunoccst.github.io/couch-chaos/#downloads"><img src="demos/downloads.webp" width="800" alt="A new install downloads every game, removes two and chooses one"></a>
 
-![Downloading every game from the lobby](media/games/download.gif)
-
-Removing games:
-
-![Removing two games](media/games/uninstall.gif)
-
-| A new install                                                       | The list before any download                                |
-| ------------------------------------------------------------------- | ----------------------------------------------------------- |
-| ![The lobby with no game installed](media/games/lobby-no-games.png) | ![The list with Download all](media/games/download-all.png) |
+▶ **[Watch it with sound](https://brunoccst.github.io/couch-chaos/#downloads)** (25 seconds, 0.5 MB)
 
 ## The app itself
 
