@@ -190,7 +190,7 @@ const vote = (): Note[] => [
 const final = (): Note[] => [
   ...oompah(HOME, 0, 0.6, 0.26),
   ...B.tune('trumpet', TUNE_HOME, 0.26, { pan: 0.15, gap: 0.8 }),
-  ...B.tune('clarinet', TUNE_HOME, 0.11, { pan: -0.35, gap: 0.8, octave: 1 }),
+  ...B.tune('clarinet', TUNE_HOME, 0.11, { pan: -0.35, gap: 0.8 }),
   ...B.tune('trombone', ASIDES, 0.3, { pan: -0.25 }),
   ...drums(0, SECTION, 1, false),
 
@@ -212,6 +212,16 @@ const intro = (): Note[] => {
     ...from(3, B.tune('clarinet', TUNE_HOME, 0.24, { pan: 0.2, gap: 0.7 })),
   ];
 };
+
+/** The high parts were shrill in the music: rounder, and the woodblocks an octave down. */
+const mellow = (notes: Note[]): Note[] =>
+  notes.map((each) => {
+    if (each.instrument === 'block') {
+      return { ...each, midi: each.midi! - 12, volume: (each.volume ?? 1) * 0.7, soft: true };
+    }
+    const soft = ['clarinet', 'trumpet', 'vibes'].includes(each.instrument);
+    return soft ? { ...each, soft } : each;
+  });
 
 /** The shared names, so that these play in their places. */
 const OWN: Record<string, Effect> = {
@@ -291,11 +301,11 @@ export const badAnswers: GameScore = {
   sectionSeconds: SECTION * B.bar,
   targets,
   cues: () => [
-    onceCue('intro', pack, intro(), targets.intro, 6, 4 * INTRO_STEP_BARS * B.bar + 1),
-    loopCue('answer', pack, write(), targets.answer, 2, 4 * SECTION * B.bar),
+    onceCue('intro', pack, mellow(intro()), targets.intro, 6, 4 * INTRO_STEP_BARS * B.bar + 1),
+    loopCue('answer', pack, mellow(write()), targets.answer, 2, 4 * SECTION * B.bar),
     loopCue('answer-snare', pack, snare(), targets['answer-snare'], 3, 4 * SECTION * B.bar),
-    loopCue('vote', pack, vote(), targets.vote, 4, 3 * SECTION * B.bar),
-    loopCue('final', pack, final(), targets.final, 5, 2 * SECTION * B.bar),
+    loopCue('vote', pack, mellow(vote()), targets.vote, 4, 3 * SECTION * B.bar),
+    loopCue('final', pack, mellow(final()), targets.final, 5, 2 * SECTION * B.bar),
     ...effectCues(pack, (id) => !shared(id), { ...EFFECTS, ...OWN }),
   ],
 };

@@ -46,6 +46,8 @@ export interface Note {
   /** MIDI note number to slide from. Trombone and organ only. */
   from?: number;
   volume?: number;
+  /** A rounder start and less treble. Clarinet, trumpet, vibes and woodblock only. */
+  soft?: boolean;
   /** -1 is left, 1 is right. */
   pan?: number;
 }
@@ -180,8 +182,8 @@ export function voice(note: Note, seed: number): Float32Array {
         const t = i / SAMPLE_RATE;
         const tremolo = 0.82 + 0.18 * Math.sin(TAU * 4.4 * t);
         const body = Math.sin(TAU * hz * t) * Math.exp(-t * 3.2);
-        const bright = 0.35 * Math.sin(TAU * hz * 4 * t) * Math.exp(-t * 14);
-        out[i] = (body + bright) * tremolo * hold(t, length + 0.5, 0.002, 0.4);
+        const bright = (note.soft ? 0.08 : 0.35) * Math.sin(TAU * hz * 4 * t) * Math.exp(-t * 14);
+        out[i] = (body + bright) * tremolo * hold(t, length + 0.5, note.soft ? 0.015 : 0.002, 0.4);
       }
       break;
     }
@@ -331,13 +333,16 @@ export function voice(note: Note, seed: number): Float32Array {
       for (let i = 0; i < out.length; i++) {
         const t = i / SAMPLE_RATE;
         phase += (TAU * glide(t) * vibrato(t, 4.6, 0.004, 0.15)) / SAMPLE_RATE;
+        const [third, fifth, seventh, second] = note.soft
+          ? [0.12, 0.02, 0, 0.05]
+          : [0.42, 0.2, 0.08, 0.05];
         const tone =
           Math.sin(phase) +
-          0.42 * Math.sin(3 * phase) +
-          0.2 * Math.sin(5 * phase) +
-          0.08 * Math.sin(7 * phase) +
-          0.05 * Math.sin(2 * phase);
-        out[i] = 0.55 * tone * hold(t, length, 0.03, 0.08);
+          third * Math.sin(3 * phase) +
+          fifth * Math.sin(5 * phase) +
+          seventh * Math.sin(7 * phase) +
+          second * Math.sin(2 * phase);
+        out[i] = 0.55 * tone * hold(t, length, note.soft ? 0.07 : 0.03, 0.08);
       }
       break;
     }
@@ -347,9 +352,14 @@ export function voice(note: Note, seed: number): Float32Array {
       const bandpass = filter(1200, 3);
       for (let i = 0; i < out.length; i++) {
         const t = i / SAMPLE_RATE;
-        const open = 700 + 2600 * Math.min(1, t / 0.05) * (0.6 + 0.4 * Math.exp(-t * 4));
+        const open =
+          (note.soft ? 500 : 700) +
+          (note.soft ? 900 : 2600) * Math.min(1, t / 0.05) * (0.6 + 0.4 * Math.exp(-t * 4));
         const value = 0.9 * lowpass(osc(glide(t) * vibrato(t, 5.6, 0.008, 0.2)), open).low;
-        out[i] = 0.55 * (value + 0.5 * bandpass(value).band) * hold(t, length, 0.02, 0.09);
+        out[i] =
+          0.55 *
+          (value + (note.soft ? 0.15 : 0.5) * bandpass(value).band) *
+          hold(t, length, note.soft ? 0.05 : 0.02, 0.09);
       }
       break;
     }
@@ -438,8 +448,9 @@ export function voice(note: Note, seed: number): Float32Array {
       const hz = frequency(midi);
       for (let i = 0; i < out.length; i++) {
         const t = i / SAMPLE_RATE;
-        const wood = Math.sin(TAU * hz * t) + 0.5 * Math.sin(TAU * hz * 1.52 * t);
-        out[i] = 0.6 * wood * Math.exp(-t * 48) * Math.min(1, t * 2000);
+        const wood =
+          Math.sin(TAU * hz * t) + (note.soft ? 0.15 : 0.5) * Math.sin(TAU * hz * 1.52 * t);
+        out[i] = 0.6 * wood * Math.exp(-t * 48) * Math.min(1, t * (note.soft ? 250 : 2000));
       }
       break;
     }
