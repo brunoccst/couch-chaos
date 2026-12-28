@@ -190,4 +190,19 @@ test('a second screen starting the game closes the card', async ({
   await other.goto(`http://127.0.0.1:${game.port}/screen.html`);
   await other.getByRole('button', { name: 'Start' }).click();
   await expect(card(screen)).toHaveCount(0);
+  // It stays closed when the host is back in its lobby.
+  await screen.reload();
+  await expect(screen.locator('main.stage')).toBeVisible();
+});
+
+test('the game list is still open after the page is loaded again', async ({ screen }) => {
+  await screen.getByTestId('game').click();
+  // What a host does after installing a game.
+  await screen.reload();
+  await expect(card(screen).locator('.games > li')).toHaveCount(3);
+
+  await card(screen).locator('[data-back]').click();
+  await screen.reload();
+  await expect(screen.getByTestId('game')).toBeVisible();
+  await expect(card(screen)).toHaveCount(0);
 });

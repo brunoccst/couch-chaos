@@ -2,7 +2,7 @@
 import { MAX_PLAYERS, MIN_PLAYERS } from '@couch-chaos/core';
 import { fill, type Messages } from '@couch-chaos/i18n';
 import type { ClientMessage, ScreenView } from '@couch-chaos/protocol';
-import { useState } from 'preact/hooks';
+import { useEffect, useState } from 'preact/hooks';
 import { newCommandId } from '../connection.ts';
 import type { GameUi } from '../game-ui.ts';
 import type { Motion } from '../motion/motion.tsx';
@@ -12,6 +12,7 @@ import { Backdrop, Cushion } from '../shared/art/art.tsx';
 import { RemoteIcon } from '../shared/remote-icon.tsx';
 import { lobbySvg } from '../shared/art/lobby.ts';
 import type { Sound } from '../sound/sound.tsx';
+import { loadForReload, saveForReload } from '../storage.ts';
 import { GameIcon } from './game-icon.tsx';
 import { GamesCard } from './games.tsx';
 import { GameName } from './names.tsx';
@@ -19,6 +20,8 @@ import { PlayersCard } from './players.tsx';
 import { SettingsCard } from './settings.tsx';
 
 type Open = 'settings' | 'players' | 'games';
+
+const OPEN_GAMES = 'open-games';
 
 export function Lobby({
   view,
@@ -37,7 +40,17 @@ export function Lobby({
   sound: Sound;
   motion: Motion;
 }) {
-  const [open, setOpen] = useState<Open | null>(null);
+  // The host reloads this page after it installs a game. The game list must still be open then.
+  const [open, setOpenNow] = useState<Open | null>(() =>
+    loadForReload(OPEN_GAMES) ? 'games' : null,
+  );
+  // Saved at once, so that a reload right after a tap still finds it.
+  const setOpen = (next: Open | null) => {
+    saveForReload(OPEN_GAMES, next === 'games' ? 'open' : null);
+    setOpenNow(next);
+  };
+  // Leaving the lobby closes it for good. A reload does not run this.
+  useEffect(() => () => saveForReload(OPEN_GAMES, null), []);
   const close = () => setOpen(null);
   const qr = view.joinUrl === null ? null : qrPath(view.joinUrl);
   const selected = view.games.find(({ id }) => id === view.selectedGame);
