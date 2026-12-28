@@ -8,6 +8,10 @@ The first game is **Bad Answers Only**: get a prompt, write a funny answer, then
 
 The first player to join holds the remote: their phone can also work the lobby, pause, mute, skip quiet moments and end a game, while they play like everyone else.
 
+<a href="https://brunoccst.github.io/couch-chaos/#play-a-round"><img src="docs/demos/play-a-round.webp" width="800" alt="One round, from joining to the winner: the shared screen beside a phone"></a>
+
+▶ **[Watch a round with sound](https://brunoccst.github.io/couch-chaos/#play-a-round)**
+
 **[See how it works](docs/features/README.md)**, feature by feature, and **[see all the games](docs/games/README.md)**, with animations, scenery and music.
 
 ## Status

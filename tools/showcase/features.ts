@@ -7,49 +7,20 @@ import { mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'nod
 import { networkInterfaces, tmpdir } from 'node:os';
 import { join as path } from 'node:path';
 import { fileURLToPath } from 'node:url';
-import type { BrowserContext, Locator, Page } from '@playwright/test';
+import type { Locator, Page } from '@playwright/test';
 import { WebSocket } from 'ws';
 import { librarian, type Librarian } from '../../apps/desktop/src/librarian.ts';
 import { openGame } from '../../apps/desktop/src/shell.ts';
 import { expect, join, test } from '../../tests/e2e/fixtures.ts';
 import { publishApp } from '../publish-updates/publish.ts';
 import { Reel, wait } from './reel.ts';
+import { showTaps } from './taps.ts';
 
 const media = fileURLToPath(new URL('../../docs/features/media', import.meta.url));
 mkdirSync(media, { recursive: true });
 
 const button = (within: Page | Locator, name: string) =>
   within.getByRole('button', { name, exact: true });
-
-/** Rings where a finger or a mouse presses, so that a GIF shows what was tapped. */
-async function showTaps(context: BrowserContext): Promise<void> {
-  await context.addInitScript(() => {
-    addEventListener(
-      'pointerdown',
-      (event) => {
-        const ring = document.createElement('div');
-        // Set one by one: the page's content security policy allows no style attribute.
-        Object.assign(ring.style, {
-          position: 'fixed',
-          left: `${event.clientX - 22}px`,
-          top: `${event.clientY - 22}px`,
-          width: '36px',
-          height: '36px',
-          borderRadius: '50%',
-          border: '4px solid #ff2d75',
-          background: '#ff2d7555',
-          pointerEvents: 'none',
-          zIndex: '2147483647',
-        });
-        // Inside an open dialog, which is drawn above everything else.
-        const target = event.target instanceof Element ? event.target.closest('dialog') : null;
-        (target ?? document.body).append(ring);
-        setTimeout(() => ring.remove(), 450);
-      },
-      true,
-    );
-  });
-}
 
 const shared = (screen: Page) => screen.setViewportSize({ width: 1280, height: 800 });
 

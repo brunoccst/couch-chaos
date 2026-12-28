@@ -4,10 +4,15 @@
 
 ## See and hear it
 
-<!-- Every change that can be seen or heard shows it here. A change with nothing to see or hear says so in one line. -->
+<!-- A reviewer must be able to check the change from here alone. A change with nothing to see or hear says so in one line. -->
 
-**Pictures and animations** (PNG and animated WebP):
+**Pictures and animations** (WebP or PNG, shown inline; animations are animated WebP):
 
-**Sounds** (links to the MP3 files):
+**Video with sound** (MP4, linked), for anything that has sound:
 
-- [ ] The pictures of this feature or game in `docs/` are added or updated in this pull request.
+**File sizes:**
+
+**Not tested by me** (for example, sound on a real phone):
+
+- [ ] The demo of this feature in `docs/` and its script in `tools/showcase` are added or updated here.
+- [ ] Only our own media, or mocks of other people's. No personal or sensitive data.
