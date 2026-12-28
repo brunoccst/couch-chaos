@@ -580,9 +580,12 @@ test('a download can be cancelled, and started again', async () => {
     stall = true;
     const get = screen.getByRole('button', { name: /^Download Tap First/ });
     await get.click({ timeout: 30_000 });
-    await expect(screen.getByRole('progressbar')).toHaveAttribute('aria-valuenow', /[1-9]/, {
+    await expect(screen.getByRole('progressbar', { name: 'Tap First' })).toBeVisible({
       timeout: 60_000,
     });
+    // The app is now waiting for the rest of the game. How much of the first half the bar shows
+    // depends on how fast it arrived.
+    await expect.poll(() => asked.filter((url) => /tap-first-\d+\.pack/.test(url)).length).toBe(1);
     // Long before the read would time out by itself.
     await screen.getByRole('button', { name: 'Cancel download' }).click();
     await expect.poll(log, { timeout: 20_000 }).toContain('Looked for updates: CANCELLED');
