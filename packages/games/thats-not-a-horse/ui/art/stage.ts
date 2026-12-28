@@ -41,11 +41,6 @@ export function stageSvg(): string {
   const wall =
     `<rect width="1280" height="800" fill="#7fd0ee"/>` +
     repeat(11, (i) => line(`M-20 ${i * 66 + 30}q330 -26 660 0t660 0`, '#8fdaf4', 26));
-  const window =
-    shape('frame-out', 'M960 36H1236L1262 262H940Z', '#fff7df') +
-    shape('sky', 'M978 54H1218L1240 244H962Z', '#d9f5ff', oval(1160, 118, 34, 34, '#ffd23f')) +
-    line('M1098 54L1101 244M969 148H1229', INK, 13) +
-    line('M1098 54L1101 244M969 148H1229', '#fff7df', 7);
   const floor =
     shape('floor', box(-30, 690, 1340, 140), '#e2a35c') +
     line('M0 728H1280M0 772H1280M210 692V728M560 728V772M900 692V728M1130 728V772', '#bd7c39', 5) +
@@ -113,7 +108,6 @@ export function stageSvg(): string {
   return (
     `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 800" preserveAspectRatio="xMidYMid slice" aria-hidden="true">` +
     wall +
-    window +
     drips(300, 150, '#e5463b', [92, 60, 116]) +
     drips(560, 170, '#ffd23f', [70, 128, 84]) +
     drips(780, 120, '#7a4bc2', [104, 64]) +
