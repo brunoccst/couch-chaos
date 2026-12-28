@@ -151,7 +151,8 @@ class GameHost(private val context: Context) {
             snapshot?.let { start.put("snapshot", it) }
             // The prompts of the host's own go in after the start, which creates the game.
             val output = send(start)
-            loadPrompts()
+            // Only one game takes them, and it may not be installed.
+            if (chosen.games.any { it.id == "bad-answers" }) loadPrompts()
             return output
         } catch (error: Exception) {
             engine = null

@@ -112,8 +112,21 @@ export interface LobbySettings {
   rounds?: number;
 }
 
+/** Stands in while no game is installed. It is never listed, and cannot be started. */
+const NO_GAME: HostedGame = {
+  module: {
+    id: '',
+    introSteps: [],
+    parseCommand: () => null,
+    start: () => ({ state: null, effects: [{ type: 'finish' }] }),
+    handle: (state) => ({ state, effects: [] }),
+    screenView: () => null,
+    playerView: () => null,
+  },
+};
+
 export interface HostOptions {
-  /** At least one. The first is chosen unless `settings` names another. */
+  /** The first is chosen unless `settings` names another. */
   games: readonly HostedGame[];
   settings?: LobbySettings;
 }
@@ -131,7 +144,7 @@ export function createHost(ports: HostPorts, options: HostOptions): Host {
   const connections = new Map<ConnectionId, Connection>();
   const games = new Map(options.games.map((game) => [game.module.id, game]));
   const wanted = options.settings?.game;
-  let chosen = (wanted !== undefined && games.get(wanted)) || options.games[0]!;
+  let chosen = (wanted !== undefined && games.get(wanted)) || options.games[0] || NO_GAME;
   let library: Library | null = null;
   /** Which seat each join or claim command got, in case its answer was lost. */
   const seatByCommand = new Map<string, PlayerId>();
@@ -234,7 +247,7 @@ export function createHost(ports: HostPorts, options: HostOptions): Host {
       selectedGame: chosen.module.id,
       library: controls ? library : null,
       standings: session.standings(),
-      canStart: session.canStart(),
+      canStart: games.size > 0 && session.canStart(),
       gamePath: chosen.path ?? '',
       game: session.screenGame(),
       joinUrl: selected === null ? null : `http://${selected}:${ports.port}/`,
@@ -262,7 +275,7 @@ export function createHost(ports: HostPorts, options: HostOptions): Host {
         player.id === holder
           ? {
               canSkip: session.skipIsHarmless(),
-              canStart: session.canStart(),
+              canStart: games.size > 0 && session.canStart(),
               language: session.language,
               players: screenPlayers(),
               games: installed(),
@@ -350,6 +363,11 @@ export function createHost(ports: HostPorts, options: HostOptions): Host {
     }
 
     if (message.type === 'join') {
+      // Nobody joins a host without a game, which would also keep it from downloading one.
+      if (!games.size) {
+        refuse(id, message.id, 'no-game');
+        return;
+      }
       const result = session.join(message.name);
       if (!result.ok) {
         refuse(id, message.id, result.code, 'suggestion' in result ? result.suggestion : undefined);
@@ -443,7 +461,7 @@ export function createHost(ports: HostPorts, options: HostOptions): Host {
         }
         return false;
       case 'start':
-        return session.start();
+        return games.size > 0 && session.start();
       case 'play-again':
         return session.playAgain();
       case 'skip':

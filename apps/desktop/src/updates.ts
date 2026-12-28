@@ -10,6 +10,7 @@ import {
   appListFile,
   appVersion,
   CONTENT_ID,
+  FIRST_GAMES,
   LIST_FILE,
   packName,
   parseAppList,
@@ -53,6 +54,8 @@ export interface UpdateSettings {
   fetch(url: string, init: { signal: AbortSignal }): Promise<Response>;
   /** True while nobody has joined. Nothing is asked for otherwise. */
   idle(): boolean;
+  /** True if an app that carried games has run on this host before. */
+  upgraded?: boolean;
   now?(): number;
   /** The installed app. Left out where it is not looked after, as in development. */
   app?: {
@@ -72,17 +75,20 @@ interface State {
   checkedAt: number;
   /** Whether the app looks for updates by itself. */
   auto: boolean;
+  /** Games to fetch again after updating from an app that carried them. Unset until decided. */
+  restore?: string[];
 }
 
 function readState(store: string): State {
   try {
-    const { issued, checkedAt, auto } = JSON.parse(
+    const { issued, checkedAt, auto, restore } = JSON.parse(
       readFileSync(join(store, STATE_FILE), 'utf8'),
     ) as State;
     return {
       issued: Number(issued) || 0,
       checkedAt: Number(checkedAt) || 0,
       auto: auto !== false,
+      ...(Array.isArray(restore) && { restore }),
     };
   } catch {
     return { issued: 0, checkedAt: 0, auto: true };
@@ -251,25 +257,107 @@ function report(error: unknown): Outcome {
   return 'failed';
 }
 
+/**
+ * The games this host is still to get back, after updating from an app that carried them.
+ * The first call decides which those are, so it comes before anything else is downloaded.
+ */
+export function restorable(settings: UpdateSettings): string[] {
+  const state = readState(settings.store);
+  const installed = new Set(installedPackages(settings).map(({ manifest }) => manifest.id));
+  const wantedBack = state.restore ?? (settings.upgraded ? FIRST_GAMES : []);
+  const missing = wantedBack.filter((id) => !installed.has(id));
+  if (!state.restore || missing.length !== state.restore.length) {
+    writeState(settings.store, { ...state, restore: missing });
+  }
+  return missing;
+}
+
+/**
+ * Downloads each of these packages, going on past one that fails. Returns how many did.
+ * Someone who joins ends it.
+ */
+async function keepEach(
+  settings: UpdateSettings,
+  signed: string,
+  entries: readonly Listed[],
+  starting: (number: number) => void = () => {},
+): Promise<number> {
+  let failed = 0;
+  for (const [index, entry] of entries.entries()) {
+    starting(index + 1);
+    try {
+      await keep(settings, signed, entry);
+    } catch (error) {
+      if (error instanceof Busy) throw error;
+      report(error);
+      failed += 1;
+    }
+  }
+  return failed;
+}
+
+/** The listed games that are not installed and that this app can run. */
+function missingGames(settings: UpdateSettings, listed: readonly Listed[]): Listed[] {
+  const installed = new Set(installedPackages(settings).map(({ manifest }) => manifest.id));
+  return listed.filter(
+    ({ id, shell }) => id !== CONTENT_ID && !installed.has(id) && shell <= SHELL_API,
+  );
+}
+
 /** Looks for newer versions of the installed packages and downloads them. */
 export async function update(settings: UpdateSettings, { force = false } = {}): Promise<Outcome> {
   const now = settings.now?.() ?? Date.now();
+  const back = restorable(settings);
   const { auto, checkedAt } = readState(settings.store);
-  if (!force && (!auto || (now - checkedAt < DAY_MS && now >= checkedAt))) return 'not-due';
+  const due = auto && !(now - checkedAt < DAY_MS && now >= checkedAt);
+  // Games that are to come back are tried at every start, until they are there.
+  if (!force && !due && !back.length) return 'not-due';
   try {
     const { signed, list } = await fetchList(settings);
     const missing = wanted(installedPackages(settings), list.packages);
     for (const entry of missing) await keep(settings, signed, entry);
+    const returning = missingGames(settings, list.packages).filter(({ id }) => back.includes(id));
+    const failed = await keepEach(settings, signed, returning);
+    const returned = returning.length - failed;
+    restorable(settings);
     if (settings.app) {
       // Its own list, and the packages are in place whether or not it can be read.
       await fetchAppList(settings).catch(report);
     }
     writeState(settings.store, { ...readState(settings.store), checkedAt: now });
-    if (!missing.length) return 'up-to-date';
+    if (!missing.length && !returned) return failed ? 'failed' : 'up-to-date';
     prune(settings.store);
     return 'updated';
   } catch (error) {
     return report(error);
+  }
+}
+
+/**
+ * Downloads every game that is not installed, along with anything newer that is. `progress`
+ * is told which of how many games is being fetched.
+ */
+export async function installAll(
+  settings: UpdateSettings,
+  progress: (done: number, total: number) => void = () => {},
+): Promise<{ outcome: Outcome; failed: number }> {
+  try {
+    const { signed, list } = await fetchList(settings);
+    const newer = wanted(installedPackages(settings), list.packages);
+    const games = missingGames(settings, list.packages);
+    const failedUpdates = await keepEach(settings, signed, newer);
+    const failedGames = await keepEach(settings, signed, games, (number) =>
+      progress(number, games.length),
+    );
+    restorable(settings);
+    const failed = failedUpdates + failedGames;
+    if (newer.length + games.length === failed) {
+      return { outcome: failed ? 'failed' : 'up-to-date', failed };
+    }
+    prune(settings.store);
+    return { outcome: 'updated', failed };
+  } catch (error) {
+    return { outcome: report(error), failed: 0 };
   }
 }
 
@@ -297,6 +385,11 @@ export function removeGame(settings: UpdateSettings, id: string): boolean {
   const found = installedPackages(settings).filter(({ manifest }) => manifest.id === id);
   if (!found.length || id === CONTENT_ID || found.some(({ where }) => where.builtIn)) return false;
   rmSync(join(settings.store, id), { recursive: true, force: true });
+  // A removed game stays removed.
+  const state = readState(settings.store);
+  if (state.restore) {
+    writeState(settings.store, { ...state, restore: state.restore.filter((game) => game !== id) });
+  }
   return true;
 }
 

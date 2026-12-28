@@ -64,7 +64,21 @@ export function GamesCard({
     'up-to-date': text.upToDate,
     failed: text.updateFailed,
   }[library?.state ?? 'idle'];
-  const shell = window.CouchChaosShell;
+  // Only one game takes a file of the host's own.
+  const shell = view.games.some((game) => game.id === 'bad-answers')
+    ? window.CouchChaosShell
+    : undefined;
+  const offers = library?.available.filter((game) => !game.needsNewApp) ?? [];
+  const batch = library?.batch;
+  // Left out by an app that cannot do it.
+  const showAll =
+    batch !== undefined && (offers.length > 1 || (!!batch?.failed && offers.length > 0));
+  const size = (bytes: number) => (bytes / 1024 / 1024).toFixed(1);
+  const progress =
+    library?.state === 'downloading' && batch?.total
+      ? fill(text.downloadingAll, { done: String(batch.done), total: String(batch.total) })
+      : null;
+  const failures = batch?.failed ? fill(text.someFailed, { count: String(batch.failed) }) : null;
 
   return (
     <Card
@@ -79,6 +93,20 @@ export function GamesCard({
         }
       }}
     >
+      {showAll && (
+        <div class="row">
+          <button
+            type="button"
+            disabled={!empty || busy}
+            onClick={() => ask({ do: 'download-all' })}
+          >
+            {fill(text.downloadAll, {
+              size: size(offers.reduce((sum, game) => sum + game.size, 0)),
+            })}
+          </button>
+        </div>
+      )}
+      {view.games.length === 0 && <p>{text.noGameYet}</p>}
       <ul class="tiles games">
         {view.games.map((game, index) => (
           <li key={game.id} class={game.id === draft ? 'tile chosen' : 'tile'}>
@@ -116,7 +144,7 @@ export function GamesCard({
               >
                 {fill(text.getGame, {
                   name: gameName(game, view.language),
-                  size: (game.size / 1024 / 1024).toFixed(1),
+                  size: size(game.size),
                 })}
               </button>
             )}
@@ -138,7 +166,7 @@ export function GamesCard({
         </div>
       )}
       {library && !empty && <p class="small">{text.emptyLobbyOnly}</p>}
-      {status && <p role="status">{status}</p>}
+      {(progress ?? failures ?? status) && <p role="status">{progress ?? failures ?? status}</p>}
     </Card>
   );
 }

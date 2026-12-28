@@ -6,6 +6,12 @@
 
 /** What an installed app offers the packages: how it loads and calls them. */
 export const SHELL_API = 1;
+
+/**
+ * The games that the apps carried before they came without any. A host who updates from such
+ * an app gets them downloaded again, once. The Android app has the same list.
+ */
+export const FIRST_GAMES = ['bad-answers', 'suspiciously-true', 'thats-not-a-horse'];
 /** What the shared content offers the games: their rules and screens. */
 export const CONTENT_API = 1;
 

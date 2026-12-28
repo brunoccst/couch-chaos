@@ -144,7 +144,7 @@ export function createBridge(
       const definition = definitions().find((candidate) => candidate.id === id);
       return definition ? [{ ...listed, game: definition.create(content) }] : [];
     });
-    if (!loaded.length) throw new Error('No game could be loaded.');
+    if (event.games.length && !loaded.length) throw new Error('No game could be loaded.');
     const host = createHost(ports, {
       games: loaded.map(({ game, ...listed }) => ({ ...listed, module: game.module })),
       ...(event.settings && { settings: event.settings }),
