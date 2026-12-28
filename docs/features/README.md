@@ -71,13 +71,17 @@ Press the button beside **Selected game**, pick one and save.
 
 The first player to join can run the lobby and the game from their phone: choose, start, pause, mute, skip and end. They play like everyone else.
 
-<img src="media/remote.webp" width="800" alt="The first player's phone starts, pauses, mutes and ends a game">
+<a href="https://brunoccst.github.io/couch-chaos/#remote"><img src="../demos/remote.webp" width="800" alt="The first player’s phone starts, pauses, mutes and ends a game"></a>
+
+▶ **[Watch it with sound](https://brunoccst.github.io/couch-chaos/#remote)** (22 seconds, 0.7 MB)
 
 ## While a game runs
 
 The shared screen can pause, skip and, under **Settings**, end the game. Ending asks twice.
 
-<img src="media/during-a-game.webp" width="640" alt="Pausing, resuming, skipping and ending a game on the shared screen">
+<a href="https://brunoccst.github.io/couch-chaos/#during-a-game"><img src="../demos/during-a-game.webp" width="800" alt="Pausing, resuming, skipping and ending a game on the shared screen"></a>
+
+▶ **[Watch it with sound](https://brunoccst.github.io/couch-chaos/#during-a-game)** (17 seconds, 0.5 MB)
 
 Sound: ▶ [page flip, as the introduction moves on](../../packages/web/src/shared/audio/page-flip.mp3?raw=true)
 
@@ -85,13 +89,17 @@ Sound: ▶ [page flip, as the introduction moves on](../../packages/web/src/shar
 
 A controller's direction pad and **A**, or the arrow keys and **Enter**, work the shared screen. The picture follows a controller.
 
-<img src="media/controller.webp" width="640" alt="A controller moves between buttons, changes the rounds, starts and pauses">
+<a href="https://brunoccst.github.io/couch-chaos/#controller"><img src="../demos/controller.webp" width="800" alt="A controller moves between buttons, changes the rounds, starts and pauses"></a>
+
+▶ **[Watch it with sound](https://brunoccst.github.io/couch-chaos/#controller)** (23 seconds, 0.4 MB)
 
 ## A second screen
 
 Another device can open the shared screen's address followed by `screen.html`. It only watches until the host allows it under **Player settings**.
 
-<img src="media/second-screen.webp" width="800" alt="The host, left, allows a second screen, right, to control the game">
+<a href="https://brunoccst.github.io/couch-chaos/#second-screen"><img src="../demos/second-screen.webp" width="800" alt="The host, left, allows a second screen, right, to control the game"></a>
+
+▶ **[Watch it with sound](https://brunoccst.github.io/couch-chaos/#second-screen)** (11 seconds, 0.3 MB)
 
 ## Your own prompts
 

@@ -4,14 +4,13 @@
  */
 import { generateKeyPairSync } from 'node:crypto';
 import { mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
-import { networkInterfaces, tmpdir } from 'node:os';
+import { tmpdir } from 'node:os';
 import { join as path } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import type { Locator, Page } from '@playwright/test';
-import { WebSocket } from 'ws';
 import { librarian, type Librarian } from '../../apps/desktop/src/librarian.ts';
 import { openGame } from '../../apps/desktop/src/shell.ts';
-import { expect, join, test } from '../../tests/e2e/fixtures.ts';
+import { expect, test } from '../../tests/e2e/fixtures.ts';
 import { publishApp } from '../publish-updates/publish.ts';
 import { Reel, wait } from './reel.ts';
 import { showTaps } from './taps.ts';
@@ -31,24 +30,6 @@ async function prepare(screen: Page): Promise<void> {
   await expect(screen.getByTestId('game')).toBeVisible();
 }
 
-async function phoneWithTaps(openPhone: () => Promise<Page>): Promise<Page> {
-  const phone = await openPhone();
-  await showTaps(phone.context());
-  await phone.reload();
-  return phone;
-}
-
-async function seat(openPhone: () => Promise<Page>, names: string[]): Promise<Page[]> {
-  const phones: Page[] = [];
-  for (const name of names) {
-    const phone = await phoneWithTaps(openPhone);
-    await join(phone, name);
-    await expect(phone.getByText('You’re in!')).toBeVisible();
-    phones.push(phone);
-  }
-  return phones;
-}
-
 /** Each step, followed by a pause to see what it did. */
 async function steps(...actions: (() => Promise<unknown>)[]): Promise<void> {
   await wait(900);
@@ -62,134 +43,6 @@ function save(reel: Reel, name: string, width = 800): void {
   reel.hold(2000);
   reel.save(`${media}/${name}.webp`, width);
 }
-
-test('remote', async ({ screen, openPhone }) => {
-  await prepare(screen);
-  const [ana] = await seat(openPhone, ['Ana', 'Ben', 'Cleo']);
-  const reel = new Reel(screen, ana!);
-  const sheet = ana!.getByRole('dialog', { name: 'You have the remote' });
-  await reel.roll(() =>
-    steps(
-      () => ana!.getByLabel('Rounds').selectOption('3'),
-      () => button(ana!, 'Start').click(),
-      () => button(ana!, 'Remote').click(),
-      () => button(sheet, 'Pause').click(),
-      () => button(sheet, 'Resume').click(),
-      () => button(sheet, 'Mute TV').click(),
-      () => button(sheet, 'End game').click(),
-      () => button(sheet, 'Tap again to end the game').click(),
-    ),
-  );
-  save(reel, 'remote');
-});
-
-test('during-a-game', async ({ screen, openPhone }) => {
-  await prepare(screen);
-  await seat(openPhone, ['Ana', 'Ben', 'Cleo']);
-  const reel = new Reel(screen);
-  await reel.roll(() =>
-    steps(
-      () => button(screen, 'Start').click(),
-      () => wait(1500),
-      () => button(screen, 'Pause').click(),
-      () => button(screen, 'Resume').click(),
-      () => button(screen, 'Skip').click(),
-      () => screen.locator('.toolbar').getByRole('button', { name: 'Settings' }).click(),
-      () => button(screen, 'End game').click(),
-      () => button(screen, 'Press again to end the game').click(),
-    ),
-  );
-  save(reel, 'during-a-game', 640);
-});
-
-test('controller', async ({ screen, openPhone }) => {
-  await prepare(screen);
-  // Stands in for a controller, which a test browser does not have.
-  await screen.addInitScript(() => {
-    const pressed = new Set<number>();
-    Object.assign(window, { pressed });
-    navigator.getGamepads = () => [
-      {
-        axes: [0, 0],
-        buttons: Array.from({ length: 16 }, (_, i) => ({ pressed: pressed.has(i) })),
-      } as unknown as Gamepad,
-    ];
-  });
-  await screen.reload();
-  await seat(openPhone, ['Ana', 'Ben', 'Cleo']);
-  const press = (code: number) => async () => {
-    const set = (down: boolean) =>
-      screen.evaluate(
-        ([b, on]) => {
-          const { pressed } = window as unknown as { pressed: Set<number> };
-          if (on) pressed.add(b as number);
-          else pressed.delete(b as number);
-        },
-        [code, down] as const,
-      );
-    await set(true);
-    await wait(120);
-    await set(false);
-  };
-  const [A, DOWN, LEFT, RIGHT, UP] = [0, 13, 14, 15, 12];
-  const reel = new Reel(screen);
-  await reel.roll(() =>
-    steps(
-      press(DOWN),
-      press(LEFT),
-      press(DOWN),
-      press(LEFT),
-      press(UP),
-      press(RIGHT),
-      press(A),
-      press(DOWN),
-      press(RIGHT),
-      press(A),
-    ),
-  );
-  save(reel, 'controller', 640);
-});
-
-test('second-screen', async ({ screen, openPhone, browser, game }) => {
-  await prepare(screen);
-  await seat(openPhone, ['Ana', 'Ben', 'Cleo']);
-  // A screen on the network's own address is another device to the host.
-  const address = Object.values(networkInterfaces())
-    .flat()
-    .find((entry) => entry?.family === 'IPv4' && !entry.internal)!.address;
-  const context = await browser.newContext({
-    locale: 'en-GB',
-    viewport: { width: 1280, height: 800 },
-  });
-  await showTaps(context);
-  const other = await context.newPage();
-  const origin = `http://${address}:${game.port}`;
-  // Its socket is carried by this process, as a test browser may be kept from other addresses.
-  await other.routeWebSocket(/\/ws$/, (page) => {
-    const server = new WebSocket(`ws://${address}:${game.port}/ws`, { origin });
-    const early: string[] = [];
-    page.onMessage((message) => {
-      if (server.readyState === WebSocket.OPEN) server.send(message);
-      else early.push(String(message));
-    });
-    server.on('open', () => early.forEach((message) => server.send(message)));
-    server.on('message', (message) => page.send(String(message)));
-  });
-  await other.goto(`${origin}/screen.html`);
-  await expect(other.getByText('Scan to join')).toBeVisible();
-  const reel = new Reel(screen, other);
-  await reel.roll(() =>
-    steps(
-      () => wait(1500),
-      () => button(screen, 'Player settings').click(),
-      () => screen.locator('dialog .screens button').click(),
-      () => screen.locator('dialog .save').click(),
-      () => wait(1500),
-    ),
-  );
-  save(reel, 'second-screen');
-  await context.close();
-});
 
 test('prompts', async ({ screen }) => {
   // The button is only there in the Android app, which gives the page this object.
