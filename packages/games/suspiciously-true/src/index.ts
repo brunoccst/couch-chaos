@@ -198,17 +198,18 @@ export function createSuspiciouslyTrue(
     const from = onTopic.length > 0 ? onTopic : fresh;
     const fact = from[Math.floor(context.random() * from.length)]!;
     asked.add(fact.id);
+    const bots = new Set(context.players.filter((p) => p.bot).map((p) => p.id));
     const reused = state.usedFactIds.includes(fact.id);
     return {
       state: {
         ...state,
         stage: 'lie',
         fact,
-        // People only: a bot answers from the fact's own false answers.
+        // Bots are dealt theirs first, so no person is offered what a bot writes.
         ideas: dealIdeas(
           fact[state.language].ideas ?? [],
-          state.participants.filter((id) => !context.players.some((p) => p.id === id && p.bot)),
-          [],
+          state.participants.filter((id) => !bots.has(id)),
+          state.participants.filter((id) => bots.has(id)),
           context.random,
         ),
         usedFactIds: reused ? [fact.id] : [...state.usedFactIds, fact.id],
@@ -494,8 +495,10 @@ export function createSuspiciouslyTrue(
         return topic ? [{ kind: 'topic', question, topic }] : [];
       }
       if (state.stage === 'lie' && state.submitted[botId] === undefined) {
-        // One of the game's own false answers, a different one for each bot while they last.
+        // Its ready-made lie. A host's own facts may have none: then one of the false answers.
         const fact = state.fact!;
+        const idea = state.ideas[botId]?.[0];
+        if (idea !== undefined) return [{ kind: 'lie', question, text: idea }];
         const lies = fact[state.language].decoys.filter((decoy) => !isTruth(fact, decoy));
         const taken = Object.values(state.submitted);
         const free = lies.filter((lie) => !taken.some((other) => nearlySame(other, lie)));

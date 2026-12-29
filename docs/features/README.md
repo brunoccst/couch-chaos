@@ -74,6 +74,8 @@ So far bots play **Bad Answers Only**, **Hands Off the Cake**, **I Saw Everythin
 | :--------------------------------------------------------------------------------------------: | :--------------------------------------------------------------------------------------: |
 | <img src="media/bots-i-saw-everything.webp" width="400" alt="Bots answering about the parade"> | <img src="media/bots-suspiciously-true.webp" width="400" alt="The lies that bots wrote"> |
 
+▶ **[Watch bots lie, with sound](https://brunoccst.github.io/couch-chaos/#bot-lies)**
+
 ## Lobby settings and players
 
 **Settings** has the sound, the language of the shared screen and calmer animations. **Player settings** can remove someone or pass on the remote. The number of rounds is chosen beside **Start**. Each phone picks its own language: English, German or Brazilian Portuguese.

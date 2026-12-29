@@ -321,6 +321,36 @@ test.describe(() => {
   });
 });
 
+test('bot-lies', async ({ screen, openPhone }) => {
+  await shared(screen);
+  const [ana] = await seat(openPhone, ['Ana']);
+  await screen.getByTestId('game').click();
+  await screen.getByRole('button', { name: 'Suspiciously True', exact: true }).click();
+  await press(screen, 'Save');
+  for (let i = 0; i < 3; i += 1) await press(screen, 'Add bot');
+
+  const film = new Film(screen, ana!);
+  await film.start();
+  await steps(
+    () => press(screen, 'Start'),
+    () => press(ana!, 'Got it'),
+  );
+  // Ana or a bot picks the topic, as the draw has it.
+  const lie = ana!.getByLabel('Your lie');
+  const topic = ana!.locator('.choices button:enabled').first();
+  await expect(lie.or(topic)).toBeVisible({ timeout: 20_000 });
+  if (!(await lie.isVisible())) {
+    await wait(1500);
+    await topic.click();
+  }
+  await lie.fill('penguins', { timeout: 20_000 });
+  await press(ana!, 'Send');
+  await ana!.locator('.choices button:enabled').first().click({ timeout: 20_000 });
+  // Until the cards have been turned over.
+  await wait(26_000);
+  console.log(await film.save(`${media}/bot-lies`));
+});
+
 test('choose-game', async ({ screen, openPhone }) => {
   await shared(screen);
   // Ana joins first and holds the remote, so their phone shows the choice too.
