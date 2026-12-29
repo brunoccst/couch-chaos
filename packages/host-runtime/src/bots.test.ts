@@ -331,6 +331,31 @@ describe('a bot as the friend to sound like', () => {
   });
 });
 
+describe('a bot’s lie in Suspiciously True', () => {
+  it('is a ready-made idea that no person is offered', () => {
+    const { join, bots, send, screen, phone, pass } = setUp(games['suspiciously-true'](), 'de');
+    join('Ana');
+    bots(7);
+    send('screen', { type: 'start' });
+    send('screen', { type: 'skip', turn: screen().turn });
+    const game = () => screen().game as { stage: string; cards: { text: string }[] };
+    while (game().stage !== 'lie') pass();
+    const offered = (phone('Ana').game as { ideas: string[] }).ideas;
+    expect(offered).toHaveLength(3);
+    while (game().stage !== 'guess') pass();
+    const written = game().cards.map((card) => card.text);
+    const facts = JSON.parse(content('suspiciously-true/facts.json')) as {
+      de: { ideas: string[] };
+    }[];
+    const all = new Set(facts.flatMap((fact) => fact.de.ideas.map((idea) => idea.toLowerCase())));
+    const lies = written.filter((text) => all.has(text.toLowerCase()));
+    expect(lies).toHaveLength(7);
+    for (const idea of offered) {
+      expect(written.map((text) => text.toLowerCase())).not.toContain(idea.toLowerCase());
+    }
+  });
+});
+
 describe('a bot as lawyer in Couch Court', () => {
   it('shows its objects one by one, each with a line, and then rests', () => {
     const { join, bots, send, screen, pass } = setUp(games['couch-court']());
