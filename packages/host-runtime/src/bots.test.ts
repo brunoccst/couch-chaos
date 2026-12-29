@@ -1,5 +1,6 @@
 /** One person and some bots, through the shared host, on a clock under the test's control. */
 import { readFileSync } from 'node:fs';
+import { definition as court } from '../../games/couch-court/src/definition.ts';
 import { definition as attic } from '../../games/nobody-leaves-the-attic/src/definition.ts';
 import { definition as masks } from '../../games/that-wasnt-me/src/definition.ts';
 import { definition as answers } from '@couch-chaos/bad-answers/definition';
@@ -82,6 +83,7 @@ function setUp(module: HostedGame['module'], language: Language = 'en') {
 
 const games = {
   'bad-answers': () => load(answers, 'prompts.json'),
+  'couch-court': () => load(court, 'couch-court/cases.json'),
   'hands-off-the-cake': () => load(cake, 'hands-off-the-cake/treats.json'),
   'i-saw-everything': () => load(parade, 'i-saw-everything/parade.json'),
   'nobody-leaves-the-attic': () => load(attic, 'nobody-leaves-the-attic/stories.json'),
@@ -351,5 +353,35 @@ describe('a bot’s lie in Suspiciously True', () => {
     for (const idea of offered) {
       expect(written.map((text) => text.toLowerCase())).not.toContain(idea.toLowerCase());
     }
+  });
+});
+
+describe('a bot as lawyer in Couch Court', () => {
+  it('shows its objects one by one, each with a line, and then rests', () => {
+    const { join, bots, send, screen, pass } = setUp(games['couch-court']());
+    join('Ana');
+    bots(7);
+    send('screen', { type: 'start' });
+    send('screen', { type: 'skip', turn: screen().turn });
+    interface Court {
+      stage: string;
+      lawyers: Record<string, string>;
+      desk: Record<string, { text: string; line?: string }[]>;
+    }
+    const game = () => screen().game as Court;
+    const botSpeaks = () =>
+      screen().players.some((p) => p.bot && p.id === game().lawyers[game().stage]);
+    for (let step = 0; step < 500 && !botSpeaks(); step += 1) pass();
+    const side = game().stage;
+    const seen: number[] = [0];
+    while (game().stage === side) {
+      pass();
+      const count = game().desk[side]!.length;
+      if (count !== seen.at(-1)) seen.push(count);
+    }
+    expect(seen).toEqual([0, 1, 2, 3]);
+    const desk = game().desk[side]!;
+    for (const object of desk) expect(object.line).toContain(object.text);
+    expect(new Set(desk.map((object) => object.line)).size).toBe(3);
   });
 });

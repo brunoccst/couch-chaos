@@ -321,6 +321,57 @@ test.describe(() => {
   });
 });
 
+test.describe(() => {
+  test.use({ laterGame: 'couch-court' });
+
+  test('bot-court', async ({ screen, openPhone }) => {
+    await shared(screen);
+    const [ana] = await seat(openPhone, ['Ana']);
+    await screen.getByTestId('game').click();
+    await screen.getByRole('button', { name: 'Couch Court', exact: true }).click();
+    await press(screen, 'Save');
+    for (let i = 0; i < 3; i += 1) await press(screen, 'Add bot');
+
+    const film = new Film(screen, ana!);
+    await film.start();
+    await steps(
+      () => press(screen, 'Start'),
+      () => press(ana!, 'Got it'),
+    );
+    // Ana is a lawyer or in the jury, as the draw has it.
+    const object = ana!.getByLabel('An object found at the scene');
+    const rest = ana!.getByRole('button', { name: 'I rest my case', exact: true });
+    const vote = ana!.locator('.choices button:enabled');
+    const verdict = screen.getByTestId('verdict');
+    await expect(object.or(ana!.getByText('Get ready, you speak soon.'))).toBeVisible();
+    if (await object.isVisible()) {
+      await wait(2000);
+      await object.fill('a suspicious teaspoon');
+      await press(ana!, 'Send');
+    }
+    const until = Date.now() + 90_000;
+    while (!(await verdict.isVisible()) && Date.now() < until) {
+      if (await rest.isVisible()) {
+        // Ana presents their objects, one at a time, and rests.
+        for (let i = 0; i < 3; i += 1) {
+          await wait(2500);
+          await vote.first().click();
+        }
+        await wait(2500);
+        await rest.click();
+      }
+      const jury = ana!.getByText('Jury, who argued better? Vote on your phone.');
+      if ((await jury.first().isVisible()) && (await vote.count()) > 0) {
+        await wait(1500);
+        await vote.first().click();
+      }
+      await wait(500);
+    }
+    await wait(9000);
+    console.log(await film.save(`${media}/bot-court`));
+  });
+});
+
 test('bot-lies', async ({ screen, openPhone }) => {
   await shared(screen);
   const [ana] = await seat(openPhone, ['Ana']);
