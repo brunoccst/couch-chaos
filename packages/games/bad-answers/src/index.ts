@@ -1,6 +1,7 @@
 import {
   cleanText,
   dealIdeas,
+  people,
   type Effect,
   type GameContext,
   type GameModule,
@@ -115,7 +116,12 @@ export function createBadAnswers(
       prompt,
       usedPromptIds: reuse ? [prompt.id] : [...used, prompt.id],
       participants,
-      ideas: dealIdeas(pool, participants, [], context.random),
+      ideas: dealIdeas(
+        pool,
+        people(context.players).map((player) => player.id),
+        context.players.filter((player) => player.bot).map((player) => player.id),
+        context.random,
+      ),
       drafts: {},
       submitted: {},
       answers: [],
@@ -324,6 +330,22 @@ export function createBadAnswers(
     },
 
     nobodyBusy: (state) => state.stage === 'prompt' || state.stage === 'results',
+
+    botMove(state, botId, context) {
+      if (!state.participants.includes(botId)) return [];
+      const { round } = state;
+      if (state.stage === 'answer' && state.submitted[botId] === undefined) {
+        // The idea dealt to it, which nobody else is offered, in the shared screen's language.
+        const idea = state.ideas[botId]?.[0];
+        return idea ? [{ kind: 'answer', round, text: idea[context.language] }] : [];
+      }
+      if (state.stage === 'vote' && state.votes[botId] === undefined) {
+        const others = state.answers.filter((answer) => answer.playerId !== botId);
+        const answer = others[Math.floor(context.random() * others.length)];
+        return answer ? [{ kind: 'vote', round, answerId: answer.id }] : [];
+      }
+      return [];
+    },
 
     screenView(state, context) {
       const done = state.stage === 'answer' ? state.submitted : state.votes;
