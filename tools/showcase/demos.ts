@@ -232,6 +232,17 @@ test('lobby-settings', async ({ screen, openPhone }) => {
   console.log(await film.save(`${media}/lobby-settings`));
 });
 
+/** Scrolls the open card to its end, or back to its top, slowly enough to be followed. */
+async function glide(screen: Page, way: 1 | -1): Promise<void> {
+  await screen
+    .locator('dialog[open] .card-body')
+    .evaluate(
+      (body, way) => body.scrollBy({ top: way * body.scrollHeight, behavior: 'smooth' }),
+      way,
+    );
+  await wait(1500);
+}
+
 /** A new install, whose games all wait in a release made and signed here. */
 const newInstall = test.extend({
   // Playwright wants the pattern, also with no fixture in it.
@@ -312,6 +323,15 @@ newInstall('downloads', async ({ screen }) => {
   await steps(
     () => screen.getByTestId('game').click(),
     () => press(screen, 'Check for game updates'),
+    // The games still to be downloaded, grayed out, and one of them on its own.
+    () => screen.locator('.games .offer').first().scrollIntoViewIfNeeded(),
+    () => glide(screen, 1),
+    async () => {
+      const get = screen.getByRole('button', { name: /^Download Couch Court/ });
+      await get.click();
+      await expect(get).toHaveCount(0, { timeout: 30_000 });
+    },
+    () => glide(screen, -1),
     async () => {
       await screen.getByRole('button', { name: /^Download all/ }).click();
       await expect(screen.locator('.games .pick')).toHaveCount(8, { timeout: 60_000 });

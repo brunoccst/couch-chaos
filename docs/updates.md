@@ -18,15 +18,19 @@ Downloads are kept in the app's own folder. Uninstalling the app on Android remo
 
 ## In the lobby
 
-The button beside **Selected game** names the chosen game. Its card lists the installed games and how each is played. Published games that are not installed have a **Download** button, and **Download all** appears when two or more are missing. If one of them fails, the others go on, and the list says how many failed. Every installed game can be removed, and stays removed. With no game installed, the lobby shows no join code and nothing can be started.
+The button beside **Selected game** names the chosen game. Its card lists the installed games and how each is played. Published games that are not installed are shown below them, grayed out, with their icon, how they are played and a **Download** button, which alone downloads them. **Download all** appears when two or more are missing. If one of them fails, the others go on, and the list says how many failed. Every installed game can be removed, and stays removed. With no game installed, the lobby shows no join code and nothing can be started.
 
 Apps from before this carried Bad Answers Only, Suspiciously True and That's Not a Horse. A host who updates from one gets those three downloaded again by itself, and the app keeps trying at each start until they are there. The same card has **Check for game updates**. Downloading works while nobody has joined.
 
 **Settings** has **Check for app updates**, which looks only for a newer app, and the switch for checking automatically once a day.
 
-<a href="https://brunoccst.github.io/couch-chaos/#downloads"><img src="demos/downloads.webp" width="800" alt="A new install downloads every game, removes two and chooses one"></a>
+<img src="demos/grayed-games.webp" width="800" alt="Games that are not downloaded yet, grayed out, with their steps and a Download button">
 
-▶ **[Watch it with sound](https://brunoccst.github.io/couch-chaos/#downloads)** (25 seconds, 0.5 MB)
+The icon and steps of a game that is not installed come from `web/catalogue.json`, which the build writes from each published game's own files (`tools/build-packages/catalogue.ts`). It travels in the shared package that every app updates by itself, so a new game has them once that package has been updated. Until then its card has its name and button.
+
+<a href="https://brunoccst.github.io/couch-chaos/#downloads"><img src="demos/downloads.webp" width="800" alt="A new install downloads one game, then all the others, removes two and chooses one"></a>
+
+▶ **[Watch it with sound](https://brunoccst.github.io/couch-chaos/#downloads)** (37 seconds, 1 MB)
 
 ## The app itself
 

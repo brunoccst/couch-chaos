@@ -1370,17 +1370,6 @@ textarea {
   height: min(7em, 14vh);
 }
 
-.game-icon.placeholder {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  border: 0.15rem dashed var(--ink);
-  border-radius: 1em;
-  font-size: 2em;
-  width: min(3.5em, 7vh);
-  height: min(3.5em, 7vh);
-}
-
 [data-testid='game'] .game-icon {
   display: inline-block;
   width: 1.8em;

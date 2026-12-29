@@ -83,6 +83,7 @@ export const ptBR: Messages = {
   chooseGame: 'Escolha um jogo',
   getGame: 'Baixar {name} ({size} MB)',
   removeGame: 'Remover {name}',
+  downloadGame: 'Baixar ({size} MB)',
   needsNewApp: '{name}: atualize o app primeiro',
   downloadAll: 'Baixar todos ({size} MB)',
   downloadingAll: 'Baixando {done} de {total}…',
