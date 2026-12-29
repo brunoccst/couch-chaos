@@ -135,4 +135,7 @@ export const ptBR: Messages = {
   screenLanguage: 'Idioma da tela principal',
   tapToEndGame: 'Toque de novo para encerrar o jogo',
   tapToRemove: 'Toque de novo para remover',
+  needIdea: 'Precisa de uma ideia?',
+  pickIdea: 'Escolha uma ideia',
+  selectIdea: 'Usar',
 };

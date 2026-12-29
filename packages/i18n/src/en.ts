@@ -134,6 +134,9 @@ export const en = {
   screenLanguage: 'Language of the shared screen',
   tapToEndGame: 'Tap again to end the game',
   tapToRemove: 'Tap again to remove',
+  needIdea: 'Need an idea?',
+  pickIdea: 'Pick an idea',
+  selectIdea: 'Select',
 };
 
 export type Messages = typeof en;

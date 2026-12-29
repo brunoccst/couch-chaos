@@ -1,0 +1,71 @@
+/* Ready-made answers, behind one button under the field. */
+.phone button.idea-button,
+.phone .ideas button.idea {
+  background: var(--paper);
+  color: var(--ink);
+}
+
+.bulb {
+  width: 1.1em;
+  height: 1.3em;
+  vertical-align: -0.25em;
+}
+
+.ideas {
+  width: min(100% - 1rem, 24rem);
+  max-width: none;
+  max-height: calc(100% - 1rem);
+  padding: 0;
+  border: 0;
+  background: transparent;
+  overflow: visible;
+}
+
+.ideas[open] {
+  display: flex;
+  flex-direction: column;
+}
+
+.ideas::backdrop {
+  background: #1a1330b0;
+}
+
+.ideas-body {
+  color-scheme: light;
+  display: flex;
+  flex-direction: column;
+  gap: 0.8rem;
+  min-height: 0;
+  overflow: auto;
+  padding: 0.9rem;
+  border: 0.25rem solid var(--ink);
+  border-radius: var(--wonky);
+  background: var(--paper);
+  color: var(--ink);
+  text-align: center;
+}
+
+.phone .ideas h3 {
+  margin: 0;
+  font-family: 'Fredoka', system-ui, sans-serif;
+  font-size: 1.2rem;
+}
+
+.ideas button {
+  flex: none;
+  overflow-wrap: anywhere;
+}
+
+.phone .ideas button.idea[aria-pressed='true'] {
+  background: #f2b134;
+}
+
+.ideas-actions button {
+  padding-inline: 0.3rem;
+}
+
+.ideas-actions {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.7rem;
+}

@@ -102,9 +102,21 @@ test('bad-answers', async ({ screen, openPhone }) => {
   await press(screen, 'Skip');
   await expect(phones[0]!.getByLabel('Your answer')).toBeVisible();
   await pocket(phones[0]!, 'bad-answers');
+  // The first player would rather pick an idea than make one up.
+  await reel.roll(async () => {
+    const phone = phones[0]!;
+    await wait(1000);
+    await press(phone, 'Need an idea?');
+    await wait(1800);
+    await phone.getByRole('dialog').locator('.ideas-body > button').nth(1).click();
+    await wait(1200);
+    await phone.screenshot({ path: `${media}/bad-answers-idea.png`, scale: 'css' });
+    await press(phone, 'Select');
+    await wait(1500);
+    await press(phone, 'Send');
+  });
   await reel.roll(() =>
-    type(phones, 'Your answer', [
-      'We are now flying mostly by vibes',
+    type(phones.slice(1), 'Your answer', [
       'Has anyone seen the left wing?',
       'I learned this from a video',
       'Free hugs in the cockpit',

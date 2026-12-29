@@ -1,6 +1,8 @@
 import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
+import { nearlySame } from '@couch-chaos/core';
 import { describe, expect, it } from 'vitest';
+import { GAMES } from './build-packages/games.ts';
 
 const LANGUAGES = ['en', 'de', 'pt-BR'] as const;
 type Language = (typeof LANGUAGES)[number];
@@ -15,6 +17,52 @@ const expectAnswers = (answers: string[], where: string) => {
 };
 
 const expectUnique = (values: string[]) => expect(new Set(values).size).toBe(values.length);
+
+/** No two ideas in a list may pass for the same answer. */
+const expectIdeas = (ideas: string[], count: number, limit: number, where: string) => {
+  expect(ideas, where).toHaveLength(count);
+  ideas.forEach((idea, i) => {
+    expect(idea.length, idea).toBeGreaterThan(0);
+    expect(idea.length, idea).toBeLessThanOrEqual(limit);
+    const twin = ideas.slice(i + 1).find((other) => nearlySame(idea, other));
+    expect(twin, `${where}: ${idea}`).toBeUndefined();
+  });
+};
+
+describe('answer ideas', () => {
+  /** Games that do not offer ideas yet. A new game may not be added to this list. */
+  const TO_COME = [
+    'suspiciously-true',
+    'thats-not-a-horse',
+    'nobody-leaves-the-attic',
+    'couch-court',
+    'i-saw-everything',
+    'hands-off-the-cake',
+    'that-wasnt-me',
+  ];
+
+  it('come with every game', () => {
+    for (const [id, game] of Object.entries(GAMES)) {
+      if (TO_COME.includes(id)) continue;
+      expect(readFileSync(join(import.meta.dirname, '..', game.content), 'utf8'), id).toContain(
+        '"ideas"',
+      );
+    }
+  });
+
+  it('are 12 for each Bad Answers Only prompt, and 40 that fit any, in every language', () => {
+    const prompts = read<{ id: string; ideas: Record<Language, string[]> }[]>('prompts.json');
+    const general = read<Record<Language, string[]>>('bad-answers/general-ideas.json');
+    for (const language of LANGUAGES) {
+      expectIdeas(general[language], 40, 100, `general ${language}`);
+      for (const { id, ideas } of prompts) {
+        expectIdeas(ideas[language], 12, 100, `${id} ${language}`);
+        // A short list of the host's own is topped up, so these may meet.
+        expectIdeas([...ideas[language], ...general[language]], 52, 100, `${id} ${language}`);
+      }
+    }
+  });
+});
 
 describe('the drawing prompts', () => {
   const prompts = read<({ id: string } & Record<Language, { prompt: string; decoys: string[] }>)[]>(

@@ -3,6 +3,7 @@ import { fill, MESSAGES } from '@couch-chaos/i18n';
 import {
   Countdown,
   HowToList,
+  IdeaPicker,
   load,
   newCommandId,
   save,
@@ -18,7 +19,7 @@ const DRAFT_DELAY_MS = 300;
 
 type Props = PhoneProps & { game: PlayerGame; text: GameTexts };
 
-function AnswerForm({ game, text, online, send }: Props) {
+function AnswerForm({ game, language, text, online, send }: Props) {
   const key = `${game.round} ${game.prompt.en}`;
   const [answer, setAnswer] = useState(() => {
     // An unfinished answer survives a reload.
@@ -35,6 +36,12 @@ function AnswerForm({ game, text, online, send }: Props) {
     if (online && answer !== '') command('draft', answer);
   }, [online]);
   useEffect(() => () => window.clearTimeout(timer.current), []);
+
+  const write = (value: string) => {
+    setAnswer(value);
+    save('draft', `${key}\n${value.replace(/\n/g, ' ')}`);
+    window.clearTimeout(timer.current);
+  };
 
   return (
     <form
@@ -53,15 +60,21 @@ function AnswerForm({ game, text, online, send }: Props) {
         value={answer}
         onInput={(event) => {
           const value = event.currentTarget.value;
-          setAnswer(value);
-          save('draft', `${key}\n${value.replace(/\n/g, ' ')}`);
-          window.clearTimeout(timer.current);
+          write(value);
           timer.current = window.setTimeout(() => command('draft', value), DRAFT_DELAY_MS);
         }}
       />
       <small>
         {answer.length}/{MAX_ANSWER_LENGTH}
       </small>
+      <IdeaPicker
+        ideas={game.ideas.map((idea) => idea[language])}
+        language={language}
+        onSelect={(idea) => {
+          write(idea);
+          command('draft', idea);
+        }}
+      />
       <button type="submit" disabled={!online}>
         {text.send}
       </button>

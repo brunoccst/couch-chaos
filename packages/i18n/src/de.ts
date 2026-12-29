@@ -136,4 +136,7 @@ export const de: Messages = {
   screenLanguage: 'Sprache des gemeinsamen Bildschirms',
   tapToEndGame: 'Nochmal tippen beendet das Spiel',
   tapToRemove: 'Nochmal tippen entfernt',
+  needIdea: 'Brauchst du eine Idee?',
+  pickIdea: 'Wähl eine Idee',
+  selectIdea: 'Übernehmen',
 };
