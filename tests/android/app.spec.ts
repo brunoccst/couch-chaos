@@ -599,7 +599,7 @@ test('games come and go without the screen loading again', async () => {
       timeout: 90_000,
     });
     await list.getByRole('button', { name: 'Remove Tap First' }).click({ timeout: 30_000 });
-    await expect(list.getByRole('button', { name: 'Remove Tap First' })).toHaveCount(0, {
+    await expect(list.getByRole('button', { name: 'Tap First', exact: true })).toHaveCount(0, {
       timeout: 60_000,
     });
 
@@ -724,9 +724,11 @@ test('an update from an app with games fetches them, and every game can go', asy
     }
 
     for (const name of first) {
-      const remove = screen.getByRole('button', { name: `Remove ${name}` });
-      await remove.click({ timeout: 60_000 });
-      await expect(remove).toHaveCount(0, { timeout: 60_000 });
+      await screen.getByRole('button', { name: `Remove ${name}` }).click({ timeout: 60_000 });
+      // The button says "Removing…" at once, so the game itself is waited for.
+      await expect(list.getByRole('button', { name, exact: true })).toHaveCount(0, {
+        timeout: 60_000,
+      });
     }
     // Removed games stay removed, and nobody is asked to join a host without one.
     await restart();
