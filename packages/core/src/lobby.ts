@@ -13,6 +13,25 @@ export interface Player {
   readonly connected: boolean;
   /** Which couch cushion this player is, 0 to 7. Unique among current players. */
   readonly seat: number;
+  /** A player that the host plays. Always connected, and no phone can take its seat. */
+  readonly bot?: true;
+}
+
+/** Their names start with "Bot", so that every list shows what they are. */
+export const BOT_NAMES = [
+  'Bot Crumb',
+  'Bot Button',
+  'Bot Zipper',
+  'Bot Fluff',
+  'Bot Spring',
+  'Bot Tassel',
+  'Bot Patch',
+  'Bot Thimble',
+] as const;
+
+/** The people among the players. */
+export function people(players: readonly Player[]): Player[] {
+  return players.filter((player) => !player.bot);
 }
 
 export type JoinRefusal =
@@ -24,7 +43,9 @@ export type JoinRefusal =
   | { code: 'name-away'; suggestion: string };
 
 export type JoinResult =
-  { ok: true; players: Player[]; player: Player } | ({ ok: false } & JoinRefusal);
+  /** `dropped` is the bot that left to make room. */
+  | { ok: true; players: Player[]; player: Player; dropped?: PlayerId }
+  | ({ ok: false } & JoinRefusal);
 
 export function join(
   players: readonly Player[],
@@ -42,16 +63,41 @@ export function join(
     );
     return { ok: false, code: holder.connected ? 'name-taken' : 'name-away', suggestion };
   }
-  if (players.length >= MAX_PLAYERS) return { ok: false, code: 'game-full' };
+  // A person comes before a bot: the one added last leaves.
+  const full = players.length >= MAX_PLAYERS;
+  const dropped = full ? [...players].reverse().find((player) => player.bot) : undefined;
+  if (full && !dropped) return { ok: false, code: 'game-full' };
+  const staying = players.filter((player) => player !== dropped);
 
   const player: Player = {
     id: newSecret(),
     name,
     rejoinToken: newSecret(),
     connected: true,
-    seat: freeSeat(players),
+    seat: freeSeat(staying),
   };
-  return { ok: true, players: [...players, player], player };
+  const next = { ok: true as const, players: [...staying, player], player };
+  return dropped ? { ...next, dropped: dropped.id } : next;
+}
+
+/** A bot in the next free seat, or null if every seat is taken. */
+export function addBot(
+  players: readonly Player[],
+  newSecret: () => string,
+): { players: Player[]; player: Player } | null {
+  if (players.length >= MAX_PLAYERS) return null;
+  const name = BOT_NAMES.find((bot) => !players.some((player) => sameName(player.name, bot)));
+  if (name === undefined) return null;
+  const player: Player = {
+    id: newSecret(),
+    name,
+    // No message can carry an empty token, so no phone can take this seat.
+    rejoinToken: '',
+    connected: true,
+    seat: freeSeat(players),
+    bot: true,
+  };
+  return { players: [...players, player], player };
 }
 
 /**

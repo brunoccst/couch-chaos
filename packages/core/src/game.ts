@@ -55,6 +55,11 @@ export interface GameModule<State, Command, ScreenGame, PlayerGame> {
    * may skip. Left out, that player can only skip the introduction.
    */
   nobodyBusy?(state: State, context: GameContext): boolean;
+  /**
+   * The commands a bot sends now, or none. They go through `handle` like a phone's. A bot
+   * may only use what its own phone would show. Left out, the game cannot have bots.
+   */
+  botMove?(state: State, botId: PlayerId, context: GameContext): Command[];
   /** Must not contain anything that players may not see yet. */
   screenView(state: State, context: GameContext): ScreenGame;
   playerView(state: State, playerId: PlayerId, context: GameContext): PlayerGame;

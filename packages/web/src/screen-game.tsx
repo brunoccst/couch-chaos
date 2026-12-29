@@ -46,8 +46,18 @@ export function ConfirmButton(props: {
 }
 
 /** Why the clock stands still. */
-export function pauseText(view: Pick<ScreenView, 'pause' | 'pausedBy'>, text: Messages): string {
-  if (view.pause !== 'host') return fill(text.tooFew, { min: String(MIN_PLAYERS) });
+export function pauseText(
+  view: Pick<ScreenView, 'pause' | 'pausedBy'> & Partial<Pick<ScreenView, 'players'>>,
+  text: Messages,
+): string {
+  if (view.pause !== 'host') {
+    // Bots never play on alone.
+    const players = view.players ?? [];
+    const alone =
+      players.some((player) => player.bot) &&
+      !players.some((player) => !player.bot && player.connected);
+    return alone ? text.needPerson : fill(text.tooFew, { min: String(MIN_PLAYERS) });
+  }
   return view.pausedBy ? fill(text.pausedBy, { name: view.pausedBy }) : text.paused;
 }
 
@@ -104,11 +114,11 @@ export function ManagePlayers({
       <ul class="manage">
         {view.players.map((player) => (
           <li key={player.id}>
-            <Cushion seat={player.seat} class="tiny" />
+            <Cushion seat={player.seat} bot={player.bot} class="tiny" />
             <span class="name">{player.name}</span>{' '}
             {player.id === view.remote ? (
               <RemoteIcon label={text.hasRemote} />
-            ) : (
+            ) : player.bot ? null : (
               <button
                 type="button"
                 disabled={!player.connected}

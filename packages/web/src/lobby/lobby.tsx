@@ -1,5 +1,5 @@
 /** The shared screen before a game: one page that never scrolls, with cards for the rest. */
-import { MAX_PLAYERS, MIN_PLAYERS } from '@couch-chaos/core';
+import { MAX_PLAYERS } from '@couch-chaos/core';
 import { fill, type Messages } from '@couch-chaos/i18n';
 import type { ClientMessage, ScreenView } from '@couch-chaos/protocol';
 import { useEffect, useState } from 'preact/hooks';
@@ -10,6 +10,7 @@ import { qrPath } from '../qr.ts';
 import { ViewOnly } from '../screen-game.tsx';
 import { Backdrop, Cushion } from '../shared/art/art.tsx';
 import { RemoteIcon } from '../shared/remote-icon.tsx';
+import { startHint } from '../start-hint.ts';
 import { lobbySvg } from '../shared/art/lobby.ts';
 import type { Sound } from '../sound/sound.tsx';
 import { loadForReload, saveForReload } from '../storage.ts';
@@ -145,14 +146,42 @@ export function Lobby({
           <ul data-testid="players">
             {view.players.map((player) => (
               <li key={player.id} class={player.connected ? '' : 'away'}>
-                <Cushion seat={player.seat} mood={player.connected ? 'idle' : 'asleep'} />
+                <Cushion
+                  seat={player.seat}
+                  bot={player.bot}
+                  mood={player.connected ? 'idle' : 'asleep'}
+                />
                 <span class="who">
                   {player.id === view.remote && <RemoteIcon label={text.hasRemote} />}
                   <span class="name">{player.name}</span>
                   {!player.connected && <small> ({text.away})</small>}
+                  {player.bot && view.canControl && (
+                    <button
+                      type="button"
+                      class="plain remove-bot"
+                      aria-label={fill(text.removeBot, { name: player.name })}
+                      onClick={() =>
+                        send({ type: 'remove-player', id: newCommandId(), playerId: player.id })
+                      }
+                    >
+                      ✕
+                    </button>
+                  )}
                 </span>
               </li>
             ))}
+            {view.canControl && !noGame && view.players.length < MAX_PLAYERS && (
+              <li class="add" role="none">
+                <button
+                  type="button"
+                  class="plain add-bot"
+                  onClick={() => send({ type: 'add-bot', id: newCommandId() })}
+                >
+                  <span aria-hidden="true">+</span>
+                  {text.addBot}
+                </button>
+              </li>
+            )}
           </ul>
         </section>
       </div>
@@ -205,9 +234,7 @@ export function Lobby({
             onClick={() => send({ type: 'start', id: newCommandId() })}
           >
             {text.start}
-            {!view.canStart && !noGame && (
-              <small>{fill(text.needPlayers, { min: String(MIN_PLAYERS) })}</small>
-            )}
+            {!view.canStart && !noGame && <small>{startHint(view.players, selected, text)}</small>}
           </button>
         </section>
       )}

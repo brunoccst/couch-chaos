@@ -74,6 +74,7 @@ export function Stage({ view }: ScreenProps) {
                 <Cushion
                   key={player.id}
                   seat={player.seat}
+                  bot={player.bot}
                   mood={speaking === side ? 'cheer' : 'idle'}
                   class="small-cushion"
                 />

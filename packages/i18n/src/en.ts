@@ -40,6 +40,11 @@ export const en = {
   // Game, shared screen
   start: 'Start',
   needPlayers: 'At least {min} players are needed.',
+  needPerson: 'At least one person has to join.',
+  noBots: 'This game can’t play with bots yet.',
+  addBot: 'Add bot',
+  addBotCount: '+ Add bot ({count} in the game)',
+  removeBot: 'Remove {name}',
   rounds: 'Rounds',
   howToPlay: 'How to play',
   closeHelp: 'Close',

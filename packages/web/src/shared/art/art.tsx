@@ -46,11 +46,14 @@ export function Cushion({
   seat,
   mood = 'idle',
   class: name = '',
+  bot = false,
 }: {
   seat: number;
   mood?: Expression;
   class?: string;
+  bot?: boolean | undefined;
 }) {
   const id = `cushion${useId()}`;
-  return <Art class={`cushion ${name}`} mood={mood} svg={castSvg(seat, mood, id, 'close')} />;
+  const svg = castSvg(seat, mood, id, 'close', bot);
+  return <Art class={`cushion ${name}`} mood={mood} svg={svg} />;
 }

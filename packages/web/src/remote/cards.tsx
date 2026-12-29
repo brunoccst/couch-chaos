@@ -132,22 +132,24 @@ export function PlayersCard({ view, text, online, send, close }: Props) {
       <ul class="people">
         {view.remote!.players.map((player) => (
           <li key={player.id} class={player.connected ? 'tile' : 'tile away'}>
-            <Cushion seat={player.seat} />
+            <Cushion seat={player.seat} bot={player.bot} />
             <span class="name">
               {player.id === view.playerId && <RemoteIcon label={text.hasRemote} />} {player.name}
             </span>
             {player.id !== view.playerId && (
               <>
-                <button
-                  type="button"
-                  disabled={!online || !player.connected}
-                  onClick={() => {
-                    send({ type: 'pass-remote', id: newCommandId(), playerId: player.id });
-                    close();
-                  }}
-                >
-                  {text.giveRemote}
-                </button>
+                {!player.bot && (
+                  <button
+                    type="button"
+                    disabled={!online || !player.connected}
+                    onClick={() => {
+                      send({ type: 'pass-remote', id: newCommandId(), playerId: player.id });
+                      close();
+                    }}
+                  >
+                    {text.giveRemote}
+                  </button>
+                )}
                 {lobby && (
                   <ConfirmButton
                     label={text.remove}

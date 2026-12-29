@@ -470,6 +470,32 @@ export function createSuspiciouslyTrue(
       (state.stage === 'reveal' &&
         (!complete(state) || laughsAreIn(state, context.players, state.cards))),
 
+    botMove(state, botId, context) {
+      if (!state.participants.includes(botId)) return [];
+      const { question } = state;
+      const some = <Item>(from: readonly Item[]) =>
+        from[Math.floor(context.random() * from.length)];
+      if (state.stage === 'choose') {
+        const topic = state.chooser === botId ? some(state.topics) : undefined;
+        return topic ? [{ kind: 'topic', question, topic }] : [];
+      }
+      if (state.stage === 'lie' && state.submitted[botId] === undefined) {
+        // One of the game's own false answers, a different one for each bot while they last.
+        const fact = state.fact!;
+        const lies = fact[state.language].decoys.filter((decoy) => !isTruth(fact, decoy));
+        const taken = Object.values(state.submitted);
+        const free = lies.filter((lie) => !taken.some((other) => nearlySame(other, lie)));
+        const text = some(free.length > 0 ? free : lies);
+        return text ? [{ kind: 'lie', question, text }] : [];
+      }
+      if (state.stage === 'guess' && state.picks[botId] === undefined) {
+        // At random: it must not know which card is true.
+        const card = some(state.cards.filter(({ authors }) => !authors.includes(botId)));
+        return card ? [{ kind: 'pick', question, cardId: card.id }] : [];
+      }
+      return [];
+    },
+
     screenView(state, context) {
       const acted = state.stage === 'lie' ? state.submitted : state.picks;
       return {
