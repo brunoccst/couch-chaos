@@ -212,6 +212,38 @@ test('bot-players', async ({ screen, openPhone }) => {
   console.log(await film.save(`${media}/bot-players`));
 });
 
+test('bot-drawings', async ({ screen, openPhone }) => {
+  await shared(screen);
+  const [ana] = await seat(openPhone, ['Ana']);
+  await screen.getByTestId('game').click();
+  await screen.getByRole('button', { name: 'That’s Not a Horse', exact: true }).click();
+  await press(screen, 'Save');
+  for (let i = 0; i < 3; i += 1) await press(screen, 'Add bot');
+
+  const film = new Film(screen, ana!);
+  await film.start();
+  await steps(
+    () => press(screen, 'Start'),
+    () => press(ana!, 'Got it'),
+    async () => {
+      await press(screen, 'Skip');
+      // Ana draws nothing this time, so that the bots' drawings are shown.
+      await ana!.locator('.choices button').first().click();
+      await press(ana!, 'Done');
+    },
+    async () => {
+      await ana!.getByLabel('Your title').fill('a slow parcel delivery', { timeout: 20_000 });
+      await press(ana!, 'Send');
+    },
+    async () => {
+      await ana!.locator('.choices button:enabled').first().click({ timeout: 20_000 });
+    },
+  );
+  // Until every card has been turned over.
+  await wait(12_000);
+  console.log(await film.save(`${media}/bot-drawings`));
+});
+
 test('choose-game', async ({ screen, openPhone }) => {
   await shared(screen);
   // Ana joins first and holds the remote, so their phone shows the choice too.

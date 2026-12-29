@@ -108,6 +108,12 @@ Draw with your finger, then invent titles for each other’s drawings.
 
 <img src="media/thats-not-a-horse-choose-phone.png" width="200" alt="A phone with three things to choose from before drawing"> <img src="media/thats-not-a-horse-idea.png" width="200" alt="A phone with three made-up titles to choose from">
 
+**Short of players?** [Bots](../features/README.md#bot-players) play too. They draw our own 24 sketches, invent titles from the made-up ones and guess. A person is never offered a thing that a bot has a sketch for.
+
+<img src="media/thats-not-a-horse-bots.webp" width="640" alt="A bot’s drawing of a house built upside down, with the titles turned over"> <img src="media/thats-not-a-horse-bot-sketches.webp" width="640" alt="All 24 sketches that bots draw">
+
+▶ **[Watch bots draw, with sound](https://brunoccst.github.io/couch-chaos/#bot-drawings)**
+
 **Scenery: the painter’s studio**
 
 <img src="media/thats-not-a-horse-scenery.svg" width="480" alt="The painter’s studio">

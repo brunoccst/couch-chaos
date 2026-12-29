@@ -4,6 +4,13 @@ import { definition as answers } from '@couch-chaos/bad-answers/definition';
 import { definition as cake } from '@couch-chaos/hands-off-the-cake/definition';
 import { LANGUAGES, seeded, type GameDefinition, type Language } from '@couch-chaos/core';
 import { definition as parade } from '../../games/i-saw-everything/src/definition.ts';
+import {
+  decodeDrawing,
+  MAX_DRAWING_LENGTH,
+  sketch,
+  SKETCHED,
+} from '../../games/thats-not-a-horse/src/index.ts';
+import { definition as horse } from '../../games/thats-not-a-horse/src/definition.ts';
 import { definition as facts } from '../../games/suspiciously-true/src/definition.ts';
 import type { ClientMessage, HostMessage, PlayerView, ScreenView } from '@couch-chaos/protocol';
 import { describe, expect, it } from 'vitest';
@@ -76,6 +83,7 @@ const games = {
   'hands-off-the-cake': () => load(cake, 'hands-off-the-cake/treats.json'),
   'i-saw-everything': () => load(parade, 'i-saw-everything/parade.json'),
   'suspiciously-true': () => load(facts, 'suspiciously-true/facts.json'),
+  'thats-not-a-horse': () => load(horse, 'thats-not-a-horse/prompts.json'),
 };
 
 describe.each(Object.entries(games))('%s with bots', (_, module) => {
@@ -263,5 +271,40 @@ describe('a bot’s answer in Bad Answers Only', () => {
     const written = game().cards.map((card) => card.text);
     expect(new Set(written).size).toBe(7);
     for (const idea of offered) expect(written).not.toContain(idea.de);
+  });
+});
+
+describe('the bots’ sketches', () => {
+  const prompts = JSON.parse(content('thats-not-a-horse/prompts.json')) as { id: string }[];
+
+  it('are 24, of things the game asks for, and small', () => {
+    // Enough for the longest game: seven bots with three drawings each.
+    expect(SKETCHED.size).toBe(24);
+    for (const id of SKETCHED) {
+      expect(prompts.map((prompt) => prompt.id)).toContain(id);
+      expect(sketch(id).length).toBeLessThan(MAX_DRAWING_LENGTH / 10);
+      expect(decodeDrawing(sketch(id)).length).toBeGreaterThan(5);
+    }
+  });
+
+  it('are never repeated in the longest game, and people are not offered them', () => {
+    const { join, bots, send, screen, phone, pass } = setUp(games['thats-not-a-horse']());
+    join('Ana');
+    bots(7);
+    send('screen', { type: 'set-rounds', rounds: 3 });
+    send('screen', { type: 'start' });
+    const seen = new Map<number, string>();
+    const offered = new Set<string>();
+    for (let step = 0; step < 3000 && screen().phase !== 'final'; step += 1) {
+      const game = screen().game as { turn: number; drawing: string | null } | null;
+      if (game?.drawing) seen.set(game.turn, game.drawing);
+      const mine = (phone('Ana').game as { offers?: { id: string }[] } | null)?.offers;
+      for (const { id } of mine ?? []) offered.add(id);
+      pass();
+    }
+    // Ana draws nothing, so these are the bots' 21 drawings.
+    expect(seen.size).toBe(21);
+    expect(new Set(seen.values()).size).toBe(21);
+    for (const id of offered) expect(SKETCHED).not.toContain(id);
   });
 });
