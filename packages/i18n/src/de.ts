@@ -144,4 +144,5 @@ export const de: Messages = {
   needIdea: 'Brauchst du eine Idee?',
   pickIdea: 'Wähl eine Idee',
   selectIdea: 'Übernehmen',
+  sayOutLoud: 'Sag einen dieser Sätze laut:',
 };

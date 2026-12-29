@@ -135,11 +135,15 @@ Bargain over the treats on the table, then grab one in secret.
 
 <a href="https://brunoccst.github.io/couch-chaos/#hands-off-the-cake"><img src="../demos/hands-off-the-cake.webp" width="640" alt="Hands Off the Cake: one round, the shared screen beside a phone"></a>
 
-▶ **[Watch it with sound](https://brunoccst.github.io/couch-chaos/#hands-off-the-cake)** (15 seconds, 0.4 MB)
+▶ **[Watch it with sound](https://brunoccst.github.io/couch-chaos/#hands-off-the-cake)** (19 seconds, 0.5 MB)
 
 |                                           On a phone                                           | How to play                                                                                                                                                                                                                                                                                                                       |
 | :--------------------------------------------------------------------------------------------: | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | <img src="media/hands-off-the-cake-phone.png" width="200" alt="Hands Off the Cake on a phone"> | 1. Treats are on the table. Your phone shows your secret craving, worth double to you.<br><br>2. Everyone says which treat they want. Then talk. Lying is allowed.<br><br>3. Grab one in secret. Alone, it is yours. If two grab it, it is squashed.<br><br>4. Keep your word for 50 extra. Your fork wins one squabble per game. |
+
+**Stuck?** While everyone talks, your phone shows three lines you could say out loud, different from everyone else’s.
+
+<img src="media/hands-off-the-cake-say.png" width="200" alt="A phone with three lines to say about the treats">
 
 **Scenery: the pastry shop**
 
@@ -236,15 +240,15 @@ Two players argue a silly case out loud, and everyone else is the jury.
 
 <a href="https://brunoccst.github.io/couch-chaos/#couch-court"><img src="../demos/couch-court.webp" width="640" alt="Couch Court: one round, the shared screen beside a phone"></a>
 
-▶ **[Watch it with sound](https://brunoccst.github.io/couch-chaos/#couch-court)** (22 seconds, 0.5 MB)
+▶ **[Watch it with sound](https://brunoccst.github.io/couch-chaos/#couch-court)** (26 seconds, 0.7 MB)
 
 |                                    On a phone                                    | How to play                                                                                                                                                                                                                                                                                                              |
 | :------------------------------------------------------------------------------: | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
 | <img src="media/couch-court-phone.png" width="200" alt="Couch Court on a phone"> | 1. Each trial has a silly charge and two lawyers: one accuses, one defends.<br><br>2. Everyone else is the jury, and names one object found at the scene.<br><br>3. The lawyers argue out loud, and must use the objects they are given.<br><br>4. The jury votes. Votes are points, and the best object earns some too. |
 
-**Stuck?** Jurors can press **Need an idea?** to pick an object, different from everyone else’s.
+**Stuck?** Jurors can press **Need an idea?** to pick an object, different from everyone else’s. The lawyers’ phones show three lines to say out loud, before and while they speak.
 
-<img src="media/couch-court-idea.png" width="200" alt="A juror’s phone with three objects to choose from">
+<img src="media/couch-court-idea.png" width="200" alt="A juror’s phone with three objects to choose from"> <img src="media/couch-court-say.png" width="200" alt="A lawyer’s phone with their objects and three lines to say">
 
 **Short of players?** [Bots](../features/README.md#bot-players) play too. A bot names an object and votes as the jury, leaning towards the lawyer who showed more. As a lawyer it puts its objects on the desk one by one, each with a line on the shared screen, and then rests.
 
@@ -273,11 +277,15 @@ Watch a parade go by once, then decide whether to believe the witness.
 
 <a href="https://brunoccst.github.io/couch-chaos/#i-saw-everything"><img src="../demos/i-saw-everything.webp" width="640" alt="I Saw Everything: one round, the shared screen beside a phone"></a>
 
-▶ **[Watch it with sound](https://brunoccst.github.io/couch-chaos/#i-saw-everything)** (20 seconds, 0.6 MB)
+▶ **[Watch it with sound](https://brunoccst.github.io/couch-chaos/#i-saw-everything)** (25 seconds, 0.7 MB)
 
 |                                         On a phone                                         | How to play                                                                                                                                                                                                                                                                          |
 | :----------------------------------------------------------------------------------------: | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
 | <img src="media/i-saw-everything-phone.png" width="200" alt="I Saw Everything on a phone"> | 1. A parade passes by, once. Watch closely!<br><br>2. One of you is the star witness, who sees the right answer and may lie.<br><br>3. Everyone else picks an answer. Believe the witness, or not.<br><br>4. Right answers score. The witness scores for everyone who gets it wrong. |
+
+**Stuck?** The witness’s phone shows three lines to say out loud, to sound believable, true or not.
+
+<img src="media/i-saw-everything-say.png" width="200" alt="The witness’s phone with three lines to say">
 
 **Scenery: the witness parade**
 

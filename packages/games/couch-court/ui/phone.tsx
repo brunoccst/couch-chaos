@@ -5,6 +5,7 @@ import {
   Countdown,
   HowToList,
   newCommandId,
+  SayLines,
   type PhoneProps,
 } from '@couch-chaos/web/kit';
 import { MAX_OBJECT_LENGTH, type Command, type PlayerGame, type Side } from '../src/index.ts';
@@ -95,6 +96,7 @@ export function Turn({ view, language, online, send }: PhoneProps) {
               {text.rest}
             </button>
           )}
+          <SayLines lines={game.lines} language={language} lang={game.language} />
         </>
       );
     }

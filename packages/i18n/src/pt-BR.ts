@@ -143,4 +143,5 @@ export const ptBR: Messages = {
   needIdea: 'Precisa de uma ideia?',
   pickIdea: 'Escolha uma ideia',
   selectIdea: 'Usar',
+  sayOutLoud: 'Diga uma destas em voz alta:',
 };

@@ -49,24 +49,28 @@ test('a game with animations, ending in confetti', async ({ screen, openPhone })
   ]);
 });
 
-test('calm animations follow the device, and can be switched on and off', async ({
-  screen,
-  openPhone,
-}) => {
-  await screen.emulateMedia({ reducedMotion: 'reduce' });
-  await screen.reload();
-  await expect(motion(screen)).toHaveAttribute('data-motion', 'calm');
-  const phones = await start(screen, openPhone);
-  await toResults(screen, phones);
-  await expect(screen.getByTestId('cards')).toContainText('+200');
-  expect(await running(screen)).toBe(0);
+test.describe('on a device that asks for less motion', () => {
+  // From the first load on. The host keeps what the first screen tells it, so a device setting
+  // changed later would only count if that message had not arrived yet.
+  test.use({ contextOptions: { reducedMotion: 'reduce' } });
 
-  await screen.getByRole('button', { name: 'Settings' }).click();
-  await screen.getByLabel('Calm animations').uncheck();
-  await expect(motion(screen)).toHaveAttribute('data-motion', 'full');
-  // The choice beats the device setting, and survives a reload.
-  await screen.reload();
-  await expect(motion(screen)).toHaveAttribute('data-motion', 'full');
+  test('calm animations follow the device, and can be switched on and off', async ({
+    screen,
+    openPhone,
+  }) => {
+    await expect(motion(screen)).toHaveAttribute('data-motion', 'calm');
+    const phones = await start(screen, openPhone);
+    await toResults(screen, phones);
+    await expect(screen.getByTestId('cards')).toContainText('+200');
+    expect(await running(screen)).toBe(0);
+
+    await screen.getByRole('button', { name: 'Settings' }).click();
+    await screen.getByLabel('Calm animations').uncheck();
+    await expect(motion(screen)).toHaveAttribute('data-motion', 'full');
+    // The choice beats the device setting, and survives a reload.
+    await screen.reload();
+    await expect(motion(screen)).toHaveAttribute('data-motion', 'full');
+  });
 });
 
 test('a reload in the middle of the results shows the right state', async ({

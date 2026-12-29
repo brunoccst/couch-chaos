@@ -11,6 +11,7 @@ import {
   type Language,
   type PlayerId,
 } from '@couch-chaos/core';
+import LINES from '../../../../content/couch-court/lines.json' with { type: 'json' };
 import { MAX_OBJECT_LENGTH, type Content } from './content.ts';
 import { TEXTS } from './texts.ts';
 
@@ -71,6 +72,8 @@ export interface State {
   served: Record<PlayerId, number>;
   /** Fixed at the start: who goes first among players who served equally often. */
   order: PlayerId[];
+  /** What each lawyer could say. */
+  lines: Record<PlayerId, string[]>;
   /** Each juror's own ready-made objects. */
   ideas: Record<PlayerId, string[]>;
   drafts: Record<PlayerId, string>;
@@ -121,6 +124,8 @@ export interface PlayerGame {
   answer: string | null;
   /** Ready-made objects, while this juror still has to name one. */
   ideas: string[];
+  /** A lawyer's own lines to say, before and while speaking. */
+  lines: string[];
   /** A lawyer's own objects. */
   evidence: { id: string; text: string; shown: boolean }[];
   vote: Side | null;
@@ -200,6 +205,15 @@ export function createCourt(content: Content): GameModule<State, Command, Screen
         lawyers,
         jurors,
         ideas: offer(state.language, jurors, {}, context),
+        lines: dealIdeas(
+          LINES[state.language],
+          // A bot does not talk.
+          context.players
+            .filter((p) => !p.bot && (p.id === first || p.id === second))
+            .map((p) => p.id),
+          [],
+          context.random,
+        ),
         served: {
           ...state.served,
           [first]: (state.served[first] ?? 0) + 1,
@@ -488,6 +502,7 @@ export function createCourt(content: Content): GameModule<State, Command, Screen
         served: {},
         order: shuffle(ids, context.random),
         ideas: {},
+        lines: {},
         drafts: {},
         submitted: {},
         evidence: { prosecution: [], defence: [] },
@@ -579,6 +594,10 @@ export function createCourt(content: Content): GameModule<State, Command, Screen
         ideas:
           state.stage === 'evidence' && state.submitted[playerId] === undefined
             ? (state.ideas[playerId] ?? [])
+            : [],
+        lines:
+          side && (state.stage === 'prepare' || state.stage === side)
+            ? (state.lines[playerId] ?? [])
             : [],
         evidence: side
           ? state.evidence[side].map(({ id, text, shown }) => ({ id, text, shown }))

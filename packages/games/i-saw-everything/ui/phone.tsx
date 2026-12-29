@@ -1,6 +1,12 @@
 /** A witness's or anyone else's phone. */
 import { fill, MESSAGES } from '@couch-chaos/i18n';
-import { Countdown, HowToList, newCommandId, type PhoneProps } from '@couch-chaos/web/kit';
+import {
+  Countdown,
+  HowToList,
+  newCommandId,
+  SayLines,
+  type PhoneProps,
+} from '@couch-chaos/web/kit';
 import type { Command, PlayerGame } from '../src/index.ts';
 import { TEXTS } from '../src/texts.ts';
 import { howToPlay } from './how-to.ts';
@@ -65,6 +71,7 @@ export function Turn({ view, language, online, send }: PhoneProps) {
           ))}
         </ul>
       )}
+      <SayLines lines={game.lines} language={language} lang={game.language} />
     </>
   );
 }

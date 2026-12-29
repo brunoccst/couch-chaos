@@ -62,6 +62,10 @@ Every game offers them (the rule is in `CLAUDE.md`).
 4. Add the checks to `tools/content.test.ts`. An idea must never match the truth or one of the
    game's own false answers.
 
+Where players speak instead of typing, write 40 lines in every language in
+`content/<game>/lines.json`, deal them with `dealIdeas` and show them with `SayLines` from
+`web/kit`.
+
 ## Adding a game
 
 Decide these from what the game is about, and check that no other game has the same place, main

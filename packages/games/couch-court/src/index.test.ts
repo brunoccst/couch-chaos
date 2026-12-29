@@ -199,3 +199,22 @@ describe('objects to suggest', () => {
     expect(t.phone(jury[0]!).ideas).toEqual([]);
   });
 });
+
+describe('lines to say', () => {
+  it('gives each lawyer different ones, before and while speaking, and nobody else', () => {
+    const names = ['Ana', 'Ben', 'Cleo', 'Dan', 'Eva'];
+    const t = setUp(names);
+    t.start();
+    const { accuser, defender, jury } = court(t, names);
+    expect(t.phone(accuser).lines).toEqual([]);
+    jury.forEach((name) => t.act(name, { kind: 'object', text: `hat of ${name}` }));
+    const mine = t.phone(accuser).lines;
+    const theirs = t.phone(defender).lines;
+    expect(new Set([...mine, ...theirs]).size).toBe(6);
+    expect(t.phone(jury[0]!).lines).toEqual([]);
+    t.skip();
+    expect(t.phone(accuser).lines).toEqual(mine);
+    expect(t.phone(defender).lines).toEqual([]);
+    expect(JSON.stringify(t.screen())).not.toContain(mine[0]!);
+  });
+});
