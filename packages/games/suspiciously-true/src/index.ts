@@ -4,6 +4,7 @@ import {
   answerText,
   cardsOfPlayers,
   cleanText,
+  dealIdeas,
   laughsAreIn,
   makeChoices,
   nearlySame,
@@ -74,6 +75,8 @@ export interface State {
   usedFactIds: string[];
   drafts: Record<PlayerId, string>;
   submitted: Record<PlayerId, string>;
+  /** What each player is offered if they ask for an idea. */
+  ideas: Record<PlayerId, string[]>;
   /** Players whose last answer was the true one, who are asked for another. */
   refused: Record<PlayerId, true>;
   cards: Choice[];
@@ -130,6 +133,8 @@ export interface PlayerGame {
   text: string | null;
   /** The player's own answer, once sent. */
   answer: string | null;
+  /** Ready-made lies for this player, while they still have to write one. */
+  ideas: string[];
   /** True if the last answer sent was the true one. Only this player is told. */
   refused: boolean;
   /** Filled from the guessing on. */
@@ -171,6 +176,7 @@ export function createSuspiciouslyTrue(
       fact: null,
       drafts: {},
       submitted: {},
+      ideas: {},
       refused: {},
       cards: [],
       picks: {},
@@ -198,6 +204,13 @@ export function createSuspiciouslyTrue(
         ...state,
         stage: 'lie',
         fact,
+        // People only: a bot answers from the fact's own false answers.
+        ideas: dealIdeas(
+          fact[state.language].ideas ?? [],
+          state.participants.filter((id) => !context.players.some((p) => p.id === id && p.bot)),
+          [],
+          context.random,
+        ),
         usedFactIds: reused ? [fact.id] : [...state.usedFactIds, fact.id],
       },
       effects: [{ type: 'timer', durationMs: LIE_MS }],
@@ -331,6 +344,7 @@ export function createSuspiciouslyTrue(
       chooser: state.chooser !== null && present.has(state.chooser) ? state.chooser : null,
       drafts: keep(state.drafts),
       submitted: keep(state.submitted),
+      ideas: keep(state.ideas),
       refused: keep(state.refused),
       cards,
       picks: onTable(state.picks),
@@ -534,6 +548,10 @@ export function createSuspiciouslyTrue(
         topics: chooses ? [...state.topics] : [],
         text: state.fact?.[state.language].text ?? null,
         answer: state.submitted[playerId] ?? null,
+        ideas:
+          state.stage === 'lie' && state.submitted[playerId] === undefined
+            ? (state.ideas[playerId] ?? [])
+            : [],
         refused: state.stage === 'lie' && state.refused[playerId] === true,
         choices:
           guessing && !waiting

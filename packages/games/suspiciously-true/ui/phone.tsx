@@ -100,6 +100,7 @@ export function Question(shared: PhoneProps) {
               maxLength={MAX_ANSWER_LENGTH}
               lang={game.language}
               online={shared.online}
+              ideas={{ list: game.ideas, language }}
               onDraft={(value) => act({ kind: 'draft', text: value })}
               onSubmit={(value) => act({ kind: 'lie', text: value })}
             />

@@ -830,6 +830,8 @@ test('eight full drawings reach the host, and the game stays quick', async () =>
 
   for (const page of phones) {
     const pad = page.getByRole('img', { name: 'Drawing pad' });
+    // What to draw comes first; the pad follows the choice.
+    await page.locator('.choices button').first().click({ timeout: 30_000 });
     await pad.click({ timeout: 30_000 });
     // Fills the phone's own copy, which it sends to the host in parts after a reload.
     await expect

@@ -67,11 +67,15 @@ Hide your lie next to a strange true fact, and see who falls for it.
 
 <a href="https://brunoccst.github.io/couch-chaos/#suspiciously-true"><img src="../demos/suspiciously-true.webp" width="640" alt="Suspiciously True: one round, the shared screen beside a phone"></a>
 
-▶ **[Watch it with sound](https://brunoccst.github.io/couch-chaos/#suspiciously-true)** (28 seconds, 0.8 MB)
+▶ **[Watch it with sound](https://brunoccst.github.io/couch-chaos/#suspiciously-true)** (33 seconds, 0.8 MB)
 
 |                                          On a phone                                          | How to play                                                                                                                                                                                                                                                                                                              |
 | :------------------------------------------------------------------------------------------: | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
 | <img src="media/suspiciously-true-phone.png" width="200" alt="Suspiciously True on a phone"> | 1. A strange true fact appears with a gap. Write a lie that sounds true.<br><br>2. All answers appear together. Find the true one. You can’t pick your own.<br><br>3. Score for finding the truth and for each player your lie fools.<br><br>4. Give one laugh to an answer you enjoyed. Later questions are worth more. |
+
+**Stuck?** **Need an idea?** offers up to three ready-made lies, in the game’s language. None of them is the truth, and no two players are offered the same one.
+
+<img src="media/suspiciously-true-idea.png" width="200" alt="A phone with three made-up answers to choose from">
 
 **Scenery: the detective’s office**
 
@@ -94,11 +98,15 @@ Draw with your finger, then invent titles for each other’s drawings.
 
 <a href="https://brunoccst.github.io/couch-chaos/#thats-not-a-horse"><img src="../demos/thats-not-a-horse.webp" width="640" alt="That’s Not a Horse: one round, the shared screen beside a phone"></a>
 
-▶ **[Watch it with sound](https://brunoccst.github.io/couch-chaos/#thats-not-a-horse)** (30 seconds, 0.8 MB)
+▶ **[Watch it with sound](https://brunoccst.github.io/couch-chaos/#thats-not-a-horse)** (38 seconds, 0.9 MB)
 
-|                                          On a phone                                           | How to play                                                                                                                                                                                                                                                                                          |
-| :-------------------------------------------------------------------------------------------: | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| <img src="media/thats-not-a-horse-phone.png" width="200" alt="That’s Not a Horse on a phone"> | 1. Your phone gives you something odd to draw. No eraser, no undo.<br><br>2. Each drawing is shown. Everyone else writes a title that sounds right.<br><br>3. Find the real title among the made-up ones.<br><br>4. Score for finding it, for having it found, and for each player your title fools. |
+|                                          On a phone                                           | How to play                                                                                                                                                                                                                                                                                                      |
+| :-------------------------------------------------------------------------------------------: | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| <img src="media/thats-not-a-horse-phone.png" width="200" alt="That’s Not a Horse on a phone"> | 1. Pick one of three odd things on your phone and draw it. No eraser, no undo.<br><br>2. Each drawing is shown. Everyone else writes a title that sounds right.<br><br>3. Find the real title among the made-up ones.<br><br>4. Score for finding it, for having it found, and for each player your title fools. |
+
+**Stuck?** Your phone offers three things to draw, so pick the one you can manage. When it is time for titles, **Need an idea?** offers up to three made-up ones, never the real one.
+
+<img src="media/thats-not-a-horse-choose-phone.png" width="200" alt="A phone with three things to choose from before drawing"> <img src="media/thats-not-a-horse-idea.png" width="200" alt="A phone with three made-up titles to choose from">
 
 **Scenery: the painter’s studio**
 

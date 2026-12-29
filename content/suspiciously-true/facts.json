@@ -6,17 +6,59 @@
     "en": {
       "text": "Japanese researchers found that cows painted like ____ are bothered by fewer biting flies.",
       "truth": "zebras",
-      "decoys": ["tigers", "leopards", "skeletons", "giraffes"]
+      "decoys": ["tigers", "leopards", "skeletons", "giraffes"],
+      "ideas": [
+        "dalmatians",
+        "pandas",
+        "bumblebees",
+        "chessboards",
+        "traffic cones",
+        "their own farmer",
+        "pizza",
+        "sharks",
+        "ghosts",
+        "watermelons",
+        "peacocks",
+        "brick walls"
+      ]
     },
     "de": {
       "text": "Japanische Forscher fanden heraus: Kühe, die wie ____ angemalt sind, werden von weniger Stechfliegen geplagt.",
       "truth": "Zebras",
-      "decoys": ["Tiger", "Leoparden", "Skelette", "Giraffen"]
+      "decoys": ["Tiger", "Leoparden", "Skelette", "Giraffen"],
+      "ideas": [
+        "Dalmatiner",
+        "Pandas",
+        "Hummeln",
+        "Schachbretter",
+        "Verkehrshütchen",
+        "ihr eigener Bauer",
+        "Pizza",
+        "Haie",
+        "Gespenster",
+        "Wassermelonen",
+        "Pfauen",
+        "Backsteinmauern"
+      ]
     },
     "pt-BR": {
       "text": "Pesquisadores japoneses descobriram que vacas pintadas como ____ são menos atacadas por moscas que picam.",
       "truth": "zebras",
-      "decoys": ["tigres", "leopardos", "esqueletos", "girafas"]
+      "decoys": ["tigres", "leopardos", "esqueletos", "girafas"],
+      "ideas": [
+        "dálmatas",
+        "pandas",
+        "abelhas",
+        "tabuleiros de xadrez",
+        "cones de trânsito",
+        "o próprio fazendeiro",
+        "pizzas",
+        "tubarões",
+        "fantasmas",
+        "melancias",
+        "pavões",
+        "muros de tijolo"
+      ]
     }
   },
   {
@@ -31,6 +73,20 @@
         "shows hidden stripes",
         "becomes see-through",
         "changes to pure white"
+      ],
+      "ideas": [
+        "smells of vanilla",
+        "turns sunset orange",
+        "shows leopard spots",
+        "goes pitch black",
+        "shimmers like gold",
+        "stands on end",
+        "starts to crackle",
+        "turns blood red",
+        "shows a map of veins",
+        "glows like a traffic light",
+        "repels water twice as fast",
+        "turns lemon yellow"
       ]
     },
     "de": {
@@ -41,6 +97,20 @@
         "zeigt versteckte Streifen",
         "wird durchsichtig",
         "wird schneeweiß"
+      ],
+      "ideas": [
+        "riecht nach Vanille",
+        "leuchtet knallorange",
+        "zeigt Leopardenflecken",
+        "wird pechschwarz",
+        "glänzt wie Gold",
+        "stellt sich auf",
+        "beginnt zu knistern",
+        "färbt sich blutrot",
+        "zeigt ein Netz aus Adern",
+        "leuchtet wie eine Ampel",
+        "stößt Wasser doppelt ab",
+        "leuchtet zitronengelb"
       ]
     },
     "pt-BR": {
@@ -51,6 +121,20 @@
         "mostra listras escondidas",
         "fica transparente",
         "fica branco como neve"
+      ],
+      "ideas": [
+        "solta cheiro de baunilha",
+        "fica cor de laranja",
+        "mostra pintas de onça",
+        "fica preto como carvão",
+        "brilha como ouro",
+        "fica todo arrepiado",
+        "começa a estalar",
+        "fica vermelho-sangue",
+        "revela um mapa de veias",
+        "acende como um semáforo",
+        "repele água em dobro",
+        "fica amarelo-limão"
       ]
     }
   },
@@ -61,7 +145,21 @@
     "en": {
       "text": "A sea otter has a loose pocket of skin under its arm where it can keep its favourite ____.",
       "truth": "rock",
-      "decoys": ["shell", "feather", "fish bone", "piece of seaweed"]
+      "decoys": ["shell", "feather", "fish bone", "piece of seaweed"],
+      "ideas": [
+        "snack",
+        "crab claw",
+        "sea urchin",
+        "pearl",
+        "baby photo",
+        "bottle cap",
+        "starfish",
+        "coin",
+        "pebble soap",
+        "toy boat",
+        "spoon",
+        "coral twig"
+      ]
     },
     "de": {
       "text": "Ein Seeotter hat unter dem Arm eine Hautfalte, in der er ____ aufbewahren kann.",
@@ -71,12 +169,40 @@
         "seine Lieblingsfeder",
         "seine Lieblingsgräte",
         "sein Lieblingsstück Seetang"
+      ],
+      "ideas": [
+        "seinen Lieblingssnack",
+        "seine Krebsschere",
+        "seinen Seeigel",
+        "seine Perle",
+        "sein Babyfoto",
+        "seinen Kronkorken",
+        "seinen Seestern",
+        "seine Glücksmünze",
+        "sein Stück Seife",
+        "sein Spielzeugboot",
+        "seinen Löffel",
+        "sein Korallenästchen"
       ]
     },
     "pt-BR": {
       "text": "A lontra-marinha tem uma bolsa de pele debaixo do braço onde pode guardar ____ favorito.",
       "truth": "a pedra",
-      "decoys": ["a concha", "a pena", "a espinha de peixe", "o pedaço de alga"]
+      "decoys": ["a concha", "a pena", "a espinha de peixe", "o pedaço de alga"],
+      "ideas": [
+        "o lanchinho",
+        "a garra de caranguejo",
+        "o ouriço-do-mar",
+        "a pérola",
+        "o retrato",
+        "a tampinha",
+        "a estrela-do-mar",
+        "a moeda",
+        "o sabonete",
+        "o barquinho",
+        "a colher",
+        "o raminho de coral"
+      ]
     }
   },
   {
@@ -86,17 +212,59 @@
     "en": {
       "text": "The mirror layer in a reindeer's eyes is golden in summer and turns ____ in winter.",
       "truth": "deep blue",
-      "decoys": ["blood red", "bright green", "silver white", "purple"]
+      "decoys": ["blood red", "bright green", "silver white", "purple"],
+      "ideas": [
+        "pitch black",
+        "snow pink",
+        "lemon yellow",
+        "orange",
+        "olive brown",
+        "clear as glass",
+        "copper",
+        "grey",
+        "turquoise neon",
+        "striped",
+        "pearly",
+        "rainbow"
+      ]
     },
     "de": {
       "text": "Die Spiegelschicht im Auge eines Rentiers ist im Sommer golden und wird im Winter ____.",
       "truth": "tiefblau",
-      "decoys": ["blutrot", "knallgrün", "silberweiß", "violett"]
+      "decoys": ["blutrot", "knallgrün", "silberweiß", "violett"],
+      "ideas": [
+        "pechschwarz",
+        "zartrosa",
+        "zitronengelb",
+        "orange",
+        "olivbraun",
+        "glasklar",
+        "kupferrot",
+        "mausgrau",
+        "neonpink",
+        "gestreift",
+        "perlmuttfarben",
+        "regenbogenbunt"
+      ]
     },
     "pt-BR": {
       "text": "A camada espelhada no olho da rena é dourada no verão e fica ____ no inverno.",
       "truth": "azul-escura",
-      "decoys": ["vermelho-sangue", "verde-limão", "branco-prateada", "roxa"]
+      "decoys": ["vermelho-sangue", "verde-limão", "branco-prateada", "roxa"],
+      "ideas": [
+        "preta como carvão",
+        "cor-de-rosa",
+        "amarelo-limão",
+        "alaranjada",
+        "marrom-oliva",
+        "transparente",
+        "cor de cobre",
+        "cinza",
+        "rosa neon",
+        "listrada",
+        "perolada",
+        "furta-cor"
+      ]
     }
   },
   {
@@ -106,17 +274,59 @@
     "en": {
       "text": "Koalas have ____ that look almost exactly like a human's.",
       "truth": "fingerprints",
-      "decoys": ["ear shapes", "eyebrows", "belly buttons", "baby teeth"]
+      "decoys": ["ear shapes", "eyebrows", "belly buttons", "baby teeth"],
+      "ideas": [
+        "knuckle wrinkles",
+        "hiccups",
+        "lips",
+        "dimples",
+        "snoring patterns",
+        "freckles",
+        "chins",
+        "armpit hairs",
+        "wisdom teeth",
+        "laughs",
+        "toenails",
+        "elbows"
+      ]
     },
     "de": {
       "text": "Koalas haben ____, die fast genauso aussehen wie beim Menschen.",
       "truth": "Fingerabdrücke",
-      "decoys": ["Ohrformen", "Augenbrauen", "Bauchnabel", "Milchzähne"]
+      "decoys": ["Ohrformen", "Augenbrauen", "Bauchnabel", "Milchzähne"],
+      "ideas": [
+        "Knöchelfalten",
+        "Schluckauf-Anfälle",
+        "Lippen",
+        "Grübchen",
+        "Schnarchmuster",
+        "Sommersprossen",
+        "Kinne",
+        "Achselhaare",
+        "Weisheitszähne",
+        "Lachgeräusche",
+        "Zehennägel",
+        "Ellbogen"
+      ]
     },
     "pt-BR": {
       "text": "Os coalas têm ____ quase iguais aos dos humanos.",
       "truth": "impressões digitais",
-      "decoys": ["formatos de orelha", "desenhos de sobrancelha", "umbigos", "dentes de leite"]
+      "decoys": ["formatos de orelha", "desenhos de sobrancelha", "umbigos", "dentes de leite"],
+      "ideas": [
+        "dobras nos dedos",
+        "soluços",
+        "lábios",
+        "covinhas",
+        "roncos",
+        "sardas",
+        "queixos",
+        "pelos na axila",
+        "dentes do siso",
+        "risadas",
+        "unhas dos pés",
+        "cotovelos"
+      ]
     }
   },
   {
@@ -126,12 +336,40 @@
     "en": {
       "text": "Octopuses that hunt together with fish sometimes ____ their hunting partners.",
       "truth": "punch",
-      "decoys": ["tickle", "hug", "spit ink at", "ride"]
+      "decoys": ["tickle", "hug", "spit ink at", "ride"],
+      "ideas": [
+        "high-five",
+        "salute",
+        "copy the colours of",
+        "kiss",
+        "blindfold",
+        "serenade",
+        "groom",
+        "tie knots around",
+        "wave goodbye to",
+        "steal hats from",
+        "sit on",
+        "interview"
+      ]
     },
     "de": {
       "text": "Kraken, die zusammen mit Fischen jagen, ____ ihre Jagdpartner manchmal.",
       "truth": "boxen",
-      "decoys": ["kitzeln", "umarmen", "bespucken", "reiten"]
+      "decoys": ["kitzeln", "umarmen", "bespucken", "reiten"],
+      "ideas": [
+        "klatschen ab mit",
+        "salutieren vor",
+        "äffen die Farbe nach von",
+        "küssen",
+        "verbinden die Augen von",
+        "singen ein Ständchen für",
+        "putzen",
+        "fesseln",
+        "winken zum Abschied",
+        "beklauen",
+        "setzen sich auf",
+        "interviewen"
+      ]
     },
     "pt-BR": {
       "text": "Polvos que caçam junto com peixes às vezes ____.",
@@ -141,6 +379,20 @@
         "abraçam os parceiros",
         "cospem tinta nos parceiros",
         "montam nos parceiros"
+      ],
+      "ideas": [
+        "cumprimentam",
+        "batem continência pros parceiros",
+        "imitam os parceiros",
+        "beijam os parceiros",
+        "vendam os parceiros",
+        "fazem serenata pros parceiros",
+        "dão banho nos parceiros",
+        "amarram os parceiros",
+        "dão tchau pros parceiros",
+        "roubam os parceiros",
+        "dão rasteira nos parceiros",
+        "entrevistam os parceiros"
       ]
     }
   },
@@ -156,6 +408,20 @@
         "wears a white coat",
         "wishes them good night",
         "paints the shed blue"
+      ],
+      "ideas": [
+        "sings while milking",
+        "reads them the news",
+        "wears a cow costume",
+        "has a moustache",
+        "plays the accordion",
+        "brushes their tails",
+        "gives them birthdays",
+        "installs waterbeds",
+        "never wears boots",
+        "shows them films",
+        "hangs mirrors",
+        "compliments their spots"
       ]
     },
     "de": {
@@ -166,6 +432,20 @@
         "einen weißen Kittel trägt",
         "ihnen gute Nacht sagt",
         "den Stall blau streicht"
+      ],
+      "ideas": [
+        "beim Melken singt",
+        "ihnen die Zeitung vorliest",
+        "ein Kuhkostüm trägt",
+        "einen Schnurrbart hat",
+        "Akkordeon spielt",
+        "ihre Schwänze flechtet",
+        "ihre Geburtstage feiert",
+        "Wasserbetten aufstellt",
+        "nie Stiefel trägt",
+        "ihnen Filme zeigt",
+        "Spiegel aufhängt",
+        "ihre Flecken lobt"
       ]
     },
     "pt-BR": {
@@ -176,6 +456,20 @@
         "usa um jaleco branco",
         "lhes dá boa-noite",
         "pinta o curral de azul"
+      ],
+      "ideas": [
+        "canta durante a ordenha",
+        "lê o jornal para elas",
+        "se fantasia de vaca",
+        "tem bigode",
+        "toca sanfona",
+        "faz trança no rabo delas",
+        "comemora o aniversário delas",
+        "instala colchões d’água",
+        "nunca usa botas",
+        "passa filmes para elas",
+        "pendura espelhos",
+        "elogia as manchas delas"
       ]
     }
   },
@@ -186,7 +480,21 @@
     "en": {
       "text": "Scientists at the University of Richmond taught rats to ____.",
       "truth": "drive tiny cars",
-      "decoys": ["play tiny pianos", "sort laundry", "paint pictures", "use a toilet"]
+      "decoys": ["play tiny pianos", "sort laundry", "paint pictures", "use a toilet"],
+      "ideas": [
+        "play mini golf",
+        "ring doorbells",
+        "water plants",
+        "take selfies",
+        "skateboard",
+        "use vending machines",
+        "play dominoes",
+        "fold napkins",
+        "row little boats",
+        "send emails",
+        "knit scarves",
+        "dance the tango"
+      ]
     },
     "de": {
       "text": "Forscher der University of Richmond haben Ratten beigebracht, ____.",
@@ -196,12 +504,45 @@
         "Wäsche zu sortieren",
         "Bilder zu malen",
         "aufs Klo zu gehen"
+      ],
+      "ideas": [
+        "Minigolf zu spielen",
+        "an Türen zu klingeln",
+        "Blumen zu gießen",
+        "Selfies zu machen",
+        "Skateboard zu fahren",
+        "Automaten zu bedienen",
+        "Domino zu spielen",
+        "Servietten zu falten",
+        "kleine Boote zu rudern",
+        "E-Mails zu verschicken",
+        "Schals zu stricken",
+        "Tango zu tanzen"
       ]
     },
     "pt-BR": {
       "text": "Cientistas da Universidade de Richmond ensinaram ratos a ____.",
       "truth": "dirigir carrinhos",
-      "decoys": ["tocar pianinhos", "separar roupa suja", "pintar quadros", "usar o vaso sanitário"]
+      "decoys": [
+        "tocar pianinhos",
+        "separar roupa suja",
+        "pintar quadros",
+        "usar o vaso sanitário"
+      ],
+      "ideas": [
+        "jogar minigolfe",
+        "tocar campainhas",
+        "regar plantas",
+        "tirar selfies",
+        "andar de skate",
+        "usar máquinas de venda",
+        "jogar dominó",
+        "dobrar guardanapos",
+        "remar em barquinhos",
+        "mandar e-mails",
+        "tricotar cachecóis",
+        "dançar tango"
+      ]
     }
   },
   {
@@ -211,17 +552,59 @@
     "en": {
       "text": "A butterfly does much of its tasting with its ____.",
       "truth": "feet",
-      "decoys": ["wings", "eyes", "belly", "knees"]
+      "decoys": ["wings", "eyes", "belly", "knees"],
+      "ideas": [
+        "antennae",
+        "elbows",
+        "back",
+        "eyelashes",
+        "tail tip",
+        "chin",
+        "armpits",
+        "forehead",
+        "wing dust",
+        "shoulders",
+        "whiskers",
+        "ears"
+      ]
     },
     "de": {
       "text": "Ein Schmetterling schmeckt vor allem mit den ____.",
       "truth": "Füßen",
-      "decoys": ["Flügeln", "Augen", "Bauchschuppen", "Knien"]
+      "decoys": ["Flügeln", "Augen", "Bauchschuppen", "Knien"],
+      "ideas": [
+        "Fühlern",
+        "Ellbogen",
+        "Rücken",
+        "Wimpern",
+        "Hinterleib",
+        "Kinn",
+        "Achseln",
+        "Stirn",
+        "Flügelstaub",
+        "Schultern",
+        "Barthaaren",
+        "Ohren"
+      ]
     },
     "pt-BR": {
       "text": "A borboleta sente boa parte dos sabores com ____.",
       "truth": "as patas",
-      "decoys": ["as asas", "os olhos", "a barriga", "os joelhos"]
+      "decoys": ["as asas", "os olhos", "a barriga", "os joelhos"],
+      "ideas": [
+        "as antenas",
+        "os cotovelos",
+        "as costas",
+        "os cílios",
+        "a ponta do corpo",
+        "o queixo",
+        "as axilas",
+        "a testa",
+        "o pó das asas",
+        "os ombros",
+        "os bigodes",
+        "as orelhas"
+      ]
     }
   },
   {
@@ -231,17 +614,59 @@
     "en": {
       "text": "The badge of a Polish army company in the Second World War showed a bear carrying ____.",
       "truth": "an artillery shell",
-      "decoys": ["a sack of mail", "a wounded soldier", "a barrel of beer", "a piano"]
+      "decoys": ["a sack of mail", "a wounded soldier", "a barrel of beer", "a piano"],
+      "ideas": [
+        "a tuba",
+        "a giant sausage",
+        "a regimental flag",
+        "a sleeping general",
+        "a sack of potatoes",
+        "a field telephone",
+        "a soup cauldron",
+        "a bicycle",
+        "a tree trunk",
+        "a tiny dog",
+        "a tractor wheel",
+        "a wedding cake"
+      ]
     },
     "de": {
       "text": "Das Abzeichen einer polnischen Kompanie im Zweiten Weltkrieg zeigte einen Bären, der ____ trug.",
       "truth": "eine Granate",
-      "decoys": ["einen Postsack", "einen Verwundeten", "ein Bierfass", "ein Klavier"]
+      "decoys": ["einen Postsack", "einen Verwundeten", "ein Bierfass", "ein Klavier"],
+      "ideas": [
+        "eine Tuba",
+        "eine Riesenwurst",
+        "eine Regimentsfahne",
+        "einen schlafenden General",
+        "einen Sack Kartoffeln",
+        "ein Feldtelefon",
+        "einen Suppenkessel",
+        "ein Fahrrad",
+        "einen Baumstamm",
+        "einen kleinen Hund",
+        "ein Traktorrad",
+        "eine Hochzeitstorte"
+      ]
     },
     "pt-BR": {
       "text": "O emblema de uma companhia polonesa na Segunda Guerra mostrava um urso carregando ____.",
       "truth": "um projétil de artilharia",
-      "decoys": ["um saco de cartas", "um soldado ferido", "um barril de cerveja", "um piano"]
+      "decoys": ["um saco de cartas", "um soldado ferido", "um barril de cerveja", "um piano"],
+      "ideas": [
+        "uma tuba",
+        "uma linguiça gigante",
+        "a bandeira do batalhão",
+        "um general dormindo",
+        "um saco de batatas",
+        "um telefone de campanha",
+        "um caldeirão de sopa",
+        "uma bicicleta",
+        "um tronco de árvore",
+        "um cachorrinho",
+        "uma roda de trator",
+        "um bolo de casamento"
+      ]
     }
   },
   {
@@ -251,17 +676,59 @@
     "en": {
       "text": "In 1932, Australia sent soldiers with machine guns to fight ____.",
       "truth": "emus",
-      "decoys": ["kangaroos", "rabbits", "camels", "cane toads"]
+      "decoys": ["kangaroos", "rabbits", "camels", "cane toads"],
+      "ideas": [
+        "ostriches",
+        "sheep",
+        "crocodiles",
+        "wild pigs",
+        "parrots",
+        "locusts",
+        "koalas",
+        "goats",
+        "foxes",
+        "pelicans",
+        "wombats",
+        "seagulls"
+      ]
     },
     "de": {
       "text": "1932 schickte Australien Soldaten mit Maschinengewehren in den Kampf gegen ____.",
       "truth": "Emus",
-      "decoys": ["Kängurus", "Kaninchen", "Kamele", "Riesenkröten"]
+      "decoys": ["Kängurus", "Kaninchen", "Kamele", "Riesenkröten"],
+      "ideas": [
+        "Strauße",
+        "Schafe",
+        "Krokodile",
+        "Wildschweine",
+        "Papageien",
+        "Heuschrecken",
+        "Koalas",
+        "Ziegen",
+        "Füchse",
+        "Pelikane",
+        "Wombats",
+        "Möwen"
+      ]
     },
     "pt-BR": {
       "text": "Em 1932, a Austrália mandou soldados com metralhadoras para combater ____.",
       "truth": "emus",
-      "decoys": ["cangurus", "coelhos", "camelos", "sapos-cururus"]
+      "decoys": ["cangurus", "coelhos", "camelos", "sapos-cururus"],
+      "ideas": [
+        "avestruzes",
+        "ovelhas",
+        "crocodilos",
+        "javalis",
+        "papagaios",
+        "gafanhotos",
+        "coalas",
+        "cabras",
+        "raposas",
+        "pelicanos",
+        "vombates",
+        "gaivotas"
+      ]
     }
   },
   {
@@ -271,17 +738,59 @@
     "en": {
       "text": "In 1814, a London neighbourhood was hit by a deadly flood of ____.",
       "truth": "beer",
-      "decoys": ["gravy", "milk", "ink", "vinegar"]
+      "decoys": ["gravy", "milk", "ink", "vinegar"],
+      "ideas": [
+        "cider",
+        "treacle pudding",
+        "paint",
+        "porridge",
+        "gin",
+        "soup",
+        "tar",
+        "custard",
+        "pickle juice",
+        "whale oil",
+        "tea",
+        "soap suds"
+      ]
     },
     "de": {
       "text": "1814 wurde ein Londoner Viertel von einer tödlichen Flut aus ____ getroffen.",
       "truth": "Bier",
-      "decoys": ["Bratensoße", "Milch", "Tinte", "Essig"]
+      "decoys": ["Bratensoße", "Milch", "Tinte", "Essig"],
+      "ideas": [
+        "Apfelwein",
+        "Pudding",
+        "Farbe",
+        "Haferbrei",
+        "Gin",
+        "Suppe",
+        "Teer",
+        "Vanillesoße",
+        "Gurkenwasser",
+        "Walöl",
+        "Tee",
+        "Seifenschaum"
+      ]
     },
     "pt-BR": {
       "text": "Em 1814, um bairro de Londres foi atingido por uma inundação mortal de ____.",
       "truth": "cerveja",
-      "decoys": ["molho de carne", "leite", "tinta", "vinagre"]
+      "decoys": ["molho de carne", "leite", "tinta", "vinagre"],
+      "ideas": [
+        "sidra",
+        "pudim",
+        "tinta de parede",
+        "mingau",
+        "gim",
+        "sopa",
+        "piche",
+        "creme de baunilha",
+        "salmoura",
+        "óleo de baleia",
+        "chá",
+        "espuma de sabão"
+      ]
     }
   },
   {
@@ -291,17 +800,59 @@
     "en": {
       "text": "The first man to cross the finish line of the 1904 Olympic marathon had covered much of the way ____.",
       "truth": "in a car",
-      "decoys": ["on a mule", "on a bicycle", "in a milk cart", "on a tram"]
+      "decoys": ["on a mule", "on a bicycle", "in a milk cart", "on a tram"],
+      "ideas": [
+        "on a horse",
+        "in a hot air balloon",
+        "by train",
+        "on roller skates",
+        "in a rowing boat",
+        "on a fire engine",
+        "in a hay wagon",
+        "on his coach's back",
+        "in a wheelbarrow",
+        "on a camel",
+        "in an ambulance",
+        "on a tandem"
+      ]
     },
     "de": {
       "text": "Der Erste im Ziel des Olympia-Marathons 1904 hatte einen großen Teil der Strecke ____ zurückgelegt.",
       "truth": "im Auto",
-      "decoys": ["auf einem Maultier", "auf dem Fahrrad", "im Milchwagen", "in der Straßenbahn"]
+      "decoys": ["auf einem Maultier", "auf dem Fahrrad", "im Milchwagen", "in der Straßenbahn"],
+      "ideas": [
+        "zu Pferd",
+        "im Heißluftballon",
+        "mit dem Zug",
+        "auf Rollschuhen",
+        "im Ruderboot",
+        "auf der Feuerwehr",
+        "im Heuwagen",
+        "huckepack beim Trainer",
+        "in der Schubkarre",
+        "auf einem Kamel",
+        "im Krankenwagen",
+        "auf dem Tandem"
+      ]
     },
     "pt-BR": {
       "text": "O primeiro a cruzar a chegada da maratona olímpica de 1904 fez boa parte do caminho ____.",
       "truth": "de carro",
-      "decoys": ["de mula", "de bicicleta", "numa carroça de leite", "de bonde"]
+      "decoys": ["de mula", "de bicicleta", "numa carroça de leite", "de bonde"],
+      "ideas": [
+        "a cavalo",
+        "de balão",
+        "de trem",
+        "de patins",
+        "de barco a remo",
+        "no caminhão dos bombeiros",
+        "numa carroça de feno",
+        "nas costas do treinador",
+        "num carrinho de mão",
+        "de camelo",
+        "de ambulância",
+        "numa bicicleta de dois lugares"
+      ]
     }
   },
   {
@@ -311,17 +862,59 @@
     "en": {
       "text": "The Roman emperor Vespasian put a tax on ____.",
       "truth": "urine",
-      "decoys": ["hats", "sneezing", "shadows", "left sandals"]
+      "decoys": ["hats", "sneezing", "shadows", "left sandals"],
+      "ideas": [
+        "beards",
+        "windows",
+        "chimneys",
+        "laughter",
+        "togas",
+        "pet pigeons",
+        "snoring",
+        "olive pits",
+        "bald heads",
+        "sandals",
+        "statues",
+        "dreams"
+      ]
     },
     "de": {
       "text": "Der römische Kaiser Vespasian erhob eine Steuer auf ____.",
       "truth": "Urin",
-      "decoys": ["Hüte", "Niesen", "Schatten", "linke Sandalen"]
+      "decoys": ["Hüte", "Niesen", "Schatten", "linke Sandalen"],
+      "ideas": [
+        "Bärte",
+        "Fenster",
+        "Schornsteine",
+        "Gelächter",
+        "Togen",
+        "Haustauben",
+        "Schnarchen",
+        "Olivenkerne",
+        "Glatzen",
+        "Sandalen",
+        "Statuen",
+        "Träume"
+      ]
     },
     "pt-BR": {
       "text": "O imperador romano Vespasiano criou um imposto sobre ____.",
       "truth": "urina",
-      "decoys": ["chapéus", "espirros", "sombras", "sandálias do pé esquerdo"]
+      "decoys": ["chapéus", "espirros", "sombras", "sandálias do pé esquerdo"],
+      "ideas": [
+        "barbas",
+        "janelas",
+        "chaminés",
+        "risadas",
+        "togas",
+        "pombos de estimação",
+        "roncos",
+        "caroços de azeitona",
+        "carecas",
+        "sandálias",
+        "estátuas",
+        "sonhos"
+      ]
     }
   },
   {
@@ -331,17 +924,59 @@
     "en": {
       "text": "A British law makes it an offence to handle ____ in suspicious circumstances.",
       "truth": "salmon",
-      "decoys": ["cheese", "umbrellas", "swans' eggs", "top hats"]
+      "decoys": ["cheese", "umbrellas", "swans' eggs", "top hats"],
+      "ideas": [
+        "bagpipes",
+        "teapots",
+        "wigs",
+        "ducks",
+        "sausages",
+        "wheelbarrows",
+        "turnips",
+        "ladders",
+        "kippers",
+        "crown jewels",
+        "trifles",
+        "garden gnomes"
+      ]
     },
     "de": {
       "text": "Ein britisches Gesetz verbietet, unter verdächtigen Umständen mit ____ zu hantieren.",
       "truth": "Lachs",
-      "decoys": ["Käse", "Regenschirmen", "Schwaneneiern", "Zylinderhüten"]
+      "decoys": ["Käse", "Regenschirmen", "Schwaneneiern", "Zylinderhüten"],
+      "ideas": [
+        "Dudelsäcken",
+        "Teekannen",
+        "Perücken",
+        "Enten",
+        "Würstchen",
+        "Schubkarren",
+        "Rüben",
+        "Leitern",
+        "Räucherheringen",
+        "Kronjuwelen",
+        "Schichtdessert",
+        "Gartenzwergen"
+      ]
     },
     "pt-BR": {
       "text": "Uma lei britânica considera crime manusear ____ em circunstâncias suspeitas.",
       "truth": "salmão",
-      "decoys": ["queijo", "guarda-chuvas", "ovos de cisne", "cartolas"]
+      "decoys": ["queijo", "guarda-chuvas", "ovos de cisne", "cartolas"],
+      "ideas": [
+        "gaitas de fole",
+        "bules de chá",
+        "perucas",
+        "patos",
+        "salsichas",
+        "carrinhos de mão",
+        "nabos",
+        "escadas",
+        "arenques defumados",
+        "joias da coroa",
+        "pavês",
+        "anões de jardim"
+      ]
     }
   },
   {
@@ -351,17 +986,59 @@
     "en": {
       "text": "Under an old London law, you may shake your ____ in the street only before 8 a.m.",
       "truth": "doormat",
-      "decoys": ["tablecloth", "wig", "umbrella", "bedsheets"]
+      "decoys": ["tablecloth", "wig", "umbrella", "bedsheets"],
+      "ideas": [
+        "carpet",
+        "duster",
+        "pillows",
+        "wet umbrella",
+        "breadbasket",
+        "dog",
+        "trousers",
+        "beard",
+        "blanket",
+        "curtains",
+        "mop",
+        "boots"
+      ]
     },
     "de": {
       "text": "Nach einem alten Londoner Gesetz darf man ____ nur vor 8 Uhr morgens auf der Straße ausschütteln.",
       "truth": "die Fußmatte",
-      "decoys": ["die Tischdecke", "die Perücke", "den Regenschirm", "die Bettwäsche"]
+      "decoys": ["die Tischdecke", "die Perücke", "den Regenschirm", "die Bettwäsche"],
+      "ideas": [
+        "den Teppich",
+        "das Staubtuch",
+        "die Kopfkissen",
+        "den nassen Schirm",
+        "den Brotkorb",
+        "den Hund",
+        "die Hose",
+        "den Bart",
+        "die Wolldecke",
+        "die Gardinen",
+        "den Wischmopp",
+        "die Stiefel"
+      ]
     },
     "pt-BR": {
       "text": "Por uma lei antiga de Londres, só se pode sacudir ____ na rua antes das 8 da manhã.",
       "truth": "o capacho",
-      "decoys": ["a toalha de mesa", "a peruca", "o guarda-chuva", "o lençol"]
+      "decoys": ["a toalha de mesa", "a peruca", "o guarda-chuva", "o lençol"],
+      "ideas": [
+        "o tapete da sala",
+        "o espanador",
+        "os travesseiros",
+        "o guarda-chuva molhado",
+        "o cesto de pão",
+        "o cachorro",
+        "as calças",
+        "a barba",
+        "o cobertor",
+        "as cortinas",
+        "o esfregão",
+        "as botas"
+      ]
     }
   },
   {
@@ -371,7 +1048,21 @@
     "en": {
       "text": "There is a ____ in the names of the Apollo 11 crew that lists Moon rocks and Moon dust as cargo.",
       "truth": "customs form",
-      "decoys": ["parking ticket", "lost property report", "tourist survey", "dog licence"]
+      "decoys": ["parking ticket", "lost property report", "tourist survey", "dog licence"],
+      "ideas": [
+        "a parking permit",
+        "a restaurant bill",
+        "a museum receipt",
+        "a signed complaint",
+        "a fishing licence",
+        "a postcard",
+        "a tax return",
+        "a hotel booking",
+        "an insurance claim",
+        "a library card",
+        "a luggage tag",
+        "a pet passport"
+      ]
     },
     "de": {
       "text": "Auf die Namen der Crew von Apollo 11 gibt es ____ mit Mondgestein und Mondstaub als Fracht.",
@@ -381,6 +1072,20 @@
         "eine Verlustanzeige",
         "einen Touristenfragebogen",
         "einen Hundesteuerbescheid"
+      ],
+      "ideas": [
+        "einen Parkausweis",
+        "eine Restaurantrechnung",
+        "eine Museumsquittung",
+        "eine Beschwerde",
+        "einen Angelschein",
+        "eine Postkarte",
+        "eine Steuererklärung",
+        "eine Hotelbuchung",
+        "eine Schadensmeldung",
+        "einen Büchereiausweis",
+        "einen Gepäckschein",
+        "einen Haustierpass"
       ]
     },
     "pt-BR": {
@@ -391,6 +1096,20 @@
         "um boletim de objetos perdidos",
         "uma pesquisa para turistas",
         "um registro de cachorro"
+      ],
+      "ideas": [
+        "um cartão de estacionamento",
+        "uma conta de restaurante",
+        "um recibo de museu",
+        "uma reclamação assinada",
+        "uma licença de pesca",
+        "um cartão-postal",
+        "uma declaração de imposto",
+        "uma reserva de hotel",
+        "um pedido de seguro",
+        "uma carteirinha de biblioteca",
+        "uma etiqueta de bagagem",
+        "um passaporte de animal"
       ]
     }
   },
@@ -401,17 +1120,64 @@
     "en": {
       "text": "In 1965, astronaut John Young got into trouble for smuggling ____ into space.",
       "truth": "a corned beef sandwich",
-      "decoys": ["a harmonica", "a pet cricket", "a bottle of cola", "a yo-yo"]
+      "decoys": ["a harmonica", "a pet cricket", "a bottle of cola", "a yo-yo"],
+      "ideas": [
+        "a ukulele",
+        "a hot dog",
+        "a lucky frog",
+        "a pizza slice",
+        "a kazoo",
+        "a teddy bear",
+        "a jar of pickles",
+        "chewing tobacco",
+        "a yellow rubber duck",
+        "a banana",
+        "playing cards",
+        "a fried egg"
+      ]
     },
     "de": {
       "text": "1965 bekam der Astronaut John Young Ärger, weil er ____ ins All geschmuggelt hatte.",
       "truth": "ein Corned-Beef-Sandwich",
-      "decoys": ["eine Mundharmonika", "eine Grille als Haustier", "eine Flasche Cola", "ein Jo-Jo"]
+      "decoys": [
+        "eine Mundharmonika",
+        "eine Grille als Haustier",
+        "eine Flasche Cola",
+        "ein Jo-Jo"
+      ],
+      "ideas": [
+        "eine Ukulele",
+        "einen Hotdog",
+        "einen Glücksfrosch",
+        "ein Stück Pizza",
+        "ein Kazoo",
+        "einen Teddybären",
+        "ein Glas Gurken",
+        "Kautabak",
+        "eine Quietscheente",
+        "eine Banane",
+        "Spielkarten",
+        "ein Spiegelei"
+      ]
     },
     "pt-BR": {
       "text": "Em 1965, o astronauta John Young arrumou problema por contrabandear ____ para o espaço.",
       "truth": "um sanduíche de carne enlatada",
-      "decoys": ["uma gaita", "um grilo de estimação", "uma garrafa de refrigerante", "um ioiô"]
+      "decoys": ["uma gaita", "um grilo de estimação", "uma garrafa de refrigerante", "um ioiô"],
+      "ideas": [
+        "um ukulele",
+        "um cachorro-quente",
+        "um sapo da sorte",
+        "uma fatia de pizza",
+        "um apito de festa",
+        "um ursinho de pelúcia",
+        "um pote de picles",
+        "fumo de mascar",
+        "um patinho de borracha",
+        "uma banana",
+        "um baralho",
+        "um ovo frito"
+      ]
     }
   },
   {
@@ -421,17 +1187,59 @@
     "en": {
       "text": "In Switzerland, the law says you may not keep ____ on its own.",
       "truth": "a guinea pig",
-      "decoys": ["a goldfish bowl", "a garden gnome", "a cactus", "a tortoise"]
+      "decoys": ["a goldfish bowl", "a garden gnome", "a cactus", "a tortoise"],
+      "ideas": [
+        "a parrot",
+        "a rabbit",
+        "a goose",
+        "a donkey",
+        "a snail",
+        "a hamster",
+        "a stick insect",
+        "a pony",
+        "a ferret",
+        "a chicken",
+        "a hedgehog",
+        "a llama"
+      ]
     },
     "de": {
       "text": "In der Schweiz darf man ____ laut Gesetz nicht allein halten.",
       "truth": "ein Meerschweinchen",
-      "decoys": ["ein Goldfischglas", "einen Gartenzwerg", "einen Kaktus", "eine Schildkröte"]
+      "decoys": ["ein Goldfischglas", "einen Gartenzwerg", "einen Kaktus", "eine Schildkröte"],
+      "ideas": [
+        "einen Papagei",
+        "ein Kaninchen",
+        "eine Gans",
+        "einen Esel",
+        "eine Schnecke",
+        "einen Hamster",
+        "eine Stabschrecke",
+        "ein Pony",
+        "ein Frettchen",
+        "ein Huhn",
+        "einen Igel",
+        "ein Lama"
+      ]
     },
     "pt-BR": {
       "text": "Na Suíça, a lei proíbe ter ____ sem companhia.",
       "truth": "um porquinho-da-índia",
-      "decoys": ["um aquário", "um anão de jardim", "um cacto", "um jabuti"]
+      "decoys": ["um aquário", "um anão de jardim", "um cacto", "um jabuti"],
+      "ideas": [
+        "um papagaio",
+        "um coelho",
+        "um ganso",
+        "um burro",
+        "um caracol",
+        "um hamster",
+        "um bicho-pau",
+        "um pônei",
+        "um furão",
+        "uma galinha",
+        "um ouriço",
+        "uma lhama"
+      ]
     }
   },
   {
@@ -441,17 +1249,59 @@
     "en": {
       "text": "In 2023, a penguin at Edinburgh Zoo was promoted to ____.",
       "truth": "major general",
-      "decoys": ["head zookeeper", "lord mayor", "ship's captain", "professor"]
+      "decoys": ["head zookeeper", "lord mayor", "ship's captain", "professor"],
+      "ideas": [
+        "chief of police",
+        "air marshal",
+        "royal chef",
+        "bishop",
+        "fire chief",
+        "ambassador",
+        "head judge",
+        "station master",
+        "duke",
+        "rear admiral",
+        "postmaster",
+        "honorary plumber"
+      ]
     },
     "de": {
       "text": "2023 wurde ein Pinguin im Zoo von Edinburgh zum ____ befördert.",
       "truth": "Generalmajor",
-      "decoys": ["Chefpfleger", "Oberbürgermeister", "Kapitän", "Professor"]
+      "decoys": ["Chefpfleger", "Oberbürgermeister", "Kapitän", "Professor"],
+      "ideas": [
+        "Polizeipräsidenten",
+        "Luftmarschall",
+        "Hofkoch",
+        "Bischof",
+        "Feuerwehrhauptmann",
+        "Botschafter",
+        "Oberrichter",
+        "Bahnhofsvorsteher",
+        "Herzog",
+        "Konteradmiral",
+        "Postmeister",
+        "Ehrenklempner"
+      ]
     },
     "pt-BR": {
       "text": "Em 2023, um pinguim do zoológico de Edimburgo foi promovido a ____.",
       "truth": "general de divisão",
-      "decoys": ["chefe dos tratadores", "prefeito", "capitão de navio", "professor"]
+      "decoys": ["chefe dos tratadores", "prefeito", "capitão de navio", "professor"],
+      "ideas": [
+        "chefe de polícia",
+        "marechal do ar",
+        "chef real",
+        "bispo",
+        "chefe dos bombeiros",
+        "embaixador",
+        "juiz supremo",
+        "chefe de estação",
+        "duque",
+        "contra-almirante",
+        "chefe dos correios",
+        "encanador honorário"
+      ]
     }
   },
   {
@@ -461,17 +1311,59 @@
     "en": {
       "text": "Bare-nosed wombats are known for droppings shaped like ____.",
       "truth": "cubes",
-      "decoys": ["stars", "rings", "pyramids", "corkscrews"]
+      "decoys": ["stars", "rings", "pyramids", "corkscrews"],
+      "ideas": [
+        "sausage links",
+        "spirals",
+        "hearts",
+        "triangles",
+        "tiny bricks with holes",
+        "braids",
+        "discs",
+        "noodles",
+        "cones",
+        "crescents",
+        "pretzels",
+        "dumbbells"
+      ]
     },
     "de": {
       "text": "Nacktnasenwombats sind für Kot in Form von ____ bekannt.",
       "truth": "Würfeln",
-      "decoys": ["Sternen", "Ringen", "Pyramiden", "Korkenziehern"]
+      "decoys": ["Sternen", "Ringen", "Pyramiden", "Korkenziehern"],
+      "ideas": [
+        "Würstchenketten",
+        "Spiralen",
+        "Herzchen",
+        "Dreiecken",
+        "Lochziegeln",
+        "Zöpfen",
+        "Scheiben",
+        "Spaghetti",
+        "Kegeln",
+        "Mondsicheln",
+        "Brezeln",
+        "Hanteln"
+      ]
     },
     "pt-BR": {
       "text": "Os vombates são conhecidos por fazer cocô em formato de ____.",
       "truth": "cubo",
-      "decoys": ["estrela", "rosquinha", "pirâmide", "saca-rolha"]
+      "decoys": ["estrela", "rosquinha", "pirâmide", "saca-rolha"],
+      "ideas": [
+        "salsichinha",
+        "espiral",
+        "coração",
+        "triângulo",
+        "tijolinho furado",
+        "trança",
+        "moeda",
+        "macarrão",
+        "cone",
+        "meia-lua",
+        "pretzel",
+        "halter"
+      ]
     }
   },
   {
@@ -481,17 +1373,59 @@
     "en": {
       "text": "In the 1830s, sellers claimed that pills made from ____ could cure all sorts of illnesses.",
       "truth": "tomatoes",
-      "decoys": ["cucumbers", "onions", "pineapples", "turnips"]
+      "decoys": ["cucumbers", "onions", "pineapples", "turnips"],
+      "ideas": [
+        "beetroot",
+        "cabbage",
+        "rhubarb",
+        "pumpkins",
+        "garlic",
+        "potatoes",
+        "carrots",
+        "celery",
+        "spinach",
+        "oysters",
+        "nettles",
+        "radishes"
+      ]
     },
     "de": {
       "text": "In den 1830er-Jahren behaupteten Händler, Pillen aus ____ könnten allerlei Krankheiten heilen.",
       "truth": "Tomaten",
-      "decoys": ["Gurken", "Zwiebeln", "Ananas", "Rüben"]
+      "decoys": ["Gurken", "Zwiebeln", "Ananas", "Rüben"],
+      "ideas": [
+        "Roter Bete",
+        "Kohl",
+        "Rhabarber",
+        "Kürbissen",
+        "Knoblauch",
+        "Kartoffeln",
+        "Karotten",
+        "Sellerie",
+        "Spinat",
+        "Austern",
+        "Brennnesseln",
+        "Radieschen"
+      ]
     },
     "pt-BR": {
       "text": "Na década de 1830, vendedores diziam que pílulas de ____ curavam todo tipo de doença.",
       "truth": "tomate",
-      "decoys": ["pepino", "cebola", "abacaxi", "nabo"]
+      "decoys": ["pepino", "cebola", "abacaxi", "nabo"],
+      "ideas": [
+        "beterraba",
+        "repolho",
+        "ruibarbo",
+        "abóbora",
+        "alho",
+        "batata",
+        "cenoura",
+        "aipo",
+        "espinafre",
+        "ostra",
+        "urtiga",
+        "rabanete"
+      ]
     }
   },
   {
@@ -501,17 +1435,59 @@
     "en": {
       "text": "Iceland did not allow the sale of ____ until 1989.",
       "truth": "strong beer",
-      "decoys": ["chewing gum", "chocolate", "garlic", "pizza"]
+      "decoys": ["chewing gum", "chocolate", "garlic", "pizza"],
+      "ideas": [
+        "yoghurt",
+        "popcorn",
+        "ketchup",
+        "jeans",
+        "bananas",
+        "cola",
+        "liquorice",
+        "comic books",
+        "yo-yos",
+        "hair gel",
+        "peanut butter",
+        "skateboards"
+      ]
     },
     "de": {
       "text": "Bis 1989 durfte in Island ____ nicht verkauft werden.",
       "truth": "starkes Bier",
-      "decoys": ["Kaugummi", "Schokolade", "Knoblauch", "Pizza"]
+      "decoys": ["Kaugummi", "Schokolade", "Knoblauch", "Pizza"],
+      "ideas": [
+        "Joghurt",
+        "Popcorn",
+        "Ketchup",
+        "Bluejeans",
+        "Bananen",
+        "Cola",
+        "Lakritz",
+        "Comichefte",
+        "Jojos",
+        "Haargel",
+        "Erdnussbutter",
+        "Skateboards"
+      ]
     },
     "pt-BR": {
       "text": "Até 1989, a Islândia não permitia a venda de ____.",
       "truth": "cerveja forte",
-      "decoys": ["chiclete", "chocolate", "alho", "pizza"]
+      "decoys": ["chiclete", "chocolate", "alho", "pizza"],
+      "ideas": [
+        "iogurte",
+        "pipoca",
+        "ketchup",
+        "calça jeans",
+        "bananas",
+        "refrigerante de cola",
+        "alcaçuz",
+        "gibis",
+        "ioiôs",
+        "gel de cabelo",
+        "pasta de amendoim",
+        "skates"
+      ]
     }
   },
   {
@@ -521,17 +1497,59 @@
     "en": {
       "text": "When people first farmed carrots, many of them were ____ instead of orange.",
       "truth": "purple",
-      "decoys": ["blue", "bright red", "black and white", "pink"]
+      "decoys": ["blue", "bright red", "black and white", "pink"],
+      "ideas": [
+        "black",
+        "silver",
+        "sky blue",
+        "green",
+        "brown",
+        "spotted",
+        "grey",
+        "golden",
+        "striped",
+        "turquoise",
+        "see-through",
+        "beige"
+      ]
     },
     "de": {
       "text": "Als man anfing, Karotten anzubauen, waren viele ____ statt orange.",
       "truth": "violett",
-      "decoys": ["blau", "knallrot", "schwarz-weiß", "rosa"]
+      "decoys": ["blau", "knallrot", "schwarz-weiß", "rosa"],
+      "ideas": [
+        "pechschwarz",
+        "silbern",
+        "himmelblau",
+        "grasgrün",
+        "braun",
+        "gepunktet",
+        "grau",
+        "golden",
+        "gestreift",
+        "türkis",
+        "durchsichtig",
+        "beige"
+      ]
     },
     "pt-BR": {
       "text": "Quando se começou a cultivar cenouras, muitas eram ____ em vez de laranja.",
       "truth": "roxas",
-      "decoys": ["azuis", "vermelho-vivo", "pretas e brancas", "cor-de-rosa"]
+      "decoys": ["azuis", "vermelho-vivo", "pretas e brancas", "cor-de-rosa"],
+      "ideas": [
+        "pretas",
+        "prateadas",
+        "azul-claras",
+        "verdes",
+        "marrons",
+        "pintadinhas",
+        "cinzentas",
+        "douradas",
+        "listradas",
+        "azul-turquesa",
+        "transparentes",
+        "bege"
+      ]
     }
   },
   {
@@ -541,17 +1559,59 @@
     "en": {
       "text": "To a botanist, a banana is a kind of ____.",
       "truth": "berry",
-      "decoys": ["nut", "root", "mushroom", "pod"]
+      "decoys": ["nut", "root", "mushroom", "pod"],
+      "ideas": [
+        "herb",
+        "melon",
+        "grass seed",
+        "tuber",
+        "bean",
+        "cactus fruit",
+        "flower bud",
+        "vegetable",
+        "fig",
+        "citrus fruit",
+        "grain",
+        "bulb"
+      ]
     },
     "de": {
       "text": "Für Botaniker ist die Banane ____.",
       "truth": "eine Beere",
-      "decoys": ["eine Nuss", "eine Wurzel", "ein Pilz", "eine Schote"]
+      "decoys": ["eine Nuss", "eine Wurzel", "ein Pilz", "eine Schote"],
+      "ideas": [
+        "ein Kraut",
+        "eine Melone",
+        "ein Grassamen",
+        "eine Knolle",
+        "eine Bohne",
+        "eine Kaktusfrucht",
+        "eine Knospe",
+        "ein Gemüse",
+        "eine Feige",
+        "eine Zitrusfrucht",
+        "ein Getreide",
+        "eine Zwiebel"
+      ]
     },
     "pt-BR": {
       "text": "Para a botânica, a banana é ____.",
       "truth": "uma baga",
-      "decoys": ["uma noz", "uma raiz", "um cogumelo", "uma vagem"]
+      "decoys": ["uma noz", "uma raiz", "um cogumelo", "uma vagem"],
+      "ideas": [
+        "uma erva",
+        "um melão",
+        "uma semente de capim",
+        "um tubérculo",
+        "um feijão",
+        "um fruto de cacto",
+        "um botão de flor",
+        "uma verdura",
+        "um figo",
+        "uma fruta cítrica",
+        "um cereal",
+        "um bulbo"
+      ]
     }
   },
   {
@@ -561,17 +1621,59 @@
     "en": {
       "text": "The soft drink Fanta was created in ____ during the Second World War.",
       "truth": "Germany",
-      "decoys": ["Brazil", "Canada", "Spain", "Australia"]
+      "decoys": ["Brazil", "Canada", "Spain", "Australia"],
+      "ideas": [
+        "Italy",
+        "Sweden",
+        "Argentina",
+        "Japan",
+        "Portugal",
+        "Mexico",
+        "Ireland",
+        "Cuba",
+        "India",
+        "Turkey",
+        "Norway",
+        "Egypt"
+      ]
     },
     "de": {
       "text": "Die Limonade Fanta wurde im Zweiten Weltkrieg in ____ erfunden.",
       "truth": "Deutschland",
-      "decoys": ["Brasilien", "Kanada", "Spanien", "Australien"]
+      "decoys": ["Brasilien", "Kanada", "Spanien", "Australien"],
+      "ideas": [
+        "Italien",
+        "Schweden",
+        "Argentinien",
+        "Japan",
+        "Portugal",
+        "Mexiko",
+        "Irland",
+        "Kuba",
+        "Indien",
+        "der Türkei",
+        "Norwegen",
+        "Ägypten"
+      ]
     },
     "pt-BR": {
       "text": "O refrigerante Fanta foi criado na Segunda Guerra, ____.",
       "truth": "na Alemanha",
-      "decoys": ["no Brasil", "no Canadá", "na Espanha", "na Austrália"]
+      "decoys": ["no Brasil", "no Canadá", "na Espanha", "na Austrália"],
+      "ideas": [
+        "na Itália",
+        "na Suécia",
+        "na Argentina",
+        "no Japão",
+        "em Portugal",
+        "no México",
+        "na Irlanda",
+        "em Cuba",
+        "na Índia",
+        "na Turquia",
+        "na Noruega",
+        "no Egito"
+      ]
     }
   },
   {
@@ -581,17 +1683,59 @@
     "en": {
       "text": "The inventors of bubble wrap were first trying to make ____.",
       "truth": "wallpaper",
-      "decoys": ["a swimming costume", "a mattress", "a lampshade", "a shower hat"]
+      "decoys": ["a swimming costume", "a mattress", "a lampshade", "a shower hat"],
+      "ideas": [
+        "raincoats",
+        "shoe soles",
+        "greenhouse roofs",
+        "car seats",
+        "a new kind of plate",
+        "tablecloths",
+        "pillows",
+        "diving suits",
+        "tents",
+        "bath mats",
+        "carpet",
+        "life vests"
+      ]
     },
     "de": {
       "text": "Die Erfinder der Luftpolsterfolie wollten eigentlich ____ herstellen.",
       "truth": "Tapete",
-      "decoys": ["einen Badeanzug", "eine Matratze", "einen Lampenschirm", "eine Duschhaube"]
+      "decoys": ["einen Badeanzug", "eine Matratze", "einen Lampenschirm", "eine Duschhaube"],
+      "ideas": [
+        "Regenmäntel",
+        "Schuhsohlen",
+        "Gewächshausdächer",
+        "Autositze",
+        "Wegwerfteller",
+        "Tischdecken",
+        "Kopfkissen",
+        "Taucheranzüge",
+        "Zelte",
+        "Badematten",
+        "Teppichboden",
+        "Schwimmwesten"
+      ]
     },
     "pt-BR": {
       "text": "Os inventores do plástico-bolha estavam tentando criar ____.",
       "truth": "um papel de parede",
-      "decoys": ["um maiô", "um colchão", "um abajur", "uma touca de banho"]
+      "decoys": ["um maiô", "um colchão", "um abajur", "uma touca de banho"],
+      "ideas": [
+        "uma capa de chuva",
+        "uma sola de sapato",
+        "um teto de estufa",
+        "um banco de carro",
+        "um prato descartável",
+        "uma toalha de mesa",
+        "um travesseiro",
+        "uma roupa de mergulho",
+        "uma barraca",
+        "um tapete de banheiro",
+        "um carpete",
+        "um colete salva-vidas"
+      ]
     }
   },
   {
@@ -601,17 +1745,59 @@
     "en": {
       "text": "Before it became a toy, Play-Doh was sold as ____.",
       "truth": "wallpaper cleaner",
-      "decoys": ["bread dough", "shoe putty", "a hair product", "window sealant for ships"]
+      "decoys": ["bread dough", "shoe putty", "a hair product", "window sealant for ships"],
+      "ideas": [
+        "modelling wax for dentists",
+        "a cake decoration",
+        "a pest trap",
+        "a hand softener",
+        "draught stopper",
+        "a window cleaner",
+        "denture glue",
+        "a stress remedy",
+        "fishing bait",
+        "a sofa stain remover",
+        "carpet freshener",
+        "insulation for pipes"
+      ]
     },
     "de": {
       "text": "Bevor Play-Doh ein Spielzeug wurde, verkaufte man die Masse als ____.",
       "truth": "Tapetenreiniger",
-      "decoys": ["Brotteig", "Schuhkitt", "Haarpflegemittel", "Dichtungsmasse für Schiffe"]
+      "decoys": ["Brotteig", "Schuhkitt", "Haarpflegemittel", "Dichtungsmasse für Schiffe"],
+      "ideas": [
+        "Abdruckmasse",
+        "Tortendeko",
+        "Mäusefalle",
+        "Handcreme",
+        "Zugluftstopper",
+        "Fensterputzmittel",
+        "Gebisskleber",
+        "Mittel gegen Stress",
+        "Angelköder",
+        "Fleckentferner",
+        "Teppichfrisch",
+        "Rohrdämmung"
+      ]
     },
     "pt-BR": {
       "text": "Antes de virar brinquedo, a massinha Play-Doh era vendida como ____.",
       "truth": "limpador de papel de parede",
-      "decoys": ["massa de pão", "cola de sapato", "produto para cabelo", "vedante de navios"]
+      "decoys": ["massa de pão", "cola de sapato", "produto para cabelo", "vedante de navios"],
+      "ideas": [
+        "massa de dentista",
+        "enfeite de bolo",
+        "isca para ratos",
+        "creme para as mãos",
+        "vedação de porta",
+        "limpa-vidros",
+        "cola de dentadura",
+        "remédio contra estresse",
+        "isca de pesca",
+        "tira-manchas de sofá",
+        "aromatizador de carpete",
+        "isolante de cano"
+      ]
     }
   },
   {
@@ -621,7 +1807,21 @@
     "en": {
       "text": "The man who designed the Pringles can had some of his ashes buried in ____.",
       "truth": "a Pringles can",
-      "decoys": ["a potato sack", "a crisp factory wall", "his favourite hat", "a biscuit tin"]
+      "decoys": ["a potato sack", "a crisp factory wall", "his favourite hat", "a biscuit tin"],
+      "ideas": [
+        "a flower pot in Ohio",
+        "a pizza box",
+        "a cereal box",
+        "a popcorn bucket",
+        "a soup tin",
+        "a cookie jar",
+        "a lunch box",
+        "a teapot",
+        "a golf bag",
+        "a sardine tin",
+        "a shoe box",
+        "a salt shaker"
+      ]
     },
     "de": {
       "text": "Der Erfinder der Pringles-Dose ließ einen Teil seiner Asche in ____ beerdigen.",
@@ -631,6 +1831,20 @@
         "einer Chipsfabrikwand",
         "seinem Lieblingshut",
         "einer Keksdose"
+      ],
+      "ideas": [
+        "einem Blumentopf",
+        "einem Pizzakarton",
+        "einer Müslischachtel",
+        "einem Popcorneimer",
+        "einer Suppendose",
+        "einem Keksglas",
+        "einer Brotdose",
+        "einer Teekanne",
+        "einer Golftasche",
+        "einer Sardinenbüchse",
+        "einem Schuhkarton",
+        "einem Salzstreuer"
       ]
     },
     "pt-BR": {
@@ -641,6 +1855,20 @@
         "na parede da fábrica",
         "no chapéu favorito",
         "numa lata de biscoitos"
+      ],
+      "ideas": [
+        "num vaso de flores",
+        "numa caixa de pizza",
+        "numa caixa de cereal",
+        "num balde de pipoca",
+        "numa lata de sopa",
+        "num pote de biscoitos",
+        "numa lancheira",
+        "num bule",
+        "numa sacola de golfe",
+        "numa lata de sardinha",
+        "numa caixa de sapato",
+        "num saleiro"
       ]
     }
   },
@@ -651,12 +1879,40 @@
     "en": {
       "text": "An early, hand-cranked kind of chainsaw was invented to help with ____.",
       "truth": "childbirth",
-      "decoys": ["cutting wedding cakes", "haircuts", "opening oysters", "ice sculpture"]
+      "decoys": ["cutting wedding cakes", "haircuts", "opening oysters", "ice sculpture"],
+      "ideas": [
+        "pruning roses",
+        "carving roast beef",
+        "cutting ice for drinks",
+        "opening tins",
+        "making violins",
+        "slicing bread",
+        "trimming hedges",
+        "pulling teeth",
+        "building coffins",
+        "clearing railways",
+        "shearing sheep",
+        "digging tunnels"
+      ]
     },
     "de": {
       "text": "Eine frühe Kettensäge mit Handkurbel wurde erfunden, um bei ____ zu helfen.",
       "truth": "Geburten",
-      "decoys": ["Hochzeitstorten", "Haarschnitten", "dem Öffnen von Austern", "Eisskulpturen"]
+      "decoys": ["Hochzeitstorten", "Haarschnitten", "dem Öffnen von Austern", "Eisskulpturen"],
+      "ideas": [
+        "Rosenschneiden",
+        "Braten",
+        "Eisblöcken",
+        "Dosenöffnen",
+        "Geigenbau",
+        "Brotschneiden",
+        "Heckenschnitten",
+        "Zahnziehen",
+        "Sargbau",
+        "Gleisarbeiten",
+        "Schafschuren",
+        "Tunnelbau"
+      ]
     },
     "pt-BR": {
       "text": "Um tipo antigo de motosserra, a manivela, foi inventado para ajudar em ____.",
@@ -666,6 +1922,20 @@
         "cortes de cabelo",
         "aberturas de ostras",
         "esculturas de gelo"
+      ],
+      "ideas": [
+        "podas de roseiras",
+        "cortes de assados",
+        "cortes de gelo",
+        "aberturas de latas",
+        "fabricação de violinos",
+        "cortes de pão",
+        "podas de cerca viva",
+        "extrações de dente",
+        "fabricação de caixões",
+        "obras de ferrovia",
+        "tosas de ovelhas",
+        "escavações de túneis"
       ]
     }
   },
@@ -676,12 +1946,40 @@
     "en": {
       "text": "The world's first webcam was used to keep an eye on ____.",
       "truth": "a coffee pot",
-      "decoys": ["a sleeping cat", "a parking space", "a pot of beans", "a photocopier"]
+      "decoys": ["a sleeping cat", "a parking space", "a pot of beans", "a photocopier"],
+      "ideas": [
+        "a goldfish tank",
+        "a bird nest",
+        "a vending machine",
+        "a car park gate",
+        "a fridge",
+        "a biscuit jar",
+        "a boss's door",
+        "a toaster",
+        "a queue at lunch",
+        "a rain gauge",
+        "a hamster",
+        "a cheese"
+      ]
     },
     "de": {
       "text": "Die erste Webcam der Welt behielt ____ im Blick.",
       "truth": "eine Kaffeemaschine",
-      "decoys": ["eine schlafende Katze", "einen Parkplatz", "einen Topf Bohnen", "einen Kopierer"]
+      "decoys": ["eine schlafende Katze", "einen Parkplatz", "einen Topf Bohnen", "einen Kopierer"],
+      "ideas": [
+        "ein Aquarium",
+        "ein Vogelnest",
+        "einen Snackautomaten",
+        "eine Schranke",
+        "einen Kühlschrank",
+        "eine Keksdose",
+        "die Tür vom Chef",
+        "einen Toaster",
+        "die Kantinenschlange",
+        "einen Regenmesser",
+        "einen Hamster",
+        "einen reifenden Käse"
+      ]
     },
     "pt-BR": {
       "text": "A primeira webcam do mundo servia para vigiar ____.",
@@ -691,6 +1989,20 @@
         "uma vaga de estacionamento",
         "uma panela de feijão",
         "uma copiadora"
+      ],
+      "ideas": [
+        "um aquário",
+        "um ninho de passarinho",
+        "uma máquina de salgadinhos",
+        "a cancela do estacionamento",
+        "uma geladeira",
+        "um pote de biscoitos",
+        "a porta do chefe",
+        "uma torradeira",
+        "a fila do almoço",
+        "um medidor de chuva",
+        "um hamster",
+        "um queijo curando"
       ]
     }
   },
@@ -701,17 +2013,59 @@
     "en": {
       "text": "In the 1800s, British prisons used the treadmill as a form of ____.",
       "truth": "punishment",
-      "decoys": ["entertainment", "medical check", "dance lesson", "timekeeping"]
+      "decoys": ["entertainment", "medical check", "dance lesson", "timekeeping"],
+      "ideas": [
+        "exercise class",
+        "heating",
+        "reward",
+        "hair drying",
+        "bell ringing",
+        "music lesson",
+        "job interview",
+        "laundry help",
+        "diet plan",
+        "meditation",
+        "butter churning",
+        "lie detector"
+      ]
     },
     "de": {
       "text": "Im 19. Jahrhundert diente die Tretmühle in britischen Gefängnissen als ____.",
       "truth": "Strafe",
-      "decoys": ["Unterhaltung", "Gesundheitstest", "Tanzunterricht", "Uhr"]
+      "decoys": ["Unterhaltung", "Gesundheitstest", "Tanzunterricht", "Uhr"],
+      "ideas": [
+        "Sportunterricht",
+        "Heizung",
+        "Belohnung",
+        "Haartrockner",
+        "Glockengeläut",
+        "Musikstunde",
+        "Aufnahmeprüfung",
+        "Wäscheschleuder",
+        "Diätkur",
+        "Andachtsübung",
+        "Butterfass",
+        "Lügendetektor"
+      ]
     },
     "pt-BR": {
       "text": "No século 19, as prisões britânicas usavam a esteira como ____.",
       "truth": "castigo",
-      "decoys": ["diversão", "exame médico", "aula de dança", "relógio"]
+      "decoys": ["diversão", "exame médico", "aula de dança", "relógio"],
+      "ideas": [
+        "aula de ginástica",
+        "aquecimento",
+        "prêmio",
+        "secador de cabelo",
+        "toque de sinos",
+        "aula de música",
+        "entrevista de emprego",
+        "jeito de lavar roupa",
+        "dieta",
+        "meditação",
+        "jeito de bater manteiga",
+        "detector de mentiras"
+      ]
     }
   },
   {
@@ -721,17 +2075,59 @@
     "en": {
       "text": "eBay says that the first thing ever sold on its site was a broken ____.",
       "truth": "laser pointer",
-      "decoys": ["fan", "garden gnome", "alarm clock", "video recorder"]
+      "decoys": ["fan", "garden gnome", "alarm clock", "video recorder"],
+      "ideas": [
+        "toaster",
+        "typewriter",
+        "pager",
+        "lava lamp",
+        "teapot",
+        "joystick",
+        "telephone",
+        "cuckoo clock",
+        "yo-yo",
+        "calculator",
+        "kettle",
+        "bicycle bell"
+      ]
     },
     "de": {
       "text": "Laut eBay war das Erste, was dort je verkauft wurde, ein kaputter ____.",
       "truth": "Laserpointer",
-      "decoys": ["Ventilator", "Gartenzwerg", "Wecker", "Videorekorder"]
+      "decoys": ["Ventilator", "Gartenzwerg", "Wecker", "Videorekorder"],
+      "ideas": [
+        "Toaster",
+        "Schreibtisch-Tacker",
+        "Pager",
+        "Lavalampe",
+        "Teekessel",
+        "Joystick",
+        "Hörer",
+        "Kuckuckswecker",
+        "Jojo-Automat",
+        "Taschenrechner",
+        "Wasserkocher",
+        "Fahrradklingel"
+      ]
     },
     "pt-BR": {
       "text": "Segundo o eBay, a primeira coisa vendida no site foi um ____ quebrado.",
       "truth": "apontador laser",
-      "decoys": ["ventilador", "anão de jardim", "despertador", "videocassete"]
+      "decoys": ["ventilador", "anão de jardim", "despertador", "videocassete"],
+      "ideas": [
+        "torrador de pão",
+        "grampeador",
+        "bipe",
+        "abajur de lava",
+        "bule",
+        "controle de videogame",
+        "telefone",
+        "relógio cuco",
+        "ioiô",
+        "relógio de pulso",
+        "ferro de passar",
+        "secador de cabelo"
+      ]
     }
   },
   {
@@ -741,7 +2137,21 @@
     "en": {
       "text": "Scotland's national animal is ____.",
       "truth": "the unicorn",
-      "decoys": ["the Highland cow", "the puffin", "the sheep", "the Loch Ness monster"]
+      "decoys": ["the Highland cow", "the puffin", "the sheep", "the Loch Ness monster"],
+      "ideas": [
+        "the red squirrel",
+        "the golden eagle",
+        "the puffer fish",
+        "the dragon",
+        "the haggis",
+        "the otter",
+        "the stag",
+        "the Scottish terrier",
+        "the phoenix",
+        "the salmon",
+        "the wildcat",
+        "the swan"
+      ]
     },
     "de": {
       "text": "Schottlands Nationaltier ist ____.",
@@ -751,6 +2161,20 @@
         "der Papageitaucher",
         "das Schaf",
         "das Ungeheuer von Loch Ness"
+      ],
+      "ideas": [
+        "das Eichhörnchen",
+        "der Steinadler",
+        "der Kugelfisch",
+        "der Drache",
+        "der Haggis",
+        "der Fischotter",
+        "der Rothirsch",
+        "der Terrier",
+        "der Phönix",
+        "der Lachs",
+        "die Wildkatze",
+        "der Schwan"
       ]
     },
     "pt-BR": {
@@ -761,6 +2185,20 @@
         "o papagaio-do-mar",
         "a ovelha",
         "o monstro do lago Ness"
+      ],
+      "ideas": [
+        "o esquilo-vermelho",
+        "a águia-real",
+        "o baiacu",
+        "o dragão",
+        "o haggis",
+        "a lontra",
+        "o veado",
+        "o terrier escocês",
+        "a fênix",
+        "o salmão",
+        "o gato-selvagem",
+        "o cisne"
       ]
     }
   },
@@ -771,17 +2209,59 @@
     "en": {
       "text": "In Vatican City, a cash machine has offered instructions in ____.",
       "truth": "Latin",
-      "decoys": ["Gregorian chant", "Ancient Greek", "rhyming verse", "Morse code"]
+      "decoys": ["Gregorian chant", "Ancient Greek", "rhyming verse", "Morse code"],
+      "ideas": [
+        "Esperanto",
+        "Sanskrit",
+        "emoji",
+        "Swiss German",
+        "Elvish",
+        "Klingon",
+        "Gothic script only",
+        "Aramaic",
+        "bird whistles",
+        "pig Latin",
+        "Old English",
+        "hieroglyphs"
+      ]
     },
     "de": {
       "text": "Im Vatikan hat ein Geldautomat schon Anweisungen ____ gegeben.",
       "truth": "auf Latein",
-      "decoys": ["als gregorianischen Gesang", "auf Altgriechisch", "in Reimen", "im Morsecode"]
+      "decoys": ["als gregorianischen Gesang", "auf Altgriechisch", "in Reimen", "im Morsecode"],
+      "ideas": [
+        "auf Esperanto",
+        "auf Sanskrit",
+        "in Emojis",
+        "auf Schwyzerdütsch",
+        "auf Elbisch",
+        "auf Klingonisch",
+        "nur in Fraktur",
+        "auf Aramäisch",
+        "per Vogelpfiff",
+        "in der Löffelsprache",
+        "auf Altenglisch",
+        "in Hieroglyphen"
+      ]
     },
     "pt-BR": {
       "text": "No Vaticano, um caixa eletrônico já deu instruções ____.",
       "truth": "em latim",
-      "decoys": ["em canto gregoriano", "em grego antigo", "em versos rimados", "em código Morse"]
+      "decoys": ["em canto gregoriano", "em grego antigo", "em versos rimados", "em código Morse"],
+      "ideas": [
+        "em esperanto",
+        "em sânscrito",
+        "só com emojis",
+        "em dialeto suíço",
+        "em élfico",
+        "em klingon",
+        "em letra gótica",
+        "em aramaico",
+        "em assobios",
+        "na língua do pê",
+        "em inglês antigo",
+        "em hieróglifos"
+      ]
     }
   },
   {
@@ -791,7 +2271,21 @@
     "en": {
       "text": "Bolivia has no coast, but it does have ____.",
       "truth": "a navy",
-      "decoys": ["a whale police", "a surfing ministry", "a state cruise liner", "a lobster fleet"]
+      "decoys": ["a whale police", "a surfing ministry", "a state cruise liner", "a lobster fleet"],
+      "ideas": [
+        "a lighthouse law",
+        "a tsunami office",
+        "a submarine museum ship",
+        "a mermaid registry",
+        "a beach ministry",
+        "a shark patrol",
+        "a royal yacht",
+        "a tide forecast",
+        "an admiral of sand",
+        "a cruise terminal",
+        "a sea turtle farm",
+        "a diving Olympics"
+      ]
     },
     "de": {
       "text": "Bolivien hat keine Küste, aber ____.",
@@ -801,6 +2295,20 @@
         "ein Surfministerium",
         "ein staatliches Kreuzfahrtschiff",
         "eine Hummerflotte"
+      ],
+      "ideas": [
+        "einen Leuchtturmpreis",
+        "ein Tsunami-Amt",
+        "eine Walflotte",
+        "ein Nixenregister",
+        "ein Strandministerium",
+        "eine Haiwache",
+        "eine Königsjacht",
+        "einen Gezeitendienst",
+        "einen Sand-Admiral",
+        "einen Kreuzfahrthafen",
+        "eine Krabbenzucht",
+        "eine Taucher-Polizei"
       ]
     },
     "pt-BR": {
@@ -811,6 +2319,20 @@
         "um ministério do surfe",
         "um navio de cruzeiro estatal",
         "uma frota lagosteira"
+      ],
+      "ideas": [
+        "um sindicato de piratas",
+        "um ministério das ondas",
+        "uma frota de baleeiros",
+        "um cadastro de sereias",
+        "um ministério das praias",
+        "uma patrulha de tubarões",
+        "um iate presidencial",
+        "um boletim de marés",
+        "um salva-vidas-geral",
+        "um porto de cruzeiros",
+        "uma fazenda de ostras",
+        "uma liga de surfe"
       ]
     }
   },
@@ -821,17 +2343,59 @@
     "en": {
       "text": "In the Belgian-Dutch town of Baarle, the position of a house's ____ decides which country its address is in.",
       "truth": "front door",
-      "decoys": ["chimney", "letterbox", "toilet", "doorbell"]
+      "decoys": ["chimney", "letterbox", "toilet", "doorbell"],
+      "ideas": [
+        "kitchen sink",
+        "bed",
+        "garage",
+        "stove",
+        "oldest window",
+        "cellar stairs",
+        "bathtub",
+        "dining table",
+        "TV aerial",
+        "kennel",
+        "back gate",
+        "piano"
+      ]
     },
     "de": {
       "text": "Im belgisch-niederländischen Ort Baarle entscheidet die Lage ____ eines Hauses, in welchem Land seine Adresse ist.",
       "truth": "der Haustür",
-      "decoys": ["des Schornsteins", "des Briefkastens", "der Toilette", "der Türklingel"]
+      "decoys": ["des Schornsteins", "des Briefkastens", "der Toilette", "der Türklingel"],
+      "ideas": [
+        "der Küchenspüle",
+        "des Bettes",
+        "der Garage",
+        "des Herds",
+        "des größten Fensters",
+        "der Kellertreppe",
+        "der Badewanne",
+        "des Esstischs",
+        "der Antenne",
+        "der Hundehütte",
+        "des Gartentors",
+        "des Sofas"
+      ]
     },
     "pt-BR": {
       "text": "Na cidade belga-holandesa de Baarle, a posição ____ de uma casa decide em que país fica o endereço dela.",
       "truth": "da porta da frente",
-      "decoys": ["da chaminé", "da caixa de correio", "do vaso sanitário", "da campainha"]
+      "decoys": ["da chaminé", "da caixa de correio", "do vaso sanitário", "da campainha"],
+      "ideas": [
+        "da pia da cozinha",
+        "da cama",
+        "da garagem",
+        "do fogão",
+        "da janela maior",
+        "da escada do porão",
+        "da banheira",
+        "da mesa de jantar",
+        "da antena",
+        "da casinha do cachorro",
+        "do portão dos fundos",
+        "do sofá"
+      ]
     }
   },
   {
@@ -846,6 +2410,20 @@
         "wearing a striped shirt",
         "whistling at a gondola",
         "carrying a balloon"
+      ],
+      "ideas": [
+        "rowing a bathtub",
+        "kissing on a boat",
+        "humming opera",
+        "wearing flip-flops",
+        "dragging suitcases",
+        "wearing a mask in June",
+        "photographing cats",
+        "eating spaghetti standing",
+        "juggling",
+        "riding a scooter",
+        "fishing from windows",
+        "waving at gondoliers"
       ]
     },
     "de": {
@@ -856,6 +2434,20 @@
         "ein Ringelshirt trägt",
         "einer Gondel nachpfeift",
         "einen Luftballon trägt"
+      ],
+      "ideas": [
+        "in Badehose rudert",
+        "im Boot küsst",
+        "Opern summt",
+        "Flip-Flops trägt",
+        "Seifenblasen macht",
+        "im Juni Maske trägt",
+        "Katzen fotografiert",
+        "Selfiestangen nutzt",
+        "jongliert",
+        "Drachen steigen lässt",
+        "aus dem Fenster angelt",
+        "Gondolieren zuwinkt"
       ]
     },
     "pt-BR": {
@@ -866,6 +2458,20 @@
         "usar camisa listrada",
         "assobiar para uma gôndola",
         "carregar um balão"
+      ],
+      "ideas": [
+        "remar numa banheira",
+        "beijar no barco",
+        "cantarolar ópera",
+        "usar chinelo",
+        "fazer bolhas de sabão",
+        "usar máscara em junho",
+        "fotografar gatos",
+        "usar pau de selfie",
+        "fazer malabarismo",
+        "soltar pipa",
+        "pescar pela janela",
+        "acenar para gondoleiros"
       ]
     }
   },
@@ -876,7 +2482,21 @@
     "en": {
       "text": "On the German Autobahn, it is against the rules to ____.",
       "truth": "run out of fuel",
-      "decoys": ["sing while driving", "drive in your socks", "eat a sandwich", "wave at trucks"]
+      "decoys": ["sing while driving", "drive in your socks", "eat a sandwich", "wave at trucks"],
+      "ideas": [
+        "drive barefoot",
+        "overtake a police car",
+        "yodel with windows down",
+        "tow a caravan at night",
+        "honk to say hello",
+        "drive with a parrot",
+        "wear a helmet",
+        "pick flowers",
+        "drive in slippers",
+        "play car games",
+        "hold a picnic bench",
+        "drive under 60 in summer"
+      ]
     },
     "de": {
       "text": "Auf der deutschen Autobahn ist es verboten, ____.",
@@ -886,6 +2506,20 @@
         "in Socken zu fahren",
         "ein Brot zu essen",
         "Lastwagen zu winken"
+      ],
+      "ideas": [
+        "barfuß zu fahren",
+        "die Polizei zu überholen",
+        "beim Fahren zu jodeln",
+        "nachts Wohnwagen zu ziehen",
+        "zum Gruß zu hupen",
+        "mit Papagei zu fahren",
+        "einen Helm zu tragen",
+        "Blumen zu pflücken",
+        "in Pantoffeln zu fahren",
+        "Autoquartett zu spielen",
+        "rückwärts zu träumen",
+        "im Sommer zu schleichen"
       ]
     },
     "pt-BR": {
@@ -896,6 +2530,20 @@
         "dirigir de meias",
         "comer um sanduíche",
         "acenar para caminhões"
+      ],
+      "ideas": [
+        "dirigir descalço",
+        "ultrapassar a polícia",
+        "cantar de janela aberta",
+        "puxar trailer à noite",
+        "buzinar para cumprimentar",
+        "levar um papagaio",
+        "usar capacete no carro",
+        "colher flores",
+        "dirigir de pantufa",
+        "brincar de adivinha",
+        "dirigir de pijama",
+        "andar devagar no verão"
       ]
     }
   },
@@ -906,17 +2554,59 @@
     "en": {
       "text": "In 1992, Singapore banned the sale of ____.",
       "truth": "chewing gum",
-      "decoys": ["whistles", "balloons", "instant noodles", "glitter"]
+      "decoys": ["whistles", "balloons", "instant noodles", "glitter"],
+      "ideas": [
+        "party horns",
+        "fireworks sparklers",
+        "yo-yos",
+        "hair dye",
+        "durian fruit",
+        "water pistols",
+        "laser toys",
+        "rubber bands",
+        "kazoos",
+        "slime",
+        "spray string",
+        "skateboards"
+      ]
     },
     "de": {
       "text": "1992 verbot Singapur den Verkauf von ____.",
       "truth": "Kaugummi",
-      "decoys": ["Trillerpfeifen", "Luftballons", "Instantnudeln", "Glitzer"]
+      "decoys": ["Trillerpfeifen", "Luftballons", "Instantnudeln", "Glitzer"],
+      "ideas": [
+        "Tröten",
+        "Wunderkerzen",
+        "Jo-Jos",
+        "Haarfarbe",
+        "Stinkfrüchte",
+        "Wasserpistolen",
+        "Stinkbomben",
+        "Gummibänder",
+        "Kazoos",
+        "Schleim",
+        "Luftschlangenspray",
+        "Rollschuhe"
+      ]
     },
     "pt-BR": {
       "text": "Em 1992, Singapura proibiu a venda de ____.",
       "truth": "chiclete",
-      "decoys": ["apitos", "balões", "macarrão instantâneo", "glitter"]
+      "decoys": ["apitos", "balões", "macarrão instantâneo", "glitter"],
+      "ideas": [
+        "cornetas de festa",
+        "velinhas de faísca",
+        "ioiôs",
+        "tinta de cabelo",
+        "durião",
+        "pistolas d’água",
+        "bombinhas de cheiro",
+        "elásticos",
+        "línguas de sogra",
+        "slime",
+        "serpentina em spray",
+        "patins"
+      ]
     }
   },
   {
@@ -931,6 +2621,20 @@
         "a century on Earth",
         "Jupiter's trip around the Sun",
         "ten Earth years"
+      ],
+      "ideas": [
+        "a flight to Pluto",
+        "a year on Saturn",
+        "a thousand Moon orbits",
+        "a whole century",
+        "a Neptune year",
+        "Halley's comet's orbit",
+        "a decade",
+        "a tortoise's life",
+        "a Uranus year",
+        "the Sun's own spin times ten",
+        "a football season",
+        "a leap year cycle"
       ]
     },
     "de": {
@@ -941,6 +2645,20 @@
         "ein Jahrhundert auf der Erde",
         "Jupiters Runde um die Sonne",
         "zehn Erdenjahre"
+      ],
+      "ideas": [
+        "ein Flug zum Pluto",
+        "ein Saturnjahr",
+        "tausend Mondphasen",
+        "ein Jahrhundert",
+        "ein Neptunjahr",
+        "die Bahn von Komet Halley",
+        "ein Jahrzehnt",
+        "ein Schildkrötenleben",
+        "ein Uranusjahr",
+        "zehn Sonnendrehungen",
+        "eine Fußballsaison",
+        "ein Schaltjahrzyklus"
       ]
     },
     "pt-BR": {
@@ -951,6 +2669,20 @@
         "um século na Terra",
         "a volta de Júpiter em torno do Sol",
         "dez anos terrestres"
+      ],
+      "ideas": [
+        "uma viagem até Plutão",
+        "um ano de Saturno",
+        "mil fases da Lua",
+        "um século",
+        "um ano de Netuno",
+        "a órbita do cometa Halley",
+        "uma década",
+        "a vida de uma tartaruga",
+        "um ano de Urano",
+        "dez giros do Sol",
+        "um campeonato de futebol",
+        "um ciclo de ano bissexto"
       ]
     }
   },
@@ -961,17 +2693,64 @@
     "en": {
       "text": "Seen from Mars, the glow around the setting Sun is ____.",
       "truth": "blue",
-      "decoys": ["bright green", "pink with purple stripes", "pitch black", "golden with glitter"]
+      "decoys": ["bright green", "pink with purple stripes", "pitch black", "golden with glitter"],
+      "ideas": [
+        "lime green",
+        "violet",
+        "blood orange",
+        "pure white",
+        "turquoise",
+        "brown",
+        "yellow and black",
+        "rainbow",
+        "grey",
+        "crimson",
+        "silver",
+        "salmon pink"
+      ]
     },
     "de": {
       "text": "Vom Mars aus gesehen ist der Schein um die untergehende Sonne ____.",
       "truth": "blau",
-      "decoys": ["knallgrün", "rosa mit lila Streifen", "pechschwarz", "golden glitzernd"]
+      "decoys": ["knallgrün", "rosa mit lila Streifen", "pechschwarz", "golden glitzernd"],
+      "ideas": [
+        "limettengrün",
+        "violett",
+        "orangerot",
+        "schneeweiß",
+        "türkisgrün",
+        "schokobraun",
+        "gelb-schwarz",
+        "regenbogenfarben",
+        "aschgrau",
+        "knallrot",
+        "silbrig",
+        "lachsrosa"
+      ]
     },
     "pt-BR": {
       "text": "Visto de Marte, o brilho em volta do sol poente é ____.",
       "truth": "azul",
-      "decoys": ["verde-limão", "rosa com listras roxas", "preto como breu", "dourado e cintilante"]
+      "decoys": [
+        "verde-limão",
+        "rosa com listras roxas",
+        "preto como breu",
+        "dourado e cintilante"
+      ],
+      "ideas": [
+        "verde-bandeira",
+        "violeta",
+        "laranja forte",
+        "branco puro",
+        "verde-água",
+        "marrom",
+        "amarelo e preto",
+        "colorido como arco-íris",
+        "cinza-chumbo",
+        "vermelho-vivo",
+        "prateado",
+        "rosa-salmão"
+      ]
     }
   },
   {
@@ -981,17 +2760,59 @@
     "en": {
       "text": "Astronauts back from a spacewalk say space smells a bit like ____.",
       "truth": "welding fumes",
-      "decoys": ["fresh laundry", "old cheese", "mint toothpaste", "wet dog"]
+      "decoys": ["fresh laundry", "old cheese", "mint toothpaste", "wet dog"],
+      "ideas": [
+        "burnt toast",
+        "wet cardboard",
+        "boiled eggs",
+        "new car seats",
+        "rotting seaweed",
+        "popcorn butter",
+        "vinegar",
+        "cut grass",
+        "bananas",
+        "chlorine pool",
+        "old books",
+        "liquorice"
+      ]
     },
     "de": {
       "text": "Astronauten sagen nach Außeneinsätzen, das All rieche ein bisschen nach ____.",
       "truth": "Schweißarbeiten",
-      "decoys": ["frischer Wäsche", "altem Käse", "Minzzahnpasta", "nassem Hund"]
+      "decoys": ["frischer Wäsche", "altem Käse", "Minzzahnpasta", "nassem Hund"],
+      "ideas": [
+        "verbranntem Toast",
+        "nasser Pappe",
+        "gekochten Eiern",
+        "neuem Auto",
+        "faulem Seetang",
+        "Popcorn",
+        "Essig",
+        "frisch gemähtem Gras",
+        "Bananen",
+        "Chlorwasser",
+        "alten Büchern",
+        "Lakritz"
+      ]
     },
     "pt-BR": {
       "text": "Astronautas que voltam de caminhadas espaciais dizem que o espaço cheira um pouco a ____.",
       "truth": "fumaça de solda",
-      "decoys": ["roupa lavada", "queijo velho", "pasta de dente de menta", "cachorro molhado"]
+      "decoys": ["roupa lavada", "queijo velho", "pasta de dente de menta", "cachorro molhado"],
+      "ideas": [
+        "torrada queimada",
+        "papelão molhado",
+        "ovo cozido",
+        "carro novo",
+        "alga podre",
+        "pipoca amanteigada",
+        "vinagre",
+        "grama cortada",
+        "banana",
+        "piscina com cloro",
+        "livro velho",
+        "alcaçuz"
+      ]
     }
   },
   {
@@ -1001,17 +2822,59 @@
     "en": {
       "text": "In 1971, astronaut Alan Shepard played a little ____ on the Moon.",
       "truth": "golf",
-      "decoys": ["tennis", "violin", "chess", "bowling"]
+      "decoys": ["tennis", "violin", "chess", "bowling"],
+      "ideas": [
+        "frisbee",
+        "badminton",
+        "polo",
+        "table tennis",
+        "harmonica",
+        "darts",
+        "hopscotch",
+        "baseball",
+        "croquet",
+        "yo-yo",
+        "bagpipes",
+        "marbles"
+      ]
     },
     "de": {
       "text": "1971 spielte der Astronaut Alan Shepard auf dem Mond ein bisschen ____.",
       "truth": "Golf",
-      "decoys": ["Tennis", "Geige", "Schach", "Kegeln"]
+      "decoys": ["Tennis", "Geige", "Schach", "Kegeln"],
+      "ideas": [
+        "Frisbee",
+        "Federball",
+        "Polo",
+        "Tischtennis",
+        "Mundharmonika",
+        "Darts",
+        "Himmel und Hölle",
+        "Baseball",
+        "Krocket",
+        "Jojo",
+        "Dudelsack",
+        "Murmeln"
+      ]
     },
     "pt-BR": {
       "text": "Em 1971, o astronauta Alan Shepard jogou um pouco de ____ na Lua.",
       "truth": "golfe",
-      "decoys": ["tênis", "peteca", "xadrez", "boliche"]
+      "decoys": ["tênis", "peteca", "xadrez", "boliche"],
+      "ideas": [
+        "frisbee",
+        "badminton",
+        "polo",
+        "pingue-pongue",
+        "gaita",
+        "dardos",
+        "amarelinha",
+        "beisebol",
+        "croqué",
+        "ioiô",
+        "gaita de fole",
+        "bolinha de gude"
+      ]
     }
   },
   {
@@ -1021,17 +2884,59 @@
     "en": {
       "text": "The Olympics once handed out medals for ____.",
       "truth": "town planning",
-      "decoys": ["flower arranging", "hairdressing", "cake baking", "stamp collecting"]
+      "decoys": ["flower arranging", "hairdressing", "cake baking", "stamp collecting"],
+      "ideas": [
+        "window dressing",
+        "pastry icing",
+        "topiary",
+        "perfume making",
+        "ice carving",
+        "kite design",
+        "puppet shows",
+        "beard styling",
+        "sandcastles",
+        "table setting",
+        "yodelling",
+        "postcard design"
+      ]
     },
     "de": {
       "text": "Bei den Olympischen Spielen gab es früher Medaillen für ____.",
       "truth": "Städtebau",
-      "decoys": ["Blumenstecken", "Frisuren", "Tortenbacken", "Briefmarkensammeln"]
+      "decoys": ["Blumenstecken", "Frisuren", "Tortenbacken", "Briefmarkensammeln"],
+      "ideas": [
+        "Schaufensterdeko",
+        "Tortendekoration",
+        "Heckenschnitt",
+        "Parfümkunst",
+        "Eisschnitzen",
+        "Drachenbau",
+        "Puppentheater",
+        "Bartpflege",
+        "Sandburgen",
+        "Tischdekoration",
+        "Jodeln",
+        "Postkartenmalerei"
+      ]
     },
     "pt-BR": {
       "text": "As Olimpíadas já deram medalhas de ____.",
       "truth": "planejamento urbano",
-      "decoys": ["arranjo de flores", "penteados", "confeitaria de bolos", "coleção de selos"]
+      "decoys": ["arranjo de flores", "penteados", "confeitaria de bolos", "coleção de selos"],
+      "ideas": [
+        "decoração de vitrine",
+        "confeitaria",
+        "jardinagem artística",
+        "perfumaria",
+        "escultura em gelo",
+        "design de pipas",
+        "teatro de bonecos",
+        "estilo de barba",
+        "castelos de areia",
+        "arrumação de mesa",
+        "canto tirolês",
+        "cartões-postais"
+      ]
     }
   },
   {
@@ -1041,12 +2946,40 @@
     "en": {
       "text": "From 1900 to 1920, ____ was an Olympic sport.",
       "truth": "tug of war",
-      "decoys": ["sack racing", "pillow fighting", "leapfrog", "egg-and-spoon racing"]
+      "decoys": ["sack racing", "pillow fighting", "leapfrog", "egg-and-spoon racing"],
+      "ideas": [
+        "rope skipping",
+        "bathtub racing",
+        "kite flying",
+        "stilt walking",
+        "log rolling",
+        "pole sitting",
+        "boomerang",
+        "arm wrestling",
+        "tree climbing",
+        "tobacco spitting",
+        "hoop rolling",
+        "wheelbarrow racing"
+      ]
     },
     "de": {
       "text": "Von 1900 bis 1920 war ____ eine olympische Disziplin.",
       "truth": "Tauziehen",
-      "decoys": ["Sackhüpfen", "Kissenschlacht", "Bockspringen", "Eierlauf"]
+      "decoys": ["Sackhüpfen", "Kissenschlacht", "Bockspringen", "Eierlauf"],
+      "ideas": [
+        "Seilspringen",
+        "Badewannenrennen",
+        "Drachensteigen",
+        "Stelzenlauf",
+        "Baumstammrollen",
+        "Pfahlsitzen",
+        "Bumerangwerfen",
+        "Armdrücken",
+        "Baumklettern",
+        "Kirschkernspucken",
+        "Reifentreiben",
+        "Schubkarrenrennen"
+      ]
     },
     "pt-BR": {
       "text": "De 1900 a 1920, ____ foi um esporte olímpico.",
@@ -1056,6 +2989,20 @@
         "a guerra de travesseiros",
         "o pula-carniça",
         "a corrida do ovo na colher"
+      ],
+      "ideas": [
+        "pular corda",
+        "corrida de banheira",
+        "soltar pipa",
+        "andar de perna de pau",
+        "rolar troncos",
+        "sentar no poste",
+        "jogar bumerangue",
+        "queda de braço",
+        "subir em árvore",
+        "cuspe de caroço",
+        "rodar arco",
+        "corrida de carrinho de mão"
       ]
     }
   },
@@ -1066,17 +3013,59 @@
     "en": {
       "text": "In 1859, a border crisis between the United States and Britain began when someone shot ____.",
       "truth": "a pig",
-      "decoys": ["a goose", "a beaver", "a weather vane", "a top hat"]
+      "decoys": ["a goose", "a beaver", "a weather vane", "a top hat"],
+      "ideas": [
+        "a sheep",
+        "a walrus",
+        "a rooster",
+        "a mailbox",
+        "a flagpole",
+        "a salmon",
+        "a donkey",
+        "a scarecrow",
+        "a church bell",
+        "a teapot",
+        "a turkey",
+        "a lighthouse lamp"
+      ]
     },
     "de": {
       "text": "1859 begann eine Grenzkrise zwischen den USA und Großbritannien, weil jemand ____ erschoss.",
       "truth": "ein Schwein",
-      "decoys": ["eine Gans", "einen Biber", "einen Wetterhahn", "einen Zylinderhut"]
+      "decoys": ["eine Gans", "einen Biber", "einen Wetterhahn", "einen Zylinderhut"],
+      "ideas": [
+        "ein Schaf",
+        "ein Walross",
+        "einen Hahn",
+        "einen Briefkasten",
+        "einen Fahnenmast",
+        "einen Lachs",
+        "einen Esel",
+        "eine Vogelscheuche",
+        "eine Kirchenglocke",
+        "eine Teekanne",
+        "einen Truthahn",
+        "eine Laterne"
+      ]
     },
     "pt-BR": {
       "text": "Em 1859, uma crise de fronteira entre os EUA e o Reino Unido começou quando alguém atirou em ____.",
       "truth": "um porco",
-      "decoys": ["um ganso", "um castor", "um cata-vento", "uma cartola"]
+      "decoys": ["um ganso", "um castor", "um cata-vento", "uma cartola"],
+      "ideas": [
+        "uma ovelha",
+        "uma morsa",
+        "um galo",
+        "uma caixa de correio",
+        "um mastro",
+        "um salmão",
+        "um burro",
+        "um espantalho",
+        "um sino",
+        "um bule",
+        "um peru",
+        "um lampião"
+      ]
     }
   },
   {
@@ -1086,17 +3075,59 @@
     "en": {
       "text": "When the Thames stank horribly in 1858, people soaked their ____ in chemicals to block the smell.",
       "truth": "curtains",
-      "decoys": ["wigs", "shoes", "newspapers", "walking sticks"]
+      "decoys": ["wigs", "shoes", "newspapers", "walking sticks"],
+      "ideas": [
+        "handkerchiefs",
+        "hats",
+        "carpets",
+        "gloves",
+        "ties",
+        "moustaches",
+        "tablecloths",
+        "socks",
+        "pillows",
+        "documents",
+        "coats",
+        "doormats"
+      ]
     },
     "de": {
       "text": "Als die Themse 1858 fürchterlich stank, tränkte man ____ in Chemikalien gegen den Geruch.",
       "truth": "die Vorhänge",
-      "decoys": ["die Perücken", "die Schuhe", "die Zeitungen", "die Spazierstöcke"]
+      "decoys": ["die Perücken", "die Schuhe", "die Zeitungen", "die Spazierstöcke"],
+      "ideas": [
+        "die Taschentücher",
+        "die Hüte",
+        "die Teppiche",
+        "die Handschuhe",
+        "die Krawatten",
+        "die Schnurrbärte",
+        "die Tischdecken",
+        "die Socken",
+        "die Kissen",
+        "die Akten",
+        "die Mäntel",
+        "die Fußabtreter"
+      ]
     },
     "pt-BR": {
       "text": "Quando o Tâmisa fedia demais em 1858, encharcavam ____ com produtos químicos para barrar o cheiro.",
       "truth": "as cortinas",
-      "decoys": ["as perucas", "os sapatos", "os jornais", "as bengalas"]
+      "decoys": ["as perucas", "os sapatos", "os jornais", "as bengalas"],
+      "ideas": [
+        "os lenços",
+        "os chapéus",
+        "os tapetes",
+        "as luvas",
+        "as gravatas",
+        "os bigodes",
+        "as toalhas de mesa",
+        "as meias",
+        "as almofadas",
+        "os documentos",
+        "os casacos",
+        "os capachos"
+      ]
     }
   },
   {
@@ -1106,17 +3137,59 @@
     "en": {
       "text": "In 1919, a huge tank burst in Boston and sent a wave of ____ through the streets.",
       "truth": "molasses",
-      "decoys": ["mustard", "glue", "soap", "custard"]
+      "decoys": ["mustard", "glue", "soap", "custard"],
+      "ideas": [
+        "maple syrup",
+        "tomato sauce",
+        "chocolate",
+        "vinegar",
+        "cream",
+        "jam",
+        "lard",
+        "ink",
+        "honey",
+        "olive oil",
+        "toothpaste",
+        "root beer"
+      ]
     },
     "de": {
       "text": "1919 platzte in Boston ein riesiger Tank, und eine Welle aus ____ rollte durch die Straßen.",
       "truth": "Melasse",
-      "decoys": ["Senf", "Leim", "Seife", "Vanillesoße"]
+      "decoys": ["Senf", "Leim", "Seife", "Vanillesoße"],
+      "ideas": [
+        "Ahornsirup",
+        "Tomatensoße",
+        "Schokolade",
+        "Essig",
+        "Sahne",
+        "Marmelade",
+        "Schmalz",
+        "Tinte",
+        "Honig",
+        "Olivenöl",
+        "Zahnpasta",
+        "Malzbier"
+      ]
     },
     "pt-BR": {
       "text": "Em 1919, um tanque enorme estourou em Boston e uma onda de ____ tomou as ruas.",
       "truth": "melaço",
-      "decoys": ["mostarda", "cola", "sabão líquido", "creme de baunilha"]
+      "decoys": ["mostarda", "cola", "sabão líquido", "creme de baunilha"],
+      "ideas": [
+        "xarope de bordo",
+        "molho de tomate",
+        "chocolate",
+        "vinagre",
+        "creme de leite",
+        "geleia",
+        "banha",
+        "nanquim",
+        "mel",
+        "azeite",
+        "pasta de dente",
+        "refrigerante"
+      ]
     }
   },
   {
@@ -1131,6 +3204,20 @@
         "ringing a cowbell indoors",
         "throwing wet socks",
         "playing the bagpipes"
+      ],
+      "ideas": [
+        "banging a frying pan",
+        "blowing a foghorn",
+        "tickling their feet",
+        "singing opera outside",
+        "pulling a long string",
+        "releasing a goose",
+        "throwing pebbles",
+        "tapping with a broom",
+        "squirting water",
+        "shouting football scores",
+        "ringing doorbells",
+        "playing a trumpet"
       ]
     },
     "de": {
@@ -1141,6 +3228,20 @@
         "drinnen eine Kuhglocke läutete",
         "nasse Socken warf",
         "Dudelsack spielte"
+      ],
+      "ideas": [
+        "auf Pfannen schlug",
+        "ins Nebelhorn blies",
+        "ihre Füße kitzelte",
+        "draußen Arien sang",
+        "an Schnüren zog",
+        "eine Gans losließ",
+        "Kiesel warf",
+        "mit dem Besen klopfte",
+        "Wasser spritzte",
+        "Ergebnisse brüllte",
+        "Sturm klingelte",
+        "Trompete spielte"
       ]
     },
     "pt-BR": {
@@ -1151,6 +3252,20 @@
         "tocando sino de vaca dentro de casa",
         "jogando meias molhadas",
         "tocando gaita de foles"
+      ],
+      "ideas": [
+        "batendo panelas",
+        "tocando buzina de navio",
+        "fazendo cócegas nos pés",
+        "cantando ópera na rua",
+        "puxando um barbante",
+        "soltando um ganso",
+        "jogando pedrinhas",
+        "cutucando com vassoura",
+        "esguichando água",
+        "gritando o placar",
+        "tocando campainha",
+        "tocando corneta"
       ]
     }
   },
@@ -1161,17 +3276,59 @@
     "en": {
       "text": "Under Peter the Great, Russian men had to pay a tax to keep their ____.",
       "truth": "beards",
-      "decoys": ["boots", "surnames", "dogs", "fur hats"]
+      "decoys": ["boots", "surnames", "dogs", "fur hats"],
+      "ideas": [
+        "moustache wax",
+        "long sleeves",
+        "pet bears",
+        "braids",
+        "samovars",
+        "felt shoes",
+        "sideburns only",
+        "eyebrows",
+        "nicknames",
+        "long coats",
+        "chimneys",
+        "balalaikas"
+      ]
     },
     "de": {
       "text": "Unter Peter dem Großen mussten Russen Steuern zahlen, um ____ behalten zu dürfen.",
       "truth": "ihren Bart",
-      "decoys": ["ihre Stiefel", "ihren Nachnamen", "ihren Hund", "ihre Pelzmütze"]
+      "decoys": ["ihre Stiefel", "ihren Nachnamen", "ihren Hund", "ihre Pelzmütze"],
+      "ideas": [
+        "ihre Perücken",
+        "lange Ärmel",
+        "ihren Tanzbären",
+        "ihre Zöpfe",
+        "ihren Samowar",
+        "ihre Filzstiefel",
+        "ihre Koteletten",
+        "ihre Augenbrauen",
+        "ihren Spitznamen",
+        "ihre Kaftane",
+        "ihren Kamin",
+        "ihre Balalaika"
+      ]
     },
     "pt-BR": {
       "text": "Com Pedro, o Grande, os russos tinham de pagar imposto para manter ____.",
       "truth": "a barba",
-      "decoys": ["as botas", "o sobrenome", "o cachorro", "o chapéu de pele"]
+      "decoys": ["as botas", "o sobrenome", "o cachorro", "o chapéu de pele"],
+      "ideas": [
+        "as perucas",
+        "as mangas compridas",
+        "o urso de estimação",
+        "as tranças",
+        "o samovar",
+        "as botas de feltro",
+        "as costeletas",
+        "as sobrancelhas",
+        "o apelido",
+        "o casacão",
+        "a lareira",
+        "a balalaica"
+      ]
     }
   },
   {
@@ -1181,17 +3338,59 @@
     "en": {
       "text": "In medieval France, ____ could be put on trial in a court of law.",
       "truth": "pigs",
-      "decoys": ["church bells", "snowmen", "wooden chairs", "clouds"]
+      "decoys": ["church bells", "snowmen", "wooden chairs", "clouds"],
+      "ideas": [
+        "ghosts",
+        "statues",
+        "weather vanes",
+        "shadows",
+        "loaves of bread",
+        "barrels",
+        "windmills",
+        "brooms",
+        "onions",
+        "ploughs",
+        "cheeses",
+        "shoes"
+      ]
     },
     "de": {
       "text": "Im mittelalterlichen Frankreich konnten ____ vor Gericht gestellt werden.",
       "truth": "Schweine",
-      "decoys": ["Kirchenglocken", "Schneemänner", "Holzstühle", "Wolken"]
+      "decoys": ["Kirchenglocken", "Schneemänner", "Holzstühle", "Wolken"],
+      "ideas": [
+        "Gespenster",
+        "Statuen",
+        "Wetterhähne",
+        "Schatten",
+        "Brotlaibe",
+        "Fässer",
+        "Windmühlen",
+        "Besen",
+        "Zwiebeln",
+        "Pflüge",
+        "Käselaibe",
+        "Holzschuhe"
+      ]
     },
     "pt-BR": {
       "text": "Na França medieval, ____ podiam ser julgados num tribunal.",
       "truth": "porcos",
-      "decoys": ["sinos de igreja", "bonecos de neve", "cadeiras de madeira", "nuvens"]
+      "decoys": ["sinos de igreja", "bonecos de neve", "cadeiras de madeira", "nuvens"],
+      "ideas": [
+        "fantasmas",
+        "estátuas",
+        "cata-ventos",
+        "sombras",
+        "pães",
+        "barris",
+        "moinhos",
+        "vassouras",
+        "cebolas",
+        "arados",
+        "queijos",
+        "tamancos"
+      ]
     }
   },
   {
@@ -1201,17 +3400,59 @@
     "en": {
       "text": "When people in Strasbourg couldn't stop dancing in 1518, the authorities hired ____.",
       "truth": "musicians",
-      "decoys": ["a lion tamer", "shoemakers", "a storyteller", "ten barbers"]
+      "decoys": ["a lion tamer", "shoemakers", "a storyteller", "ten barbers"],
+      "ideas": [
+        "jugglers",
+        "priests with water",
+        "bed makers",
+        "a troupe of bears",
+        "rope walkers",
+        "a choir of nuns",
+        "cooks with soup",
+        "foot washers",
+        "a dance judge",
+        "lullaby singers",
+        "rain makers",
+        "carpenters with chains"
+      ]
     },
     "de": {
       "text": "Als die Leute in Straßburg 1518 nicht aufhören konnten zu tanzen, engagierte die Obrigkeit ____.",
       "truth": "Musiker",
-      "decoys": ["einen Löwenbändiger", "Schuster", "einen Märchenerzähler", "zehn Barbiere"]
+      "decoys": ["einen Löwenbändiger", "Schuster", "einen Märchenerzähler", "zehn Barbiere"],
+      "ideas": [
+        "Jongleure",
+        "Wasserträger",
+        "Bettenmacher",
+        "Tanzbären",
+        "Seiltänzer",
+        "einen Nonnenchor",
+        "Suppenköche",
+        "Fußwäscher",
+        "eine Jury",
+        "Schlafliedsänger",
+        "Regenmacher",
+        "Fesselmeister"
+      ]
     },
     "pt-BR": {
       "text": "Quando o povo de Estrasburgo não parava de dançar em 1518, as autoridades contrataram ____.",
       "truth": "músicos",
-      "decoys": ["um domador de leões", "sapateiros", "um contador de histórias", "dez barbeiros"]
+      "decoys": ["um domador de leões", "sapateiros", "um contador de histórias", "dez barbeiros"],
+      "ideas": [
+        "malabaristas",
+        "carregadores de água",
+        "fazedores de cama",
+        "ursos dançarinos",
+        "equilibristas",
+        "um coral de freiras",
+        "cozinheiros de sopa",
+        "lavadores de pés",
+        "jurados de dança",
+        "cantores de ninar",
+        "fazedores de chuva",
+        "ferreiros com correntes"
+      ]
     }
   },
   {
@@ -1221,17 +3462,59 @@
     "en": {
       "text": "When the football World Cup trophy was stolen in 1966, it was found by ____.",
       "truth": "a dog",
-      "decoys": ["a milkman", "a choirboy", "a window cleaner", "a fortune teller"]
+      "decoys": ["a milkman", "a choirboy", "a window cleaner", "a fortune teller"],
+      "ideas": [
+        "a postman",
+        "a schoolgirl",
+        "a taxi driver",
+        "a butcher",
+        "a gardener",
+        "a cat",
+        "a nun",
+        "a chimney sweep",
+        "a parrot",
+        "a referee",
+        "a fisherman",
+        "a dustman"
+      ]
     },
     "de": {
       "text": "Als der WM-Pokal 1966 gestohlen wurde, fand ihn ____ wieder.",
       "truth": "ein Hund",
-      "decoys": ["ein Milchmann", "ein Chorknabe", "ein Fensterputzer", "eine Wahrsagerin"]
+      "decoys": ["ein Milchmann", "ein Chorknabe", "ein Fensterputzer", "eine Wahrsagerin"],
+      "ideas": [
+        "ein Briefträger",
+        "ein Schulmädchen",
+        "ein Taxifahrer",
+        "ein Metzger",
+        "ein Gärtner",
+        "eine Katze",
+        "eine Nonne",
+        "ein Schornsteinfeger",
+        "ein Papagei",
+        "ein Schiedsrichter",
+        "ein Angler",
+        "ein Müllmann"
+      ]
     },
     "pt-BR": {
       "text": "Quando a taça da Copa do Mundo foi roubada em 1966, quem a achou foi ____.",
       "truth": "um cachorro",
-      "decoys": ["um leiteiro", "um menino do coral", "um limpador de janelas", "uma vidente"]
+      "decoys": ["um leiteiro", "um menino do coral", "um limpador de janelas", "uma vidente"],
+      "ideas": [
+        "um carteiro",
+        "uma estudante",
+        "um taxista",
+        "um açougueiro",
+        "um jardineiro",
+        "um gato",
+        "uma freira",
+        "um limpador de chaminés",
+        "um papagaio",
+        "um árbitro",
+        "um pescador",
+        "um gari"
+      ]
     }
   },
   {
@@ -1246,6 +3529,20 @@
         "a runaway pram of pies",
         "a giant meatball",
         "a barrel of pickles"
+      ],
+      "ideas": [
+        "a giant egg",
+        "a barrel of cider",
+        "a loaf of bread",
+        "a tractor tyre",
+        "a runaway pudding",
+        "a turnip",
+        "a greased pig",
+        "a wheel of fortune",
+        "a haggis",
+        "a pork pie",
+        "a woolly hat",
+        "a ham"
       ]
     },
     "de": {
@@ -1256,6 +3553,20 @@
         "einem Kinderwagen voller Kuchen nach",
         "einem Riesenfleischbällchen nach",
         "einem Gurkenfass nach"
+      ],
+      "ideas": [
+        "einem Riesenei",
+        "einem Fass Apfelwein",
+        "einem Brotlaib",
+        "einem Traktorreifen",
+        "einem Pudding",
+        "einer Rübe",
+        "einem Schwein",
+        "einem Wagenrad",
+        "einem Haggis",
+        "einer Fleischpastete",
+        "einer Wollmütze",
+        "einem Schinken"
       ]
     },
     "pt-BR": {
@@ -1266,6 +3577,20 @@
         "um carrinho cheio de tortas",
         "uma almôndega gigante",
         "um barril de picles"
+      ],
+      "ideas": [
+        "um ovo de avestruz",
+        "um barril de sidra",
+        "um pão gigante",
+        "um pneu de trator",
+        "um pudim fujão",
+        "um nabo",
+        "um porco ensebado",
+        "uma roda de carroça",
+        "um haggis",
+        "uma torta de porco",
+        "um gorro de lã",
+        "um presunto"
       ]
     }
   },
@@ -1276,17 +3601,59 @@
     "en": {
       "text": "At the Wife Carrying World Championships in Finland, the winners get the wife's weight in ____.",
       "truth": "beer",
-      "decoys": ["potatoes", "chocolate coins", "firewood", "herring"]
+      "decoys": ["potatoes", "chocolate coins", "firewood", "herring"],
+      "ideas": [
+        "cheese",
+        "chocolate",
+        "salmon",
+        "coffee",
+        "sausages",
+        "silver coins",
+        "soap",
+        "rye bread",
+        "cloudberries",
+        "reindeer meat",
+        "toilet paper",
+        "sauna coals"
+      ]
     },
     "de": {
       "text": "Bei der Weltmeisterschaft im Frauentragen in Finnland gewinnt man das Gewicht der Frau in ____.",
       "truth": "Bier",
-      "decoys": ["Kartoffeln", "Schokotalern", "Brennholz", "Hering"]
+      "decoys": ["Kartoffeln", "Schokotalern", "Brennholz", "Hering"],
+      "ideas": [
+        "Käse",
+        "Schokolade",
+        "Lachs",
+        "Kaffee",
+        "Würstchen",
+        "Silbermünzen",
+        "Seife",
+        "Roggenbrot",
+        "Moltebeeren",
+        "Rentierfleisch",
+        "Klopapier",
+        "Saunasteinen"
+      ]
     },
     "pt-BR": {
       "text": "No mundial de carregar a esposa, na Finlândia, o prêmio é o peso da mulher em ____.",
       "truth": "cerveja",
-      "decoys": ["batatas", "moedas de chocolate", "lenha", "arenque"]
+      "decoys": ["batatas", "moedas de chocolate", "lenha", "arenque"],
+      "ideas": [
+        "queijo",
+        "chocolate",
+        "salmão",
+        "café",
+        "linguiça",
+        "moedas de prata",
+        "sabão",
+        "pão de centeio",
+        "frutas vermelhas",
+        "carne de rena",
+        "papel higiênico",
+        "pedras de sauna"
+      ]
     }
   },
   {
@@ -1296,7 +3663,21 @@
     "en": {
       "text": "The organisers say the Air Guitar World Championships exist to promote ____.",
       "truth": "world peace",
-      "decoys": ["healthy wrists", "real guitar sales", "Finnish pancakes", "longer haircuts"]
+      "decoys": ["healthy wrists", "real guitar sales", "Finnish pancakes", "longer haircuts"],
+      "ideas": [
+        "better posture",
+        "quieter neighbours",
+        "finger fitness",
+        "Finnish tourism",
+        "long hair",
+        "music lessons",
+        "recycling",
+        "winter sports",
+        "dental health",
+        "saunas",
+        "self-esteem at work",
+        "shy people"
+      ]
     },
     "de": {
       "text": "Laut den Veranstaltern soll die Luftgitarren-WM ____ fördern.",
@@ -1306,6 +3687,20 @@
         "den Verkauf echter Gitarren",
         "finnische Pfannkuchen",
         "lange Frisuren"
+      ],
+      "ideas": [
+        "eine gute Haltung",
+        "die Nachbarschaftsruhe",
+        "Fingerfitness",
+        "den Tourismus",
+        "langes Haar",
+        "Musikunterricht",
+        "das Recycling",
+        "den Wintersport",
+        "die Zahnpflege",
+        "die Saunakultur",
+        "gute Büroluft",
+        "schüchterne Leute"
       ]
     },
     "pt-BR": {
@@ -1316,6 +3711,20 @@
         "a venda de guitarras de verdade",
         "a panqueca finlandesa",
         "o cabelo comprido"
+      ],
+      "ideas": [
+        "uma boa postura",
+        "o sossego dos vizinhos",
+        "dedos em forma",
+        "o turismo na Finlândia",
+        "a moda dos cabeludos",
+        "aulas de música",
+        "a reciclagem",
+        "os esportes de inverno",
+        "a saúde dos dentes",
+        "a cultura da sauna",
+        "a paz no escritório",
+        "as pessoas tímidas"
       ]
     }
   },
@@ -1326,7 +3735,21 @@
     "en": {
       "text": "Wales hosts a world championship in which people snorkel through ____.",
       "truth": "a muddy bog trench",
-      "decoys": ["a tank of porridge", "a flooded library", "a vat of jelly", "a car wash"]
+      "decoys": ["a tank of porridge", "a flooded library", "a vat of jelly", "a car wash"],
+      "ideas": [
+        "a brewery tank",
+        "a moat full of custard",
+        "a flooded coal mine",
+        "a village fountain",
+        "a vat of cider",
+        "a canal of leaves",
+        "a sheep dip",
+        "a trough of gravy",
+        "a lake of foam",
+        "a snowdrift",
+        "a sewage works",
+        "a cold bathtub row"
+      ]
     },
     "de": {
       "text": "In Wales gibt es eine Weltmeisterschaft, bei der man durch ____ schnorchelt.",
@@ -1336,6 +3759,20 @@
         "eine überflutete Bücherei",
         "einen Bottich Wackelpudding",
         "eine Waschanlage"
+      ],
+      "ideas": [
+        "ein Bierfass",
+        "einen Burggraben",
+        "ein altes Bergwerk",
+        "den Dorfbrunnen",
+        "einen Bottich Cidre",
+        "eine Pfütze Laub",
+        "ein Schafbad",
+        "eine Wanne Soße",
+        "einen Schaumsee",
+        "eine Schneewehe",
+        "ein Klärwerk",
+        "zwanzig Badewannen"
       ]
     },
     "pt-BR": {
@@ -1346,6 +3783,20 @@
         "numa biblioteca alagada",
         "num tonel de gelatina",
         "num lava-rápido"
+      ],
+      "ideas": [
+        "num tonel de cerveja",
+        "num fosso de castelo",
+        "numa mina alagada",
+        "na fonte da praça",
+        "num tanque de sidra",
+        "num canal de folhas",
+        "num banho de ovelhas",
+        "numa banheira de molho",
+        "numa piscina de espuma",
+        "num monte de neve",
+        "numa estação de esgoto",
+        "numa fila de banheiras"
       ]
     }
   },
@@ -1356,17 +3807,59 @@
     "en": {
       "text": "There is a real sport in which rounds of boxing take turns with rounds of ____.",
       "truth": "chess",
-      "decoys": ["ballroom dancing", "knitting", "spelling", "cooking"]
+      "decoys": ["ballroom dancing", "knitting", "spelling", "cooking"],
+      "ideas": [
+        "poetry",
+        "darts",
+        "sudoku",
+        "baking",
+        "yoga",
+        "quizzing",
+        "painting",
+        "marbles",
+        "checkers",
+        "singing",
+        "mini golf",
+        "crosswords"
+      ]
     },
     "de": {
       "text": "Es gibt eine echte Sportart, bei der sich Boxrunden mit Runden ____ abwechseln.",
       "truth": "Schach",
-      "decoys": ["Standardtanz", "Stricken", "Buchstabieren", "Kochen"]
+      "decoys": ["Standardtanz", "Stricken", "Buchstabieren", "Kochen"],
+      "ideas": [
+        "Dichten",
+        "Darts",
+        "Sudoku",
+        "Backen",
+        "Yoga",
+        "Quiz",
+        "Malen",
+        "Murmeln",
+        "Dame",
+        "Gesang",
+        "Minigolf",
+        "Kreuzworträtsel"
+      ]
     },
     "pt-BR": {
       "text": "Existe um esporte de verdade em que rounds de boxe se alternam com rounds de ____.",
       "truth": "xadrez",
-      "decoys": ["dança de salão", "tricô", "soletração", "culinária"]
+      "decoys": ["dança de salão", "tricô", "soletração", "culinária"],
+      "ideas": [
+        "poesia",
+        "dardos",
+        "sudoku",
+        "confeitaria",
+        "ioga",
+        "perguntas e respostas",
+        "pintura",
+        "bolinha de gude",
+        "damas",
+        "karaokê",
+        "minigolfe",
+        "palavras cruzadas"
+      ]
     }
   },
   {
@@ -1376,17 +3869,59 @@
     "en": {
       "text": "In English, a group of flamingos can be called a ____.",
       "truth": "flamboyance",
-      "decoys": ["blush", "parliament", "tango", "stiletto"]
+      "decoys": ["blush", "parliament", "tango", "stiletto"],
+      "ideas": [
+        "pinkery",
+        "sunset",
+        "stampede",
+        "wobble",
+        "shimmer",
+        "cabaret",
+        "ballet",
+        "blancmange",
+        "kerfuffle",
+        "stand-off",
+        "rosebush",
+        "tiptoe"
+      ]
     },
     "de": {
       "text": "Im Englischen kann man eine Gruppe Flamingos „a ____“ nennen.",
       "truth": "flamboyance",
-      "decoys": ["blush", "parliament", "tango", "stiletto"]
+      "decoys": ["blush", "parliament", "tango", "stiletto"],
+      "ideas": [
+        "pinkery",
+        "sunset",
+        "stampede",
+        "wobble",
+        "shimmer",
+        "cabaret",
+        "ballet",
+        "blancmange",
+        "kerfuffle",
+        "stand-off",
+        "rosebush",
+        "tiptoe"
+      ]
     },
     "pt-BR": {
       "text": "Em inglês, um grupo de flamingos pode ser chamado de “a ____”.",
       "truth": "flamboyance",
-      "decoys": ["blush", "parliament", "tango", "stiletto"]
+      "decoys": ["blush", "parliament", "tango", "stiletto"],
+      "ideas": [
+        "pinkery",
+        "sunset",
+        "stampede",
+        "wobble",
+        "shimmer",
+        "cabaret",
+        "ballet",
+        "blancmange",
+        "kerfuffle",
+        "stand-off",
+        "rosebush",
+        "tiptoe"
+      ]
     }
   },
   {
@@ -1396,7 +3931,21 @@
     "en": {
       "text": "In 1759, Arthur Guinness rented his Dublin brewery site on a lease lasting ____.",
       "truth": "9,000 years",
-      "decoys": ["999 days", "until the Liffey freezes", "two weeks", "as long as his dog lives"]
+      "decoys": ["999 days", "until the Liffey freezes", "two weeks", "as long as his dog lives"],
+      "ideas": [
+        "500 years",
+        "12,000 years",
+        "one day a year",
+        "100 harvests",
+        "1,759 years",
+        "seven generations",
+        "4,500 years",
+        "the life of his goat",
+        "999 barrels of beer",
+        "66 years",
+        "250,000 days",
+        "a million years"
+      ]
     },
     "de": {
       "text": "1759 mietete Arthur Guinness sein Brauereigelände in Dublin mit einem Vertrag über ____.",
@@ -1406,6 +3955,20 @@
         "die Zeit, bis die Liffey zufriert",
         "zwei Wochen",
         "die Lebenszeit seines Hundes"
+      ],
+      "ideas": [
+        "500 Jahre",
+        "12.000 Jahre",
+        "einen Tag pro Jahr",
+        "100 Ernten",
+        "1759 Jahre",
+        "sieben Generationen",
+        "4.500 Jahre",
+        "ein Ziegenleben",
+        "999 Fässer Bier",
+        "66 Jahre",
+        "250.000 Tage",
+        "eine Million Jahre"
       ]
     },
     "pt-BR": {
@@ -1416,6 +3979,20 @@
         "duração até o rio Liffey congelar",
         "duas semanas",
         "duração igual à vida do cachorro dele"
+      ],
+      "ideas": [
+        "500 anos",
+        "12.000 anos",
+        "um dia por ano",
+        "100 colheitas",
+        "1.759 anos",
+        "sete gerações",
+        "4.500 anos",
+        "a vida da sua cabra",
+        "999 barris de cerveja",
+        "66 anos",
+        "250.000 dias",
+        "um milhão de anos"
       ]
     }
   },
@@ -1426,17 +4003,59 @@
     "en": {
       "text": "The Caesar salad was invented in ____.",
       "truth": "Mexico",
-      "decoys": ["Italy", "Greece", "Switzerland", "Egypt"]
+      "decoys": ["Italy", "Greece", "Switzerland", "Egypt"],
+      "ideas": [
+        "France",
+        "Spain",
+        "Turkey",
+        "the United States",
+        "Canada",
+        "Austria",
+        "Peru",
+        "Cuba",
+        "Monaco",
+        "England",
+        "Lebanon",
+        "Argentina"
+      ]
     },
     "de": {
       "text": "Der Caesar Salad wurde in ____ erfunden.",
       "truth": "Mexiko",
-      "decoys": ["Italien", "Griechenland", "der Schweiz", "Ägypten"]
+      "decoys": ["Italien", "Griechenland", "der Schweiz", "Ägypten"],
+      "ideas": [
+        "Frankreich",
+        "Spanien",
+        "der Türkei",
+        "den USA",
+        "Kanada",
+        "Österreich",
+        "Peru",
+        "Kuba",
+        "Monaco",
+        "England",
+        "dem Libanon",
+        "Argentinien"
+      ]
     },
     "pt-BR": {
       "text": "A salada Caesar foi inventada ____.",
       "truth": "no México",
-      "decoys": ["na Itália", "na Grécia", "na Suíça", "no Egito"]
+      "decoys": ["na Itália", "na Grécia", "na Suíça", "no Egito"],
+      "ideas": [
+        "na França",
+        "na Espanha",
+        "na Turquia",
+        "nos Estados Unidos",
+        "no Canadá",
+        "na Áustria",
+        "no Peru",
+        "em Cuba",
+        "em Mônaco",
+        "na Inglaterra",
+        "no Líbano",
+        "na Argentina"
+      ]
     }
   },
   {
@@ -1446,17 +4065,59 @@
     "en": {
       "text": "Hawaiian pizza, with its pineapple, was first made in ____.",
       "truth": "Canada",
-      "decoys": ["Hawaii", "Italy", "Japan", "Iceland"]
+      "decoys": ["Hawaii", "Italy", "Japan", "Iceland"],
+      "ideas": [
+        "Brazil",
+        "Australia",
+        "Germany",
+        "Sweden",
+        "Mexico",
+        "Scotland",
+        "Fiji",
+        "China",
+        "Portugal",
+        "the Philippines",
+        "Greenland",
+        "Switzerland"
+      ]
     },
     "de": {
       "text": "Die Pizza Hawaii mit Ananas wurde zuerst in ____ gebacken.",
       "truth": "Kanada",
-      "decoys": ["Hawaii", "Italien", "Japan", "Island"]
+      "decoys": ["Hawaii", "Italien", "Japan", "Island"],
+      "ideas": [
+        "Brasilien",
+        "Australien",
+        "Deutschland",
+        "Schweden",
+        "Mexiko",
+        "Schottland",
+        "Fidschi",
+        "China",
+        "Portugal",
+        "den Philippinen",
+        "Grönland",
+        "der Schweiz"
+      ]
     },
     "pt-BR": {
       "text": "A pizza havaiana, com abacaxi, foi criada ____.",
       "truth": "no Canadá",
-      "decoys": ["no Havaí", "na Itália", "no Japão", "na Islândia"]
+      "decoys": ["no Havaí", "na Itália", "no Japão", "na Islândia"],
+      "ideas": [
+        "no Brasil",
+        "na Austrália",
+        "na Alemanha",
+        "na Suécia",
+        "no México",
+        "na Escócia",
+        "nas ilhas Fiji",
+        "na China",
+        "em Portugal",
+        "nas Filipinas",
+        "na Groenlândia",
+        "na Suíça"
+      ]
     }
   },
   {
@@ -1466,17 +4127,59 @@
     "en": {
       "text": "The story goes that Nestlé gave the inventor of the chocolate chip cookie a lifetime supply of ____.",
       "truth": "chocolate",
-      "decoys": ["flour", "milk", "coffee", "aprons"]
+      "decoys": ["flour", "milk", "coffee", "aprons"],
+      "ideas": [
+        "cocoa",
+        "cookies",
+        "butter",
+        "ice cream",
+        "baking trays",
+        "sugar",
+        "condensed milk",
+        "oven gloves",
+        "vanilla",
+        "nuts",
+        "cereal",
+        "tea bags"
+      ]
     },
     "de": {
       "text": "Angeblich bekam die Erfinderin der Chocolate-Chip-Cookies von Nestlé lebenslang ____ gratis.",
       "truth": "Schokolade",
-      "decoys": ["Mehl", "Milch", "Kaffee", "Schürzen"]
+      "decoys": ["Mehl", "Milch", "Kaffee", "Schürzen"],
+      "ideas": [
+        "Kakao",
+        "Kekse",
+        "Butter",
+        "Eiscreme",
+        "Backbleche",
+        "Zucker",
+        "Kondensmilch",
+        "Ofenhandschuhe",
+        "Vanille",
+        "Nüsse",
+        "Frühstücksflocken",
+        "Teebeutel"
+      ]
     },
     "pt-BR": {
       "text": "Conta-se que a Nestlé deu à criadora do cookie com gotas de chocolate ____ pelo resto da vida.",
       "truth": "chocolate",
-      "decoys": ["farinha", "leite", "café", "aventais"]
+      "decoys": ["farinha", "leite", "café", "aventais"],
+      "ideas": [
+        "cacau",
+        "biscoitos",
+        "manteiga",
+        "sorvete",
+        "formas de bolo",
+        "açúcar",
+        "leite condensado",
+        "luvas de forno",
+        "baunilha",
+        "nozes",
+        "cereal",
+        "saquinhos de chá"
+      ]
     }
   },
   {
@@ -1486,7 +4189,21 @@
     "en": {
       "text": "In Japan, a popular Christmas meal comes from ____.",
       "truth": "a fried chicken chain",
-      "decoys": ["a sushi train", "a pancake house", "a hot dog stand", "a soup vending machine"]
+      "decoys": ["a sushi train", "a pancake house", "a hot dog stand", "a soup vending machine"],
+      "ideas": [
+        "a ramen stall",
+        "a pizza chain",
+        "a burger chain",
+        "a doughnut shop",
+        "a curry house",
+        "a gas station",
+        "a train kiosk",
+        "a dumpling shop",
+        "an ice cream chain",
+        "a sandwich shop",
+        "a convenience robot",
+        "a taco truck"
+      ]
     },
     "de": {
       "text": "In Japan kommt ein beliebtes Weihnachtsessen von ____.",
@@ -1496,6 +4213,20 @@
         "einem Pfannkuchenhaus",
         "einer Hotdog-Bude",
         "einem Suppenautomaten"
+      ],
+      "ideas": [
+        "einer Nudelbude",
+        "einem Pizzadienst",
+        "einer Burgerkette",
+        "einem Donutladen",
+        "einem Curryhaus",
+        "einer Tankstelle",
+        "einem Bahnhofskiosk",
+        "einem Teigtaschenladen",
+        "einer Eisdiele",
+        "einem Sandwichladen",
+        "einem Automaten",
+        "einem Tacowagen"
       ]
     },
     "pt-BR": {
@@ -1506,6 +4237,20 @@
         "uma casa de panquecas",
         "uma barraca de cachorro-quente",
         "uma máquina de sopa"
+      ],
+      "ideas": [
+        "uma barraca de lámen",
+        "uma pizzaria",
+        "uma lanchonete",
+        "uma loja de donuts",
+        "um restaurante de curry",
+        "um posto de gasolina",
+        "um quiosque de estação",
+        "uma casa de guioza",
+        "uma sorveteria",
+        "uma sanduicheria",
+        "uma máquina de venda",
+        "um food truck de tacos"
       ]
     }
   },
@@ -1516,12 +4261,40 @@
     "en": {
       "text": "An Italian bank lends money and accepts ____ as security.",
       "truth": "wheels of Parmesan",
-      "decoys": ["jars of pesto", "old accordions", "truffle pigs", "pasta machines"]
+      "decoys": ["jars of pesto", "old accordions", "truffle pigs", "pasta machines"],
+      "ideas": [
+        "legs of ham",
+        "bottles of vinegar",
+        "olive trees",
+        "vintage scooters",
+        "marble blocks",
+        "jars of truffles",
+        "salami",
+        "gondolas",
+        "opera tickets",
+        "silk ties",
+        "tomato tins",
+        "espresso machines"
+      ]
     },
     "de": {
       "text": "Eine italienische Bank verleiht Geld und nimmt ____ als Sicherheit.",
       "truth": "Parmesanlaibe",
-      "decoys": ["Pestogläser", "alte Akkordeons", "Trüffelschweine", "Nudelmaschinen"]
+      "decoys": ["Pestogläser", "alte Akkordeons", "Trüffelschweine", "Nudelmaschinen"],
+      "ideas": [
+        "Schinken",
+        "Balsamico",
+        "Olivenbäume",
+        "Motorroller",
+        "Marmorblöcke",
+        "Trüffel",
+        "Salamis",
+        "Gondeln",
+        "Opernkarten",
+        "Seidenkrawatten",
+        "Tomatendosen",
+        "Espressomaschinen"
+      ]
     },
     "pt-BR": {
       "text": "Um banco italiano empresta dinheiro e aceita ____ como garantia.",
@@ -1531,6 +4304,20 @@
         "sanfonas antigas",
         "porcos farejadores de trufas",
         "máquinas de macarrão"
+      ],
+      "ideas": [
+        "presuntos",
+        "vinagres balsâmicos",
+        "oliveiras",
+        "lambretas",
+        "blocos de mármore",
+        "trufas",
+        "salames",
+        "gôndolas",
+        "ingressos de ópera",
+        "gravatas de seda",
+        "latas de tomate",
+        "cafeteiras"
       ]
     }
   },
@@ -1541,17 +4328,59 @@
     "en": {
       "text": "One way to tell whether a cranberry is ripe is to see if it ____.",
       "truth": "bounces",
-      "decoys": ["floats upside down", "squeaks", "glows", "sticks to a magnet"]
+      "decoys": ["floats upside down", "squeaks", "glows", "sticks to a magnet"],
+      "ideas": [
+        "whistles",
+        "changes smell to mint",
+        "rolls uphill",
+        "pops like corn",
+        "sinks like a stone",
+        "turns blue in milk",
+        "spins on a plate",
+        "rattles",
+        "feels warm",
+        "hums in the sun",
+        "splits in half",
+        "stains paper green"
+      ]
     },
     "de": {
       "text": "Ob eine Cranberry reif ist, erkennt man unter anderem daran, dass sie ____.",
       "truth": "hüpft",
-      "decoys": ["verkehrt herum schwimmt", "quietscht", "leuchtet", "an Magneten haftet"]
+      "decoys": ["verkehrt herum schwimmt", "quietscht", "leuchtet", "an Magneten haftet"],
+      "ideas": [
+        "pfeift",
+        "nach Minze riecht",
+        "bergauf rollt",
+        "wie Popcorn knallt",
+        "wie ein Stein sinkt",
+        "in Milch blau wird",
+        "sich dreht",
+        "rasselt",
+        "warm wird",
+        "in der Sonne summt",
+        "von selbst platzt",
+        "grün abfärbt"
+      ]
     },
     "pt-BR": {
       "text": "Um jeito de saber se o cranberry está maduro é ver se ele ____.",
       "truth": "quica",
-      "decoys": ["boia de cabeça para baixo", "faz um rangido", "brilha", "gruda no ímã"]
+      "decoys": ["boia de cabeça para baixo", "faz um rangido", "brilha", "gruda no ímã"],
+      "ideas": [
+        "assobia",
+        "cheira a menta",
+        "sobe a ladeira rolando",
+        "estoura como pipoca",
+        "afunda como pedra",
+        "fica azul no leite",
+        "gira no prato",
+        "chacoalha",
+        "esquenta na mão",
+        "zumbe no sol",
+        "racha ao meio",
+        "solta tinta verde"
+      ]
     }
   },
   {
@@ -1561,17 +4390,59 @@
     "en": {
       "text": "The Super Soaker water gun was invented by an engineer who had worked for ____.",
       "truth": "NASA",
-      "decoys": ["a car wash", "a fire brigade", "an aquarium", "a lawn sprinkler museum"]
+      "decoys": ["a car wash", "a fire brigade", "an aquarium", "a lawn sprinkler museum"],
+      "ideas": [
+        "a toy factory",
+        "a pool cleaner",
+        "a plumbing firm",
+        "the navy",
+        "a soda company",
+        "a car maker",
+        "a water park",
+        "the weather service",
+        "a perfume maker",
+        "a dentist supplier",
+        "a film studio",
+        "a vacuum company"
+      ]
     },
     "de": {
       "text": "Die Wasserpistole Super Soaker erfand ein Ingenieur, der für ____ gearbeitet hatte.",
       "truth": "die NASA",
-      "decoys": ["eine Waschanlage", "die Feuerwehr", "ein Aquarium", "ein Rasensprenger-Museum"]
+      "decoys": ["eine Waschanlage", "die Feuerwehr", "ein Aquarium", "ein Rasensprenger-Museum"],
+      "ideas": [
+        "eine Spielzeugfirma",
+        "einen Poolreiniger",
+        "einen Klempnerbetrieb",
+        "die Marine",
+        "eine Limofirma",
+        "eine Autofabrik",
+        "ein Spaßbad",
+        "den Wetterdienst",
+        "eine Parfümfirma",
+        "eine Dentalfirma",
+        "ein Filmstudio",
+        "eine Staubsaugerfirma"
+      ]
     },
     "pt-BR": {
       "text": "A arma d’água Super Soaker foi inventada por um engenheiro que trabalhou para ____.",
       "truth": "a NASA",
-      "decoys": ["um lava-rápido", "o corpo de bombeiros", "um aquário", "um museu de regadores"]
+      "decoys": ["um lava-rápido", "o corpo de bombeiros", "um aquário", "um museu de regadores"],
+      "ideas": [
+        "uma fábrica de brinquedos",
+        "uma limpadora de piscinas",
+        "uma firma de encanamento",
+        "a marinha",
+        "uma fábrica de refrigerante",
+        "uma montadora",
+        "um parque aquático",
+        "o serviço de meteorologia",
+        "uma fábrica de perfume",
+        "uma fornecedora de dentistas",
+        "um estúdio de cinema",
+        "uma marca de aspiradores"
+      ]
     }
   },
   {
@@ -1581,17 +4452,59 @@
     "en": {
       "text": "The Frisbee got its name from a company that made ____.",
       "truth": "pies",
-      "decoys": ["hubcaps", "hats", "frying pans", "gramophone records"]
+      "decoys": ["hubcaps", "hats", "frying pans", "gramophone records"],
+      "ideas": [
+        "paint tin lids",
+        "dinner plates",
+        "waffles",
+        "pizza pans",
+        "drums",
+        "car wheels",
+        "biscuit tins",
+        "cymbals",
+        "tortillas",
+        "berets",
+        "pancakes",
+        "serving trays"
+      ]
     },
     "de": {
       "text": "Die Frisbee ist nach einer Firma benannt, die ____ herstellte.",
       "truth": "Kuchen",
-      "decoys": ["Radkappen", "Hüte", "Bratpfannen", "Schallplatten"]
+      "decoys": ["Radkappen", "Hüte", "Bratpfannen", "Schallplatten"],
+      "ideas": [
+        "Farbdosendeckel",
+        "Essteller",
+        "Waffeln",
+        "Pizzableche",
+        "Trommeln",
+        "Autoräder",
+        "Keksdosen",
+        "Becken",
+        "Tortillas",
+        "Baskenmützen",
+        "Pfannkuchen",
+        "Tabletts"
+      ]
     },
     "pt-BR": {
       "text": "O Frisbee ganhou o nome de uma empresa que fabricava ____.",
       "truth": "tortas",
-      "decoys": ["calotas", "chapéus", "frigideiras", "discos de vinil"]
+      "decoys": ["calotas", "chapéus", "frigideiras", "discos de vinil"],
+      "ideas": [
+        "tampas de lata",
+        "pratos",
+        "waffles",
+        "formas de pizza",
+        "tambores",
+        "rodas de carro",
+        "latas de biscoito",
+        "pratos de bateria",
+        "tortilhas",
+        "boinas",
+        "panquecas",
+        "bandejas"
+      ]
     }
   },
   {
@@ -1601,12 +4514,40 @@
     "en": {
       "text": "The Hollywood star Hedy Lamarr co-invented a radio technique meant to guide ____.",
       "truth": "torpedoes",
-      "decoys": ["lost dogs", "ice cream vans", "movie spotlights", "hot air balloons"]
+      "decoys": ["lost dogs", "ice cream vans", "movie spotlights", "hot air balloons"],
+      "ideas": [
+        "weather balloons",
+        "submarines",
+        "model planes",
+        "garage doors",
+        "homing pigeons",
+        "lifeboats",
+        "searchlights",
+        "toy cars",
+        "stage curtains",
+        "tanks",
+        "rockets to the Moon",
+        "lawnmowers"
+      ]
     },
     "de": {
       "text": "Der Hollywoodstar Hedy Lamarr miterfand eine Funktechnik, die ____ lenken sollte.",
       "truth": "Torpedos",
-      "decoys": ["entlaufene Hunde", "Eiswagen", "Filmscheinwerfer", "Heißluftballons"]
+      "decoys": ["entlaufene Hunde", "Eiswagen", "Filmscheinwerfer", "Heißluftballons"],
+      "ideas": [
+        "Wetterballons",
+        "U-Boote",
+        "Modellflugzeuge",
+        "Garagentore",
+        "Brieftauben",
+        "Rettungsboote",
+        "Suchscheinwerfer",
+        "Spielzeugautos",
+        "Bühnenvorhänge",
+        "Panzer",
+        "Mondraketen",
+        "Rasenmäher"
+      ]
     },
     "pt-BR": {
       "text": "A estrela de Hollywood Hedy Lamarr ajudou a inventar uma técnica de rádio para guiar ____.",
@@ -1616,6 +4557,20 @@
         "carros de sorvete",
         "holofotes de cinema",
         "balões de ar quente"
+      ],
+      "ideas": [
+        "balões meteorológicos",
+        "submarinos",
+        "aeromodelos",
+        "portões de garagem",
+        "pombos-correio",
+        "botes salva-vidas",
+        "holofotes",
+        "carrinhos de brinquedo",
+        "cortinas de palco",
+        "tanques de guerra",
+        "foguetes lunares",
+        "cortadores de grama"
       ]
     }
   },
@@ -1626,17 +4581,59 @@
     "en": {
       "text": "The idea for Velcro came from ____ that clung to a dog's fur.",
       "truth": "burrs",
-      "decoys": ["chewing gum", "snails", "wet leaves", "spider webs"]
+      "decoys": ["chewing gum", "snails", "wet leaves", "spider webs"],
+      "ideas": [
+        "pine resin",
+        "thistle fluff",
+        "fish scales",
+        "frog feet",
+        "ivy",
+        "ticks",
+        "sticky toffee",
+        "ant claws",
+        "moss",
+        "feathers",
+        "gecko toes",
+        "snowballs"
+      ]
     },
     "de": {
       "text": "Die Idee zum Klettverschluss kam von ____, die im Hundefell hängen blieben.",
       "truth": "Kletten",
-      "decoys": ["Kaugummis", "Schnecken", "nassen Blättern", "Spinnweben"]
+      "decoys": ["Kaugummis", "Schnecken", "nassen Blättern", "Spinnweben"],
+      "ideas": [
+        "Harzklumpen",
+        "Löwenzahnschirmchen",
+        "Fischschuppen",
+        "Froschfüßen",
+        "Efeuranken",
+        "Zecken",
+        "Karamellbonbons",
+        "Ameisen",
+        "Moosbüscheln",
+        "Federchen",
+        "Geckozehen",
+        "Schneeklümpchen"
+      ]
     },
     "pt-BR": {
       "text": "A ideia do velcro veio de ____ grudados no pelo de um cachorro.",
       "truth": "carrapichos",
-      "decoys": ["chicletes", "caracóis", "folhas molhadas", "pedaços de teia"]
+      "decoys": ["chicletes", "caracóis", "folhas molhadas", "pedaços de teia"],
+      "ideas": [
+        "bolotas de resina",
+        "flocos de dente-de-leão",
+        "escamas de peixe",
+        "patinhas de sapo",
+        "ramos de hera",
+        "carrapatos",
+        "balas puxa-puxa",
+        "formigas",
+        "tufos de musgo",
+        "penas",
+        "dedos de lagartixa",
+        "bolinhas de neve"
+      ]
     }
   },
   {
@@ -1646,17 +4643,59 @@
     "en": {
       "text": "The Slinky's inventor was working on springs to steady ____ when he had the idea.",
       "truth": "instruments on ships",
-      "decoys": ["wedding cakes", "dentists' chairs", "circus stilts", "baby cradles"]
+      "decoys": ["wedding cakes", "dentists' chairs", "circus stilts", "baby cradles"],
+      "ideas": [
+        "chandeliers",
+        "surgeons' hands",
+        "soup on trains",
+        "violins",
+        "telescopes",
+        "aquariums",
+        "tightropes",
+        "lighthouse lamps",
+        "hammocks",
+        "rocking horses",
+        "piano stools",
+        "painters' ladders"
+      ]
     },
     "de": {
       "text": "Der Erfinder des Slinky arbeitete an Federn, die ____ ruhig halten sollten, als ihm die Idee kam.",
       "truth": "Instrumente auf Schiffen",
-      "decoys": ["Hochzeitstorten", "Zahnarztstühle", "Zirkusstelzen", "Babywiegen"]
+      "decoys": ["Hochzeitstorten", "Zahnarztstühle", "Zirkusstelzen", "Babywiegen"],
+      "ideas": [
+        "Kronleuchter",
+        "Operationstische",
+        "Suppe im Zug",
+        "Geigenstege",
+        "Teleskope",
+        "Aquarien",
+        "Hochseile",
+        "Leuchtturmlampen",
+        "Hängematten",
+        "Schaukelpferde",
+        "Klavierhocker",
+        "Malerleitern"
+      ]
     },
     "pt-BR": {
       "text": "O inventor da mola maluca trabalhava em molas para estabilizar ____ quando teve a ideia.",
       "truth": "instrumentos de navios",
-      "decoys": ["bolos de casamento", "cadeiras de dentista", "pernas de pau de circo", "berços"]
+      "decoys": ["bolos de casamento", "cadeiras de dentista", "pernas de pau de circo", "berços"],
+      "ideas": [
+        "lustres",
+        "mesas de cirurgia",
+        "sopas em trens",
+        "violinos",
+        "telescópios",
+        "aquários",
+        "cordas bambas",
+        "faróis",
+        "redes de descanso",
+        "cavalinhos de balanço",
+        "banquinhos de piano",
+        "escadas de pintor"
+      ]
     }
   },
   {
@@ -1666,17 +4705,59 @@
     "en": {
       "text": "The Pacific island country of Nauru has no official ____.",
       "truth": "capital city",
-      "decoys": ["flag", "anthem", "postage stamps", "constitution"]
+      "decoys": ["flag", "anthem", "postage stamps", "constitution"],
+      "ideas": [
+        "national animal",
+        "currency",
+        "airport",
+        "language",
+        "time zone",
+        "national dish",
+        "football team",
+        "police force",
+        "post code",
+        "phone code",
+        "president",
+        "motto"
+      ]
     },
     "de": {
       "text": "Der Inselstaat Nauru im Pazifik hat offiziell keine ____.",
       "truth": "Hauptstadt",
-      "decoys": ["Nationalflagge", "Nationalhymne", "Briefmarken", "Verfassung"]
+      "decoys": ["Nationalflagge", "Nationalhymne", "Briefmarken", "Verfassung"],
+      "ideas": [
+        "Nationaltiere",
+        "Währung",
+        "Flughäfen",
+        "Amtssprache",
+        "Uhrzeit",
+        "Nationalspeise",
+        "Fußballelf",
+        "Polizei",
+        "Postleitzahl",
+        "Vorwahl",
+        "Regierung",
+        "Staatsmotto"
+      ]
     },
     "pt-BR": {
       "text": "Nauru, um país insular do Pacífico, não tem ____ oficial.",
       "truth": "capital",
-      "decoys": ["bandeira", "hino", "selo postal", "constituição"]
+      "decoys": ["bandeira", "hino", "selo postal", "constituição"],
+      "ideas": [
+        "animal nacional",
+        "moeda",
+        "aeroporto",
+        "idioma",
+        "fuso horário",
+        "prato típico",
+        "time de futebol",
+        "polícia",
+        "CEP",
+        "prefixo telefônico",
+        "presidente",
+        "lema"
+      ]
     }
   },
   {
@@ -1686,17 +4767,59 @@
     "en": {
       "text": "In Norway, there is a real village called ____.",
       "truth": "Hell",
-      "decoys": ["Banana", "Nowhere", "Sneeze", "Monday"]
+      "decoys": ["Banana", "Nowhere", "Sneeze", "Monday"],
+      "ideas": [
+        "Soup",
+        "Yes",
+        "Goodbye",
+        "Socks",
+        "Cheese",
+        "Why",
+        "Oops",
+        "Silence",
+        "Pudding",
+        "Friday",
+        "Later",
+        "Nobody"
+      ]
     },
     "de": {
       "text": "In Norwegen gibt es wirklich ein Dorf namens ____.",
       "truth": "Hell (Hölle)",
-      "decoys": ["Banana (Banane)", "Nirgendwo", "Hatschi", "Montag"]
+      "decoys": ["Banana (Banane)", "Nirgendwo", "Hatschi", "Montag"],
+      "ideas": [
+        "Suppe",
+        "Ja",
+        "Tschüss",
+        "Socken",
+        "Käse",
+        "Warum",
+        "Hoppla",
+        "Ruhe",
+        "Pudding",
+        "Freitag",
+        "Später",
+        "Niemand"
+      ]
     },
     "pt-BR": {
       "text": "Na Noruega existe de verdade um vilarejo chamado ____.",
       "truth": "Hell (Inferno)",
-      "decoys": ["Banana", "Lugar Nenhum", "Atchim", "Segunda-feira"]
+      "decoys": ["Banana", "Lugar Nenhum", "Atchim", "Segunda-feira"],
+      "ideas": [
+        "Sopa",
+        "Sim",
+        "Tchau",
+        "Meias",
+        "Queijo",
+        "Por Quê",
+        "Ops",
+        "Silêncio",
+        "Pudim",
+        "Sexta-feira",
+        "Depois",
+        "Ninguém"
+      ]
     }
   },
   {
@@ -1711,6 +4834,20 @@
         "St. Peter's Square",
         "one city block",
         "the Eiffel Tower's footprint"
+      ],
+      "ideas": [
+        "Heathrow Airport's runway",
+        "Disneyland car park",
+        "Hyde Park Corner",
+        "the Vatican gardens",
+        "a big IKEA",
+        "the Louvre",
+        "Tempelhof field",
+        "Red Square",
+        "the Colosseum",
+        "a large supermarket",
+        "the Munich Oktoberfest",
+        "a cruise ship"
       ]
     },
     "de": {
@@ -1721,6 +4858,20 @@
         "ein Häuserblock",
         "die Grundfläche des Eiffelturms",
         "der Petersplatz"
+      ],
+      "ideas": [
+        "der Flughafen Heathrow",
+        "ein Disney-Parkplatz",
+        "ein Fußballplatz",
+        "der Vatikan",
+        "ein Möbelhaus",
+        "der Louvre",
+        "das Tempelhofer Feld",
+        "der Rote Platz",
+        "das Kolosseum",
+        "ein Supermarkt",
+        "die Wiesn",
+        "ein Kreuzfahrtschiff"
       ]
     },
     "pt-BR": {
@@ -1731,6 +4882,20 @@
         "um quarteirão",
         "a base da Torre Eiffel",
         "a Praça de São Pedro"
+      ],
+      "ideas": [
+        "o aeroporto de Heathrow",
+        "o estacionamento da Disney",
+        "o Aterro do Flamengo",
+        "o Vaticano",
+        "uma loja de móveis",
+        "o museu do Louvre",
+        "o parque Ibirapuera",
+        "a Praça Vermelha",
+        "o Coliseu",
+        "um supermercado",
+        "a área do Rock in Rio",
+        "um navio de cruzeiro"
       ]
     }
   },
@@ -1746,6 +4911,20 @@
         "the Pope's balcony",
         "a cloud over Switzerland",
         "an active volcano"
+      ],
+      "ideas": [
+        "a castle moat",
+        "all of San Marino",
+        "the Eiffel Tower lift",
+        "a Greek temple",
+        "an entire airport",
+        "a Dutch windmill town",
+        "the London Underground",
+        "a glacier for one",
+        "the whole of Andorra",
+        "a royal bedroom",
+        "a volcano crater",
+        "a lighthouse island"
       ]
     },
     "de": {
@@ -1756,6 +4935,20 @@
         "den Balkon des Papstes",
         "eine Wolke über der Schweiz",
         "einen aktiven Vulkan"
+      ],
+      "ideas": [
+        "den Burggraben von Windsor",
+        "ganz San Marino",
+        "den Eiffelturm-Aufzug",
+        "einen griechischen Tempel",
+        "einen ganzen Flughafen",
+        "eine ganze Ostseeinsel",
+        "die Londoner U-Bahn",
+        "einen Gletscher",
+        "ganz Andorra",
+        "ein Königsschlafzimmer",
+        "einen Vulkankrater",
+        "das halbe Malta"
       ]
     },
     "pt-BR": {
@@ -1766,6 +4959,20 @@
         "a sacada do papa",
         "uma nuvem sobre a Suíça",
         "um vulcão ativo"
+      ],
+      "ideas": [
+        "o fosso de um castelo",
+        "San Marino inteiro",
+        "o elevador da Torre Eiffel",
+        "um templo grego",
+        "um aeroporto inteiro",
+        "uma cidade fantasma",
+        "o metrô de Londres",
+        "uma geleira particular",
+        "Andorra inteira",
+        "o quarto do rei",
+        "a cratera de um vulcão",
+        "meia ilha de Malta"
       ]
     }
   },
@@ -1776,17 +4983,59 @@
     "en": {
       "text": "In the hot Australian town of Coober Pedy, many residents live ____.",
       "truth": "underground",
-      "decoys": ["on houseboats", "in tree houses", "in giant fridges", "on stilts"]
+      "decoys": ["on houseboats", "in tree houses", "in giant fridges", "on stilts"],
+      "ideas": [
+        "in shipping containers",
+        "in caravans on rails",
+        "under giant umbrellas",
+        "on rooftops",
+        "in water tanks",
+        "in igloos of salt",
+        "in tents all year",
+        "in old buses",
+        "in mud domes",
+        "in hollow trees",
+        "in mobile pools",
+        "in one huge house"
+      ]
     },
     "de": {
       "text": "Im heißen australischen Ort Coober Pedy wohnen viele Menschen ____.",
       "truth": "unter der Erde",
-      "decoys": ["auf Hausbooten", "in Baumhäusern", "in Kühlhäusern", "auf Stelzen"]
+      "decoys": ["auf Hausbooten", "in Baumhäusern", "in Kühlhäusern", "auf Stelzen"],
+      "ideas": [
+        "in Containern",
+        "in Eisenbahnwagen",
+        "unter Riesenschirmen",
+        "auf den Dächern",
+        "in Wassertanks",
+        "in Salziglus",
+        "ganzjährig in Zelten",
+        "in alten Bussen",
+        "in Lehmkuppeln",
+        "in hohlen Bäumen",
+        "im Planschbecken",
+        "in einem Riesenhaus"
+      ]
     },
     "pt-BR": {
       "text": "Na quente cidade australiana de Coober Pedy, muitos moradores vivem ____.",
       "truth": "debaixo da terra",
-      "decoys": ["em casas-barco", "em casas na árvore", "em câmaras frias", "em palafitas"]
+      "decoys": ["em casas-barco", "em casas na árvore", "em câmaras frias", "em palafitas"],
+      "ideas": [
+        "em contêineres",
+        "em vagões de trem",
+        "debaixo de guarda-sóis",
+        "nos telhados",
+        "em caixas-d’água",
+        "em iglus de sal",
+        "em barracas o ano todo",
+        "em ônibus velhos",
+        "em cúpulas de barro",
+        "em árvores ocas",
+        "em piscinas",
+        "numa casa só"
+      ]
     }
   },
   {
@@ -1796,17 +5045,59 @@
     "en": {
       "text": "The Japanese island of Okunoshima is famous for being full of ____.",
       "truth": "rabbits",
-      "decoys": ["peacocks", "vending machines", "tortoises", "lost umbrellas"]
+      "decoys": ["peacocks", "vending machines", "tortoises", "lost umbrellas"],
+      "ideas": [
+        "cats",
+        "monkeys",
+        "deer",
+        "foxes",
+        "frogs",
+        "crows",
+        "scarecrows",
+        "garden gnomes",
+        "ducks",
+        "goats",
+        "penguins",
+        "dolls"
+      ]
     },
     "de": {
       "text": "Die japanische Insel Okunoshima ist dafür bekannt, voller ____ zu sein.",
       "truth": "Kaninchen",
-      "decoys": ["Pfauen", "Getränkeautomaten", "Schildkröten", "vergessener Regenschirme"]
+      "decoys": ["Pfauen", "Getränkeautomaten", "Schildkröten", "vergessener Regenschirme"],
+      "ideas": [
+        "Katzen",
+        "Affen",
+        "Rehen",
+        "Füchsen",
+        "Fröschen",
+        "Krähen",
+        "Vogelscheuchen",
+        "Gartenzwergen",
+        "Enten",
+        "Ziegen",
+        "Pinguinen",
+        "Puppen"
+      ]
     },
     "pt-BR": {
       "text": "A ilha japonesa de Okunoshima é famosa por estar cheia de ____.",
       "truth": "coelhos",
-      "decoys": ["pavões", "máquinas de venda", "jabutis", "guarda-chuvas perdidos"]
+      "decoys": ["pavões", "máquinas de venda", "jabutis", "guarda-chuvas perdidos"],
+      "ideas": [
+        "gatinhos de rua",
+        "macacos",
+        "veados",
+        "raposas",
+        "sapos",
+        "corvos",
+        "espantalhos",
+        "anões de jardim",
+        "patos",
+        "cabras",
+        "pinguins",
+        "bonecas"
+      ]
     }
   },
   {
@@ -1816,17 +5107,59 @@
     "en": {
       "text": "A hill in New Zealand has a name that is ____ long.",
       "truth": "85 letters",
-      "decoys": ["one letter", "exactly 9 letters", "500 letters", "exactly 26 letters"]
+      "decoys": ["one letter", "exactly 9 letters", "500 letters", "exactly 26 letters"],
+      "ideas": [
+        "3 letters",
+        "21 letters",
+        "42 letters",
+        "58 letters",
+        "112 letters",
+        "two letters",
+        "150 letters",
+        "66 letters",
+        "1,000 letters",
+        "17 words",
+        "33 letters",
+        "240 letters"
+      ]
     },
     "de": {
       "text": "Ein Hügel in Neuseeland hat einen Namen, der ____ lang ist.",
       "truth": "85 Buchstaben",
-      "decoys": ["einen Buchstaben", "genau 9 Buchstaben", "500 Buchstaben", "genau 26 Buchstaben"]
+      "decoys": ["einen Buchstaben", "genau 9 Buchstaben", "500 Buchstaben", "genau 26 Buchstaben"],
+      "ideas": [
+        "3 Buchstaben",
+        "21 Buchstaben",
+        "42 Buchstaben",
+        "58 Buchstaben",
+        "112 Buchstaben",
+        "2 Buchstaben",
+        "150 Buchstaben",
+        "66 Buchstaben",
+        "1.000 Buchstaben",
+        "17 Wörter",
+        "33 Buchstaben",
+        "240 Buchstaben"
+      ]
     },
     "pt-BR": {
       "text": "Um morro da Nova Zelândia tem um nome com ____.",
       "truth": "85 letras",
-      "decoys": ["uma letra só", "exatamente 9 letras", "500 letras", "exatamente 26 letras"]
+      "decoys": ["uma letra só", "exatamente 9 letras", "500 letras", "exatamente 26 letras"],
+      "ideas": [
+        "3 letras",
+        "21 letras",
+        "42 letras",
+        "58 letras",
+        "112 letras",
+        "2 letras",
+        "150 letras",
+        "66 letras",
+        "1.000 letras",
+        "17 palavras",
+        "33 letras",
+        "240 letras"
+      ]
     }
   },
   {
@@ -1836,17 +5169,59 @@
     "en": {
       "text": "With the cemetery full, the mayor of a French village banned residents from ____.",
       "truth": "dying",
-      "decoys": ["sneezing", "getting married", "growing old", "snoring"]
+      "decoys": ["sneezing", "getting married", "growing old", "snoring"],
+      "ideas": [
+        "yawning",
+        "whistling",
+        "sunbathing",
+        "complaining",
+        "dreaming",
+        "crying",
+        "divorcing",
+        "moving house",
+        "fainting",
+        "having twins",
+        "hiccuping",
+        "gossiping"
+      ]
     },
     "de": {
       "text": "Weil der Friedhof voll war, verbot der Bürgermeister eines französischen Dorfs den Einwohnern ____.",
       "truth": "das Sterben",
-      "decoys": ["das Niesen", "das Heiraten", "das Altwerden", "das Schnarchen"]
+      "decoys": ["das Niesen", "das Heiraten", "das Altwerden", "das Schnarchen"],
+      "ideas": [
+        "das Gähnen",
+        "das Pfeifen",
+        "das Sonnenbaden",
+        "das Meckern",
+        "das Träumen",
+        "das Weinen",
+        "die Scheidung",
+        "das Wegziehen",
+        "das Umfallen",
+        "Zwillinge",
+        "den Schluckauf",
+        "das Tratschen"
+      ]
     },
     "pt-BR": {
       "text": "Com o cemitério lotado, o prefeito de um vilarejo francês proibiu os moradores de ____.",
       "truth": "morrer",
-      "decoys": ["espirrar", "casar", "envelhecer", "roncar"]
+      "decoys": ["espirrar", "casar", "envelhecer", "roncar"],
+      "ideas": [
+        "bocejar",
+        "assobiar",
+        "tomar sol",
+        "reclamar",
+        "sonhar",
+        "chorar",
+        "se divorciar",
+        "mudar de casa",
+        "desmaiar",
+        "ter gêmeos",
+        "soluçar",
+        "fofocar"
+      ]
     }
   },
   {
@@ -1856,17 +5231,59 @@
     "en": {
       "text": "In 1954, a French wine town banned ____ from landing in its vineyards.",
       "truth": "flying saucers",
-      "decoys": ["hot air balloons", "parachutists", "flocks of geese", "hang gliders"]
+      "decoys": ["hot air balloons", "parachutists", "flocks of geese", "hang gliders"],
+      "ideas": [
+        "witches on brooms",
+        "hot dog carts",
+        "jetpacks",
+        "circus cannonballs",
+        "kites",
+        "storks",
+        "helicopters",
+        "skydiving dogs",
+        "tourists in balloons",
+        "paper planes",
+        "toy drones",
+        "angels"
+      ]
     },
     "de": {
       "text": "1954 verbot ein französischer Weinort ____, in seinen Weinbergen zu landen.",
       "truth": "fliegenden Untertassen",
-      "decoys": ["Heißluftballons", "Fallschirmspringern", "Gänseschwärmen", "Drachenfliegern"]
+      "decoys": ["Heißluftballons", "Fallschirmspringern", "Gänseschwärmen", "Drachenfliegern"],
+      "ideas": [
+        "Hexen auf Besen",
+        "Würstchenbuden",
+        "Raketenrucksäcke",
+        "Zirkuskanonenkugeln",
+        "Lenkdrachen",
+        "Störche",
+        "Hubschrauber",
+        "Fallschirmhunde",
+        "Werbezeppeline",
+        "Papierflieger",
+        "Modellraketen",
+        "Engeln"
+      ]
     },
     "pt-BR": {
       "text": "Em 1954, uma cidade vinícola francesa proibiu que ____ pousassem nos seus vinhedos.",
       "truth": "discos voadores",
-      "decoys": ["balões de ar quente", "paraquedistas", "bandos de gansos", "asas-deltas"]
+      "decoys": ["balões de ar quente", "paraquedistas", "bandos de gansos", "asas-deltas"],
+      "ideas": [
+        "bruxas de vassoura",
+        "carrinhos de lanche",
+        "mochilas a jato",
+        "homens-bala",
+        "pipas",
+        "cegonhas",
+        "helicópteros",
+        "cães paraquedistas",
+        "zepelins de propaganda",
+        "aviõezinhos de papel",
+        "foguetinhos",
+        "anjos"
+      ]
     }
   },
   {
@@ -1876,17 +5293,59 @@
     "en": {
       "text": "The city of Rome has banned keeping goldfish in ____.",
       "truth": "round bowls",
-      "decoys": ["bedrooms", "pairs of two", "blue water", "the dark on Sundays"]
+      "decoys": ["bedrooms", "pairs of two", "blue water", "the dark on Sundays"],
+      "ideas": [
+        "teacups",
+        "silence",
+        "odd numbers",
+        "tap water",
+        "window sills",
+        "tall vases",
+        "tanks under a metre",
+        "fountains",
+        "kitchens",
+        "plastic bags",
+        "schools",
+        "bathtubs"
+      ]
     },
     "de": {
       "text": "Die Stadt Rom hat verboten, Goldfische ____ zu halten.",
       "truth": "in runden Gläsern",
-      "decoys": ["im Schlafzimmer", "zu zweit", "in blauem Wasser", "sonntags im Dunkeln"]
+      "decoys": ["im Schlafzimmer", "zu zweit", "in blauem Wasser", "sonntags im Dunkeln"],
+      "ideas": [
+        "in Teetassen",
+        "ohne Musik",
+        "zu dritt",
+        "in Leitungswasser",
+        "am Fenster",
+        "in hohen Vasen",
+        "in Mini-Becken",
+        "in Brunnen",
+        "in der Küche",
+        "in Tüten",
+        "in Schulen",
+        "in Badewannen"
+      ]
     },
     "pt-BR": {
       "text": "A cidade de Roma proibiu criar peixinhos-dourados em ____.",
       "truth": "aquários redondos",
-      "decoys": ["quartos de dormir", "dupla", "água azul", "lugares escuros aos domingos"]
+      "decoys": ["quartos de dormir", "dupla", "água azul", "lugares escuros aos domingos"],
+      "ideas": [
+        "xícaras",
+        "silêncio total",
+        "número ímpar",
+        "água da torneira",
+        "janelas",
+        "vasos compridos",
+        "potes de maionese",
+        "chafarizes",
+        "cozinhas",
+        "sacos plásticos",
+        "escolas",
+        "banheiras"
+      ]
     }
   },
   {
@@ -1901,6 +5360,20 @@
         "the phone book of 1900",
         "a lottery drum",
         "the grandparents' names only"
+      ],
+      "ideas": [
+        "a hat",
+        "an old atlas",
+        "a saints' calendar",
+        "a list of kings",
+        "the weather report",
+        "a seed catalogue",
+        "a ship register",
+        "Viking sagas only",
+        "a vote of neighbours",
+        "a bingo drum",
+        "the mayor's book",
+        "a hymn book"
       ]
     },
     "de": {
@@ -1911,6 +5384,20 @@
         "dem Telefonbuch von 1900",
         "einer Lostrommel",
         "den Namen der Großeltern"
+      ],
+      "ideas": [
+        "einem Hut",
+        "einem Atlas",
+        "dem Heiligenkalender",
+        "der Königsliste",
+        "dem Wetterbericht",
+        "einem Gartenkatalog",
+        "dem Schiffsregister",
+        "den Wikingersagas",
+        "den Nachbarsideen",
+        "einer Bingotrommel",
+        "dem Bürgerbuch",
+        "dem Gesangbuch"
       ]
     },
     "pt-BR": {
@@ -1921,6 +5408,20 @@
         "na lista telefônica de 1900",
         "num sorteio",
         "entre os nomes dos avós"
+      ],
+      "ideas": [
+        "num chapéu",
+        "num atlas antigo",
+        "num calendário de santos",
+        "numa lista de reis",
+        "na previsão do tempo",
+        "num catálogo de sementes",
+        "num registro de navios",
+        "nas sagas vikings",
+        "num voto dos vizinhos",
+        "num globo de bingo",
+        "no caderno do prefeito",
+        "no hinário"
       ]
     }
   },
@@ -1931,17 +5432,69 @@
     "en": {
       "text": "An English law of 1872 makes it an offence to be drunk while in charge of ____.",
       "truth": "a cow",
-      "decoys": ["a wedding cake", "a church organ", "a kite", "a library book"]
+      "decoys": ["a wedding cake", "a church organ", "a kite", "a library book"],
+      "ideas": [
+        "a goose",
+        "a bicycle bell",
+        "a ferret",
+        "a windmill",
+        "a beehive",
+        "a lighthouse",
+        "a sheep dog",
+        "a wheelbarrow",
+        "a parrot",
+        "a ladder",
+        "a pudding",
+        "a balloon"
+      ]
     },
     "de": {
       "text": "Ein englisches Gesetz von 1872 verbietet, betrunken die Aufsicht über ____ zu haben.",
       "truth": "eine Kuh",
-      "decoys": ["eine Hochzeitstorte", "eine Kirchenorgel", "einen Drachen", "ein Bibliotheksbuch"]
+      "decoys": [
+        "eine Hochzeitstorte",
+        "eine Kirchenorgel",
+        "einen Drachen",
+        "ein Bibliotheksbuch"
+      ],
+      "ideas": [
+        "eine Gans",
+        "eine Turmuhr",
+        "ein Frettchen",
+        "eine Windmühle",
+        "einen Bienenstock",
+        "einen Leuchtturm",
+        "einen Hütehund",
+        "eine Schubkarre",
+        "einen Papagei",
+        "eine Leiter",
+        "einen Pudding",
+        "einen Heißluftballon"
+      ]
     },
     "pt-BR": {
       "text": "Uma lei inglesa de 1872 pune quem estiver bêbado enquanto cuida de ____.",
       "truth": "uma vaca",
-      "decoys": ["um bolo de casamento", "um órgão de igreja", "uma pipa", "um livro da biblioteca"]
+      "decoys": [
+        "um bolo de casamento",
+        "um órgão de igreja",
+        "uma pipa",
+        "um livro da biblioteca"
+      ],
+      "ideas": [
+        "um ganso",
+        "um relógio de torre",
+        "um furão",
+        "um moinho",
+        "uma colmeia",
+        "um farol",
+        "um cão pastor",
+        "um carrinho de mão",
+        "um papagaio",
+        "uma escada",
+        "um pudim",
+        "um balão"
+      ]
     }
   },
   {
@@ -1951,17 +5504,64 @@
     "en": {
       "text": "In Rome, you can be fined for ____ on the Spanish Steps.",
       "truth": "sitting down",
-      "decoys": ["walking upwards", "taking a photo", "wearing sandals", "talking loudly in German"]
+      "decoys": [
+        "walking upwards",
+        "taking a photo",
+        "wearing sandals",
+        "talking loudly in German"
+      ],
+      "ideas": [
+        "eating olives",
+        "singing opera",
+        "skipping",
+        "wearing a hat",
+        "reading a newspaper",
+        "sliding down on a tray",
+        "proposing",
+        "counting the steps aloud",
+        "walking backwards",
+        "selling umbrellas",
+        "carrying a ladder",
+        "yawning loudly"
+      ]
     },
     "de": {
       "text": "In Rom kann man bestraft werden, wenn man auf der Spanischen Treppe ____.",
       "truth": "sich hinsetzt",
-      "decoys": ["nach oben geht", "ein Foto macht", "Sandalen trägt", "laut Deutsch spricht"]
+      "decoys": ["nach oben geht", "ein Foto macht", "Sandalen trägt", "laut Deutsch spricht"],
+      "ideas": [
+        "Oliven isst",
+        "Opern singt",
+        "Seil springt",
+        "einen Hut trägt",
+        "Zeitung liest",
+        "auf Tabletts rutscht",
+        "Anträge macht",
+        "laut die Stufen zählt",
+        "rückwärts geht",
+        "Schirme verkauft",
+        "eine Leiter trägt",
+        "laut gähnt"
+      ]
     },
     "pt-BR": {
       "text": "Em Roma, você pode ser multado por ____ na escadaria da Praça de Espanha.",
       "truth": "sentar",
-      "decoys": ["subir", "tirar foto", "usar sandália", "falar alto em alemão"]
+      "decoys": ["subir", "tirar foto", "usar sandália", "falar alto em alemão"],
+      "ideas": [
+        "comer azeitona",
+        "cantar ópera",
+        "pular corda",
+        "usar chapéu",
+        "ler jornal",
+        "descer de bandeja",
+        "pedir em casamento",
+        "contar os degraus alto",
+        "andar de costas",
+        "vender guarda-chuva",
+        "carregar uma escada",
+        "bocejar alto"
+      ]
     }
   },
   {
@@ -1971,17 +5571,59 @@
     "en": {
       "text": "After months in space, astronauts are usually ____ than before.",
       "truth": "taller",
-      "decoys": ["hairier in the ears", "shorter", "left-handed more often", "better at singing"]
+      "decoys": ["hairier in the ears", "shorter", "left-handed more often", "better at singing"],
+      "ideas": [
+        "balder",
+        "heavier",
+        "better cooks",
+        "deeper-voiced",
+        "shorter-sighted in one ear",
+        "freckled",
+        "wider",
+        "paler and hungrier",
+        "ticklish",
+        "younger-looking",
+        "quieter",
+        "better at maths"
+      ]
     },
     "de": {
       "text": "Nach Monaten im All sind Astronauten meist ____ als vorher.",
       "truth": "größer",
-      "decoys": ["behaarter", "kleiner", "linkshändiger", "musikalischer"]
+      "decoys": ["behaarter", "kleiner", "linkshändiger", "musikalischer"],
+      "ideas": [
+        "kahler",
+        "schwerer",
+        "bessere Köche",
+        "tiefer in der Stimme",
+        "schwerhöriger",
+        "sommersprossiger",
+        "breiter",
+        "hungriger",
+        "kitzeliger",
+        "viel jünger",
+        "schweigsamer",
+        "besser in Mathe"
+      ]
     },
     "pt-BR": {
       "text": "Depois de meses no espaço, os astronautas costumam estar ____ do que antes.",
       "truth": "mais altos",
-      "decoys": ["mais peludos", "mais baixos", "mais canhotos", "mais afinados"]
+      "decoys": ["mais peludos", "mais baixos", "mais canhotos", "mais afinados"],
+      "ideas": [
+        "mais carecas",
+        "mais gordinhos",
+        "melhores cozinheiros",
+        "de voz mais grossa",
+        "mais surdos",
+        "mais sardentos",
+        "mais largos",
+        "mais famintos",
+        "mais cosquentos",
+        "mais jovens",
+        "mais calados",
+        "melhores em matemática"
+      ]
     }
   },
   {
@@ -1991,17 +5633,59 @@
     "en": {
       "text": "When John Glenn ate in orbit in 1962, he squeezed ____ out of a tube.",
       "truth": "applesauce",
-      "decoys": ["mashed bananas", "chocolate pudding", "mustard", "porridge"]
+      "decoys": ["mashed bananas", "chocolate pudding", "mustard", "porridge"],
+      "ideas": [
+        "tomato soup",
+        "peanut butter",
+        "beef gravy",
+        "spinach",
+        "cheese sauce",
+        "rice pudding",
+        "mashed potato",
+        "orange jelly",
+        "cold coffee",
+        "ketchup",
+        "pea mush",
+        "yoghurt"
+      ]
     },
     "de": {
       "text": "Als John Glenn 1962 in der Umlaufbahn aß, drückte er ____ aus einer Tube.",
       "truth": "Apfelmus",
-      "decoys": ["Bananenbrei", "Schokopudding", "Senf", "Haferbrei"]
+      "decoys": ["Bananenbrei", "Schokopudding", "Senf", "Haferbrei"],
+      "ideas": [
+        "Tomatensuppe",
+        "Erdnussbutter",
+        "Bratensoße",
+        "Spinat",
+        "Käsesoße",
+        "Milchreis",
+        "Kartoffelbrei",
+        "Götterspeise",
+        "kalten Kaffee",
+        "Ketchup",
+        "Erbsenbrei",
+        "Joghurt"
+      ]
     },
     "pt-BR": {
       "text": "Quando John Glenn comeu em órbita em 1962, espremeu ____ de um tubo.",
       "truth": "purê de maçã",
-      "decoys": ["banana amassada", "pudim de chocolate", "mostarda", "mingau de aveia"]
+      "decoys": ["banana amassada", "pudim de chocolate", "mostarda", "mingau de aveia"],
+      "ideas": [
+        "sopa de tomate",
+        "pasta de amendoim",
+        "molho de carne",
+        "espinafre",
+        "molho de queijo",
+        "arroz-doce",
+        "purê de batata",
+        "gelatina",
+        "café gelado",
+        "ketchup",
+        "creme de ervilha",
+        "iogurte"
+      ]
     }
   },
   {
@@ -2011,17 +5695,59 @@
     "en": {
       "text": "The first animals known to survive being exposed to open space were ____.",
       "truth": "water bears",
-      "decoys": ["cockroaches", "goldfish", "fruit flies", "snails"]
+      "decoys": ["cockroaches", "goldfish", "fruit flies", "snails"],
+      "ideas": [
+        "ants",
+        "tortoises",
+        "spiders",
+        "worms",
+        "frogs",
+        "moths",
+        "jellyfish",
+        "bees",
+        "mice",
+        "geckos",
+        "scorpions",
+        "crickets"
+      ]
     },
     "de": {
       "text": "Die ersten Tiere, die nachweislich ungeschützt im Weltraum überlebten, waren ____.",
       "truth": "Bärtierchen",
-      "decoys": ["Kakerlaken", "Goldfische", "Fruchtfliegen", "Schnecken"]
+      "decoys": ["Kakerlaken", "Goldfische", "Fruchtfliegen", "Schnecken"],
+      "ideas": [
+        "Ameisen",
+        "Schildkröten",
+        "Spinnen",
+        "Würmer",
+        "Frösche",
+        "Motten",
+        "Quallen",
+        "Bienen",
+        "Mäuse",
+        "Geckos",
+        "Skorpione",
+        "Grillen"
+      ]
     },
     "pt-BR": {
       "text": "Os primeiros animais que comprovadamente sobreviveram expostos ao espaço foram ____.",
       "truth": "os tardígrados",
-      "decoys": ["as baratas", "os peixinhos-dourados", "as moscas-das-frutas", "os caracóis"]
+      "decoys": ["as baratas", "os peixinhos-dourados", "as moscas-das-frutas", "os caracóis"],
+      "ideas": [
+        "as formigas",
+        "as tartarugas",
+        "as aranhas",
+        "as minhocas",
+        "as rãs",
+        "as traças",
+        "as águas-vivas",
+        "as abelhas",
+        "os camundongos",
+        "as lagartixas",
+        "os escorpiões",
+        "os grilos"
+      ]
     }
   },
   {
@@ -2031,7 +5757,21 @@
     "en": {
       "text": "In 1946, the first photo of Earth from space was taken by a camera riding on ____.",
       "truth": "a captured German rocket",
-      "decoys": ["a weather balloon", "a spy plane", "a giant kite", "a carrier pigeon"]
+      "decoys": ["a weather balloon", "a spy plane", "a giant kite", "a carrier pigeon"],
+      "ideas": [
+        "a hot air balloon",
+        "a jet fighter",
+        "a tall radio mast",
+        "a rocket sled",
+        "a cannon shell",
+        "an airship",
+        "a glider",
+        "a homemade rocket",
+        "a parachutist",
+        "a test balloon dog",
+        "a firework",
+        "a trained eagle"
+      ]
     },
     "de": {
       "text": "1946 entstand das erste Foto der Erde aus dem All mit einer Kamera, die an ____ befestigt war.",
@@ -2041,6 +5781,20 @@
         "einem Spionageflugzeug",
         "einem Riesendrachen",
         "einer Brieftaube"
+      ],
+      "ideas": [
+        "einem Heißluftballon",
+        "einem Düsenjäger",
+        "einem Funkmast",
+        "einem Raketenschlitten",
+        "einer Kanonenkugel",
+        "einem Zeppelin",
+        "einem Segelflugzeug",
+        "einer Bastelrakete",
+        "einem Fallschirmspringer",
+        "einem Versuchshund",
+        "einer Feuerwerksrakete",
+        "einem zahmen Adler"
       ]
     },
     "pt-BR": {
@@ -2051,6 +5805,20 @@
         "um avião espião",
         "uma pipa gigante",
         "um pombo-correio"
+      ],
+      "ideas": [
+        "um balão de ar quente",
+        "um caça",
+        "uma antena de rádio",
+        "um trenó a jato",
+        "uma bala de canhão",
+        "um zepelim",
+        "um planador",
+        "um foguete caseiro",
+        "um paraquedista",
+        "um cachorro astronauta",
+        "um rojão",
+        "uma águia treinada"
       ]
     }
   },
@@ -2066,6 +5834,20 @@
         "a football crowd singing",
         "a cuckoo clock shop",
         "a dentist's drill"
+      ],
+      "ideas": [
+        "a car alarm",
+        "a rock concert",
+        "a tennis match",
+        "a tax office",
+        "snoring astronauts",
+        "a bowling alley",
+        "a doorbell",
+        "fizzy drinks",
+        "a yodel contest",
+        "a pinball machine",
+        "popcorn popping",
+        "a sneeze"
       ]
     },
     "de": {
@@ -2076,6 +5858,20 @@
         "singenden Fußballfans",
         "einem Kuckucksuhrenladen",
         "einem Zahnarztbohrer"
+      ],
+      "ideas": [
+        "Autoalarmen",
+        "Rockkonzerten",
+        "Tennisspielen",
+        "Finanzämtern",
+        "schnarchenden Forschern",
+        "Kegelbahnen",
+        "Türklingeln",
+        "sprudelnder Limo",
+        "Jodlern",
+        "Flipperautomaten",
+        "Popcornmaschinen",
+        "Niesern"
       ]
     },
     "pt-BR": {
@@ -2086,6 +5882,20 @@
         "uma torcida de futebol",
         "uma loja de relógios cuco",
         "uma broca de dentista"
+      ],
+      "ideas": [
+        "alarmes de carro",
+        "shows de rock",
+        "partidas de tênis",
+        "repartições públicas",
+        "astronautas roncando",
+        "pistas de boliche",
+        "campainhas",
+        "refrigerantes borbulhando",
+        "cantores tiroleses",
+        "máquinas de fliperama",
+        "pipoca estourando",
+        "espirros"
       ]
     }
   },
@@ -2096,17 +5906,59 @@
     "en": {
       "text": "The first cat in space was launched by ____.",
       "truth": "France",
-      "decoys": ["the Soviet Union", "Japan", "the United States", "Argentina"]
+      "decoys": ["the Soviet Union", "Japan", "the United States", "Argentina"],
+      "ideas": [
+        "Italy",
+        "China",
+        "Britain",
+        "Canada",
+        "Norway",
+        "Brazil",
+        "India",
+        "Germany",
+        "Egypt",
+        "Belgium",
+        "Australia",
+        "Switzerland"
+      ]
     },
     "de": {
       "text": "Die erste Katze im Weltraum wurde von ____ gestartet.",
       "truth": "Frankreich",
-      "decoys": ["der Sowjetunion", "Japan", "den USA", "Argentinien"]
+      "decoys": ["der Sowjetunion", "Japan", "den USA", "Argentinien"],
+      "ideas": [
+        "Italien",
+        "China",
+        "Großbritannien",
+        "Kanada",
+        "Norwegen",
+        "Brasilien",
+        "Indien",
+        "Deutschland",
+        "Ägypten",
+        "Belgien",
+        "Australien",
+        "der Schweiz"
+      ]
     },
     "pt-BR": {
       "text": "O primeiro gato no espaço foi lançado ____.",
       "truth": "pela França",
-      "decoys": ["pela União Soviética", "pelo Japão", "pelos Estados Unidos", "pela Argentina"]
+      "decoys": ["pela União Soviética", "pelo Japão", "pelos Estados Unidos", "pela Argentina"],
+      "ideas": [
+        "pela Itália",
+        "pela China",
+        "pelo Reino Unido",
+        "pelo Canadá",
+        "pela Noruega",
+        "pelo Brasil",
+        "pela Índia",
+        "pela Alemanha",
+        "pelo Egito",
+        "pela Bélgica",
+        "pela Austrália",
+        "pela Suíça"
+      ]
     }
   },
   {
@@ -2116,17 +5968,59 @@
     "en": {
       "text": "In the First World War, a French military medal was awarded to ____.",
       "truth": "a pigeon",
-      "decoys": ["a goat", "a bicycle", "a field kitchen", "a goldfish"]
+      "decoys": ["a goat", "a bicycle", "a field kitchen", "a goldfish"],
+      "ideas": [
+        "a carrier cat",
+        "a mule",
+        "a rooster",
+        "a tank",
+        "a whistle",
+        "a dog's bone",
+        "a camel",
+        "a hot soup pot",
+        "a parrot",
+        "an owl",
+        "a lighthouse",
+        "a taxi"
+      ]
     },
     "de": {
       "text": "Im Ersten Weltkrieg wurde ein französischer Militärorden an ____ verliehen.",
       "truth": "eine Taube",
-      "decoys": ["eine Ziege", "ein Fahrrad", "eine Feldküche", "einen Goldfisch"]
+      "decoys": ["eine Ziege", "ein Fahrrad", "eine Feldküche", "einen Goldfisch"],
+      "ideas": [
+        "eine Katze",
+        "ein Maultier",
+        "einen Hahn",
+        "einen Panzer",
+        "eine Trillerpfeife",
+        "einen Knochen",
+        "ein Kamel",
+        "einen Suppentopf",
+        "einen Papagei",
+        "eine Eule",
+        "einen Leuchtturm",
+        "ein Taxi"
+      ]
     },
     "pt-BR": {
       "text": "Na Primeira Guerra, uma medalha militar francesa foi dada a ____.",
       "truth": "um pombo",
-      "decoys": ["uma cabra", "uma bicicleta", "uma cozinha de campanha", "um peixinho-dourado"]
+      "decoys": ["uma cabra", "uma bicicleta", "uma cozinha de campanha", "um peixinho-dourado"],
+      "ideas": [
+        "um gato",
+        "uma mula",
+        "um galo",
+        "um tanque",
+        "um apito",
+        "um osso",
+        "um camelo",
+        "uma panela de sopa",
+        "um papagaio",
+        "uma coruja",
+        "um farol",
+        "um táxi"
+      ]
     }
   },
   {
@@ -2136,17 +6030,59 @@
     "en": {
       "text": "England hosts a world championship in ____ wrestling.",
       "truth": "toe",
-      "decoys": ["nose", "eyebrow", "elbow skin", "earlobe"]
+      "decoys": ["nose", "eyebrow", "elbow skin", "earlobe"],
+      "ideas": [
+        "beard",
+        "thumb",
+        "ankle",
+        "belly",
+        "custard",
+        "pillow",
+        "welly boot",
+        "neck",
+        "leek",
+        "little finger",
+        "moustache",
+        "knee"
+      ]
     },
     "de": {
       "text": "In England gibt es eine Weltmeisterschaft im ____.",
       "truth": "Zehenringen",
-      "decoys": ["Nasenringen", "Augenbrauenringen", "Ellenbogenringen", "Ohrläppchenringen"]
+      "decoys": ["Nasenringen", "Augenbrauenringen", "Ellenbogenringen", "Ohrläppchenringen"],
+      "ideas": [
+        "Bartringen",
+        "Daumenringen",
+        "Knöchelringen",
+        "Wampenringen",
+        "Puddingringen",
+        "Kissenringen",
+        "Gummistiefelringen",
+        "Genickringen",
+        "Lauchringen",
+        "Fingerhakeln",
+        "Schnurrbartringen",
+        "Knieringen"
+      ]
     },
     "pt-BR": {
       "text": "A Inglaterra sedia um campeonato mundial de luta de ____.",
       "truth": "dedão do pé",
-      "decoys": ["nariz", "sobrancelha", "cotovelo", "orelha"]
+      "decoys": ["nariz", "sobrancelha", "cotovelo", "orelha"],
+      "ideas": [
+        "barba",
+        "polegar",
+        "tornozelo",
+        "barriga",
+        "pudim",
+        "travesseiro",
+        "galocha",
+        "pescoço",
+        "alho-poró",
+        "dedo mindinho",
+        "bigode",
+        "joelho"
+      ]
     }
   },
   {
@@ -2156,17 +6092,59 @@
     "en": {
       "text": "At a yearly contest in England, people compete to coax ____ out of the ground.",
       "truth": "worms",
-      "decoys": ["moles", "lost coins", "truffles", "beetles"]
+      "decoys": ["moles", "lost coins", "truffles", "beetles"],
+      "ideas": [
+        "snails",
+        "ants",
+        "frogs",
+        "mice",
+        "spiders",
+        "ghosts",
+        "potatoes",
+        "badgers",
+        "crickets",
+        "mushrooms",
+        "rabbits",
+        "buttons"
+      ]
     },
     "de": {
       "text": "Bei einem jährlichen Wettbewerb in England versucht man, möglichst viele ____ aus dem Boden zu locken.",
       "truth": "Regenwürmer",
-      "decoys": ["Maulwürfe", "verlorene Münzen", "Trüffel", "Käfer"]
+      "decoys": ["Maulwürfe", "verlorene Münzen", "Trüffel", "Käfer"],
+      "ideas": [
+        "Schnecken",
+        "Ameisen",
+        "Frösche",
+        "Mäuse",
+        "Spinnen",
+        "Geister",
+        "Kartoffeln",
+        "Dachse",
+        "Grillen",
+        "Pilze",
+        "Kaninchen",
+        "Knöpfe"
+      ]
     },
     "pt-BR": {
       "text": "Num concurso anual na Inglaterra, as pessoas competem para fazer ____ saírem do chão.",
       "truth": "minhocas",
-      "decoys": ["toupeiras", "moedas perdidas", "trufas", "besouros"]
+      "decoys": ["toupeiras", "moedas perdidas", "trufas", "besouros"],
+      "ideas": [
+        "caracóis",
+        "formigas",
+        "sapos",
+        "ratos",
+        "aranhas",
+        "fantasmas",
+        "batatas",
+        "texugos",
+        "grilos",
+        "cogumelos",
+        "coelhos",
+        "botões"
+      ]
     }
   },
   {
@@ -2176,17 +6154,59 @@
     "en": {
       "text": "In the old English sport of shin-kicking, players protect their legs with ____.",
       "truth": "straw",
-      "decoys": ["cheese", "newspaper hats", "wool from a black sheep", "cabbage leaves"]
+      "decoys": ["cheese", "newspaper hats", "wool from a black sheep", "cabbage leaves"],
+      "ideas": [
+        "bubble wrap",
+        "sausages",
+        "moss",
+        "bread rolls",
+        "old books",
+        "pillows",
+        "tree bark",
+        "sheep dung",
+        "leather aprons",
+        "tin plates",
+        "socks full of sand",
+        "seaweed"
+      ]
     },
     "de": {
       "text": "Beim alten englischen Sport Schienbeintreten darf man die Beine mit ____ polstern.",
       "truth": "Stroh",
-      "decoys": ["Käse", "Zeitungshüten", "Wolle schwarzer Schafe", "Kohlblättern"]
+      "decoys": ["Käse", "Zeitungshüten", "Wolle schwarzer Schafe", "Kohlblättern"],
+      "ideas": [
+        "Luftpolsterfolie",
+        "Würsten",
+        "Moos",
+        "Brötchen",
+        "alten Büchern",
+        "Sofakissen",
+        "Baumrinde",
+        "Schafsmist",
+        "Lederschürzen",
+        "Blechtellern",
+        "Sandsocken",
+        "Seetang"
+      ]
     },
     "pt-BR": {
       "text": "No antigo esporte inglês de chutar canelas, os jogadores protegem as pernas com ____.",
       "truth": "palha",
-      "decoys": ["queijo", "chapéus de jornal", "lã de ovelha negra", "folhas de repolho"]
+      "decoys": ["queijo", "chapéus de jornal", "lã de ovelha negra", "folhas de repolho"],
+      "ideas": [
+        "plástico-bolha",
+        "linguiças",
+        "musgo",
+        "pãezinhos",
+        "livros velhos",
+        "almofadas",
+        "casca de árvore",
+        "esterco de ovelha",
+        "aventais de couro",
+        "pratos de lata",
+        "meias com areia",
+        "algas"
+      ]
     }
   },
   {
@@ -2196,17 +6216,59 @@
     "en": {
       "text": "At the remotest spot in the ocean, the nearest people are often ____.",
       "truth": "astronauts",
-      "decoys": ["submarine cooks", "lighthouse keepers", "polar scientists", "pirates"]
+      "decoys": ["submarine cooks", "lighthouse keepers", "polar scientists", "pirates"],
+      "ideas": [
+        "oil rig cleaners",
+        "whale watchers",
+        "yacht racers",
+        "island hermits",
+        "deep-sea divers",
+        "penguin counters",
+        "fishing crews",
+        "cargo captains",
+        "cruise dancers",
+        "submarine crews",
+        "balloonists",
+        "shipwrecked chefs"
+      ]
     },
     "de": {
       "text": "Am abgelegensten Punkt im Ozean sind die nächsten Menschen oft ____.",
       "truth": "Astronauten",
-      "decoys": ["U-Boot-Köche", "Leuchtturmwärter", "Polarforscher", "Piraten"]
+      "decoys": ["U-Boot-Köche", "Leuchtturmwärter", "Polarforscher", "Piraten"],
+      "ideas": [
+        "Bohrinselarbeiter",
+        "Walforscher",
+        "Regattasegler",
+        "Inselmönche",
+        "Tiefseetaucher",
+        "Pinguinzähler",
+        "Krabbenfischer",
+        "Frachterkapitäne",
+        "Schiffsmusiker",
+        "U-Boot-Besatzungen",
+        "Ballonfahrer",
+        "Schiffbrüchige"
+      ]
     },
     "pt-BR": {
       "text": "No ponto mais isolado do oceano, as pessoas mais próximas costumam ser ____.",
       "truth": "astronautas",
-      "decoys": ["cozinheiros de submarino", "faroleiros", "cientistas polares", "piratas"]
+      "decoys": ["cozinheiros de submarino", "faroleiros", "cientistas polares", "piratas"],
+      "ideas": [
+        "petroleiros",
+        "observadores de baleias",
+        "velejadores",
+        "eremitas",
+        "mergulhadores",
+        "contadores de pinguins",
+        "pescadores de lagosta",
+        "capitães de cargueiro",
+        "músicos de cruzeiro",
+        "tripulantes de submarino",
+        "balonistas",
+        "náufragos"
+      ]
     }
   }
 ]

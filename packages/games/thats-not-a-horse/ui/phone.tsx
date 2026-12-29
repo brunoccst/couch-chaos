@@ -53,6 +53,27 @@ export function Turn({ view, language, online, send }: PhoneProps) {
 
   switch (game.stage) {
     case 'draw':
+      if (!game.prompt && game.offers.length > 0) {
+        return (
+          <>
+            <p>{text.pickDrawing}</p>
+            {clock}
+            <ul class="choices">
+              {game.offers.map((offer) => (
+                <li key={offer.id}>
+                  <button
+                    type="button"
+                    disabled={!online || paused}
+                    onClick={() => act({ kind: 'choose', promptId: offer.id })}
+                  >
+                    {offer.prompt[language]}
+                  </button>
+                </li>
+              ))}
+            </ul>
+          </>
+        );
+      }
       if (game.finished || !game.prompt) {
         return (
           <>
@@ -94,6 +115,7 @@ export function Turn({ view, language, online, send }: PhoneProps) {
               maxLength={MAX_TITLE_LENGTH}
               lang={game.language}
               online={online}
+              ideas={{ list: game.ideas, language }}
               onDraft={(value) => act({ kind: 'draft', text: value })}
               onSubmit={(value) => act({ kind: 'title', text: value })}
             />

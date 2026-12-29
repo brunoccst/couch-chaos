@@ -4,6 +4,8 @@ import {
   answerText,
   cardsOfPlayers,
   cleanText,
+  dealIdeas,
+  IDEAS_SHOWN,
   laughsAreIn,
   makeChoices,
   nearlySame,
@@ -26,7 +28,8 @@ export * from './drawing.ts';
 export { MAX_TITLE_LENGTH, parsePrompts } from './prompts.ts';
 export type { Prompt } from './prompts.ts';
 
-export const DRAW_MS = 90_000;
+/** Choosing what to draw takes some of it. */
+export const DRAW_MS = 100_000;
 export const TITLE_MS = 45_000;
 export const GUESS_MS = 30_000;
 export const REVEAL_START_MS = 3000;
@@ -54,6 +57,8 @@ export type Command = { turn: number } &
   (
     | { kind: 'part'; from: number; text: string }
     | { kind: 'done' }
+    /** Which of the offered things to draw. */
+    | { kind: 'choose'; promptId: string }
     /** What is typed so far. Used if time runs out. */
     | { kind: 'draft'; text: string }
     | { kind: 'title'; text: string }
@@ -71,7 +76,8 @@ export interface State {
   language: Language;
   /** Who takes part in this stage. Later joiners wait. */
   participants: PlayerId[];
-  /** What each artist of this round was asked to draw, and what they drew. */
+  /** What each artist may draw, what they chose, and what they drew. */
+  offers: Record<PlayerId, Prompt[]>;
   prompts: Record<PlayerId, Prompt>;
   drawings: Record<PlayerId, string>;
   done: Record<PlayerId, true>;
@@ -83,6 +89,8 @@ export interface State {
   usedPromptIds: string[];
   drafts: Record<PlayerId, string>;
   submitted: Record<PlayerId, string>;
+  /** The titles each player is offered if they ask for an idea. */
+  ideas: Record<PlayerId, string[]>;
   /** Players whose last title was the true one, who are asked for another. */
   refused: Record<PlayerId, true>;
   cards: Choice[];
@@ -123,6 +131,8 @@ export interface PlayerGame {
   language: Language;
   /** True for a player who joined after this stage's round or drawing started. */
   waiting: boolean;
+  /** While drawing: the things to choose from, until one is chosen. */
+  offers: { id: string; prompt: Record<Language, string> }[];
   /** While drawing: what to draw, in every language so that each artist can read it. */
   prompt: Record<Language, string> | null;
   sheet: string;
@@ -132,6 +142,8 @@ export interface PlayerGame {
   /** True if the drawing being shown is this player's. */
   artist: boolean;
   answer: string | null;
+  /** Ready-made titles for this player, while they still have to write one. */
+  ideas: string[];
   refused: boolean;
   choices: { id: string; text: string; own: boolean }[];
   pick: string | null;
@@ -152,6 +164,7 @@ export function createThatsNotAHorse(
     return {
       drafts: {},
       submitted: {},
+      ideas: {},
       refused: {},
       cards: [],
       picks: {},
@@ -169,17 +182,18 @@ export function createThatsNotAHorse(
     carried: Carried,
   ): GameStep<State> {
     let used = carried.usedPromptIds;
-    const given: Record<PlayerId, Prompt> = {};
-    for (const player of context.players) {
-      let fresh = prompts.filter((prompt) => !used.includes(prompt.id));
-      if (fresh.length === 0) {
-        used = [];
-        fresh = [...prompts];
+    const artists = context.players.map((player) => player.id);
+    let fresh = prompts.filter((prompt) => !used.includes(prompt.id));
+    if (fresh.length < artists.length * IDEAS_SHOWN) {
+      used = [];
+      fresh = [...prompts];
+    }
+    const offers = dealIdeas(fresh, artists, [], context.random);
+    for (const artist of artists) {
+      // A list too short to deal from: everyone still gets something to draw.
+      if (offers[artist]!.length === 0) {
+        offers[artist] = [fresh[Math.floor(context.random() * fresh.length)]!];
       }
-      const prompt = fresh[Math.floor(context.random() * fresh.length)]!;
-      given[player.id] = prompt;
-      used = [...used, prompt.id];
-      asked.add(prompt.id);
     }
     const state: State = {
       ...carried,
@@ -188,8 +202,9 @@ export function createThatsNotAHorse(
       stage: 'draw',
       turn,
       round,
-      participants: context.players.map((player) => player.id),
-      prompts: given,
+      participants: artists,
+      offers,
+      prompts: {},
       drawings: {},
       done: {},
       sheet: `${turn}-${Math.floor(context.random() * 1e9)}`,
@@ -219,6 +234,7 @@ export function createThatsNotAHorse(
         effects: [{ type: 'timer', durationMs: LAUGHS_MS }],
       };
     }
+    const participants = context.players.map((player) => player.id);
     return {
       state: {
         ...state,
@@ -227,7 +243,13 @@ export function createThatsNotAHorse(
         turn,
         artist,
         queue,
-        participants: context.players.map((player) => player.id),
+        participants,
+        ideas: dealIdeas(
+          state.prompts[artist]![state.language].ideas ?? [],
+          participants.filter((id) => id !== artist),
+          [],
+          context.random,
+        ),
       },
       effects: [{ type: 'timer', durationMs: TITLE_MS }],
     };
@@ -354,12 +376,14 @@ export function createThatsNotAHorse(
     const changed: State = {
       ...state,
       participants: state.participants.filter((id) => present.has(id)),
+      offers: keep(state.offers),
       prompts: keep(state.prompts),
       drawings: keep(state.drawings),
       done: keep(state.done),
       queue: state.queue.filter((id) => present.has(id)),
       drafts: keep(state.drafts),
       submitted: keep(state.submitted),
+      ideas: keep(state.ideas),
       refused: keep(state.refused),
       cards,
       picks: onTable(state.picks),
@@ -385,8 +409,26 @@ export function createThatsNotAHorse(
     const ignored: GameStep<State> = { state, effects: [], quiet: true };
     if (command.turn !== state.turn || !state.participants.includes(playerId)) return ignored;
 
+    if (command.kind === 'choose') {
+      const prompt = state.offers[playerId]?.find((offer) => offer.id === command.promptId);
+      if (context.paused || state.stage !== 'draw' || state.prompts[playerId] || !prompt) {
+        return ignored;
+      }
+      asked.add(prompt.id);
+      return {
+        state: {
+          ...state,
+          prompts: { ...state.prompts, [playerId]: prompt },
+          usedPromptIds: [...state.usedPromptIds, prompt.id],
+        },
+        effects: [],
+      };
+    }
+
     if (command.kind === 'part' || command.kind === 'done') {
-      if (state.stage !== 'draw' || state.done[playerId]) return ignored;
+      // Nothing is drawn before it is chosen what.
+      if (state.stage !== 'draw' || state.done[playerId] || !state.prompts[playerId])
+        return ignored;
       if (command.kind === 'done') {
         if (context.paused) return ignored;
         const changed = { ...state, done: { ...state.done, [playerId]: true as const } };
@@ -489,9 +531,12 @@ export function createThatsNotAHorse(
 
     parseCommand(data) {
       if (typeof data !== 'object' || data === null) return null;
-      const { kind, turn, text, cardId, from } = data as Record<string, unknown>;
+      const { kind, turn, text, cardId, from, promptId } = data as Record<string, unknown>;
       if (typeof turn !== 'number') return null;
       if (kind === 'done') return { kind, turn };
+      if (kind === 'choose') {
+        return typeof promptId === 'string' ? { kind, turn, promptId } : null;
+      }
       if (kind === 'pick' || kind === 'laugh') {
         return typeof cardId === 'string' ? { kind, turn, cardId } : null;
       }
@@ -566,14 +611,23 @@ export function createThatsNotAHorse(
         turn: state.turn,
         language: state.language,
         waiting,
-        prompt: prompt
-          ? { en: prompt.en.prompt, de: prompt.de.prompt, 'pt-BR': prompt['pt-BR'].prompt }
-          : null,
+        offers:
+          drawing && !prompt
+            ? (state.offers[playerId] ?? []).map((offer) => ({
+                id: offer.id,
+                prompt: names(offer),
+              }))
+            : [],
+        prompt: prompt ? names(prompt) : null,
         sheet: state.sheet,
         drawing: drawing ? (state.drawings[playerId] ?? '') : '',
         finished: state.done[playerId] === true,
         artist,
         answer: state.submitted[playerId] ?? null,
+        ideas:
+          state.stage === 'title' && state.submitted[playerId] === undefined
+            ? (state.ideas[playerId] ?? [])
+            : [],
         refused: state.stage === 'title' && state.refused[playerId] === true,
         choices:
           guessing && !waiting
@@ -589,4 +643,9 @@ export function createThatsNotAHorse(
       };
     },
   };
+}
+
+/** A thing to draw, in every language, so that each artist can read it. */
+function names(prompt: Prompt): Record<Language, string> {
+  return { en: prompt.en.prompt, de: prompt.de.prompt, 'pt-BR': prompt['pt-BR'].prompt };
 }

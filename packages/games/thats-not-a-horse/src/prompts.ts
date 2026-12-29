@@ -8,6 +8,8 @@ export interface PromptText {
   prompt: string;
   /** False titles of the game's own, for when players write too few. */
   decoys: string[];
+  /** Ready-made titles for players who ask for one. */
+  ideas?: string[];
 }
 
 export type Prompt = { id: string } & Record<Language, PromptText>;
@@ -34,9 +36,10 @@ export function parsePrompts(json: string): Prompt[] {
     ids.add(id as string);
     const prompt = { id } as Prompt;
     for (const language of LANGUAGES) {
-      const { prompt: text, decoys } = record(fields[language]);
+      const { prompt: text, decoys, ideas } = record(fields[language]);
       if (!Array.isArray(decoys)) fail('the decoys are missing');
       prompt[language] = { prompt: line(text), decoys: (decoys as unknown[]).map(line) };
+      if (Array.isArray(ideas)) prompt[language].ideas = (ideas as unknown[]).map(line);
     }
     return prompt;
   });

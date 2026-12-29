@@ -60,6 +60,22 @@ async function begin(screen: Page, openPhone: () => Promise<Page>, game: string)
   return phones;
 }
 
+/** Picks a ready-made answer, keeps a picture of the choice, sends it and returns it. */
+async function useIdea(phone: Page, id: string): Promise<string> {
+  await wait(1000);
+  await press(phone, 'Need an idea?');
+  await wait(1800);
+  const idea = phone.getByRole('dialog').locator('.ideas-body > button').nth(1);
+  const text = await idea.innerText();
+  await idea.click();
+  await wait(1200);
+  await phone.screenshot({ path: `${media}/${id}-idea.png`, scale: 'css' });
+  await press(phone, 'Select');
+  await wait(1500);
+  await press(phone, 'Send');
+  return text;
+}
+
 /** Each phone types its line and sends it, a beat apart. */
 async function type(phones: Page[], label: string | null, lines: string[]): Promise<void> {
   for (const [i, phone] of phones.entries()) {
@@ -103,18 +119,7 @@ test('bad-answers', async ({ screen, openPhone }) => {
   await expect(phones[0]!.getByLabel('Your answer')).toBeVisible();
   await pocket(phones[0]!, 'bad-answers');
   // The first player would rather pick an idea than make one up.
-  await reel.roll(async () => {
-    const phone = phones[0]!;
-    await wait(1000);
-    await press(phone, 'Need an idea?');
-    await wait(1800);
-    await phone.getByRole('dialog').locator('.ideas-body > button').nth(1).click();
-    await wait(1200);
-    await phone.screenshot({ path: `${media}/bad-answers-idea.png`, scale: 'css' });
-    await press(phone, 'Select');
-    await wait(1500);
-    await press(phone, 'Send');
-  });
+  await reel.roll(() => useIdea(phones[0]!, 'bad-answers'));
   await reel.roll(() =>
     type(phones.slice(1), 'Your answer', [
       'Has anyone seen the left wing?',
@@ -149,7 +154,10 @@ test('suspiciously-true', async ({ screen, openPhone }) => {
   await expect(phones[0]!.getByLabel('Your lie')).toBeVisible();
   await pocket(phones[0]!, 'suspiciously-true');
   const lies = ['a committee', 'seven spoons', 'the moon', 'a small hat'];
-  await reel.roll(() => type(phones, 'Your lie', lies));
+  await reel.roll(async () => {
+    lies[0] = await useIdea(phones[0]!, 'suspiciously-true');
+  });
+  await reel.roll(() => type(phones.slice(1), 'Your lie', lies.slice(1)));
   await expect(screen.getByTestId('cards').getByRole('listitem')).toHaveCount(5);
   await reel.roll(async () => {
     await wait(1500);
@@ -227,11 +235,15 @@ const HORSE: [number, number][][] = [
 
 test('thats-not-a-horse', async ({ screen, openPhone }) => {
   const phones = await begin(screen, openPhone, 'That’s Not a Horse');
-  await expect(phones[0]!.getByTestId('prompt')).toBeVisible();
+  const offer = (phone: Page) => phone.locator('.choices button').first();
+  await expect(offer(phones[0]!)).toBeVisible();
+  await pocket(phones[0]!, 'thats-not-a-horse-choose');
   // Every phone draws it, so whichever drawing comes up first is worth seeing.
   const reel = new Tape(screen, phones[0]!);
-  await reel.start();
+  await reel.roll(1500);
   for (const [i, phone] of phones.entries()) {
+    await offer(phone).click();
+    await expect(phone.getByTestId('prompt')).toBeVisible();
     for (const line of HORSE) await stroke(phone, line);
     if (i === 0) await pocket(phone, 'thats-not-a-horse');
   }
@@ -244,7 +256,10 @@ test('thats-not-a-horse', async ({ screen, openPhone }) => {
     .getAttribute('aria-label');
   const others = phones.filter((_, i) => !artistLabel!.endsWith(NAMES[i]!));
   const titles = ['A table with ambitions', 'Giraffe on a budget', 'My uncle, jogging'];
-  await reel.roll(() => type(others, 'Your title', titles));
+  await reel.roll(async () => {
+    titles[0] = await useIdea(others[0]!, 'thats-not-a-horse');
+  });
+  await reel.roll(() => type(others.slice(1), 'Your title', titles.slice(1)));
   await expect(screen.getByTestId('cards').getByRole('listitem')).toHaveCount(5);
   await reel.roll(async () => {
     await wait(1500);
