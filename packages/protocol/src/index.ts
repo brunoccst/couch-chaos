@@ -61,15 +61,34 @@ export type ControlMessage = Exclude<
 >;
 
 export type LibraryRequest =
-  | { do: 'check' | 'check-app' | 'update-app' | 'download-all' }
+  | { do: 'check' | 'check-app' | 'update-app' | 'download-all' | 'cancel-download' }
   | { do: 'download' | 'remove'; game: string }
   | { do: 'set-auto'; on: boolean };
+
+/** One run of downloading games: "Download all", or one game. */
+export interface Download {
+  /** The game being fetched, or null while newer versions of what is installed are. */
+  game: string | null;
+  /** Which game is being fetched, counted from 1. */
+  done: number;
+  total: number;
+  /** In bytes, over everything the run fetches. `size` is 0 until that is known. */
+  received: number;
+  size: number;
+  /** The games this run has fetched so far. */
+  finished: string[];
+}
 
 /** What the app knows about updates and games that could be downloaded. */
 export interface Library {
   /** Whether the app looks for updates by itself. */
   auto: boolean;
-  state: 'idle' | 'checking' | 'downloading' | 'up-to-date' | 'failed';
+  state: 'idle' | 'checking' | 'downloading' | 'up-to-date' | 'failed' | 'cancelled';
+  /**
+   * How far the download of games has come, or null when none runs. Left out by an app that
+   * is too old to report it or to know `cancel-download`.
+   */
+  download?: Download | null;
   /**
    * How the last look for a newer app alone went. Left out by an app that is too old to know
    * the `check-app` request, so that its screens ask it to `check` instead.
@@ -319,7 +338,8 @@ function parseLibraryRequest(data: unknown): LibraryRequest | null {
     action === 'check' ||
     action === 'check-app' ||
     action === 'update-app' ||
-    action === 'download-all'
+    action === 'download-all' ||
+    action === 'cancel-download'
   ) {
     return { do: action };
   }

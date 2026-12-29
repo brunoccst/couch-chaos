@@ -30,3 +30,14 @@ describe('parseClientMessage', () => {
     expect(parse({ type: 'join', id: '1', name: 'a'.repeat(MAX_MESSAGE_LENGTH) })).toBeNull();
   });
 });
+
+describe('library requests', () => {
+  const send = (request: unknown) => parse({ type: 'library', id: 'c1', request });
+
+  it('accepts a cancel, with nothing else on it', () => {
+    expect(send({ do: 'cancel-download', game: 'quiz' })).toMatchObject({
+      request: { do: 'cancel-download' },
+    });
+    expect(send({ do: 'cancel' })).toBeNull();
+  });
+});

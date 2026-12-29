@@ -284,3 +284,105 @@ test('a game the catalogue lacks has its name and button, and no blank box', asy
   const height = (await gray.boundingBox())!.height;
   expect(height).toBeLessThan(200);
 });
+
+test('"Download all" and the progress bar share one place in the header', async ({
+  game,
+  screen,
+}) => {
+  const sent: string[] = [];
+  screen.on('websocket', (socket) =>
+    socket.on('framesent', ({ payload }) => sent.push(String(payload))),
+  );
+  const idle: Library = { ...offering(FIRST_GAMES), batch: null, download: null };
+  const [first, second] = idle.available;
+  const one: Library = {
+    ...idle,
+    state: 'downloading',
+    download: {
+      game: first!.id,
+      done: 1,
+      total: 1,
+      received: 1.3 * 1048576,
+      size: 2.1 * 1048576,
+      finished: [],
+    },
+  };
+  const all: Library = {
+    ...idle,
+    state: 'downloading',
+    batch: { done: 3, total: 5, failed: 0 },
+    download: {
+      game: second!.id,
+      done: 3,
+      total: 5,
+      received: 5.9 * 1048576,
+      size: 10.5 * 1048576,
+      finished: [first!.id],
+    },
+  };
+  const place = card(screen).locator('header .downloads');
+  const downloadAll = place.getByRole('button', { name: /^Download all|^Alle|^Baixar/ });
+  const bar = place.getByRole('progressbar');
+
+  game.host.setLibrary(idle);
+  await screen.reload();
+  await screen.getByTestId('game').click();
+  await expect(downloadAll).toHaveText('Download all (10.5 MB)');
+  await expect(bar).toHaveCount(0);
+
+  // The focus goes to Cancel with the swap, and back.
+  await downloadAll.focus();
+  game.host.setLibrary(all);
+  const cancel = place.getByRole('button', { name: 'Cancel download', exact: true });
+  await expect(cancel).toBeFocused();
+  await expect(downloadAll).toHaveCount(0);
+  await expect(place).toContainText('3 of 5');
+  await expect(place).toContainText('5.9 of 10.5 MB');
+  await expect(bar).toHaveAttribute('aria-valuenow', '56');
+  const gray = card(screen).locator('.games .offer');
+  await expect(gray.nth(0).getByRole('button')).toHaveText('Downloaded');
+  await expect(gray.nth(1).getByRole('button')).toHaveText('Downloading…');
+  await expect(gray.nth(2).getByRole('button')).toBeDisabled();
+  await cancel.click();
+  await expect
+    .poll(() => sent.filter((frame) => frame.includes('cancel-download')))
+    .toHaveLength(1);
+  await cancel.focus();
+  game.host.setLibrary({ ...idle, state: 'cancelled' });
+  await expect(downloadAll).toBeFocused();
+  await expect(card(screen).locator('header [role="status"]')).toHaveText('Download cancelled.');
+
+  // It stays where it is while the games scroll, and fits at every size and in every language.
+  for (const language of ['de', 'pt-BR', 'en']) {
+    await screen.locator('dialog [data-back]').click();
+    await setLanguage(screen, language);
+    await screen.getByTestId('game').click();
+    for (const [name, library] of Object.entries({ idle, one, all })) {
+      game.host.setLibrary(library);
+      await expect(name === 'idle' ? downloadAll : bar).toHaveCount(1);
+      await expect(name === 'idle' ? bar : downloadAll).toHaveCount(0);
+      for (const size of SIZES) {
+        await screen.setViewportSize(size);
+        await card(screen)
+          .locator('.card-body')
+          .evaluate((body) => body.scrollTo(0, 9999));
+        expect.soft(await overflow(screen), `${language} ${name}`).toEqual([0, 0, 0]);
+        await expect(place).toBeInViewport({ ratio: 1 });
+        const box = (await place.boundingBox())!;
+        const around = (await card(screen).boundingBox())!;
+        const off = box.x + box.width / 2 - (around.x + around.width / 2);
+        expect.soft(Math.abs(off), `${language} ${name} at ${size.width}`).toBeLessThan(30);
+        await screen.screenshot({
+          path: `test-results/cards/${language}-${name}-${size.width}.png`,
+        });
+      }
+    }
+  }
+
+  // An app that cannot say how far it is shows only that it is busy.
+  const old = { ...one };
+  delete old.download;
+  game.host.setLibrary(old);
+  await expect(place).toHaveText('Downloading…');
+  await expect(place.getByRole('button')).toHaveCount(0);
+});

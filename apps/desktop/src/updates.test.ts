@@ -1,5 +1,5 @@
 import { generateKeyPairSync } from 'node:crypto';
-import { mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
+import { mkdirSync, mkdtempSync, readdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { packName } from '@couch-chaos/packs';
@@ -15,6 +15,7 @@ import {
   installGame,
   removeGame,
   restorable,
+  Run,
   setAutoUpdates,
   update,
   type UpdateSettings,
@@ -343,5 +344,81 @@ describe('a host without games', () => {
     await update(upgraded);
     removeGame(upgraded, 'bad-answers');
     expect(restorable(upgraded)).toEqual(['suspiciously-true']);
+  });
+});
+
+describe('cancelling a download', () => {
+  const GAMES = ['one', 'two', 'three', 'four', 'five'];
+
+  /** A release with five games that this host lacks. */
+  function offer() {
+    const sources = join(folder, 'sources-2');
+    build(sources, 2);
+    for (const id of GAMES) {
+      const game = join(sources, id);
+      mkdirSync(game, { recursive: true });
+      const manifest = { id, version: 2, shell: 1, content: 1 };
+      writeFileSync(join(game, 'manifest.json'), JSON.stringify(manifest));
+      writeFileSync(join(game, 'rules.js'), '');
+      writeFileSync(join(game, 'content.json'), '[]');
+    }
+    rmSync(served, { recursive: true, force: true });
+    publish(sources, served, 2, keys);
+  }
+
+  const installed = () =>
+    findPackages(builtIn(), { path: store(), publicKey: keys.publicKey })
+      .map(({ manifest }) => manifest.id)
+      .filter((id) => GAMES.includes(id))
+      .sort();
+  const partial = () =>
+    readdirSync(store(), { recursive: true }).filter((name) => String(name).includes('.partial'));
+
+  it('keeps the games already finished, says how far it came, and can be done again', async () => {
+    offer();
+    const order: string[] = [];
+    const run: Run = new Run((progress) => {
+      if (progress.game && !order.includes(progress.game)) order.push(progress.game);
+      if (progress.done === 3) run.cancel();
+    });
+    const result = await installAll(settings(), undefined, run);
+    expect(result).toEqual({ outcome: 'cancelled', failed: 0 });
+    expect(installed()).toEqual(order.slice(0, 2).sort());
+    // The content and the quiz, which were newer, and two games.
+    expect(run.kept).toBe(4);
+    expect(run.current().finished).toEqual(order.slice(0, 2));
+    expect(run.current().received).toBeLessThan(run.current().size);
+    expect(partial()).toEqual([]);
+
+    const again = new Run();
+    expect((await installAll(settings(), undefined, again)).outcome).toBe('updated');
+    expect(installed()).toEqual([...GAMES].sort());
+    expect(again.current().received).toBe(again.current().size);
+    expect(again.current().total).toBe(3);
+  });
+
+  it('keeps nothing of the one game it was fetching', async () => {
+    offer();
+    const run: Run = new Run((progress) => {
+      if (progress.game === 'one') run.cancel();
+    });
+    expect(await installGame(settings(), 'one', run)).toBe('cancelled');
+    expect(installed()).toEqual([]);
+    expect(partial()).toEqual([]);
+  });
+
+  it('leaves a server that has stopped answering at once', async () => {
+    offer();
+    const run = new Run();
+    const stalled: UpdateSettings = {
+      ...settings(),
+      fetch: (_, { signal }) =>
+        new Promise((_, reject) =>
+          signal.addEventListener('abort', () => reject(new Error('aborted'))),
+        ),
+    };
+    const result = installGame(stalled, 'one', run);
+    setTimeout(() => run.cancel(), 20);
+    expect(await result).toBe('cancelled');
   });
 });

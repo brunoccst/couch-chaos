@@ -243,6 +243,21 @@ async function glide(screen: Page, way: 1 | -1): Promise<void> {
   await wait(1500);
 }
 
+/** A file that arrives in pieces, over a bit more than a second. */
+function trickle(data: Buffer, signal: AbortSignal): ReadableStream<Uint8Array> {
+  const piece = Math.max(1, Math.ceil(data.length / 8));
+  let at = 0;
+  return new ReadableStream({
+    async pull(controller) {
+      await wait(160);
+      if (signal.aborted) return controller.error(new Error('aborted'));
+      controller.enqueue(new Uint8Array(data.subarray(at, at + piece)));
+      at += piece;
+      if (at >= data.length) controller.close();
+    },
+  });
+}
+
 /** A new install, whose games all wait in a release made and signed here. */
 const newInstall = test.extend({
   // Playwright wants the pattern, also with no fixture in it.
@@ -270,11 +285,11 @@ const newInstall = test.extend({
         publicKey: keys.publicKey,
         builtIn: app,
         store: folders.downloaded.path,
-        fetch: async (url: string) => {
-          // Slow enough to see the count go up.
-          await wait(600);
-          return new Response(readFileSync(path(served, url.slice(url.lastIndexOf('/') + 1))));
-        },
+        // Slow enough to see the bar fill, and to cancel.
+        fetch: async (url: string, { signal }) =>
+          new Response(
+            trickle(readFileSync(path(served, url.slice(url.lastIndexOf('/') + 1))), signal),
+          ),
         idle: () => game.host.status().playerCount === 0,
       },
       {
@@ -332,6 +347,18 @@ newInstall('downloads', async ({ screen }) => {
       await expect(get).toHaveCount(0, { timeout: 30_000 });
     },
     () => glide(screen, -1),
+    // Download all, stopped partway: what has arrived stays.
+    async () => {
+      await screen.getByRole('button', { name: /^Download all/ }).click();
+      await expect(screen.getByRole('progressbar')).toBeVisible();
+      await wait(3200);
+    },
+    async () => {
+      await press(screen, 'Cancel download');
+      await expect(screen.getByRole('button', { name: /^Download all/ })).toBeEnabled({
+        timeout: 30_000,
+      });
+    },
     async () => {
       await screen.getByRole('button', { name: /^Download all/ }).click();
       await expect(screen.locator('.games .pick')).toHaveCount(8, { timeout: 60_000 });

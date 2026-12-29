@@ -14,9 +14,12 @@ export function Card(props: {
   /** Left out where there is nothing to save, which leaves only Back. */
   save?: () => void;
   close(): void;
+  /** Stays beside the title while the content scrolls: in the middle, and at the right end. */
+  middle?: ComponentChildren;
+  end?: ComponentChildren;
   children: ComponentChildren;
 }) {
-  const { title, text, dirty, save, close } = props;
+  const { title, text, dirty, save, close, middle, end } = props;
   const dialog = useRef<HTMLDialogElement>(null);
   const [asking, setAsking] = useState(false);
 
@@ -51,11 +54,19 @@ export function Card(props: {
         back();
       }}
     >
-      <header>
-        <button type="button" data-back onClick={back}>
-          ← {text.back}
-        </button>
-        <h2>{title}</h2>
+      <header class={middle === undefined ? undefined : 'spread'}>
+        <div class="title">
+          <button type="button" data-back onClick={back}>
+            ← {text.back}
+          </button>
+          <h2>{title}</h2>
+        </div>
+        {middle !== undefined && (
+          <>
+            <div class="middle">{middle}</div>
+            <div class="end">{end}</div>
+          </>
+        )}
       </header>
       <div class="card-body">{props.children}</div>
       {save && (

@@ -29,6 +29,9 @@ class Librarian(
 
     @Volatile private var batch: JSONObject? = null
 
+    /** The download of games that is going on. */
+    @Volatile private var run: Run? = null
+
     /** The offers as "Download all" found them, so that they stay until the games appear. */
     @Volatile private var offered: JSONArray? = null
 
@@ -39,6 +42,7 @@ class Librarian(
                 .put("state", state)
                 .put("appCheck", appCheck)
                 .put("batch", batch ?: JSONObject.NULL)
+                .put("download", run?.current() ?: JSONObject.NULL)
                 .put("available", offered ?: updates.available())
         updates.appUpdate()?.let { library.put("app", it) }
         return library
@@ -63,8 +67,13 @@ class Librarian(
             "check-app" -> lookForApp()
             "update-app" ->
                 if (idle()) work("downloading") { updates.updateApp { installApp(context, it) } }
-            "download" -> work("downloading") { updates.install(request.getString("game")) }
+            "download" -> {
+                val game = request.getString("game")
+                fetchGames { updates.install(game, it) }
+            }
             "download-all" -> downloadAll()
+            // Not through the queue, which the download holds.
+            "cancel-download" -> run?.let { Thread { it.cancel() }.start() }
             "remove" ->
                 if (idle()) {
                     work("idle") { if (updates.remove(request.getString("game"))) Outcome.UPDATED else Outcome.FAILED }
@@ -76,20 +85,22 @@ class Librarian(
         thread.shutdown()
     }
 
-    private fun downloadAll() =
+    /** A download of games, which the screens can follow and cancel. */
+    private fun fetchGames(task: (Run) -> Outcome) {
+        // Made before the task runs, so that the screens can cancel it from the first moment.
+        if (!working.get()) run = Run { changed(current()) }
         work("downloading") {
+            // The offers stay until the games appear.
             offered = updates.available()
-            try {
-                val (outcome, failed) =
-                    updates.installAll { done, total ->
-                        batch = batchOf(done, total, 0)
-                        changed(current())
-                    }
-                batch = if (failed > 0) batchOf(0, 0, failed) else null
-                outcome
-            } finally {
-                offered = null
-            }
+            task(run!!)
+        }
+    }
+
+    private fun downloadAll() =
+        fetchGames { run ->
+            val (outcome, failed) = updates.installAll(run) { done, total -> batch = batchOf(done, total, 0) }
+            batch = if (failed > 0) batchOf(0, 0, failed) else null
+            outcome
         }
 
     private fun batchOf(done: Int, total: Int, failed: Int) =
@@ -122,9 +133,13 @@ class Librarian(
                 when (outcome) {
                     Outcome.FAILED -> "failed"
                     Outcome.UP_TO_DATE -> "up-to-date"
+                    Outcome.CANCELLED -> "cancelled"
                     else -> "idle"
                 }
-            return@alone { if (outcome == Outcome.UPDATED) installed() else changed(current()) }
+            val kept = outcome == Outcome.CANCELLED && (run?.kept ?: 0) > 0
+            run = null
+            offered = null
+            return@alone { if (outcome == Outcome.UPDATED || kept) installed() else changed(current()) }
         }
 
     /**

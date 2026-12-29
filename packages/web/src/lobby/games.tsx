@@ -7,6 +7,7 @@ import { newCommandId } from '../connection.ts';
 import { HowToList } from '../shared/how-to.tsx';
 import { useGame } from '../shared/use-game.ts';
 import { Card } from './card.tsx';
+import { Downloads, megabytes } from './downloads.tsx';
 import { GameIcon } from './game-icon.tsx';
 import { gameName, GameName } from './names.tsx';
 import { useCatalogue, type Catalogue } from './use-catalogue.ts';
@@ -50,11 +51,14 @@ function Offer(props: {
   seat: number;
   text: Messages;
   disabled: boolean;
+  /** How this game stands in the download that runs, if it is part of it. */
+  fetching: 'downloading' | 'downloaded' | null;
   download(): void;
 }) {
-  const { game, entry, language, text } = props;
+  const { game, entry, language, text, fetching } = props;
   const name = gameName(game, language);
-  const size = megabytes(game.size);
+  const size = megabytes(game.size, language);
+  const state = fetching && text[fetching];
   return (
     <li class={entry ? 'tile offer' : 'tile offer bare'}>
       <div class="about">
@@ -70,18 +74,16 @@ function Offer(props: {
         <button
           type="button"
           // The name is above it, so only a reader without the picture needs it here.
-          aria-label={fill(text.getGame, { name, size })}
+          aria-label={state ? `${name}: ${state}` : fill(text.getGame, { name, size })}
           disabled={props.disabled}
           onClick={props.download}
         >
-          {fill(text.downloadGame, { size })}
+          {state ?? fill(text.downloadGame, { size })}
         </button>
       )}
     </li>
   );
 }
-
-const megabytes = (bytes: number) => (bytes / 1024 / 1024).toFixed(1);
 
 export function GamesCard({
   view,
@@ -107,6 +109,7 @@ export function GamesCard({
   const ask = (request: LibraryRequest) => send({ type: 'library', id: newCommandId(), request });
   const status = {
     idle: null,
+    cancelled: text.cancelled,
     checking: text.checking,
     downloading: text.downloading,
     // With nothing installed there is nothing to be up to date.
@@ -122,11 +125,9 @@ export function GamesCard({
   // Left out by an app that cannot do it.
   const showAll =
     batch !== undefined && (offers.length > 1 || (!!batch?.failed && offers.length > 0));
-  const progress =
-    library?.state === 'downloading' && batch?.total
-      ? fill(text.downloadingAll, { done: String(batch.done), total: String(batch.total) })
-      : null;
+  const downloading = library?.state === 'downloading';
   const failures = batch?.failed ? fill(text.someFailed, { count: String(batch.failed) }) : null;
+  const note = downloading ? null : (failures ?? status);
 
   return (
     <Card
@@ -134,6 +135,19 @@ export function GamesCard({
       size="full"
       text={text}
       close={close}
+      {...(library && {
+        middle: (
+          <Downloads
+            view={view}
+            text={text}
+            offered={showAll ? offers.reduce((sum, game) => sum + game.size, 0) : null}
+            disabled={!empty || busy}
+            downloadAll={() => ask({ do: 'download-all' })}
+            cancel={() => ask({ do: 'cancel-download' })}
+          />
+        ),
+        end: note && <p role="status">{note}</p>,
+      })}
       dirty={draft !== view.selectedGame}
       save={() => {
         if (draft !== view.selectedGame) {
@@ -141,19 +155,6 @@ export function GamesCard({
         }
       }}
     >
-      {showAll && (
-        <div class="row">
-          <button
-            type="button"
-            disabled={!empty || busy}
-            onClick={() => ask({ do: 'download-all' })}
-          >
-            {fill(text.downloadAll, {
-              size: megabytes(offers.reduce((sum, game) => sum + game.size, 0)),
-            })}
-          </button>
-        </div>
-      )}
       {view.games.length === 0 && <p>{text.noGameYet}</p>}
       <ul class="tiles games">
         {view.games.map((game, index) => (
@@ -188,6 +189,13 @@ export function GamesCard({
               seat={((view.games.length + index) * 2) % 8}
               text={text}
               disabled={!empty || busy}
+              fetching={
+                library.download?.finished.includes(game.id)
+                  ? 'downloaded'
+                  : library.download?.game === game.id
+                    ? 'downloading'
+                    : null
+              }
               download={() => ask({ do: 'download', game: game.id })}
             />
           ))}
@@ -207,7 +215,6 @@ export function GamesCard({
         </div>
       )}
       {library && !empty && <p class="small">{text.emptyLobbyOnly}</p>}
-      {(progress ?? failures ?? status) && <p role="status">{progress ?? failures ?? status}</p>}
     </Card>
   );
 }

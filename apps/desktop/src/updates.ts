@@ -21,7 +21,7 @@ import {
   type Listed,
   type UpdateList,
 } from '@couch-chaos/packs';
-import type { Library } from '@couch-chaos/protocol';
+import type { Download, Library } from '@couch-chaos/protocol';
 import {
   findPackages,
   PACK_FILE,
@@ -65,7 +65,80 @@ export interface UpdateSettings {
   };
 }
 
-export type Outcome = 'updated' | 'up-to-date' | 'busy' | 'failed' | 'not-due';
+export type Outcome = 'updated' | 'up-to-date' | 'busy' | 'failed' | 'not-due' | 'cancelled';
+
+/** How often the screens hear how far a download has come. */
+const PROGRESS_MS = 250;
+
+/** One run of downloading games, which can be watched and cancelled. */
+export class Run {
+  private readonly abort = new AbortController();
+  private readonly changed: (progress: Download) => void;
+  private progress: Download = {
+    game: null,
+    done: 0,
+    total: 0,
+    received: 0,
+    size: 0,
+    finished: [],
+  };
+  /** Bytes of the packages that are over, and of the one being fetched. */
+  private over = 0;
+  private part = 0;
+  private told = 0;
+  /** How many packages were stored. A cancelled run keeps them. */
+  kept = 0;
+
+  constructor(changed: (progress: Download) => void = () => {}) {
+    this.changed = changed;
+  }
+
+  get signal(): AbortSignal {
+    return this.abort.signal;
+  }
+
+  current(): Download {
+    return this.progress;
+  }
+
+  cancel(): void {
+    this.abort.abort();
+  }
+
+  /** What the run is going to fetch. */
+  plan(entries: readonly Listed[], games: number): void {
+    const size = entries.reduce((sum, entry) => sum + entry.size, 0);
+    this.tell({ size, total: games });
+  }
+
+  /** `game` is null for a newer version of what is installed already. */
+  begin(game: string | null): void {
+    this.part = 0;
+    this.tell({ game, done: this.progress.done + (game === null ? 0 : 1) });
+  }
+
+  add(bytes: number): void {
+    this.part += bytes;
+    if (Date.now() - this.told >= PROGRESS_MS) this.tell({});
+  }
+
+  /** One that failed counts as over too, so that the bar never goes back. */
+  end(entry: Listed, stored: boolean): void {
+    this.over += entry.size;
+    this.part = 0;
+    if (stored) this.kept += 1;
+    const { game, finished } = this.progress;
+    this.tell(stored && game !== null ? { finished: [...finished, game] } : {});
+  }
+
+  private tell(next: Partial<Download>): void {
+    this.told = Date.now();
+    const received = this.over + this.part;
+    const { size } = { ...this.progress, ...next };
+    this.progress = { ...this.progress, ...next, received: Math.min(received, size) };
+    this.changed(this.progress);
+  }
+}
 
 const SAVED_LIST_FILE = 'list.json';
 
@@ -101,14 +174,19 @@ function writeState(store: string, state: State): void {
 }
 
 class Busy extends Error {}
+class Cancelled extends Error {}
 
 async function download(
   settings: UpdateSettings,
   name: string,
   limit: number,
   timeoutMs = TIMEOUT_MS,
+  run?: Run,
 ): Promise<Buffer> {
+  if (run?.signal.aborted) throw new Cancelled();
   const abort = new AbortController();
+  const cancel = () => abort.abort();
+  run?.signal.addEventListener('abort', cancel);
   const timeout = setTimeout(() => abort.abort(), timeoutMs);
   // Someone who joins stops the download.
   const watch = setInterval(() => {
@@ -121,17 +199,21 @@ async function download(
     const parts: Uint8Array[] = [];
     let size = 0;
     for await (const part of response.body) {
+      if (run?.signal.aborted) throw new Cancelled();
       size += part.length;
+      run?.add(part.length);
       if (size > limit) throw new Error(`${name} is too large.`);
       parts.push(part);
     }
     return Buffer.concat(parts);
   } catch (error) {
+    if (run?.signal.aborted) throw new Cancelled();
     if (!settings.idle()) throw new Busy();
     throw error;
   } finally {
     clearTimeout(timeout);
     clearInterval(watch);
+    run?.signal.removeEventListener('abort', cancel);
   }
 }
 
@@ -159,8 +241,12 @@ function prune(store: string): void {
 }
 
 /** Fetches the list of updates, and keeps it if it is ours and not older than the last. */
-async function fetchList(settings: UpdateSettings): Promise<{ signed: string; list: UpdateList }> {
-  const signed = (await download(settings, LIST_FILE, MAX_LIST_BYTES)).toString('utf8');
+async function fetchList(
+  settings: UpdateSettings,
+  run?: Run,
+): Promise<{ signed: string; list: UpdateList }> {
+  const data = await download(settings, LIST_FILE, MAX_LIST_BYTES, TIMEOUT_MS, run);
+  const signed = data.toString('utf8');
   const list = verifyList(signed, settings.publicKey);
   if (!list) throw new Error('The list of updates is not signed with the right key.');
   const state = readState(settings.store);
@@ -171,8 +257,13 @@ async function fetchList(settings: UpdateSettings): Promise<{ signed: string; li
 }
 
 /** Downloads one package and puts it beside the list that names it. */
-async function keep(settings: UpdateSettings, signed: string, entry: Listed): Promise<void> {
-  const data = await download(settings, packName(entry), MAX_PACK_BYTES);
+async function keep(
+  settings: UpdateSettings,
+  signed: string,
+  entry: Listed,
+  run?: Run,
+): Promise<void> {
+  const data = await download(settings, packName(entry), MAX_PACK_BYTES, TIMEOUT_MS, run);
   if (data.length !== entry.size) throw new Error(`${entry.id} is incomplete.`);
   unpack(data, entry);
   // Written aside and moved, so that a version is either complete or not there.
@@ -253,6 +344,7 @@ const installedPackages = (settings: UpdateSettings) =>
 
 function report(error: unknown): Outcome {
   if (error instanceof Busy) return 'busy';
+  if (error instanceof Cancelled) return 'cancelled';
   console.error('Looking for updates failed.', error);
   return 'failed';
 }
@@ -274,23 +366,26 @@ export function restorable(settings: UpdateSettings): string[] {
 
 /**
  * Downloads each of these packages, going on past one that fails. Returns how many did.
- * Someone who joins ends it.
+ * Someone who joins ends it, and so does Cancel.
  */
 async function keepEach(
   settings: UpdateSettings,
   signed: string,
   entries: readonly Listed[],
-  starting: (number: number) => void = () => {},
+  starting: (number: number, id: string) => void = () => {},
+  run?: Run,
 ): Promise<number> {
   let failed = 0;
   for (const [index, entry] of entries.entries()) {
-    starting(index + 1);
+    starting(index + 1, entry.id);
     try {
-      await keep(settings, signed, entry);
+      await keep(settings, signed, entry, run);
+      run?.end(entry, true);
     } catch (error) {
-      if (error instanceof Busy) throw error;
+      if (error instanceof Busy || error instanceof Cancelled) throw error;
       report(error);
       failed += 1;
+      run?.end(entry, false);
     }
   }
   return failed;
@@ -333,6 +428,15 @@ export async function update(settings: UpdateSettings, { force = false } = {}): 
   }
 }
 
+/** After a cancel, what was stored before it stays. */
+function stopped(settings: UpdateSettings, error: unknown, run?: Run): Outcome {
+  if (error instanceof Cancelled && run?.kept) {
+    restorable(settings);
+    prune(settings.store);
+  }
+  return report(error);
+}
+
 /**
  * Downloads every game that is not installed, along with anything newer that is. `progress`
  * is told which of how many games is being fetched.
@@ -340,14 +444,23 @@ export async function update(settings: UpdateSettings, { force = false } = {}): 
 export async function installAll(
   settings: UpdateSettings,
   progress: (done: number, total: number) => void = () => {},
+  run?: Run,
 ): Promise<{ outcome: Outcome; failed: number }> {
   try {
-    const { signed, list } = await fetchList(settings);
+    const { signed, list } = await fetchList(settings, run);
     const newer = wanted(installedPackages(settings), list.packages);
     const games = missingGames(settings, list.packages);
-    const failedUpdates = await keepEach(settings, signed, newer);
-    const failedGames = await keepEach(settings, signed, games, (number) =>
-      progress(number, games.length),
+    run?.plan([...newer, ...games], games.length);
+    const failedUpdates = await keepEach(settings, signed, newer, () => run?.begin(null), run);
+    const failedGames = await keepEach(
+      settings,
+      signed,
+      games,
+      (number, id) => {
+        progress(number, games.length);
+        run?.begin(id);
+      },
+      run,
     );
     restorable(settings);
     const failed = failedUpdates + failedGames;
@@ -357,26 +470,36 @@ export async function installAll(
     prune(settings.store);
     return { outcome: 'updated', failed };
   } catch (error) {
-    return { outcome: report(error), failed: 0 };
+    return { outcome: stopped(settings, error, run), failed: 0 };
   }
 }
 
 /** Downloads a game that is not installed, along with anything newer that is. */
-export async function installGame(settings: UpdateSettings, id: string): Promise<Outcome> {
+export async function installGame(
+  settings: UpdateSettings,
+  id: string,
+  run?: Run,
+): Promise<Outcome> {
   try {
-    const { signed, list } = await fetchList(settings);
+    const { signed, list } = await fetchList(settings, run);
     const entry = list.packages.find((listed) => listed.id === id);
     if (!entry || id === CONTENT_ID || entry.shell > SHELL_API) {
       throw new Error(`${id} cannot be downloaded.`);
     }
-    for (const update of wanted(installedPackages(settings), list.packages)) {
-      await keep(settings, signed, update);
+    const newer = wanted(installedPackages(settings), list.packages);
+    run?.plan([...newer, entry], 1);
+    for (const update of newer) {
+      run?.begin(null);
+      await keep(settings, signed, update, run);
+      run?.end(update, true);
     }
-    await keep(settings, signed, entry);
+    run?.begin(id);
+    await keep(settings, signed, entry, run);
+    run?.end(entry, true);
     prune(settings.store);
     return 'updated';
   } catch (error) {
-    return report(error);
+    return stopped(settings, error, run);
   }
 }
 

@@ -37,6 +37,8 @@ const keys = generateKeyPairSync('rsa', {
 });
 let updates: Server;
 let release: string | null = null;
+/** Packages stop halfway, as on a connection that has stopped answering. */
+let stall = false;
 let asked: string[] = [];
 
 /** Puts a file into the app's own folder. */
@@ -158,7 +160,13 @@ test.beforeAll(async () => {
       return;
     }
     try {
-      response.end(readFileSync(path(release, path('/', request.url!))));
+      const data = readFileSync(path(release, path('/', request.url!)));
+      if (stall && request.url!.endsWith('.pack')) {
+        response.writeHead(200, { 'Content-Length': data.length });
+        response.write(data.subarray(0, data.length / 2));
+      } else {
+        response.end(data);
+      }
     } catch {
       response.writeHead(404).end();
     }
@@ -554,6 +562,43 @@ test('updates itself, keeps the update offline and refuses what is not ours', as
     await phones[1]!.getByRole('button', { name: 'Now!' }).click({ timeout: 30_000 });
     await expect(phones[1]!.getByTestId('score')).toHaveText('Your score: 1', { timeout: 30_000 });
   } finally {
+    release = null;
+    adb('shell', 'am', 'force-stop', APP);
+    adb('shell', 'run-as', APP, 'rm', '-rf', 'files/packages');
+  }
+});
+
+test('a download can be cancelled, and started again', async () => {
+  test.setTimeout(5 * 60_000);
+  try {
+    release = newRelease('To cancel');
+    await restart();
+    await expect.poll(log, { timeout: 90_000 }).toContain('Looked for updates: UPDATED');
+    await expect.poll(phonePage, { timeout: 60_000 }).toContain('To cancel');
+    const screen = await sharedScreen();
+    await screen.getByTestId('game').click({ timeout: 30_000 });
+    stall = true;
+    const get = screen.getByRole('button', { name: /^Download Tap First/ });
+    await get.click({ timeout: 30_000 });
+    await expect(screen.getByRole('progressbar', { name: 'Tap First' })).toBeVisible({
+      timeout: 60_000,
+    });
+    // The app is now waiting for the rest of the game. How much of the first half the bar shows
+    // depends on how fast it arrived.
+    await expect.poll(() => asked.filter((url) => /tap-first-\d+\.pack/.test(url)).length).toBe(1);
+    // Long before the read would time out by itself.
+    await screen.getByRole('button', { name: 'Cancel download' }).click();
+    await expect.poll(log, { timeout: 20_000 }).toContain('Looked for updates: CANCELLED');
+    await expect(screen.getByRole('status')).toHaveText('Download cancelled.');
+    await expect(screen.getByRole('progressbar')).toHaveCount(0);
+
+    stall = false;
+    await get.click({ timeout: 30_000 });
+    await expect(screen.getByRole('button', { name: 'Tap First', exact: true })).toBeVisible({
+      timeout: 90_000,
+    });
+  } finally {
+    stall = false;
     release = null;
     adb('shell', 'am', 'force-stop', APP);
     adb('shell', 'run-as', APP, 'rm', '-rf', 'files/packages');
