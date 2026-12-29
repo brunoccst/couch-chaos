@@ -4,11 +4,15 @@ import { cleanText, LANGUAGES, type Language } from '@couch-chaos/core';
 export const CHAPTERS = 5;
 const MAX_TEXT = 200;
 const MAX_WORD = 24;
+/** A ready-made line leaves room for the sentence that brings in the ghosts' word. */
+export const MAX_IDEA_LENGTH = 70;
 
 export interface OpeningText {
   opening: string;
   /** The words each chapter starts with. */
   chapters: string[];
+  /** Ready-made lines, a list for each chapter. */
+  ideas?: string[][];
 }
 
 export type Opening = { id: string } & Record<Language, OpeningText>;
@@ -55,6 +59,15 @@ export function parseContent(json: string): Content {
           opening: line(text.opening, MAX_TEXT, where),
           chapters: chapters.map((chapter) => line(chapter, MAX_TEXT, where)),
         };
+        const ideas = text.ideas;
+        if (ideas !== undefined) {
+          if (!Array.isArray(ideas) || ideas.length !== CHAPTERS || !ideas.every(Array.isArray)) {
+            throw new Error(`${where}: needs a list of "ideas" for each of ${CHAPTERS} chapters.`);
+          }
+          opening[language].ideas = (ideas as unknown[][]).map((lines) =>
+            lines.map((idea) => line(idea, MAX_IDEA_LENGTH, where)),
+          );
+        }
       }
       return opening;
     }),

@@ -31,13 +31,7 @@ const expectIdeas = (ideas: string[], count: number, limit: number, where: strin
 
 describe('answer ideas', () => {
   /** Games that do not offer ideas yet. A new game may not be added to this list. */
-  const TO_COME = [
-    'nobody-leaves-the-attic',
-    'couch-court',
-    'i-saw-everything',
-    'hands-off-the-cake',
-    'that-wasnt-me',
-  ];
+  const TO_COME = ['i-saw-everything', 'hands-off-the-cake'];
 
   it('come with every game', () => {
     for (const [id, game] of Object.entries(GAMES)) {
@@ -147,6 +141,59 @@ describe('the facts', () => {
       expect(entry.sources, id).toHaveLength(2);
       for (const source of entry.sources) expect(source.quote, id).not.toBe('');
       expectUnique(entry.sources.map((s) => new URL(s.url).hostname));
+    }
+  });
+});
+
+describe('the personal questions', () => {
+  const questions = read<
+    ({ id: string } & Record<Language, { decoys: string[]; ideas: string[] }>)[]
+  >('that-wasnt-me/questions.json');
+
+  it('has 12 answers to suggest for each, none like the made-up ones', () => {
+    for (const question of questions) {
+      for (const language of LANGUAGES) {
+        const { ideas, decoys } = question[language];
+        expectIdeas(ideas, 12, 60, `${question.id} ${language}`);
+        expectLies(ideas, [], decoys, `${question.id} ${language}`);
+      }
+    }
+  }, 30_000);
+});
+
+describe('the stories', () => {
+  const { openings, words } = read<{
+    openings: ({ id: string } & Record<Language, { chapters: string[]; ideas: string[][] }>)[];
+    words: Record<Language, string>[];
+  }>('nobody-leaves-the-attic/stories.json');
+
+  it('has 12 lines to suggest for every chapter, with room for the ghosts’ word', () => {
+    // The sentence around the word is at most 24 characters long.
+    const longest = Math.max(...words.flatMap((word) => Object.values(word).map((w) => w.length)));
+    expect(70 + 1 + 24 + longest).toBeLessThanOrEqual(120);
+    for (const opening of openings) {
+      for (const language of LANGUAGES) {
+        const { chapters, ideas } = opening[language];
+        expect(ideas, opening.id).toHaveLength(chapters.length);
+        for (const [i, lines] of ideas.entries()) {
+          expectIdeas(lines, 12, 70, `${opening.id} ${i} ${language}`);
+        }
+      }
+    }
+  }, 30_000);
+});
+
+describe('the court’s cupboard', () => {
+  const { objects, ideas } = read<{
+    objects: Record<Language, string>[];
+    ideas: Record<Language, string>[];
+  }>('couch-court/cases.json');
+
+  it('has 60 more objects to suggest, none of them a spare', () => {
+    for (const language of LANGUAGES) {
+      const all = [...objects, ...ideas].map((object) => object[language]);
+      expect(ideas).toHaveLength(60);
+      expectIdeas(all, objects.length + 60, 30, language);
     }
   });
 });

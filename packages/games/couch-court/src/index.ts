@@ -1,6 +1,7 @@
 /** Couch Court: two players argue a silly case out loud, with evidence the others invent. */
 import {
   cleanText,
+  dealIdeas,
   seeded,
   shuffle,
   type Effect,
@@ -64,6 +65,8 @@ export interface State {
   served: Record<PlayerId, number>;
   /** Fixed at the start: who goes first among players who served equally often. */
   order: PlayerId[];
+  /** Each juror's own ready-made objects. */
+  ideas: Record<PlayerId, string[]>;
   drafts: Record<PlayerId, string>;
   submitted: Record<PlayerId, string>;
   evidence: Record<Side, Evidence[]>;
@@ -108,6 +111,8 @@ export interface PlayerGame {
   side: Side | null;
   lawyers: Record<Side, string>;
   answer: string | null;
+  /** Ready-made objects, while this juror still has to name one. */
+  ideas: string[];
   /** A lawyer's own objects. */
   evidence: { id: string; text: string; shown: boolean }[];
   vote: Side | null;
@@ -133,6 +138,26 @@ export function createCourt(content: Content): GameModule<State, Command, Screen
       0,
     );
 
+  /** Deals ideas for objects to jurors, leaving out what others were already offered. */
+  function offer(
+    language: Language,
+    jurors: readonly PlayerId[],
+    offered: Record<PlayerId, string[]>,
+    context: GameContext,
+  ): Record<PlayerId, string[]> {
+    const taken = new Set(Object.values(offered).flat());
+    const pool = [...content.objects, ...(content.ideas ?? [])]
+      .map((object) => object[language])
+      .filter((text) => !taken.has(text));
+    const bots = new Set(context.players.filter((p) => p.bot).map((p) => p.id));
+    return dealIdeas(
+      pool,
+      jurors.filter((id) => !bots.has(id)),
+      jurors.filter((id) => bots.has(id)),
+      context.random,
+    );
+  }
+
   function newTrial(state: State, context: GameContext): GameStep<State> {
     if (owed(state, context) === 0) return { state, effects: [{ type: 'finish' }] };
     const place = (id: PlayerId) => {
@@ -154,6 +179,9 @@ export function createCourt(content: Content): GameModule<State, Command, Screen
     const pool = fresh.length > 0 ? fresh : all;
     const charge = pool[Math.floor(context.random() * pool.length)]!;
     heard.add(charge);
+    const jurors = context.players
+      .map((player) => player.id)
+      .filter((id) => id !== first && id !== second);
     return {
       state: {
         ...state,
@@ -162,9 +190,8 @@ export function createCourt(content: Content): GameModule<State, Command, Screen
         charge,
         usedCharges: [...state.usedCharges, charge],
         lawyers,
-        jurors: context.players
-          .map((player) => player.id)
-          .filter((id) => id !== first && id !== second),
+        jurors,
+        ideas: offer(state.language, jurors, {}, context),
         served: {
           ...state.served,
           [first]: (state.served[first] ?? 0) + 1,
@@ -192,9 +219,12 @@ export function createCourt(content: Content): GameModule<State, Command, Screen
       random,
     ).slice(0, EVIDENCE_EACH * 2);
     const taken = new Set(given.map((object) => object.text.toLowerCase()));
+    const offered = new Set(Object.values(state.ideas).flat());
     const spares = shuffle(content.objects, random)
       .map((object) => object[state.language])
       .filter((text) => !taken.has(text.toLowerCase()))
+      // What the jury was offered comes last, so that a spare gives no idea away.
+      .sort((a, b) => Number(offered.has(a)) - Number(offered.has(b)))
       .slice(0, EVIDENCE_EACH * 2 - given.length)
       .map((text) => ({ text, author: null }));
     const evidence: State['evidence'] = { prosecution: [], defence: [] };
@@ -292,9 +322,15 @@ export function createCourt(content: Content): GameModule<State, Command, Screen
       state.stage === 'evidence' || state.stage === 'vote'
         ? [...there].filter((id) => !inCourt(state, id))
         : [];
+    const ideas = keep(state.ideas);
     const changed: State = {
       ...state,
       jurors: [...state.jurors.filter((id) => there.has(id)), ...joined],
+      // Someone who joins while the jury is naming objects is dealt from what is left.
+      ideas:
+        state.stage === 'evidence' && joined.length > 0
+          ? { ...ideas, ...offer(state.language, joined, ideas, context) }
+          : ideas,
       drafts: keep(state.drafts),
       submitted: keep(state.submitted),
       votes: keep(state.votes),
@@ -389,6 +425,7 @@ export function createCourt(content: Content): GameModule<State, Command, Screen
         jurors: [],
         served: {},
         order: shuffle(ids, context.random),
+        ideas: {},
         drafts: {},
         submitted: {},
         evidence: { prosecution: [], defence: [] },
@@ -464,6 +501,10 @@ export function createCourt(content: Content): GameModule<State, Command, Screen
           defence: name(state.lawyers.defence),
         },
         answer: state.submitted[playerId] ?? null,
+        ideas:
+          state.stage === 'evidence' && state.submitted[playerId] === undefined
+            ? (state.ideas[playerId] ?? [])
+            : [],
         evidence: side
           ? state.evidence[side].map(({ id, text, shown }) => ({ id, text, shown }))
           : [],

@@ -2,6 +2,7 @@
 import {
   answerText,
   cleanText,
+  dealIdeas,
   nearlySame,
   onlyPlayers,
   shuffle,
@@ -57,6 +58,8 @@ export interface State {
   usedIds: string[];
   /** Whom each writer is to sound like. Everyone is somebody's target. */
   frames: Record<PlayerId, PlayerId>;
+  /** Each player's own ready-made answers. */
+  ideas: Record<PlayerId, string[]>;
   drafts: Record<PlayerId, string>;
   submitted: Record<PlayerId, string>;
   answers: Answer[];
@@ -102,6 +105,8 @@ export interface PlayerGame {
   /** The friend to sound like. */
   frame: { id: PlayerId; name: string } | null;
   answer: string | null;
+  /** Ready-made answers, while this player still has to write. */
+  ideas: string[];
   /** The other players in this question, to pick from. */
   others: { id: PlayerId; name: string }[];
   fake: boolean;
@@ -161,6 +166,12 @@ export function createThatWasntMe(
         current,
         usedIds: fresh.length > 0 ? [...usedIds, current.id] : [current.id],
         frames: framesFor(participants, context.random),
+        ideas: dealIdeas(
+          current[language].ideas ?? [],
+          context.players.filter((player) => !player.bot).map((player) => player.id),
+          context.players.filter((player) => player.bot).map((player) => player.id),
+          context.random,
+        ),
         drafts: {},
         submitted: {},
         answers: [],
@@ -270,6 +281,7 @@ export function createThatWasntMe(
       frames: Object.fromEntries(
         Object.entries(keep(state.frames)).filter(([, target]) => present.has(target)),
       ),
+      ideas: keep(state.ideas),
       drafts: keep(state.drafts),
       submitted: keep(state.submitted),
       answers,
@@ -400,6 +412,10 @@ export function createThatWasntMe(
         text: state.current[state.language].question,
         frame: named.find((player) => player.id === state.frames[playerId]) ?? null,
         answer: state.submitted[playerId] ?? null,
+        ideas:
+          state.stage === 'write' && state.submitted[playerId] === undefined
+            ? (state.ideas[playerId] ?? [])
+            : [],
         others: named.filter((player) => player.id !== playerId),
         fake: hasFake(state),
         cards: waiting

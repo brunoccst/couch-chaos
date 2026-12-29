@@ -7,6 +7,20 @@
         "I nap in the printer room.",
         "I still don't know what our company does.",
         "My camera was never broken."
+      ],
+      "ideas": [
+        "I reply to emails a day late on purpose.",
+        "I once slept through a whole video call.",
+        "I fake a bad connection to hang up.",
+        "I have no idea what that chart means.",
+        "I take the long way to the coffee.",
+        "I broke the chair and swapped it.",
+        "I call everyone in accounts Chris.",
+        "I work in slippers under the desk.",
+        "I ate the biscuits for the clients.",
+        "I type loudly to look busy.",
+        "I still haven't read the handbook.",
+        "I water the fake plant."
       ]
     },
     "de": {
@@ -15,6 +29,20 @@
         "Ich mache Nickerchen im Druckerraum.",
         "Ich weiß bis heute nicht, was unsere Firma macht.",
         "Meine Kamera war nie kaputt."
+      ],
+      "ideas": [
+        "Ich antworte absichtlich einen Tag später.",
+        "Ich habe mal ein ganzes Meeting verschlafen.",
+        "Ich täusche schlechtes Netz vor.",
+        "Ich verstehe das Diagramm kein bisschen.",
+        "Ich nehme den Umweg zum Kaffee.",
+        "Ich habe den Stuhl kaputt gemacht und getauscht.",
+        "Ich nenne alle in der Buchhaltung Chris.",
+        "Ich trage unterm Tisch Hausschuhe.",
+        "Ich habe die Kundenkekse gegessen.",
+        "Ich tippe laut, um beschäftigt zu wirken.",
+        "Ich habe das Handbuch nie gelesen.",
+        "Ich gieße die Plastikpflanze."
       ]
     },
     "pt-BR": {
@@ -23,6 +51,20 @@
         "Eu cochilo na sala da impressora.",
         "Até hoje não sei o que a nossa empresa faz.",
         "Minha câmera nunca esteve quebrada."
+      ],
+      "ideas": [
+        "Respondo e-mail um dia depois de propósito.",
+        "Já dormi uma reunião inteira.",
+        "Finjo que a internet caiu pra desligar.",
+        "Não faço ideia do que é aquele gráfico.",
+        "Pego o caminho mais longo até o café.",
+        "Quebrei a cadeira e troquei pela do lado.",
+        "Chamo todo mundo do financeiro de Cris.",
+        "Trabalho de pantufa debaixo da mesa.",
+        "Comi os biscoitos dos clientes.",
+        "Digito alto pra parecer ocupado.",
+        "Nunca li o manual da empresa.",
+        "Eu rego a planta de plástico."
       ]
     }
   },
@@ -34,6 +76,20 @@
         "A jar of something that was once jam.",
         "Half a lemon with a fur coat.",
         "Seven open mustards."
+      ],
+      "ideas": [
+        "A single olive in a large jar.",
+        "Yoghurt from another century.",
+        "Sauce from a takeaway I forgot.",
+        "A courgette that has gone soft.",
+        "Three half tubes of tomato paste.",
+        "Cheese that is now more alive.",
+        "A tub labelled soup that is not soup.",
+        "Lettuce turned to water.",
+        "A lonely boiled egg of mystery age.",
+        "Batteries. I don't know why.",
+        "Birthday cake from last month.",
+        "Ginger that looks like a hand."
       ]
     },
     "de": {
@@ -42,6 +98,20 @@
         "Ein Glas mit etwas, das mal Marmelade war.",
         "Eine halbe Zitrone im Pelzmantel.",
         "Sieben offene Senftuben."
+      ],
+      "ideas": [
+        "Eine einsame Olive im großen Glas.",
+        "Joghurt aus einem anderen Jahrhundert.",
+        "Soße von einer vergessenen Lieferung.",
+        "Eine sehr weiche Zucchini.",
+        "Drei angebrochene Tuben Tomatenmark.",
+        "Käse, der inzwischen lebt.",
+        "Eine Dose „Suppe“, die keine ist.",
+        "Salat, der zu Wasser geworden ist.",
+        "Ein gekochtes Ei unbekannten Alters.",
+        "Batterien. Keine Ahnung, warum.",
+        "Geburtstagskuchen vom letzten Monat.",
+        "Ingwer, der wie eine Hand aussieht."
       ]
     },
     "pt-BR": {
@@ -50,6 +120,20 @@
         "Um pote de algo que já foi geleia.",
         "Meio limão de casaco de pele.",
         "Sete mostardas abertas."
+      ],
+      "ideas": [
+        "Uma azeitona sozinha num vidro enorme.",
+        "Um iogurte do século passado.",
+        "Molho de um delivery que esqueci.",
+        "Uma abobrinha toda mole.",
+        "Três bisnagas de extrato pela metade.",
+        "Um queijo que já criou vida.",
+        "Um pote escrito sopa que não é sopa.",
+        "Uma alface que virou água.",
+        "Um ovo cozido de idade desconhecida.",
+        "Pilhas. Não sei por quê.",
+        "Bolo de aniversário do mês passado.",
+        "Um gengibre em formato de mão."
       ]
     }
   },
@@ -61,6 +145,20 @@
         "Cheese, straight from the packet.",
         "Cold pasta over the sink.",
         "A suspicious amount of olives."
+      ],
+      "ideas": [
+        "Peanut butter off a spoon.",
+        "Crisps in front of the open cupboard.",
+        "Leftover pizza, very cold.",
+        "A banana while hunting for my keys.",
+        "Grated cheese by the handful.",
+        "The crust my friend left.",
+        "Pickles from the jar.",
+        "Half a biscuit found in a pocket.",
+        "Rice from the pan with my fingers.",
+        "Squirty cream, straight in.",
+        "A raw carrot, very dramatically.",
+        "Chocolate hidden behind the flour."
       ]
     },
     "de": {
@@ -69,6 +167,20 @@
         "Käse, direkt aus der Packung.",
         "Kalte Nudeln über der Spüle.",
         "Eine verdächtige Menge Oliven."
+      ],
+      "ideas": [
+        "Erdnussbutter direkt vom Löffel.",
+        "Chips vor dem offenen Schrank.",
+        "Eiskalte Reste-Pizza.",
+        "Eine Banane bei der Schlüsselsuche.",
+        "Reibekäse mit der Hand.",
+        "Die Kruste, die ein anderer übrig ließ.",
+        "Gurken aus dem Glas.",
+        "Einen halben Keks aus der Jackentasche.",
+        "Reis mit den Fingern aus dem Topf.",
+        "Sprühsahne direkt in den Mund.",
+        "Eine rohe Möhre, sehr dramatisch.",
+        "Schokolade hinter dem Mehl versteckt."
       ]
     },
     "pt-BR": {
@@ -77,6 +189,20 @@
         "Queijo, direto do pacote.",
         "Macarrão frio em cima da pia.",
         "Uma quantidade suspeita de azeitonas."
+      ],
+      "ideas": [
+        "Pasta de amendoim de colher.",
+        "Salgadinho na frente do armário aberto.",
+        "Pizza dormida e gelada.",
+        "Uma banana procurando a chave.",
+        "Queijo ralado de punhado.",
+        "A borda que sobrou de outro prato.",
+        "Picles direto do pote.",
+        "Meio biscoito achado no bolso.",
+        "Arroz da panela com a mão.",
+        "Chantilly spray direto na boca.",
+        "Uma cenoura crua, bem dramático.",
+        "Chocolate escondido atrás da farinha."
       ]
     }
   },
@@ -88,6 +214,20 @@
         "The jingle from an old advert.",
         "Every power ballad, very badly.",
         "A song I made up about shampoo."
+      ],
+      "ideas": [
+        "The same two lines, again and again.",
+        "A duet, doing both voices.",
+        "Opera, with no idea of Italian.",
+        "Theme songs from cartoons.",
+        "Happy birthday, to practise.",
+        "Whatever the supermarket played.",
+        "Christmas songs in summer.",
+        "A sad ballad to the soap.",
+        "My shopping list, to a tune.",
+        "Football chants, very softly.",
+        "The hold music from my bank.",
+        "Nothing. I give speeches."
       ]
     },
     "de": {
@@ -96,6 +236,20 @@
         "Die Melodie aus einer alten Werbung.",
         "Jede Powerballade, sehr schlecht.",
         "Ein selbst erfundenes Lied über Shampoo."
+      ],
+      "ideas": [
+        "Immer dieselben zwei Zeilen.",
+        "Ein Duett mit beiden Stimmen.",
+        "Oper, ohne Italienisch zu können.",
+        "Titellieder aus Zeichentrickserien.",
+        "Happy Birthday, zur Übung.",
+        "Was im Supermarkt lief.",
+        "Weihnachtslieder im Sommer.",
+        "Eine traurige Ballade an die Seife.",
+        "Meine Einkaufsliste als Lied.",
+        "Ganz leise Fangesänge.",
+        "Die Warteschleife meiner Bank.",
+        "Nichts. Ich halte Reden."
       ]
     },
     "pt-BR": {
@@ -104,6 +258,20 @@
         "O jingle de um comercial antigo.",
         "Toda balada romântica, muito mal.",
         "Uma música que inventei sobre xampu."
+      ],
+      "ideas": [
+        "Os mesmos dois versos sem parar.",
+        "Um dueto, fazendo as duas vozes.",
+        "Ópera sem saber italiano.",
+        "Abertura de desenho animado.",
+        "Parabéns a você, pra treinar.",
+        "O que tocou no mercado.",
+        "Música de Natal no verão.",
+        "Uma balada triste pro sabonete.",
+        "A lista de compras cantada.",
+        "Grito de torcida bem baixinho.",
+        "A musiquinha de espera do banco.",
+        "Nada. Eu faço discurso."
       ]
     }
   },
@@ -115,6 +283,20 @@
         "I bargain with it for nine more minutes.",
         "I wake up in full panic.",
         "Nothing. The neighbours wake up."
+      ],
+      "ideas": [
+        "I snooze it until noon feels near.",
+        "I throw it under the pillow.",
+        "I turn it off and lie there guilty.",
+        "I dream it is a phone call.",
+        "The cat answers before I do.",
+        "I have five and ignore all five.",
+        "I jump up and forget what day it is.",
+        "I say something rude to my phone.",
+        "I check the news and lose an hour.",
+        "My leg falls out first, then nothing.",
+        "I negotiate with myself aloud.",
+        "I sit on the bed edge like a statue."
       ]
     },
     "de": {
@@ -123,6 +305,20 @@
         "Ich handle noch neun Minuten heraus.",
         "Ich wache in voller Panik auf.",
         "Nichts. Die Nachbarn werden wach."
+      ],
+      "ideas": [
+        "Ich schlummere fast bis Mittag.",
+        "Ich stopfe ihn unters Kissen.",
+        "Ich schalte ihn aus und habe Schuldgefühle.",
+        "Ich träume, es sei ein Anruf.",
+        "Die Katze ist schneller als ich.",
+        "Ich habe fünf und überhöre alle.",
+        "Ich springe auf und weiß den Tag nicht.",
+        "Ich beschimpfe mein Handy.",
+        "Ich lese Nachrichten, eine Stunde weg.",
+        "Erst fällt ein Bein raus, dann nichts.",
+        "Ich verhandle laut mit mir selbst.",
+        "Ich sitze wie erstarrt auf der Bettkante."
       ]
     },
     "pt-BR": {
@@ -131,6 +327,20 @@
         "Eu negocio mais nove minutinhos.",
         "Eu acordo em pânico total.",
         "Nada. Os vizinhos acordam."
+      ],
+      "ideas": [
+        "Adio até quase meio-dia.",
+        "Enfio debaixo do travesseiro.",
+        "Desligo e fico lá com culpa.",
+        "Sonho que é uma ligação.",
+        "O gato responde antes de mim.",
+        "Tenho cinco e ignoro os cinco.",
+        "Pulo da cama sem saber o dia.",
+        "Xingo o celular.",
+        "Vou ver notícia e perco uma hora.",
+        "Sai uma perna e mais nada.",
+        "Negocio comigo mesmo em voz alta.",
+        "Fico parado na beira da cama."
       ]
     }
   },
@@ -142,6 +352,20 @@
         "I fold a fitted sheet properly.",
         "I can guess the time within two minutes.",
         "I park backwards on the first try."
+      ],
+      "ideas": [
+        "I can whistle with a mouth full.",
+        "I pack a car boot perfectly.",
+        "I peel an orange in one piece.",
+        "I always pick the fastest till.",
+        "I can sleep on any bus.",
+        "I remember every phone number from school.",
+        "I flip pancakes without looking.",
+        "I can wiggle one ear.",
+        "I untangle cables in seconds.",
+        "I know songs after one listen.",
+        "I open stubborn lids.",
+        "I spot the typo on any menu."
       ]
     },
     "de": {
@@ -150,6 +374,20 @@
         "Ich kann ein Spannbettlaken richtig falten.",
         "Ich schätze die Uhrzeit auf zwei Minuten genau.",
         "Ich parke beim ersten Versuch rückwärts ein."
+      ],
+      "ideas": [
+        "Ich kann mit vollem Mund pfeifen.",
+        "Ich packe jeden Kofferraum perfekt.",
+        "Ich schäle Orangen in einem Stück.",
+        "Ich finde immer die schnellste Kasse.",
+        "Ich kann in jedem Bus schlafen.",
+        "Ich kenne noch alle Nummern von früher.",
+        "Ich wende Pfannkuchen blind.",
+        "Ich kann mit einem Ohr wackeln.",
+        "Ich entwirre Kabel in Sekunden.",
+        "Ich kann Lieder nach einmal Hören.",
+        "Ich bekomme jedes Glas auf.",
+        "Ich finde jeden Fehler auf Speisekarten."
       ]
     },
     "pt-BR": {
@@ -158,6 +396,20 @@
         "Sei dobrar lençol de elástico direito.",
         "Adivinho as horas com erro de dois minutos.",
         "Faço baliza de primeira."
+      ],
+      "ideas": [
+        "Assobio de boca cheia.",
+        "Arrumo porta-malas como ninguém.",
+        "Descasco laranja numa tira só.",
+        "Sempre acho o caixa mais rápido.",
+        "Durmo em qualquer ônibus.",
+        "Lembro os telefones da época da escola.",
+        "Viro panqueca sem olhar.",
+        "Mexo uma orelha só.",
+        "Desembolo fio em segundos.",
+        "Decoro música de primeira.",
+        "Abro qualquer tampa emperrada.",
+        "Acho erro em qualquer cardápio."
       ]
     }
   },
@@ -169,6 +421,20 @@
         "Balloons that are about to pop.",
         "The automatic toilet flush.",
         "Geese. All of them."
+      ],
+      "ideas": [
+        "The noise of polystyrene.",
+        "Ringing someone instead of writing.",
+        "Butterflies that fly too close.",
+        "The dark end of the hallway.",
+        "Mannequins in closed shops.",
+        "Opening the tube of dough.",
+        "Escalators that have stopped.",
+        "Cotton wool between my fingers.",
+        "Deep water in a swimming pool.",
+        "The doorbell when I expect nobody.",
+        "Clowns handing me things.",
+        "Moths in the bedroom."
       ]
     },
     "de": {
@@ -177,18 +443,60 @@
         "Luftballons kurz vor dem Platzen.",
         "Die automatische Klospülung.",
         "Gänse. Alle."
+      ],
+      "ideas": [
+        "Das Quietschen von Styropor.",
+        "Anrufen statt schreiben.",
+        "Schmetterlinge, die zu nah kommen.",
+        "Das dunkle Ende vom Flur.",
+        "Schaufensterpuppen nach Ladenschluss.",
+        "Die Knackdose mit Teig öffnen.",
+        "Stehende Rolltreppen.",
+        "Watte zwischen den Fingern.",
+        "Das tiefe Ende im Schwimmbad.",
+        "Die Klingel ohne Verabredung.",
+        "Clowns, die mir etwas reichen.",
+        "Motten im Schlafzimmer."
       ]
     },
     "pt-BR": {
       "question": "Que coisa inofensiva te dá um pouco de medo?",
-      "decoys": ["Balões prestes a estourar.", "Descarga automática.", "Gansos. Todos."]
+      "decoys": ["Balões prestes a estourar.", "Descarga automática.", "Gansos. Todos."],
+      "ideas": [
+        "O barulho de isopor.",
+        "Ligar em vez de mandar mensagem.",
+        "Borboleta chegando perto demais.",
+        "O fundo escuro do corredor.",
+        "Manequim em loja fechada.",
+        "Abrir lata de massa que estoura.",
+        "Escada rolante parada.",
+        "Algodão entre os dedos.",
+        "O lado fundo da piscina.",
+        "A campainha sem ninguém avisar.",
+        "Palhaço me entregando coisa.",
+        "Mariposa no quarto."
+      ]
     }
   },
   {
     "id": "phone",
     "en": {
       "question": "What did you last search for and hope nobody saw?",
-      "decoys": ["How to boil an egg.", "Is it normal to talk to plants?", "My own name, again."]
+      "decoys": ["How to boil an egg.", "Is it normal to talk to plants?", "My own name, again."],
+      "ideas": [
+        "Can cats be offended?",
+        "How to fold a fitted sheet.",
+        "Symptoms of a stubbed toe.",
+        "Am I too old for a skateboard?",
+        "Words that rhyme with sausage.",
+        "Names of my old classmates.",
+        "How long rice lasts, really.",
+        "What does my boss's emoji mean?",
+        "How to leave a group chat quietly.",
+        "Tutorial: how to whistle.",
+        "Do penguins have knees?",
+        "Why is my sock always wet?"
+      ]
     },
     "de": {
       "question": "Wonach hast du zuletzt gesucht und hoffst, dass es keiner sah?",
@@ -196,6 +504,20 @@
         "Wie kocht man ein Ei?",
         "Ist es normal, mit Pflanzen zu reden?",
         "Schon wieder meinen eigenen Namen."
+      ],
+      "ideas": [
+        "Können Katzen beleidigt sein?",
+        "Wie faltet man ein Spannbettlaken?",
+        "Symptome nach gestoßenem Zeh.",
+        "Bin ich zu alt fürs Skateboard?",
+        "Reime auf Würstchen.",
+        "Was aus meiner Klasse geworden ist.",
+        "Wie lange hält Reis wirklich?",
+        "Was bedeutet der Emoji vom Chef?",
+        "Gruppenchat unbemerkt verlassen.",
+        "Anleitung zum Pfeifen.",
+        "Haben Pinguine Knie?",
+        "Warum ist meine Socke immer nass?"
       ]
     },
     "pt-BR": {
@@ -204,6 +526,20 @@
         "Como cozinhar um ovo.",
         "É normal conversar com plantas?",
         "Meu próprio nome, de novo."
+      ],
+      "ideas": [
+        "Gato fica ofendido?",
+        "Como dobrar lençol de elástico.",
+        "Sintomas de dedinho batido.",
+        "Sou velho demais pra skate?",
+        "Rimas pra salsicha.",
+        "Que fim levou a turma da escola.",
+        "Quanto tempo dura arroz mesmo?",
+        "O que quer dizer o emoji do chefe?",
+        "Como sair do grupo sem ninguém ver.",
+        "Tutorial de como assobiar.",
+        "Pinguim tem joelho?",
+        "Por que minha meia vive molhada?"
       ]
     }
   },
@@ -215,6 +551,20 @@
         "A candle that smelled of onions.",
         "Socks with my own face on them.",
         "A book called Calm Down."
+      ],
+      "ideas": [
+        "A vase shaped like a foot.",
+        "A jumper with sleeves to the floor.",
+        "Soap that smelled of ham.",
+        "A calendar of someone's dog.",
+        "A singing fish for the wall.",
+        "The third identical mug.",
+        "A diet cookbook.",
+        "A self-knitted swimming costume.",
+        "A voucher for a closed shop.",
+        "A framed photo of the giver.",
+        "A tie with rubber ducks.",
+        "An enormous ceramic frog."
       ]
     },
     "de": {
@@ -223,6 +573,20 @@
         "Eine Kerze, die nach Zwiebeln roch.",
         "Socken mit meinem eigenen Gesicht.",
         "Ein Buch namens Beruhig dich."
+      ],
+      "ideas": [
+        "Eine Vase in Fußform.",
+        "Ein Pulli mit Ärmeln bis zum Boden.",
+        "Seife, die nach Schinken roch.",
+        "Ein Kalender mit fremdem Hund.",
+        "Ein singender Fisch für die Wand.",
+        "Die dritte gleiche Tasse.",
+        "Ein Diätkochbuch.",
+        "Ein selbst gestrickter Badeanzug.",
+        "Ein Gutschein für einen toten Laden.",
+        "Ein Foto des Schenkers im Rahmen.",
+        "Eine Krawatte mit Quietscheenten.",
+        "Ein riesiger Keramikfrosch."
       ]
     },
     "pt-BR": {
@@ -231,6 +595,20 @@
         "Uma vela com cheiro de cebola.",
         "Meias com a minha própria cara.",
         "Um livro chamado Fica Calmo."
+      ],
+      "ideas": [
+        "Um vaso em formato de pé.",
+        "Um suéter com manga até o chão.",
+        "Um sabonete com cheiro de presunto.",
+        "Um calendário do cachorro dos outros.",
+        "Um peixe de parede que canta.",
+        "A terceira caneca igual.",
+        "Um livro de receitas de dieta.",
+        "Uma sunga de tricô.",
+        "Um vale de loja que fechou.",
+        "Um porta-retrato de quem deu.",
+        "Uma gravata de patinho.",
+        "Um sapo gigante de cerâmica."
       ]
     }
   },
@@ -242,6 +620,20 @@
         "I'm five minutes away.",
         "I've seen that film.",
         "Sorry, I didn't see your message."
+      ],
+      "ideas": [
+        "I'm on my way.",
+        "No, it's fine, really.",
+        "I love it, thank you.",
+        "I was just about to call you.",
+        "My battery died.",
+        "I've read the terms.",
+        "We must meet up soon.",
+        "I only had one.",
+        "I slept really well.",
+        "I know exactly where that is.",
+        "It was on sale.",
+        "I don't mind which film."
       ]
     },
     "de": {
@@ -250,6 +642,20 @@
         "Ich bin in fünf Minuten da.",
         "Den Film kenne ich.",
         "Sorry, ich habe deine Nachricht nicht gesehen."
+      ],
+      "ideas": [
+        "Bin schon unterwegs.",
+        "Nein, alles gut, wirklich.",
+        "Ich liebe es, danke.",
+        "Ich wollte dich gerade anrufen.",
+        "Mein Akku war leer.",
+        "Ich habe die AGB gelesen.",
+        "Wir müssen uns bald sehen.",
+        "Ich hatte nur eins.",
+        "Ich habe super geschlafen.",
+        "Ich weiß genau, wo das ist.",
+        "Das war im Angebot.",
+        "Mir ist der Film egal."
       ]
     },
     "pt-BR": {
@@ -258,6 +664,20 @@
         "Estou chegando em cinco minutos.",
         "Já vi esse filme.",
         "Desculpa, não vi sua mensagem."
+      ],
+      "ideas": [
+        "Já estou saindo.",
+        "Não, tudo bem, sério.",
+        "Amei, obrigado.",
+        "Eu já ia te ligar.",
+        "Acabou a bateria.",
+        "Li os termos de uso.",
+        "Vamos marcar alguma coisa.",
+        "Só comi um.",
+        "Dormi muito bem.",
+        "Sei exatamente onde é.",
+        "Estava em promoção.",
+        "Qualquer filme serve."
       ]
     }
   },
@@ -269,6 +689,20 @@
         "A bread machine.",
         "Roller skates, size optimistic.",
         "A yoga mat with the tag still on."
+      ],
+      "ideas": [
+        "A ukulele.",
+        "Running shoes, still in the box.",
+        "A pasta machine.",
+        "Watercolour paints.",
+        "A hammock with nowhere to hang it.",
+        "A juicer with forty parts.",
+        "A language course.",
+        "An air fryer's extra trays.",
+        "A tent for a trip that never was.",
+        "A very elegant fountain pen.",
+        "A waffle iron shaped like hearts.",
+        "Dumbbells that hold the door."
       ]
     },
     "de": {
@@ -277,6 +711,20 @@
         "Einen Brotbackautomaten.",
         "Rollschuhe in Größe Wunschdenken.",
         "Eine Yogamatte mit Etikett."
+      ],
+      "ideas": [
+        "Eine Ukulele.",
+        "Laufschuhe, noch im Karton.",
+        "Eine Nudelmaschine.",
+        "Einen Aquarellkasten.",
+        "Eine Hängematte ohne Bäume.",
+        "Einen Entsafter mit vierzig Teilen.",
+        "Einen Sprachkurs.",
+        "Zubehör für die Heißluftfritteuse.",
+        "Ein Zelt für eine Reise, die nie kam.",
+        "Einen sehr edlen Füller.",
+        "Ein Herzwaffeleisen.",
+        "Hanteln, die jetzt Türstopper sind."
       ]
     },
     "pt-BR": {
@@ -285,6 +733,20 @@
         "Uma máquina de fazer pão.",
         "Patins, tamanho otimismo.",
         "Um tapete de ioga ainda com etiqueta."
+      ],
+      "ideas": [
+        "Um ukulele.",
+        "Tênis de corrida ainda na caixa.",
+        "Uma máquina de macarrão.",
+        "Um estojo de aquarela.",
+        "Uma rede sem onde pendurar.",
+        "Um espremedor de quarenta peças.",
+        "Um curso de idioma.",
+        "Os acessórios da fritadeira.",
+        "Uma barraca pra uma viagem que não rolou.",
+        "Uma caneta-tinteiro chique.",
+        "Uma máquina de waffle de coração.",
+        "Halteres que viraram peso de porta."
       ]
     }
   },
@@ -296,6 +758,20 @@
         "Opening jars while looking bored.",
         "Imitating the microwave.",
         "Sleeping through anything."
+      ],
+      "ideas": [
+        "Balancing a spoon on my nose.",
+        "Folding napkins into swans.",
+        "Doing impressions of my relatives.",
+        "A dance with a mop.",
+        "Guessing crisps by sound.",
+        "Whistling the national anthem.",
+        "Catching grapes in my mouth.",
+        "Reading receipts dramatically.",
+        "Napping on stage.",
+        "Stacking cups very fast.",
+        "Talking backwards.",
+        "A magic trick that goes wrong."
       ]
     },
     "de": {
@@ -304,6 +780,20 @@
         "Gläser öffnen und dabei gelangweilt gucken.",
         "Die Mikrowelle nachmachen.",
         "Bei allem weiterschlafen."
+      ],
+      "ideas": [
+        "Einen Löffel auf der Nase halten.",
+        "Servietten zu Schwänen falten.",
+        "Meine Verwandten nachmachen.",
+        "Ein Tanz mit dem Wischmopp.",
+        "Chips am Knacken erkennen.",
+        "Die Hymne pfeifen.",
+        "Trauben mit dem Mund fangen.",
+        "Kassenzettel dramatisch vorlesen.",
+        "Ein Nickerchen auf der Bühne.",
+        "Blitzschnell Becher stapeln.",
+        "Rückwärts sprechen.",
+        "Ein Zaubertrick, der schiefgeht."
       ]
     },
     "pt-BR": {
@@ -312,6 +802,20 @@
         "Abrir potes com cara de tédio.",
         "Imitar o micro-ondas.",
         "Dormir no meio de qualquer coisa."
+      ],
+      "ideas": [
+        "Equilibrar colher no nariz.",
+        "Dobrar guardanapo em cisne.",
+        "Imitar meus parentes.",
+        "Uma dança com o rodo.",
+        "Adivinhar salgadinho pelo barulho.",
+        "Assobiar o hino.",
+        "Pegar uva com a boca.",
+        "Ler nota fiscal com emoção.",
+        "Tirar um cochilo no palco.",
+        "Empilhar copo correndo.",
+        "Falar de trás pra frente.",
+        "Uma mágica que dá errado."
       ]
     }
   },
@@ -319,7 +823,21 @@
     "id": "island",
     "en": {
       "question": "What one useless thing would you take to a desert island?",
-      "decoys": ["My loyalty cards.", "A garlic press.", "The box of mystery cables."]
+      "decoys": ["My loyalty cards.", "A garlic press.", "The box of mystery cables."],
+      "ideas": [
+        "A doorbell.",
+        "The TV remote.",
+        "A bus pass.",
+        "A single ski.",
+        "My house keys.",
+        "An ice cube tray.",
+        "A winter duvet.",
+        "A stapler with no staples.",
+        "A parking ticket.",
+        "A tie.",
+        "A phone charger.",
+        "An umbrella stand."
+      ]
     },
     "de": {
       "question": "Welches nutzlose Ding nähmst du auf eine einsame Insel mit?",
@@ -327,6 +845,20 @@
         "Meine Treuekarten.",
         "Eine Knoblauchpresse.",
         "Die Kiste mit den geheimnisvollen Kabeln."
+      ],
+      "ideas": [
+        "Eine Türklingel.",
+        "Die Fernbedienung.",
+        "Meine Monatskarte.",
+        "Einen einzelnen Ski.",
+        "Meinen Haustürschlüssel.",
+        "Eine Eiswürfelform.",
+        "Eine Winterdecke.",
+        "Einen Tacker ohne Klammern.",
+        "Einen Strafzettel.",
+        "Eine Krawatte.",
+        "Ein Ladekabel.",
+        "Einen Schirmständer."
       ]
     },
     "pt-BR": {
@@ -335,6 +867,20 @@
         "Meus cartões de fidelidade.",
         "Um espremedor de alho.",
         "A caixa de cabos misteriosos."
+      ],
+      "ideas": [
+        "Uma campainha.",
+        "O controle da TV.",
+        "O cartão do ônibus.",
+        "Um esqui só.",
+        "A chave de casa.",
+        "Uma forminha de gelo.",
+        "Um edredom de inverno.",
+        "Um grampeador sem grampo.",
+        "Uma multa de trânsito.",
+        "Uma gravata.",
+        "Um carregador.",
+        "Um porta-guarda-chuva."
       ]
     }
   },
@@ -346,6 +892,20 @@
         "Smelling yesterday's shirt.",
         "Scrolling until my leg goes numb.",
         "Eating cereal out of the box."
+      ],
+      "ideas": [
+        "Wearing my blanket to the kitchen.",
+        "Brushing my teeth lying down.",
+        "Drinking yesterday's coffee.",
+        "Grunting instead of speaking.",
+        "Dressing under the duvet.",
+        "Staring into the fridge.",
+        "Skipping the second sock.",
+        "Checking the phone before eyes open.",
+        "Spraying deodorant over the shirt.",
+        "Eating crumbs off my chest.",
+        "Losing a slipper on the stairs.",
+        "Arguing with the kettle."
       ]
     },
     "de": {
@@ -354,6 +914,20 @@
         "Am Shirt von gestern riechen.",
         "Scrollen, bis das Bein einschläft.",
         "Müsli aus der Packung essen."
+      ],
+      "ideas": [
+        "In die Decke gewickelt zur Küche.",
+        "Zähneputzen im Liegen.",
+        "Den Kaffee von gestern trinken.",
+        "Grunzen statt reden.",
+        "Unter der Decke anziehen.",
+        "In den Kühlschrank starren.",
+        "Die zweite Socke weglassen.",
+        "Zum Handy greifen, noch blind.",
+        "Deo übers Hemd sprühen.",
+        "Krümel vom Bauch essen.",
+        "Den Pantoffel auf der Treppe verlieren.",
+        "Mit dem Wasserkocher streiten."
       ]
     },
     "pt-BR": {
@@ -362,6 +936,20 @@
         "Cheirar a camiseta de ontem.",
         "Rolar a tela até a perna dormir.",
         "Comer cereal direto da caixa."
+      ],
+      "ideas": [
+        "Ir pra cozinha enrolado no cobertor.",
+        "Escovar os dentes deitado.",
+        "Tomar o café de ontem.",
+        "Grunhir em vez de falar.",
+        "Me vestir debaixo da coberta.",
+        "Encarar a geladeira.",
+        "Esquecer a segunda meia.",
+        "Pegar o celular de olho fechado.",
+        "Passar desodorante por cima da blusa.",
+        "Comer farelo da camisa.",
+        "Perder o chinelo na escada.",
+        "Brigar com a chaleira."
       ]
     }
   },
@@ -373,6 +961,20 @@
         "I make friends with the dog.",
         "I guard the snacks.",
         "I study the bookshelf very hard."
+      ],
+      "ideas": [
+        "I stand near the door.",
+        "I wash up without being asked.",
+        "I pretend to read messages.",
+        "I hide in the bathroom a while.",
+        "I become the music person.",
+        "I talk to the oldest relative.",
+        "I refill my cup over and over.",
+        "I laugh at jokes I did not hear.",
+        "I stroke the sofa cushions.",
+        "I count the light switches.",
+        "I leave without saying goodbye.",
+        "I look at all the fridge magnets."
       ]
     },
     "de": {
@@ -381,6 +983,20 @@
         "Ich freunde mich mit dem Hund an.",
         "Ich bewache die Snacks.",
         "Ich studiere sehr intensiv das Bücherregal."
+      ],
+      "ideas": [
+        "Ich stehe bei der Tür.",
+        "Ich spüle freiwillig ab.",
+        "Ich tue, als läse ich Nachrichten.",
+        "Ich verstecke mich eine Weile im Bad.",
+        "Ich übernehme die Musik.",
+        "Ich rede mit der ältesten Tante.",
+        "Ich hole mir ständig nach.",
+        "Ich lache über Witze, die ich nicht höre.",
+        "Ich streichle die Sofakissen.",
+        "Ich zähle Lichtschalter.",
+        "Ich gehe, ohne Tschüss zu sagen.",
+        "Ich studiere die Kühlschrankmagneten."
       ]
     },
     "pt-BR": {
@@ -389,6 +1005,20 @@
         "Faço amizade com o cachorro.",
         "Fico de guarda nos petiscos.",
         "Analiso a estante com muita atenção."
+      ],
+      "ideas": [
+        "Fico perto da porta.",
+        "Lavo louça sem pedirem.",
+        "Finjo ler mensagem.",
+        "Me escondo no banheiro um tempo.",
+        "Viro o dono da playlist.",
+        "Converso com a tia mais velha.",
+        "Encho o copo sem parar.",
+        "Rio de piada que não ouvi.",
+        "Fico alisando as almofadas.",
+        "Conto os interruptores.",
+        "Vou embora sem me despedir.",
+        "Leio os ímãs de geladeira."
       ]
     }
   },
@@ -400,6 +1030,20 @@
         "That the moon followed our car.",
         "That swallowing gum meant seven years of it.",
         "That newsreaders could see me."
+      ],
+      "ideas": [
+        "That cows lay down to make milk.",
+        "That the shop man lived in the shop.",
+        "That my toys talked at night.",
+        "That a seed would grow in my tummy.",
+        "That teachers slept at school.",
+        "That the past was black and white.",
+        "That I could dig to the other side.",
+        "That the car light was illegal.",
+        "That actors really died in films.",
+        "That crusts would curl my hair.",
+        "That the moon was made for me.",
+        "That ice cream vans meant no stock."
       ]
     },
     "de": {
@@ -408,6 +1052,20 @@
         "Dass der Mond unserem Auto folgt.",
         "Dass Kaugummi sieben Jahre im Bauch bleibt.",
         "Dass Nachrichtensprecher mich sehen können."
+      ],
+      "ideas": [
+        "Dass braune Kühe Kakao geben.",
+        "Dass der Verkäufer im Laden wohnt.",
+        "Dass meine Spielsachen nachts reden.",
+        "Dass ein Kern im Bauch wächst.",
+        "Dass Lehrer in der Schule schlafen.",
+        "Dass früher alles schwarz-weiß war.",
+        "Dass ich zur anderen Seite graben kann.",
+        "Dass Licht im Auto verboten ist.",
+        "Dass Filmtode echt sind.",
+        "Dass Brotrinde Locken macht.",
+        "Dass der Mond extra für mich leuchtet.",
+        "Dass Musik heißt, das Eis ist alle."
       ]
     },
     "pt-BR": {
@@ -416,6 +1074,20 @@
         "Que a lua seguia o nosso carro.",
         "Que chiclete engolido ficava sete anos na barriga.",
         "Que o apresentador do jornal me via."
+      ],
+      "ideas": [
+        "Que vaca marrom dava achocolatado.",
+        "Que o vendedor morava na loja.",
+        "Que meus brinquedos falavam à noite.",
+        "Que semente nascia na barriga.",
+        "Que professor dormia na escola.",
+        "Que antigamente era tudo preto e branco.",
+        "Que dava pra cavar até o outro lado.",
+        "Que acender luz no carro era crime.",
+        "Que ator morria de verdade no filme.",
+        "Que casca de pão encaracolava o cabelo.",
+        "Que a lua brilhava só pra mim.",
+        "Que musiquinha era que acabou o sorvete."
       ]
     }
   },
@@ -427,6 +1099,20 @@
         "Plain rice with ketchup.",
         "Toast, then more toast.",
         "A soup that set like concrete."
+      ],
+      "ideas": [
+        "Ketchup on dry noodles.",
+        "A potato. Just the one.",
+        "Cereal for the third time that day.",
+        "Bread dipped in the empty sauce jar.",
+        "An omelette that became rubber.",
+        "Crackers and a lonely pickle.",
+        "Instant soup with old bread.",
+        "Burnt rice, scraped.",
+        "Frozen peas and nothing else.",
+        "A sandwich with only butter.",
+        "Pizza that was still frozen inside.",
+        "Mayonnaise on everything left."
       ]
     },
     "de": {
@@ -435,6 +1121,20 @@
         "Reis mit Ketchup.",
         "Toast, danach noch Toast.",
         "Eine Suppe, die wie Beton fest wurde."
+      ],
+      "ideas": [
+        "Trockene Nudeln mit Ketchup.",
+        "Eine Kartoffel. Nur eine.",
+        "Zum dritten Mal Müsli am Tag.",
+        "Brot ins leere Soßenglas getunkt.",
+        "Ein Omelett aus Gummi.",
+        "Cracker mit einsamer Gurke.",
+        "Tütensuppe mit hartem Brot.",
+        "Angebrannter Reis, abgekratzt.",
+        "Nur Tiefkühlerbsen.",
+        "Ein Brot nur mit Butter.",
+        "Pizza mit gefrorener Mitte.",
+        "Alle Reste unter Mayonnaise."
       ]
     },
     "pt-BR": {
@@ -443,6 +1143,20 @@
         "Arroz puro com ketchup.",
         "Torrada e depois mais torrada.",
         "Uma sopa que virou concreto."
+      ],
+      "ideas": [
+        "Miojo seco com ketchup.",
+        "Uma batata. Só uma.",
+        "Cereal pela terceira vez no dia.",
+        "Pão raspando o vidro de molho.",
+        "Uma omelete de borracha.",
+        "Bolacha com um picles solitário.",
+        "Sopa de pacote com pão velho.",
+        "Arroz queimado raspado.",
+        "Só ervilha congelada.",
+        "Pão só com manteiga.",
+        "Pizza congelada no meio.",
+        "Maionese por cima de todas as sobras."
       ]
     }
   },
@@ -454,6 +1168,20 @@
         "My plant needs me.",
         "I think I left the iron on.",
         "I have a very early call with myself."
+      ],
+      "ideas": [
+        "I left the dog alone too long.",
+        "My parcel is coming.",
+        "I have a headache starting.",
+        "The last bus goes soon.",
+        "My washing is still in the machine.",
+        "I promised to water the neighbour's plants.",
+        "I have to get up absurdly early.",
+        "My shoes are hurting.",
+        "A friend is moving house early.",
+        "My cousin is locked out.",
+        "I am parked somewhere silly.",
+        "I am too full to sit up."
       ]
     },
     "de": {
@@ -462,6 +1190,20 @@
         "Meine Pflanze braucht mich.",
         "Ich glaube, das Bügeleisen ist noch an.",
         "Ich habe ganz früh einen Termin mit mir selbst."
+      ],
+      "ideas": [
+        "Der Hund ist schon zu lange allein.",
+        "Mein Paket kommt gleich.",
+        "Ich kriege gerade Kopfweh.",
+        "Gleich fährt der letzte Bus.",
+        "Die Wäsche ist noch in der Maschine.",
+        "Ich muss noch Nachbars Blumen gießen.",
+        "Ich muss absurd früh raus.",
+        "Meine Schuhe drücken.",
+        "Ich helfe morgen früh beim Umzug.",
+        "Jemand aus der Familie ist ausgesperrt.",
+        "Ich stehe im Halteverbot.",
+        "Ich bin zu satt zum Sitzen."
       ]
     },
     "pt-BR": {
@@ -470,6 +1212,20 @@
         "Minha planta precisa de mim.",
         "Acho que deixei o ferro ligado.",
         "Tenho uma reunião bem cedo comigo mesmo."
+      ],
+      "ideas": [
+        "O cachorro está sozinho há tempo demais.",
+        "Vai chegar uma encomenda.",
+        "Está começando uma dor de cabeça.",
+        "O último ônibus já vai sair.",
+        "A roupa está na máquina.",
+        "Prometi regar as plantas do vizinho.",
+        "Vou acordar cedíssimo.",
+        "Meu sapato está apertando.",
+        "Vou ajudar numa mudança cedinho.",
+        "Um primo ficou pra fora de casa.",
+        "Parei o carro em lugar proibido.",
+        "Comi tanto que não aguento sentar."
       ]
     }
   },
@@ -477,7 +1233,21 @@
     "id": "mirror",
     "en": {
       "question": "What do you practise in front of the mirror?",
-      "decoys": ["My surprised face.", "An award speech.", "Winning an argument from last week."]
+      "decoys": ["My surprised face.", "An award speech.", "Winning an argument from last week."],
+      "ideas": [
+        "Raising one eyebrow.",
+        "My job interview handshake.",
+        "Saying no politely.",
+        "A dance move for weddings.",
+        "Looking surprised at my own party.",
+        "My serious film star face.",
+        "How to wink without blinking.",
+        "Introducing myself.",
+        "A comeback for next time.",
+        "Smiling for passport photos.",
+        "Flexing, briefly.",
+        "Singing into a hairbrush."
+      ]
     },
     "de": {
       "question": "Was übst du vor dem Spiegel?",
@@ -485,6 +1255,20 @@
         "Mein überraschtes Gesicht.",
         "Eine Dankesrede.",
         "Den Streit von letzter Woche gewinnen."
+      ],
+      "ideas": [
+        "Eine Augenbraue heben.",
+        "Den Händedruck fürs Vorstellungsgespräch.",
+        "Höflich Nein sagen.",
+        "Einen Tanzschritt für Hochzeiten.",
+        "Überrascht tun auf meiner Party.",
+        "Meinen ernsten Filmstarblick.",
+        "Zwinkern, ohne zu blinzeln.",
+        "Mich vorstellen.",
+        "Eine schlagfertige Antwort.",
+        "Lächeln fürs Passfoto.",
+        "Kurz die Muskeln anspannen.",
+        "In die Bürste singen."
       ]
     },
     "pt-BR": {
@@ -493,6 +1277,20 @@
         "Minha cara de surpresa.",
         "Um discurso de premiação.",
         "Ganhar a discussão da semana passada."
+      ],
+      "ideas": [
+        "Levantar uma sobrancelha só.",
+        "O aperto de mão da entrevista.",
+        "Dizer não com educação.",
+        "Um passinho de casamento.",
+        "Cara de surpresa na minha festa.",
+        "Minha cara de galã de novela.",
+        "Piscar um olho só.",
+        "Me apresentar.",
+        "Uma resposta afiada pra próxima.",
+        "Sorrir pra foto do documento.",
+        "Fazer muque rapidinho.",
+        "Cantar na escova de cabelo."
       ]
     }
   },
@@ -504,6 +1302,20 @@
         "Putting away clean laundry.",
         "Descaling the kettle.",
         "Taking out the glass bottles."
+      ],
+      "ideas": [
+        "Changing the duvet cover.",
+        "Cleaning the oven.",
+        "Ironing anything.",
+        "Washing the one big pan.",
+        "Emptying the hair from the drain.",
+        "Matching socks.",
+        "Taking the bin out.",
+        "Dusting the shelves.",
+        "Defrosting the freezer.",
+        "Sorting the post.",
+        "Cleaning the windows.",
+        "Scrubbing the shower."
       ]
     },
     "de": {
@@ -512,6 +1324,20 @@
         "Saubere Wäsche einräumen.",
         "Den Wasserkocher entkalken.",
         "Das Altglas wegbringen."
+      ],
+      "ideas": [
+        "Bettdecke beziehen.",
+        "Den Ofen putzen.",
+        "Irgendwas bügeln.",
+        "Den großen Topf spülen.",
+        "Haare aus dem Abfluss holen.",
+        "Socken zusammenlegen.",
+        "Den Müll rausbringen.",
+        "Regale abstauben.",
+        "Gefrierfach abtauen.",
+        "Die Post sortieren.",
+        "Fenster putzen.",
+        "Die Dusche schrubben."
       ]
     },
     "pt-BR": {
@@ -520,6 +1346,20 @@
         "Guardar roupa limpa.",
         "Tirar o calcário da chaleira.",
         "Levar as garrafas para reciclar."
+      ],
+      "ideas": [
+        "Trocar a capa do edredom.",
+        "Limpar o forno.",
+        "Passar qualquer roupa.",
+        "Lavar a panela grande.",
+        "Tirar cabelo do ralo.",
+        "Formar par de meia.",
+        "Levar o lixo pra fora.",
+        "Tirar pó das estantes.",
+        "Descongelar o freezer.",
+        "Organizar as contas.",
+        "Limpar os vidros.",
+        "Esfregar o boxe."
       ]
     }
   },
@@ -531,6 +1371,20 @@
         "Always finding the end of the tape.",
         "Perfectly ripe avocados on command.",
         "Knowing people's names again."
+      ],
+      "ideas": [
+        "Making Wi-Fi strong anywhere.",
+        "Toast that never burns.",
+        "Finding my glasses by thought.",
+        "Skipping every advert.",
+        "Coffee that stays warm.",
+        "Parking spaces that appear.",
+        "Knowing if milk is off.",
+        "Pausing the rain.",
+        "Instantly drying my hair.",
+        "Muting one person's chewing.",
+        "Folding clothes by blinking.",
+        "Remembering why I came in here."
       ]
     },
     "de": {
@@ -539,6 +1393,20 @@
         "Immer den Anfang vom Klebeband finden.",
         "Perfekt reife Avocados auf Befehl.",
         "Alle Namen wieder wissen."
+      ],
+      "ideas": [
+        "Überall volles WLAN.",
+        "Toast, der nie verbrennt.",
+        "Die Brille per Gedanken finden.",
+        "Jede Werbung überspringen.",
+        "Kaffee, der warm bleibt.",
+        "Parkplätze herbeizaubern.",
+        "Sofort wissen, ob Milch sauer ist.",
+        "Den Regen anhalten.",
+        "Haare sofort trocken.",
+        "Fremdes Schmatzen stumm schalten.",
+        "Wäsche durch Blinzeln falten.",
+        "Wissen, warum ich im Zimmer bin."
       ]
     },
     "pt-BR": {
@@ -547,6 +1415,20 @@
         "Sempre achar a ponta da fita adesiva.",
         "Abacates no ponto quando eu quiser.",
         "Lembrar o nome das pessoas."
+      ],
+      "ideas": [
+        "Wi-Fi forte em qualquer lugar.",
+        "Torrada que nunca queima.",
+        "Achar o óculos com a mente.",
+        "Pular qualquer propaganda.",
+        "Café que não esfria.",
+        "Vaga que aparece na hora.",
+        "Saber se o leite azedou.",
+        "Pausar a chuva.",
+        "Secar o cabelo na hora.",
+        "Silenciar gente mastigando.",
+        "Dobrar roupa piscando.",
+        "Lembrar por que entrei no cômodo."
       ]
     }
   },
@@ -558,6 +1440,20 @@
         "Feeds me late and calls it love.",
         "Talks to me in a silly voice.",
         "Sits in my spot."
+      ],
+      "ideas": [
+        "Sleeps even more than I do.",
+        "Never shares the good food.",
+        "Cries at adverts.",
+        "Sings, unfortunately.",
+        "Forgets my walk when it rains.",
+        "Takes far too many photos of me.",
+        "Has a strange smell of perfume.",
+        "Closes doors for no reason.",
+        "Good hands, poor hearing.",
+        "Lets strangers in.",
+        "Talks to the screen all day.",
+        "A decent servant, mostly."
       ]
     },
     "de": {
@@ -566,6 +1462,20 @@
         "Füttert mich spät und nennt das Liebe.",
         "Redet mit mir in alberner Stimme.",
         "Sitzt auf meinem Platz."
+      ],
+      "ideas": [
+        "Schläft noch mehr als ich.",
+        "Teilt das gute Essen nie.",
+        "Heult bei Werbespots.",
+        "Singt, leider.",
+        "Vergisst bei Regen den Spaziergang.",
+        "Macht viel zu viele Fotos von mir.",
+        "Riecht komisch nach Parfüm.",
+        "Macht grundlos Türen zu.",
+        "Gute Hände, hört schlecht.",
+        "Lässt Fremde rein.",
+        "Redet den ganzen Tag mit dem Bildschirm.",
+        "Meistens ein brauchbares Personal."
       ]
     },
     "pt-BR": {
@@ -574,6 +1484,20 @@
         "Me dá comida atrasada e chama isso de amor.",
         "Fala comigo com voz de bobo.",
         "Senta no meu lugar."
+      ],
+      "ideas": [
+        "Dorme mais do que eu.",
+        "Nunca divide a comida boa.",
+        "Chora com propaganda.",
+        "Canta, infelizmente.",
+        "Esquece o passeio quando chove.",
+        "Tira foto demais de mim.",
+        "Tem um cheiro estranho de perfume.",
+        "Fecha porta sem motivo.",
+        "Boa mão, ouvido ruim.",
+        "Deixa estranho entrar.",
+        "Fala com a tela o dia todo.",
+        "Um bom empregado, no geral."
       ]
     }
   },
@@ -581,30 +1505,114 @@
     "id": "collection",
     "en": {
       "question": "What do you keep far too many of?",
-      "decoys": ["Jars without lids.", "Tote bags.", "Old birthday candles."]
+      "decoys": ["Jars without lids.", "Tote bags.", "Old birthday candles."],
+      "ideas": [
+        "Takeaway menus.",
+        "Cables for devices long gone.",
+        "Empty boxes, just in case.",
+        "Hotel shampoos.",
+        "Rubber bands.",
+        "Plastic bags inside plastic bags.",
+        "Buttons from clothes I no longer own.",
+        "Almost finished candles.",
+        "Old maps.",
+        "Sauce sachets.",
+        "Keys that open nothing.",
+        "Ticket stubs."
+      ]
     },
     "de": {
       "question": "Wovon hebst du viel zu viel auf?",
-      "decoys": ["Gläser ohne Deckel.", "Stoffbeutel.", "Alte Geburtstagskerzen."]
+      "decoys": ["Gläser ohne Deckel.", "Stoffbeutel.", "Alte Geburtstagskerzen."],
+      "ideas": [
+        "Speisekarten vom Lieferdienst.",
+        "Kabel für verschollene Geräte.",
+        "Leere Kartons, für den Fall.",
+        "Hotelshampoos.",
+        "Gummibänder.",
+        "Tüten voller Tüten.",
+        "Knöpfe von Kleidern, die weg sind.",
+        "Fast abgebrannte Kerzen.",
+        "Alte Stadtpläne.",
+        "Soßentütchen.",
+        "Schlüssel, die nichts öffnen.",
+        "Abgerissene Eintrittskarten."
+      ]
     },
     "pt-BR": {
       "question": "Do que você guarda exemplares demais?",
-      "decoys": ["Potes sem tampa.", "Sacolas de pano.", "Velinhas de aniversário usadas."]
+      "decoys": ["Potes sem tampa.", "Sacolas de pano.", "Velinhas de aniversário usadas."],
+      "ideas": [
+        "Cardápios de delivery.",
+        "Fios de aparelho que nem existe mais.",
+        "Caixa vazia, vai que precisa.",
+        "Xampuzinhos de hotel.",
+        "Elásticos.",
+        "Sacola dentro de sacola.",
+        "Botão de roupa que já foi embora.",
+        "Toco de vela.",
+        "Mapas velhos.",
+        "Sachê de molho.",
+        "Chave que não abre nada.",
+        "Canhoto de ingresso."
+      ]
     }
   },
   {
     "id": "wifi",
     "en": {
       "question": "What would you name your Wi-Fi if you dared?",
-      "decoys": ["Get Your Own.", "Police Van Number Three.", "The Neighbour Is Loud."]
+      "decoys": ["Get Your Own.", "Police Van Number Three.", "The Neighbour Is Loud."],
+      "ideas": [
+        "Click Here For Viruses",
+        "Loading Forever",
+        "Mum Use This One",
+        "Pretty Fly For A Router",
+        "No Internet Just Vibes",
+        "Flat Upstairs Stop Stomping",
+        "The Password Is Cheese",
+        "Hidden Camera Two",
+        "Lord Of The Pings",
+        "Sofa Kingdom",
+        "Ask Nicely",
+        "Definitely Not Sharing"
+      ]
     },
     "de": {
       "question": "Wie würdest du dein WLAN nennen, wenn du dich trautest?",
-      "decoys": ["Hol dir selber eins.", "Polizeiwagen Nummer drei.", "Der Nachbar ist laut."]
+      "decoys": ["Hol dir selber eins.", "Polizeiwagen Nummer drei.", "Der Nachbar ist laut."],
+      "ideas": [
+        "Klick Hier Für Viren",
+        "Lädt Ewig",
+        "Mama Nimm Das Hier",
+        "Router Mit Herz",
+        "Kein Netz Nur Gefühl",
+        "Oben Bitte Leiser",
+        "Passwort Ist Käse",
+        "Versteckte Kamera Zwei",
+        "Herr Der Pings",
+        "Königreich Sofa",
+        "Frag Nett",
+        "Wird Nicht Geteilt"
+      ]
     },
     "pt-BR": {
       "question": "Que nome você daria ao seu Wi-Fi se tivesse coragem?",
-      "decoys": ["Arrume o Seu.", "Viatura Número Três.", "O Vizinho Faz Barulho."]
+      "decoys": ["Arrume o Seu.", "Viatura Número Três.", "O Vizinho Faz Barulho."],
+      "ideas": [
+        "Clique Para Pegar Vírus",
+        "Carregando Pra Sempre",
+        "Mãe É Essa Aqui",
+        "Roteador Sensível",
+        "Sem Internet Só Emoção",
+        "Vizinho Para De Pular",
+        "A Senha É Queijo",
+        "Câmera Escondida Dois",
+        "Senhor dos Megas",
+        "Reino do Sofá",
+        "Pede Com Jeitinho",
+        "Não Empresto"
+      ]
     }
   },
   {
@@ -615,6 +1623,20 @@
         "I pack nine shirts and one sock.",
         "The sunburn has a shape.",
         "We walk to the wrong museum."
+      ],
+      "ideas": [
+        "I lose the adapter on day one.",
+        "It rains only while I'm there.",
+        "I book the wrong date.",
+        "My suitcase goes somewhere else.",
+        "I get lost on the way to breakfast.",
+        "Something bites me, in one spot.",
+        "The pool is closed.",
+        "I forget my swimming things.",
+        "I order something with eyes.",
+        "My phone ends up in water.",
+        "We argue about the map.",
+        "I come home needing a holiday."
       ]
     },
     "de": {
@@ -623,6 +1645,20 @@
         "Ich packe neun Shirts und eine Socke ein.",
         "Der Sonnenbrand hat ein Muster.",
         "Wir laufen zum falschen Museum."
+      ],
+      "ideas": [
+        "Der Adapter ist am ersten Tag weg.",
+        "Es regnet nur, solange ich da bin.",
+        "Ich buche das falsche Datum.",
+        "Mein Koffer fliegt woandershin.",
+        "Ich verlaufe mich zum Frühstück.",
+        "Irgendwas sticht mich immer.",
+        "Der Pool ist geschlossen.",
+        "Ich vergesse die Badesachen.",
+        "Ich bestelle etwas mit Augen.",
+        "Mein Handy landet im Wasser.",
+        "Wir streiten über die Karte.",
+        "Ich brauche danach Urlaub."
       ]
     },
     "pt-BR": {
@@ -631,6 +1667,20 @@
         "Levo nove camisetas e uma meia.",
         "A queimadura de sol fica com desenho.",
         "Andamos até o museu errado."
+      ],
+      "ideas": [
+        "Perco o adaptador no primeiro dia.",
+        "Só chove enquanto estou lá.",
+        "Reservo a data errada.",
+        "Minha mala vai pra outro lugar.",
+        "Me perco indo pro café da manhã.",
+        "Algum bicho me pica.",
+        "A piscina está interditada.",
+        "Esqueço a roupa de banho.",
+        "Peço um prato que me encara.",
+        "O celular cai na água.",
+        "A gente briga por causa do mapa.",
+        "Volto precisando de férias."
       ]
     }
   },
@@ -638,30 +1688,114 @@
     "id": "autobio",
     "en": {
       "question": "What would your life story be called?",
-      "decoys": ["Where Are My Keys?", "Nearly On Time.", "I Meant To Reply."]
+      "decoys": ["Where Are My Keys?", "Nearly On Time.", "I Meant To Reply."],
+      "ideas": [
+        "Five More Minutes.",
+        "I Thought It Was Tuesday.",
+        "Snacks I Have Known.",
+        "Sorry, Wrong Door.",
+        "The Sock Was Never Found.",
+        "Mostly Lying Down.",
+        "It Looked Easier Online.",
+        "Almost A Gardener.",
+        "Who Ate My Lunch?",
+        "A Life Of Open Tabs.",
+        "Too Late, Too Loud.",
+        "Volume One: The Nap."
+      ]
     },
     "de": {
       "question": "Wie hieße deine Lebensgeschichte?",
-      "decoys": ["Wo sind meine Schlüssel?", "Fast pünktlich.", "Ich wollte noch antworten."]
+      "decoys": ["Wo sind meine Schlüssel?", "Fast pünktlich.", "Ich wollte noch antworten."],
+      "ideas": [
+        "Noch Fünf Minuten.",
+        "Ich Dachte, Es Sei Dienstag.",
+        "Snacks, Die Ich Kannte.",
+        "Verzeihung, Falsche Tür.",
+        "Die Socke Blieb Verschollen.",
+        "Meistens Im Liegen.",
+        "Im Video Sah Es Leichter Aus.",
+        "Beinahe Ein Gärtner.",
+        "Wer Aß Mein Mittagessen?",
+        "Ein Leben In Offenen Tabs.",
+        "Zu Spät, Zu Laut.",
+        "Band Eins: Das Nickerchen."
+      ]
     },
     "pt-BR": {
       "question": "Qual seria o título da sua biografia?",
-      "decoys": ["Cadê as Minhas Chaves?", "Quase na Hora.", "Eu Ia Responder."]
+      "decoys": ["Cadê as Minhas Chaves?", "Quase na Hora.", "Eu Ia Responder."],
+      "ideas": [
+        "Só Mais Cinco Minutinhos.",
+        "Achei Que Era Terça.",
+        "Lanches Que Conheci.",
+        "Desculpa, Porta Errada.",
+        "A Meia Nunca Apareceu.",
+        "Quase Sempre Deitado.",
+        "No Vídeo Parecia Fácil.",
+        "Quase Um Jardineiro.",
+        "Quem Comeu Meu Almoço?",
+        "Uma Vida De Abas Abertas.",
+        "Atrasado E Barulhento.",
+        "Volume Um: A Soneca."
+      ]
     }
   },
   {
     "id": "talktoself",
     "en": {
       "question": "What do you say to yourself when nobody is listening?",
-      "decoys": ["Right. Where was I?", "Good job, genius.", "Just one more episode."]
+      "decoys": ["Right. Where was I?", "Good job, genius.", "Just one more episode."],
+      "ideas": [
+        "Keys, wallet, dignity.",
+        "Why did you say that?",
+        "You deserve a biscuit.",
+        "Don't look, don't look.",
+        "Here we go again.",
+        "Where did I put it?",
+        "That was actually quite good.",
+        "Breathe. It's only a form.",
+        "Left. No, the other left.",
+        "Tomorrow. Definitely tomorrow.",
+        "Who left this here? Oh. Me.",
+        "Act normal."
+      ]
     },
     "de": {
       "question": "Was sagst du zu dir, wenn keiner zuhört?",
-      "decoys": ["So. Wo war ich?", "Toll gemacht, Genie.", "Nur noch eine Folge."]
+      "decoys": ["So. Wo war ich?", "Toll gemacht, Genie.", "Nur noch eine Folge."],
+      "ideas": [
+        "Schlüssel, Geld, Würde.",
+        "Warum hast du das gesagt?",
+        "Du verdienst einen Keks.",
+        "Nicht hinschauen, nicht hinschauen.",
+        "Und wieder von vorn.",
+        "Wo habe ich es hingelegt?",
+        "Das war eigentlich richtig gut.",
+        "Atmen. Es ist nur ein Formular.",
+        "Links. Nein, das andere Links.",
+        "Morgen. Ganz bestimmt morgen.",
+        "Wer war das? Ach, ich.",
+        "Tu ganz normal."
+      ]
     },
     "pt-BR": {
       "question": "O que você diz a si mesmo quando ninguém está ouvindo?",
-      "decoys": ["Pronto. Onde é que eu estava?", "Parabéns, gênio.", "Só mais um episódio."]
+      "decoys": ["Pronto. Onde é que eu estava?", "Parabéns, gênio.", "Só mais um episódio."],
+      "ideas": [
+        "Chave, carteira, dignidade.",
+        "Por que você falou aquilo?",
+        "Você merece um biscoito.",
+        "Não olha, não olha.",
+        "Lá vamos nós de novo.",
+        "Onde foi que eu pus?",
+        "Até que ficou bom.",
+        "Respira. É só um formulário.",
+        "Esquerda. Não, a outra.",
+        "Amanhã. Com certeza amanhã.",
+        "Quem deixou isso aqui? Ah, eu.",
+        "Age naturalmente."
+      ]
     }
   },
   {
@@ -672,6 +1806,20 @@
         "A tea towel.",
         "Popcorn, twice in one evening.",
         "A birthday card held near the candles."
+      ],
+      "ideas": [
+        "An oven glove.",
+        "The plastic handle of a pan.",
+        "A pizza box left in the oven.",
+        "My own fringe.",
+        "Water, somehow.",
+        "A wooden spoon.",
+        "Garlic bread, completely black.",
+        "A candle and a curtain, nearly.",
+        "A recipe book.",
+        "Eggs I forgot were boiling.",
+        "A marshmallow and a sleeve.",
+        "The toaster, twice."
       ]
     },
     "de": {
@@ -680,6 +1828,20 @@
         "Ein Geschirrtuch.",
         "Popcorn, zweimal an einem Abend.",
         "Eine Geburtstagskarte zu nah an den Kerzen."
+      ],
+      "ideas": [
+        "Einen Topflappen.",
+        "Den Plastikgriff einer Pfanne.",
+        "Einen Pizzakarton im Ofen.",
+        "Meinen eigenen Pony.",
+        "Irgendwie sogar Wasser.",
+        "Einen Holzlöffel.",
+        "Knoblauchbrot, kohlschwarz.",
+        "Fast die Gardine mit einer Kerze.",
+        "Ein Kochbuch.",
+        "Vergessene Frühstückseier.",
+        "Marshmallow samt Ärmel.",
+        "Den Toaster, zweimal."
       ]
     },
     "pt-BR": {
@@ -688,6 +1850,20 @@
         "Um pano de prato.",
         "Pipoca, duas vezes na mesma noite.",
         "Um cartão perto demais das velinhas."
+      ],
+      "ideas": [
+        "Uma luva térmica.",
+        "O cabo de plástico da panela.",
+        "A caixa de pizza dentro do forno.",
+        "Minha própria franja.",
+        "Até água, não sei como.",
+        "Uma colher de pau.",
+        "Um pão de alho carbonizado.",
+        "Quase a cortina com uma vela.",
+        "Um livro de receitas.",
+        "Ovos que esqueci cozinhando.",
+        "Um marshmallow e a manga da blusa.",
+        "A torradeira, duas vezes."
       ]
     }
   },
@@ -699,6 +1875,20 @@
         "How to load the dishwasher.",
         "Whether soup is a drink.",
         "The correct way to hang toilet paper."
+      ],
+      "ideas": [
+        "Whether pineapple goes on pizza.",
+        "Which way the fork goes.",
+        "If cereal is soup.",
+        "The best seat on a bus.",
+        "How long to boil pasta.",
+        "Socks in bed.",
+        "Which film we saw last.",
+        "The thermostat.",
+        "Whether that shade is green.",
+        "Crunchy or smooth.",
+        "The quickest route there.",
+        "Who took the last one."
       ]
     },
     "de": {
@@ -707,6 +1897,20 @@
         "Wie man die Spülmaschine einräumt.",
         "Ob Suppe ein Getränk ist.",
         "Wie rum das Klopapier gehört."
+      ],
+      "ideas": [
+        "Ob Ananas auf Pizza darf.",
+        "Wie die Gabel in den Kasten gehört.",
+        "Ob Müsli eine Suppe ist.",
+        "Den besten Platz im Bus.",
+        "Wie lange Nudeln kochen.",
+        "Socken im Bett.",
+        "Welchen Film wir zuletzt sahen.",
+        "Die Heizung.",
+        "Ob diese Farbe grün ist.",
+        "Mit oder ohne Stückchen.",
+        "Den schnellsten Weg.",
+        "Wer das Letzte genommen hat."
       ]
     },
     "pt-BR": {
@@ -715,6 +1919,20 @@
         "O jeito certo de encher a lava-louça.",
         "Se sopa é bebida.",
         "Para que lado vai o papel higiênico."
+      ],
+      "ideas": [
+        "Se abacaxi vai na pizza.",
+        "De que lado vai o garfo.",
+        "Se cereal é sopa.",
+        "O melhor lugar do ônibus.",
+        "O ponto do macarrão.",
+        "Meia pra dormir.",
+        "Qual foi o último filme que vimos.",
+        "A temperatura do ar-condicionado.",
+        "Se aquela cor é verde.",
+        "Com pedacinho ou cremoso.",
+        "O caminho mais rápido.",
+        "Quem pegou o último."
       ]
     }
   },
@@ -726,6 +1944,20 @@
         "A whale sound playlist.",
         "Children's songs, without any children.",
         "The theme from a cooking show."
+      ],
+      "ideas": [
+        "A song from a toy advert.",
+        "My own voice message, set to music.",
+        "A very dramatic love song.",
+        "The dance from a holiday club.",
+        "A polka remix.",
+        "Music from a game about farming.",
+        "Pan pipes.",
+        "Songs that teach the alphabet.",
+        "My old school choir.",
+        "An anthem I learned by accident.",
+        "Elevator jazz.",
+        "A song about a tractor."
       ]
     },
     "de": {
@@ -734,6 +1966,20 @@
         "Eine Playlist mit Walgesängen.",
         "Kinderlieder, ganz ohne Kinder.",
         "Die Titelmelodie einer Kochshow."
+      ],
+      "ideas": [
+        "Ein Lied aus der Spielzeugwerbung.",
+        "Ein Meditationslied.",
+        "Ein sehr schmalziges Liebeslied.",
+        "Den Cluburlaubstanz.",
+        "Einen Polka-Remix.",
+        "Musik aus einem Bauernhofspiel.",
+        "Panflötenmusik.",
+        "Das ABC-Lied.",
+        "Meinen alten Schulchor.",
+        "Eine fremde Nationalhymne.",
+        "Fahrstuhljazz.",
+        "Ein Lied über einen Traktor."
       ]
     },
     "pt-BR": {
@@ -742,6 +1988,20 @@
         "Uma playlist de canto de baleia.",
         "Música infantil, sem criança nenhuma.",
         "A abertura de um programa de culinária."
+      ],
+      "ideas": [
+        "Jingle de brinquedo.",
+        "Um mantra de relaxamento.",
+        "Uma música romântica bem brega.",
+        "A dancinha de hotel fazenda.",
+        "Um remix de polca.",
+        "Trilha de jogo de fazendinha.",
+        "Flauta andina.",
+        "A música do alfabeto.",
+        "O coral da minha escola.",
+        "O hino de um país que nem conheço.",
+        "Jazz de elevador.",
+        "Uma música sobre um trator."
       ]
     }
   },
@@ -749,15 +2009,57 @@
     "id": "nickname",
     "en": {
       "question": "What nickname would you hate to have catch on?",
-      "decoys": ["Snoozy.", "The Crumb.", "Captain Almost."]
+      "decoys": ["Snoozy.", "The Crumb.", "Captain Almost."],
+      "ideas": [
+        "Sweaty.",
+        "Little Toast.",
+        "The Beige Menace.",
+        "Wobbles.",
+        "Soup Person.",
+        "Grandpa.",
+        "Nose.",
+        "Two Lunches.",
+        "Squeaky.",
+        "The Napper.",
+        "Pudding.",
+        "Sir Trips-a-Lot."
+      ]
     },
     "de": {
       "question": "Welcher Spitzname sollte sich bloß nicht durchsetzen?",
-      "decoys": ["Schnarchi.", "Der Krümel.", "Kapitän Fast."]
+      "decoys": ["Schnarchi.", "Der Krümel.", "Kapitän Fast."],
+      "ideas": [
+        "Schwitzi.",
+        "Toasti.",
+        "Die Beige Gefahr.",
+        "Wackelchen.",
+        "Suppenkasper.",
+        "Opi.",
+        "Zinken.",
+        "Doppelmahlzeit.",
+        "Quietschi.",
+        "Schlafmütze.",
+        "Puddingchen.",
+        "Ritter Stolperfuß."
+      ]
     },
     "pt-BR": {
       "question": "Que apelido você odiaria que pegasse?",
-      "decoys": ["Dorminhoco.", "Farelo.", "Capitão Quase."]
+      "decoys": ["Dorminhoco.", "Farelo.", "Capitão Quase."],
+      "ideas": [
+        "Suvaco.",
+        "Torradinha.",
+        "O Perigo Bege.",
+        "Gelatina.",
+        "Sopinha.",
+        "Vovô.",
+        "Narigão.",
+        "Dois Almoços.",
+        "Apito.",
+        "Soneca.",
+        "Pudim.",
+        "Sir Tropeção."
+      ]
     }
   },
   {
@@ -768,6 +2070,20 @@
         "Which person I would save first.",
         "Whether I locked the door.",
         "How the other queue is winning."
+      ],
+      "ideas": [
+        "What I'll have for dinner.",
+        "How I would rob this place, politely.",
+        "Everyone's shopping and their lives.",
+        "That thing I said years ago.",
+        "Whether this queue is for me at all.",
+        "The song stuck in my head.",
+        "What I'd say if I were famous.",
+        "How long my legs can do this.",
+        "The names of all seven dwarfs.",
+        "Whether I need the toilet.",
+        "Rearranging my furniture.",
+        "Nothing. A pleasant hum."
       ]
     },
     "de": {
@@ -776,6 +2092,20 @@
         "Wen ich hier zuerst retten würde.",
         "Ob ich abgeschlossen habe.",
         "Warum die andere Schlange gewinnt."
+      ],
+      "ideas": [
+        "Was es zum Abendessen gibt.",
+        "Wie man hier höflich einbräche.",
+        "Die Einkäufe der anderen.",
+        "Was ich vor Jahren Dummes sagte.",
+        "Ob ich überhaupt richtig stehe.",
+        "Meinen Ohrwurm.",
+        "Meine Rede als Berühmtheit.",
+        "Wie lange die Beine mitmachen.",
+        "Die Namen aller Zwerge.",
+        "Ob ich aufs Klo muss.",
+        "Wie ich die Möbel umstelle.",
+        "Nichts. Nur Rauschen."
       ]
     },
     "pt-BR": {
@@ -784,6 +2114,20 @@
         "Quem eu salvaria primeiro.",
         "Se eu tranquei a porta.",
         "Como a outra fila está ganhando."
+      ],
+      "ideas": [
+        "O que vai ter na janta.",
+        "Como assaltar o lugar com educação.",
+        "A vida de quem está na frente.",
+        "A bobagem que falei há anos.",
+        "Se essa é mesmo a minha fila.",
+        "A música chiclete na cabeça.",
+        "A entrevista se eu fosse famoso.",
+        "Quanto minhas pernas aguentam.",
+        "Os nomes dos sete anões.",
+        "Se preciso ir ao banheiro.",
+        "Mudar os móveis de lugar.",
+        "Nada. Só um zumbido."
       ]
     }
   },
@@ -791,7 +2135,21 @@
     "id": "dance",
     "en": {
       "question": "How would you describe your dancing?",
-      "decoys": ["A goose on a warm floor.", "Mostly shoulders.", "Careful, with sudden elbows."]
+      "decoys": ["A goose on a warm floor.", "Mostly shoulders.", "Careful, with sudden elbows."],
+      "ideas": [
+        "A robot with a flat battery.",
+        "Stepping side to side, forever.",
+        "Like stirring a giant pot.",
+        "Enthusiastic and wrong.",
+        "A giraffe on ice.",
+        "Clapping off the beat.",
+        "Knees only.",
+        "Like shaking off a wasp.",
+        "Small nods at the edge.",
+        "All arms, no plan.",
+        "Pointing at the ceiling a lot.",
+        "A dad at a school disco."
+      ]
     },
     "de": {
       "question": "Wie würdest du deinen Tanzstil beschreiben?",
@@ -799,6 +2157,20 @@
         "Eine Gans auf warmem Boden.",
         "Hauptsächlich Schultern.",
         "Vorsichtig, mit plötzlichen Ellbogen."
+      ],
+      "ideas": [
+        "Roboter mit leerem Akku.",
+        "Ewig von links nach rechts.",
+        "Als rührte ich einen Riesentopf.",
+        "Begeistert und falsch.",
+        "Giraffe auf Glatteis.",
+        "Klatschen neben dem Takt.",
+        "Nur die Knie.",
+        "Wie Wespen verscheuchen.",
+        "Nicken am Rand.",
+        "Viel Arm, kein Plan.",
+        "Ständig zur Decke zeigen.",
+        "Papa auf der Schuldisco."
       ]
     },
     "pt-BR": {
@@ -807,6 +2179,20 @@
         "Um ganso num chão quente.",
         "Basicamente ombros.",
         "Cauteloso, com cotoveladas repentinas."
+      ],
+      "ideas": [
+        "Um robô com pouca bateria.",
+        "Dois pra lá, dois pra cá, sem fim.",
+        "Como mexer um panelão.",
+        "Empolgado e errado.",
+        "Girafa no gelo.",
+        "Palma fora do ritmo.",
+        "Só o joelho.",
+        "Como espantar marimbondo.",
+        "Balançar a cabeça no canto.",
+        "Muito braço, zero plano.",
+        "Apontando pro teto toda hora.",
+        "Pai em festa da escola."
       ]
     }
   },
@@ -814,15 +2200,57 @@
     "id": "lost",
     "en": {
       "question": "What do you lose all the time?",
-      "decoys": ["The second glove.", "My train of thought.", "Every single pen."]
+      "decoys": ["The second glove.", "My train of thought.", "Every single pen."],
+      "ideas": [
+        "My glasses, on my head.",
+        "Hair ties.",
+        "The lid of the lunch box.",
+        "My bank card.",
+        "The car in the car park.",
+        "My patience.",
+        "The scissors.",
+        "Umbrellas, on buses.",
+        "Passwords.",
+        "One earbud.",
+        "The end of the sticky tape.",
+        "My train ticket."
+      ]
     },
     "de": {
       "question": "Was verlierst du ständig?",
-      "decoys": ["Den zweiten Handschuh.", "Den Faden.", "Jeden einzelnen Stift."]
+      "decoys": ["Den zweiten Handschuh.", "Den Faden.", "Jeden einzelnen Stift."],
+      "ideas": [
+        "Die Brille auf meinem Kopf.",
+        "Haargummis.",
+        "Den Deckel der Brotdose.",
+        "Meine Bankkarte.",
+        "Das Auto im Parkhaus.",
+        "Die Geduld.",
+        "Die Schere.",
+        "Schirme im Bus.",
+        "Passwörter.",
+        "Einen Ohrstöpsel.",
+        "Den Anfang vom Klebeband.",
+        "Meine Fahrkarte."
+      ]
     },
     "pt-BR": {
       "question": "O que você vive perdendo?",
-      "decoys": ["A segunda luva.", "O fio da meada.", "Toda e qualquer caneta."]
+      "decoys": ["A segunda luva.", "O fio da meada.", "Toda e qualquer caneta."],
+      "ideas": [
+        "O óculos que está na cabeça.",
+        "Prendedor de cabelo.",
+        "A tampa da marmita.",
+        "O cartão do banco.",
+        "O carro no estacionamento.",
+        "A paciência.",
+        "A tesoura.",
+        "Guarda-chuva no ônibus.",
+        "Senhas.",
+        "Um lado do fone.",
+        "A ponta da fita adesiva.",
+        "A passagem."
+      ]
     }
   },
   {
@@ -833,6 +2261,20 @@
         "A slide from bed to kitchen.",
         "A person who folds things.",
         "A very small train."
+      ],
+      "ideas": [
+        "A fridge that opens itself.",
+        "A heated toilet seat.",
+        "A llama.",
+        "A second sofa for the first sofa.",
+        "A bouncy castle.",
+        "A button that brings crisps.",
+        "My face on a big flag.",
+        "A tiny private cinema.",
+        "A golden cheese grater.",
+        "New socks every single day.",
+        "A lighthouse.",
+        "A live band for breakfast."
       ]
     },
     "de": {
@@ -841,6 +2283,20 @@
         "Eine Rutsche vom Bett in die Küche.",
         "Jemanden, der alles zusammenlegt.",
         "Eine sehr kleine Eisenbahn."
+      ],
+      "ideas": [
+        "Einen Kühlschrank, der selbst aufgeht.",
+        "Eine beheizte Klobrille.",
+        "Ein Lama.",
+        "Ein Sofa fürs Sofa.",
+        "Eine Hüpfburg.",
+        "Einen Knopf, der Chips bringt.",
+        "Eine Fahne mit meinem Gesicht.",
+        "Ein winziges Privatkino.",
+        "Eine goldene Käsereibe.",
+        "Jeden Tag neue Socken.",
+        "Einen Leuchtturm.",
+        "Eine Band zum Frühstück."
       ]
     },
     "pt-BR": {
@@ -849,6 +2305,20 @@
         "Um escorregador da cama até a cozinha.",
         "Alguém só para dobrar coisas.",
         "Um trem bem pequeno."
+      ],
+      "ideas": [
+        "Uma geladeira que abre sozinha.",
+        "Uma privada com assento aquecido.",
+        "Uma lhama.",
+        "Um sofá pro sofá.",
+        "Um pula-pula inflável.",
+        "Um botão que traz salgadinho.",
+        "Uma bandeira com a minha cara.",
+        "Um cineminha particular.",
+        "Um ralador de ouro.",
+        "Meia nova todo santo dia.",
+        "Um farol.",
+        "Uma banda no café da manhã."
       ]
     }
   },
@@ -860,6 +2330,20 @@
         "A photo of my elbow.",
         "Love you, to the plumber.",
         "A shopping list of only crisps."
+      ],
+      "ideas": [
+        "A voice note of me chewing.",
+        "A heart, to my landlord.",
+        "Twelve photos of a rash.",
+        "Goodnight, to the whole office.",
+        "A complaint, to the person complained about.",
+        "My bank details.",
+        "A very close selfie.",
+        "Where are my big pants?",
+        "A dancing sticker, at a funeral time.",
+        "Just the letter k, nine times.",
+        "A recipe for flapjacks.",
+        "See you in bed."
       ]
     },
     "de": {
@@ -868,6 +2352,20 @@
         "Ein Foto von meinem Ellbogen.",
         "Hab dich lieb, an den Klempner.",
         "Eine Einkaufsliste nur mit Chips."
+      ],
+      "ideas": [
+        "Eine Sprachnachricht voller Schmatzen.",
+        "Ein Herz an den Vermieter.",
+        "Zwölf Fotos von einem Ausschlag.",
+        "Gute Nacht an die ganze Firma.",
+        "Lästern direkt an die Person.",
+        "Meine Kontonummer.",
+        "Ein sehr nahes Selfie.",
+        "Wo ist meine große Unterhose?",
+        "Einen Tanzsticker zur Unzeit.",
+        "Neunmal nur den Buchstaben k.",
+        "Ein Rezept für Haferkekse.",
+        "Bis gleich im Bett."
       ]
     },
     "pt-BR": {
@@ -876,6 +2374,20 @@
         "Uma foto do meu cotovelo.",
         "Te amo, para o encanador.",
         "Uma lista de compras só com salgadinho."
+      ],
+      "ideas": [
+        "Um áudio eu mastigando.",
+        "Um coração pro dono do imóvel.",
+        "Doze fotos de uma alergia.",
+        "Boa noite pra empresa toda.",
+        "Fofoca pra própria pessoa.",
+        "Os dados do meu banco.",
+        "Uma selfie colada na cara.",
+        "Cadê minha cueca grande?",
+        "Figurinha dançando em hora errada.",
+        "Nove letras k seguidas.",
+        "Uma receita de bolo de fubá.",
+        "Te espero na cama."
       ]
     }
   },
@@ -887,6 +2399,20 @@
         "Catching a falling glass.",
         "Running for the bus and making it.",
         "A medal for turning up."
+      ],
+      "ideas": [
+        "Third place in a sack race.",
+        "A full length of the pool once.",
+        "Walking up all the stairs.",
+        "Scoring an own goal with style.",
+        "Ten keepie-uppies, in a dream.",
+        "A cartwheel in 2009.",
+        "Winning at mini golf.",
+        "Jumping over a puddle.",
+        "Holding a plank for a whole advert.",
+        "Carrying all the shopping at once.",
+        "A skipping rope, briefly.",
+        "Chess. It counts."
       ]
     },
     "de": {
@@ -895,6 +2421,20 @@
         "Ein fallendes Glas gefangen.",
         "Den Bus noch erwischt.",
         "Eine Urkunde fürs Erscheinen."
+      ],
+      "ideas": [
+        "Dritter im Sackhüpfen.",
+        "Einmal eine ganze Bahn geschwommen.",
+        "Alle Treppen zu Fuß geschafft.",
+        "Ein elegantes Eigentor.",
+        "Zehnmal den Ball hochgehalten.",
+        "Ein Rad, vor vielen Jahren.",
+        "Ein Sieg beim Minigolf.",
+        "Über eine Pfütze gesprungen.",
+        "Unterarmstütz eine Werbung lang.",
+        "Den ganzen Einkauf auf einmal.",
+        "Kurz Seil gesprungen.",
+        "Schach. Das zählt."
       ]
     },
     "pt-BR": {
@@ -903,6 +2443,20 @@
         "Peguei um copo no ar.",
         "Corri atrás do ônibus e alcancei.",
         "Uma medalha de participação."
+      ],
+      "ideas": [
+        "Terceiro na corrida de saco.",
+        "Atravessei a piscina uma vez.",
+        "Subi a escada toda.",
+        "Um gol contra com estilo.",
+        "Dez embaixadinhas.",
+        "Uma estrela, há muitos anos.",
+        "Ganhei no minigolfe.",
+        "Pulei uma poça.",
+        "Prancha durante um comercial.",
+        "Levei todas as compras de uma vez.",
+        "Pulei corda por um instante.",
+        "Xadrez. Conta, sim."
       ]
     }
   },
@@ -910,22 +2464,78 @@
     "id": "smell",
     "en": {
       "question": "Which odd smell do you secretly like?",
-      "decoys": ["New tennis balls.", "The inside of a hardware shop.", "Petrol, for one second."]
+      "decoys": ["New tennis balls.", "The inside of a hardware shop.", "Petrol, for one second."],
+      "ideas": [
+        "Freshly printed paper.",
+        "A new shower curtain.",
+        "Matches just blown out.",
+        "The dog's paws.",
+        "Sunscreen in winter.",
+        "Old cellars.",
+        "Marker pens.",
+        "Rubber boots.",
+        "A car park after rain.",
+        "My own pillow.",
+        "The swimming baths.",
+        "A hairdresser's shop."
+      ]
     },
     "de": {
       "question": "Welchen seltsamen Geruch magst du heimlich?",
-      "decoys": ["Neue Tennisbälle.", "Den Baumarkt.", "Benzin, eine Sekunde lang."]
+      "decoys": ["Neue Tennisbälle.", "Den Baumarkt.", "Benzin, eine Sekunde lang."],
+      "ideas": [
+        "Frisch bedrucktes Papier.",
+        "Neuer Duschvorhang.",
+        "Ausgepustete Streichhölzer.",
+        "Hundepfoten.",
+        "Sonnencreme im Winter.",
+        "Alte Keller.",
+        "Filzstifte.",
+        "Gummistiefel.",
+        "Parkhaus nach Regen.",
+        "Mein eigenes Kissen.",
+        "Chlor im Hallenbad.",
+        "Friseursalon."
+      ]
     },
     "pt-BR": {
       "question": "Que cheiro esquisito você secretamente adora?",
-      "decoys": ["Bolinhas de tênis novas.", "Loja de ferragens.", "Gasolina, só por um segundo."]
+      "decoys": ["Bolinhas de tênis novas.", "Loja de ferragens.", "Gasolina, só por um segundo."],
+      "ideas": [
+        "Papel recém-impresso.",
+        "Cortina de banheiro nova.",
+        "Fósforo recém-apagado.",
+        "Patinha de cachorro.",
+        "Protetor solar no inverno.",
+        "Porão antigo.",
+        "Pincel atômico.",
+        "Bota de borracha.",
+        "Estacionamento depois da chuva.",
+        "Meu próprio travesseiro.",
+        "Cloro de piscina.",
+        "Cheiro de salão."
+      ]
     }
   },
   {
     "id": "meeting",
     "en": {
       "question": "What do you do during a boring call?",
-      "decoys": ["I draw cubes.", "I clean my keyboard with a fork.", "I nod at random."]
+      "decoys": ["I draw cubes.", "I clean my keyboard with a fork.", "I nod at random."],
+      "ideas": [
+        "I plan my holiday.",
+        "I paint my nails.",
+        "I hang up laundry, muted.",
+        "I write my shopping list.",
+        "I stare at my own little window.",
+        "I make a sandwich.",
+        "I spin the chair.",
+        "I say great point twice.",
+        "I play with the dog's ears.",
+        "I count how often someone says so.",
+        "I clip my toenails.",
+        "I close my eyes professionally."
+      ]
     },
     "de": {
       "question": "Was machst du während eines langweiligen Anrufs?",
@@ -933,11 +2543,39 @@
         "Ich male Würfel.",
         "Ich reinige die Tastatur mit einer Gabel.",
         "Ich nicke nach Zufall."
+      ],
+      "ideas": [
+        "Ich plane den Urlaub.",
+        "Ich lackiere die Nägel.",
+        "Ich hänge stumm Wäsche auf.",
+        "Ich schreibe den Einkaufszettel.",
+        "Ich betrachte mein eigenes Bild.",
+        "Ich schmiere ein Brot.",
+        "Ich drehe mich im Stuhl.",
+        "Ich sage zweimal: guter Punkt.",
+        "Ich kraule den Hund.",
+        "Ich zähle die Ähms.",
+        "Ich schneide Fußnägel.",
+        "Ich döse professionell."
       ]
     },
     "pt-BR": {
       "question": "O que você faz numa chamada chata?",
-      "decoys": ["Desenho cubos.", "Limpo o teclado com um garfo.", "Balanço a cabeça ao acaso."]
+      "decoys": ["Desenho cubos.", "Limpo o teclado com um garfo.", "Balanço a cabeça ao acaso."],
+      "ideas": [
+        "Planejo as férias.",
+        "Pinto as unhas.",
+        "Estendo roupa no mudo.",
+        "Faço a lista do mercado.",
+        "Fico me olhando na câmera.",
+        "Faço um sanduíche.",
+        "Fico girando na cadeira.",
+        "Falo ótimo ponto duas vezes.",
+        "Brinco com o cachorro.",
+        "Conto quantos né falam.",
+        "Corto a unha do pé.",
+        "Cochilo com cara séria."
+      ]
     }
   },
   {
@@ -948,6 +2586,20 @@
         "My first mobile phone.",
         "A sock with more hole than sock.",
         "The pan that survived everything."
+      ],
+      "ideas": [
+        "My school pencil case.",
+        "A mug with no handle.",
+        "My lucky underpants.",
+        "A charger from 2004.",
+        "The chair nobody may sit on.",
+        "My first driving licence photo.",
+        "A tin of mystery screws.",
+        "The blanket with the hole.",
+        "An unbroken phone case.",
+        "My bicycle with one brake.",
+        "A very old jar of spice.",
+        "My festival wristbands."
       ]
     },
     "de": {
@@ -956,6 +2608,20 @@
         "Mein erstes Handy.",
         "Eine Socke mit mehr Loch als Socke.",
         "Die Pfanne, die alles überlebt hat."
+      ],
+      "ideas": [
+        "Mein Federmäppchen.",
+        "Eine Tasse ohne Henkel.",
+        "Meine Glücksunterhose.",
+        "Ein Ladegerät von 2004.",
+        "Der Stuhl, auf den niemand darf.",
+        "Mein erstes Führerscheinfoto.",
+        "Eine Dose voller Schrauben.",
+        "Die Decke mit dem Loch.",
+        "Meine alte Handyhülle.",
+        "Mein Rad mit einer Bremse.",
+        "Ein uraltes Gewürzglas.",
+        "Meine Festivalbändchen."
       ]
     },
     "pt-BR": {
@@ -964,6 +2630,20 @@
         "Meu primeiro celular.",
         "Uma meia com mais furo que meia.",
         "A frigideira que sobreviveu a tudo."
+      ],
+      "ideas": [
+        "Meu estojo da escola.",
+        "Uma caneca sem asa.",
+        "Minha cueca da sorte.",
+        "Um carregador de 2004.",
+        "A cadeira em que ninguém senta.",
+        "A foto da primeira habilitação.",
+        "Uma lata de parafuso misterioso.",
+        "O cobertor furado.",
+        "A capinha velha do celular.",
+        "Minha bicicleta de um freio só.",
+        "Um tempero muito antigo.",
+        "Minhas pulseiras de show."
       ]
     }
   },
@@ -971,7 +2651,21 @@
     "id": "animal",
     "en": {
       "question": "Which animal behaves the most like you on Sunday?",
-      "decoys": ["A sloth with a remote.", "A raccoon in the cupboard.", "A cat on warm washing."]
+      "decoys": ["A sloth with a remote.", "A raccoon in the cupboard.", "A cat on warm washing."],
+      "ideas": [
+        "A bear in February.",
+        "A pigeon near chips.",
+        "A walrus on the sofa.",
+        "A hamster hoarding snacks.",
+        "An owl that stays up too long.",
+        "A snail going to the shop.",
+        "A panda eating lying down.",
+        "A goose with opinions.",
+        "A lizard in a sunny spot.",
+        "A koala that cannot be moved.",
+        "A dog waiting for the post.",
+        "A mole who avoids daylight."
+      ]
     },
     "de": {
       "question": "Welches Tier benimmt sich sonntags wie du?",
@@ -979,6 +2673,20 @@
         "Ein Faultier mit Fernbedienung.",
         "Ein Waschbär im Schrank.",
         "Eine Katze auf warmer Wäsche."
+      ],
+      "ideas": [
+        "Ein Bär im Februar.",
+        "Eine Taube bei den Pommes.",
+        "Ein Walross auf dem Sofa.",
+        "Ein Hamster mit vollen Backen.",
+        "Eine Eule ohne Schlaf.",
+        "Eine Schnecke auf dem Weg zum Laden.",
+        "Ein Panda, der liegend isst.",
+        "Eine Gans mit Meinung.",
+        "Eine Echse am Sonnenplatz.",
+        "Ein unbeweglicher Koala.",
+        "Ein Hund, der auf die Post wartet.",
+        "Ein lichtscheuer Maulwurf."
       ]
     },
     "pt-BR": {
@@ -987,6 +2695,20 @@
         "Uma preguiça com o controle remoto.",
         "Um guaxinim no armário.",
         "Um gato em cima de roupa quentinha."
+      ],
+      "ideas": [
+        "Um urso hibernando.",
+        "Um pombo perto da batata frita.",
+        "Uma morsa no sofá.",
+        "Um hamster estocando lanche.",
+        "Uma coruja sem sono.",
+        "Um caracol indo à padaria.",
+        "Um panda comendo deitado.",
+        "Um ganso cheio de opinião.",
+        "Um lagarto no sol.",
+        "Um coala que não sai do lugar.",
+        "Um cachorro esperando o carteiro.",
+        "Uma toupeira fugindo do dia."
       ]
     }
   },
@@ -998,6 +2720,20 @@
         "No meetings before breakfast.",
         "Everyone returns the trolley.",
         "Naps count as work."
+      ],
+      "ideas": [
+        "Every bus waits for the runner.",
+        "Crisps come in quieter bags.",
+        "Friday starts on Thursday.",
+        "No phone calls without warning.",
+        "Shops must have chairs.",
+        "Birthdays last a week.",
+        "Free cheese on Sundays.",
+        "Pockets in all clothing.",
+        "Silence on trains before nine.",
+        "Dogs must be introduced to me.",
+        "Nobody says let's circle back.",
+        "Rain only at night."
       ]
     },
     "de": {
@@ -1006,6 +2742,20 @@
         "Keine Termine vor dem Frühstück.",
         "Alle bringen den Einkaufswagen zurück.",
         "Nickerchen zählen als Arbeit."
+      ],
+      "ideas": [
+        "Busse müssen auf Rennende warten.",
+        "Chipstüten dürfen nicht knistern.",
+        "Freitag beginnt am Donnerstag.",
+        "Kein Anruf ohne Vorwarnung.",
+        "Jeder Laden braucht Stühle.",
+        "Geburtstage dauern eine Woche.",
+        "Sonntags Gratiskäse.",
+        "Taschen in jeder Kleidung.",
+        "Stille im Zug vor neun.",
+        "Jeder Hund wird mir vorgestellt.",
+        "„Lass uns darauf zurückkommen“ ist verboten.",
+        "Regen nur nachts."
       ]
     },
     "pt-BR": {
@@ -1014,6 +2764,20 @@
         "Nada de reunião antes do café.",
         "Todo mundo devolve o carrinho.",
         "Cochilo conta como trabalho."
+      ],
+      "ideas": [
+        "Ônibus tem que esperar quem corre.",
+        "Saco de salgadinho sem barulho.",
+        "Sexta começa na quinta.",
+        "Ligação só com aviso.",
+        "Toda loja com cadeira.",
+        "Aniversário dura uma semana.",
+        "Queijo grátis no domingo.",
+        "Bolso em toda roupa.",
+        "Silêncio no trem antes das nove.",
+        "Todo cachorro me é apresentado.",
+        "Proibido dizer vamos alinhar.",
+        "Chover só de noite."
       ]
     }
   },
@@ -1025,6 +2789,20 @@
         "I call them \"my friend\" forever.",
         "I wait for someone else to say it.",
         "I introduce someone else and hope."
+      ],
+      "ideas": [
+        "I say hey you, warmly.",
+        "I call them champ.",
+        "I peek at their phone.",
+        "I ask how to spell it.",
+        "I avoid names for years.",
+        "I mumble something with an a.",
+        "I hug them to buy time.",
+        "I search old chats later.",
+        "I guess, confidently and wrongly.",
+        "I point and say look who it is.",
+        "I suddenly get a phone call.",
+        "I call everyone love."
       ]
     },
     "de": {
@@ -1033,6 +2811,20 @@
         "Ich sage für immer „du“.",
         "Ich warte, bis ihn jemand anderes sagt.",
         "Ich stelle jemand anderen vor und hoffe."
+      ],
+      "ideas": [
+        "Ich sage herzlich: Na, du!",
+        "Ich sage Chef.",
+        "Ich linse auf ihr Handy.",
+        "Ich frage, wie man das schreibt.",
+        "Ich meide Namen jahrelang.",
+        "Ich nuschle etwas mit A.",
+        "Ich umarme, um Zeit zu gewinnen.",
+        "Ich suche heimlich alte Chats.",
+        "Ich rate selbstbewusst und falsch.",
+        "Ich rufe: Sieh an, wer da ist!",
+        "Plötzlich klingelt mein Handy.",
+        "Ich sage zu allen Schatz."
       ]
     },
     "pt-BR": {
@@ -1041,6 +2833,20 @@
         "Chamo de \"meu bem\" para sempre.",
         "Espero outra pessoa falar.",
         "Apresento outra pessoa e torço."
+      ],
+      "ideas": [
+        "Digo: e aí, sumido!",
+        "Chamo de campeão.",
+        "Espio o celular da pessoa.",
+        "Pergunto como se escreve.",
+        "Passo anos sem usar o nome.",
+        "Murmuro algo que começa com A.",
+        "Abraço pra ganhar tempo.",
+        "Caço conversa antiga depois.",
+        "Chuto com confiança e erro.",
+        "Falo: olha quem está aí!",
+        "De repente meu telefone toca.",
+        "Chamo todo mundo de querido."
       ]
     }
   },
@@ -1052,6 +2858,20 @@
         "Something I said in 2014.",
         "How long a day on Venus is.",
         "Whether fish get thirsty."
+      ],
+      "ideas": [
+        "If I locked the car.",
+        "A noise the radiator made.",
+        "Planning a shop I'll never open.",
+        "One more video about boats.",
+        "An argument I've already won.",
+        "The size of the universe.",
+        "A song with three words.",
+        "Where the socks go.",
+        "If I was rude to the baker.",
+        "My list of better comebacks.",
+        "Whether the cheese is still out.",
+        "Counting tomorrow's lost sleep."
       ]
     },
     "de": {
@@ -1060,6 +2880,20 @@
         "Ein Satz, den ich 2014 gesagt habe.",
         "Wie lang ein Tag auf der Venus ist.",
         "Ob Fische Durst haben."
+      ],
+      "ideas": [
+        "Ob das Auto zu ist.",
+        "Ein Geräusch in der Heizung.",
+        "Mein Laden, den es nie geben wird.",
+        "Noch ein Video über Boote.",
+        "Ein längst gewonnener Streit.",
+        "Die Größe des Weltalls.",
+        "Ein Lied aus drei Wörtern.",
+        "Wohin die Socken verschwinden.",
+        "Ob ich zum Bäcker unhöflich war.",
+        "Bessere Antworten von heute.",
+        "Ob der Käse noch draußen liegt.",
+        "Wie wenig Schlaf noch bleibt."
       ]
     },
     "pt-BR": {
@@ -1068,6 +2902,20 @@
         "Uma coisa que eu disse em 2014.",
         "Quanto dura um dia em Vênus.",
         "Se peixe sente sede."
+      ],
+      "ideas": [
+        "Se tranquei o carro.",
+        "Um barulho no encanamento.",
+        "A loja que nunca vou abrir.",
+        "Mais um vídeo sobre barco.",
+        "Uma briga que já ganhei.",
+        "O tamanho do universo.",
+        "Uma música de três palavras.",
+        "Pra onde vão as meias.",
+        "Se fui grosso com o padeiro.",
+        "Respostas melhores pra dar.",
+        "Se o queijo ficou fora.",
+        "A conta das horas que sobram."
       ]
     }
   },
@@ -1075,11 +2923,39 @@
     "id": "club",
     "en": {
       "question": "What would a club that you founded be about?",
-      "decoys": ["Rating benches.", "Cancelling plans together.", "Very slow walking."]
+      "decoys": ["Rating benches.", "Cancelling plans together.", "Very slow walking."],
+      "ideas": [
+        "Testing sofas in shops.",
+        "Watching pigeons seriously.",
+        "Eating toast together.",
+        "Napping in public parks.",
+        "Judging doorbells.",
+        "Fixing nothing, discussing it.",
+        "Collecting funny road signs.",
+        "Leaving places early.",
+        "Smelling candles without buying.",
+        "Reading the ends of books.",
+        "Naming the neighbourhood cats.",
+        "Complaining about the weather."
+      ]
     },
     "de": {
       "question": "Worum ginge es in einem Verein, den du gründest?",
-      "decoys": ["Parkbänke bewerten.", "Gemeinsam Pläne absagen.", "Sehr langsames Spazieren."]
+      "decoys": ["Parkbänke bewerten.", "Gemeinsam Pläne absagen.", "Sehr langsames Spazieren."],
+      "ideas": [
+        "Sofas in Läden testen.",
+        "Ernsthaftes Taubengucken.",
+        "Gemeinsam Toast essen.",
+        "Nickerchen im Stadtpark.",
+        "Türklingeln bewerten.",
+        "Über Reparaturen nur reden.",
+        "Lustige Schilder sammeln.",
+        "Früh nach Hause gehen.",
+        "Kerzen schnuppern ohne Kauf.",
+        "Buchenden zuerst lesen.",
+        "Nachbarskatzen taufen.",
+        "Übers Wetter schimpfen."
+      ]
     },
     "pt-BR": {
       "question": "Sobre o que seria um clube fundado por você?",
@@ -1087,6 +2963,20 @@
         "Dar nota para bancos de praça.",
         "Cancelar planos em grupo.",
         "Caminhada bem devagar."
+      ],
+      "ideas": [
+        "Testar sofá em loja.",
+        "Observar pombo com seriedade.",
+        "Comer torrada em grupo.",
+        "Cochilar na praça.",
+        "Avaliar campainhas.",
+        "Falar de conserto sem consertar.",
+        "Colecionar placa engraçada.",
+        "Ir embora cedo.",
+        "Cheirar vela sem comprar.",
+        "Ler o final dos livros.",
+        "Dar nome aos gatos da rua.",
+        "Reclamar do tempo."
       ]
     }
   },
@@ -1098,6 +2988,20 @@
         "Moved one chair, then rested.",
         "Watched videos of people cleaning rugs.",
         "Started three hobbies."
+      ],
+      "ideas": [
+        "Stayed in pyjamas until Monday.",
+        "Bought a plant and named it.",
+        "Looked at flats I can't afford.",
+        "Cleaned one drawer for hours.",
+        "Ate breakfast three times.",
+        "Queued for a famous bun.",
+        "Lost an argument with a kettle.",
+        "Watched a whole series. Again.",
+        "Assembled a shelf, upside down.",
+        "Walked to the end of the road.",
+        "Slept through a birthday.",
+        "Told myself I'd go jogging."
       ]
     },
     "de": {
@@ -1106,6 +3010,20 @@
         "Einen Stuhl verrückt und mich ausgeruht.",
         "Videos von Teppichreinigungen geschaut.",
         "Drei Hobbys angefangen."
+      ],
+      "ideas": [
+        "Bis Montag im Schlafanzug.",
+        "Eine Pflanze gekauft und getauft.",
+        "Unbezahlbare Wohnungen angeschaut.",
+        "Stundenlang eine Schublade sortiert.",
+        "Dreimal gefrühstückt.",
+        "Für ein berühmtes Brötchen angestanden.",
+        "Den Kampf gegen den Wasserkocher verloren.",
+        "Eine ganze Serie. Schon wieder.",
+        "Ein Regal verkehrt herum gebaut.",
+        "Bis zum Ende der Straße gegangen.",
+        "Einen Geburtstag verschlafen.",
+        "Mir vorgenommen zu joggen."
       ]
     },
     "pt-BR": {
@@ -1114,6 +3032,20 @@
         "Mudei uma cadeira de lugar e descansei.",
         "Assisti a vídeos de gente lavando tapete.",
         "Comecei três hobbies."
+      ],
+      "ideas": [
+        "Fiquei de pijama até segunda.",
+        "Comprei uma planta e dei nome.",
+        "Olhei apartamento que não posso pagar.",
+        "Arrumei uma gaveta por horas.",
+        "Tomei café da manhã três vezes.",
+        "Peguei fila por um pãozinho famoso.",
+        "Briguei com um eletrodoméstico.",
+        "Revi uma série inteira.",
+        "Montei uma estante ao contrário.",
+        "Andei até o fim da rua.",
+        "Dormi num aniversário.",
+        "Prometi que ia correr."
       ]
     }
   },
@@ -1121,11 +3053,39 @@
     "id": "tidy",
     "en": {
       "question": "Where do you hide the mess when guests come?",
-      "decoys": ["In the oven.", "Under one very brave blanket.", "Behind the shower curtain."]
+      "decoys": ["In the oven.", "Under one very brave blanket.", "Behind the shower curtain."],
+      "ideas": [
+        "In the washing machine.",
+        "In one secret chair.",
+        "Under the bed, flattened.",
+        "In the bath, with the curtain shut.",
+        "In a bag marked later.",
+        "In the car boot.",
+        "Behind the sofa cushions.",
+        "In the spare room, door locked.",
+        "In the dishwasher, unwashed.",
+        "On the balcony under a sheet.",
+        "Inside my coat.",
+        "In the wardrobe, don't open it."
+      ]
     },
     "de": {
       "question": "Wohin verschwindet dein Chaos, wenn Besuch kommt?",
-      "decoys": ["In den Backofen.", "Unter eine sehr tapfere Decke.", "Hinter den Duschvorhang."]
+      "decoys": ["In den Backofen.", "Unter eine sehr tapfere Decke.", "Hinter den Duschvorhang."],
+      "ideas": [
+        "In der Waschmaschine.",
+        "Auf dem Geheimstuhl.",
+        "Plattgedrückt unterm Bett.",
+        "In der Wanne, Vorhang zu.",
+        "In einer Tüte namens Später.",
+        "Im Kofferraum.",
+        "Hinter den Sofakissen.",
+        "Im Gästezimmer, abgeschlossen.",
+        "Ungespült in der Spülmaschine.",
+        "Auf dem Balkon unterm Laken.",
+        "In meiner Jacke.",
+        "Im Schrank. Bloß nicht öffnen."
+      ]
     },
     "pt-BR": {
       "question": "Onde você esconde a bagunça quando chega visita?",
@@ -1133,6 +3093,20 @@
         "Dentro do forno.",
         "Embaixo de um cobertor muito corajoso.",
         "Atrás da cortina do chuveiro."
+      ],
+      "ideas": [
+        "Dentro da máquina de lavar.",
+        "Numa cadeira secreta.",
+        "Debaixo da cama, amassado.",
+        "Na banheira, com a cortina fechada.",
+        "Numa sacola chamada depois.",
+        "No porta-malas.",
+        "Atrás das almofadas.",
+        "No quartinho, trancado.",
+        "Sujo na lava-louça.",
+        "Na varanda sob um lençol.",
+        "Dentro do casaco.",
+        "No guarda-roupa. Não abra."
       ]
     }
   },
@@ -1144,6 +3118,20 @@
         "I am mid-sneeze.",
         "My eyes are taking a break.",
         "I don't know what to do with my hands."
+      ],
+      "ideas": [
+        "I have three chins.",
+        "I blink every time.",
+        "My smile looks like pain.",
+        "Half my head is missing.",
+        "I am chewing.",
+        "I look like a lost tourist.",
+        "My hair does its own thing.",
+        "I am always blurry.",
+        "Red eyes, pale face.",
+        "I'm pulling a face by accident.",
+        "I stand like a wooden spoon.",
+        "The thumb is in front."
       ]
     },
     "de": {
@@ -1152,6 +3140,20 @@
         "Ich niese gerade.",
         "Meine Augen machen Pause.",
         "Ich weiß nicht, wohin mit den Händen."
+      ],
+      "ideas": [
+        "Ich habe drei Kinne.",
+        "Ich blinzle jedes Mal.",
+        "Mein Lächeln wirkt schmerzhaft.",
+        "Der halbe Kopf fehlt.",
+        "Ich kaue gerade.",
+        "Ich sehe aus wie verirrt.",
+        "Die Haare machen, was sie wollen.",
+        "Ich bin immer unscharf.",
+        "Rote Augen, blasses Gesicht.",
+        "Ich ziehe aus Versehen Grimassen.",
+        "Ich stehe steif wie ein Kochlöffel.",
+        "Ein Daumen ist davor."
       ]
     },
     "pt-BR": {
@@ -1160,6 +3162,20 @@
         "Estou no meio de um espirro.",
         "Meus olhos tiraram folga.",
         "Não sei onde pôr as mãos."
+      ],
+      "ideas": [
+        "Apareço com três queixos.",
+        "Pisco toda vez.",
+        "Meu sorriso parece dor.",
+        "Metade da cabeça sumiu.",
+        "Estou mastigando.",
+        "Pareço um turista perdido.",
+        "O cabelo faz o que quer.",
+        "Saio sempre tremido.",
+        "Olho vermelho, cara pálida.",
+        "Faço careta sem querer.",
+        "Fico duro igual um poste.",
+        "Tem um dedo na frente."
       ]
     }
   },
@@ -1167,7 +3183,21 @@
     "id": "shop",
     "en": {
       "question": "What do you always come home with from the supermarket?",
-      "decoys": ["More garlic.", "A plant I cannot keep alive.", "Everything except the milk."]
+      "decoys": ["More garlic.", "A plant I cannot keep alive.", "Everything except the milk."],
+      "ideas": [
+        "Snacks I did not plan.",
+        "A third bottle of soy sauce.",
+        "Bananas that will go brown.",
+        "A candle.",
+        "Bread, when I have bread.",
+        "Something from the middle aisle.",
+        "Fancy cheese.",
+        "Yet another sponge.",
+        "Ice cream that melts in the car.",
+        "A magazine with puzzles.",
+        "Regret.",
+        "No bag, so a new bag."
+      ]
     },
     "de": {
       "question": "Was bringst du immer vom Supermarkt mit?",
@@ -1175,11 +3205,39 @@
         "Noch mehr Knoblauch.",
         "Eine Pflanze, die nicht überleben wird.",
         "Alles außer Milch."
+      ],
+      "ideas": [
+        "Ungeplante Snacks.",
+        "Die dritte Flasche Sojasoße.",
+        "Bananen, die braun werden.",
+        "Eine Kerze.",
+        "Brot, obwohl Brot da ist.",
+        "Etwas vom Aktionstisch.",
+        "Teuren Käse.",
+        "Noch einen Schwamm.",
+        "Eis, das im Auto schmilzt.",
+        "Ein Rätselheft.",
+        "Reue.",
+        "Eine neue Tasche, mal wieder."
       ]
     },
     "pt-BR": {
       "question": "O que você sempre traz do mercado sem querer?",
-      "decoys": ["Mais alho.", "Uma planta que vai morrer comigo.", "Tudo, menos o leite."]
+      "decoys": ["Mais alho.", "Uma planta que vai morrer comigo.", "Tudo, menos o leite."],
+      "ideas": [
+        "Lanche que não estava na lista.",
+        "O terceiro vidro de shoyu.",
+        "Banana que vai passar.",
+        "Uma vela.",
+        "Pão, tendo pão em casa.",
+        "Algo da banca de promoção.",
+        "Um queijo chique.",
+        "Mais uma esponja.",
+        "Sorvete que derrete no carro.",
+        "Uma revista de palavra cruzada.",
+        "Arrependimento.",
+        "Outra sacola, porque esqueci."
+      ]
     }
   },
   {
@@ -1190,6 +3248,20 @@
         "I finished a lip balm.",
         "My bin lid closes perfectly.",
         "I have been to a very big car park."
+      ],
+      "ideas": [
+        "I guessed the exact price.",
+        "I got all green lights.",
+        "I used up a whole pen.",
+        "I threw paper into the bin.",
+        "I woke before my alarm.",
+        "I have a very long receipt.",
+        "I grew one tomato.",
+        "I know the bus driver's name.",
+        "My password has a symbol.",
+        "I ate something with kale.",
+        "I assembled a lamp.",
+        "I once saw a minor celebrity's car."
       ]
     },
     "de": {
@@ -1198,6 +3270,20 @@
         "Ich habe einen Lippenpflegestift aufgebraucht.",
         "Mein Mülleimerdeckel schließt perfekt.",
         "Ich war auf einem riesigen Parkplatz."
+      ],
+      "ideas": [
+        "Ich habe den Preis genau erraten.",
+        "Ich hatte nur grüne Ampeln.",
+        "Ich habe einen Stift leer geschrieben.",
+        "Ich habe den Papierkorb getroffen.",
+        "Ich war vor dem Wecker wach.",
+        "Mein Kassenbon war riesig.",
+        "Ich habe eine Tomate gezogen.",
+        "Ich kenne den Busfahrer mit Namen.",
+        "Mein Passwort hat Sonderzeichen.",
+        "Ich habe Grünkohl gegessen.",
+        "Ich habe eine Lampe montiert.",
+        "Ich sah mal das Auto eines Promis."
       ]
     },
     "pt-BR": {
@@ -1206,6 +3292,20 @@
         "Terminei um protetor labial inteiro.",
         "A tampa da minha lixeira fecha perfeitamente.",
         "Já estive num estacionamento enorme."
+      ],
+      "ideas": [
+        "Acertei o preço certinho.",
+        "Peguei todos os sinais verdes.",
+        "Gastei uma caneta até o fim.",
+        "Acertei o papel no lixo.",
+        "Acordei antes do despertador.",
+        "Ganhei um cupom enorme.",
+        "Colhi um tomate.",
+        "Sei o nome do motorista do ônibus.",
+        "Minha senha tem símbolo.",
+        "Comi couve sem reclamar.",
+        "Montei um abajur.",
+        "Vi o carro de um famoso."
       ]
     }
   },
@@ -1217,6 +3317,20 @@
         "I stretched and needed a lie down.",
         "I spent an hour choosing the music.",
         "The swing ball hit me."
+      ],
+      "ideas": [
+        "I fell off the treadmill politely.",
+        "I couldn't walk for two days.",
+        "I copied someone and regretted it.",
+        "My trousers split.",
+        "I only used the vending machine.",
+        "I got stuck under the bar.",
+        "I did one and counted ten.",
+        "I took a selfie and left.",
+        "I lay on the mat thinking.",
+        "I pulled a muscle yawning.",
+        "A ball escaped and hit a stranger.",
+        "I joined and never went."
       ]
     },
     "de": {
@@ -1225,6 +3339,20 @@
         "Ich habe mich gedehnt und musste mich hinlegen.",
         "Ich habe eine Stunde lang Musik ausgesucht.",
         "Der eigene Ball hat mich getroffen."
+      ],
+      "ideas": [
+        "Ich fiel höflich vom Laufband.",
+        "Zwei Tage konnte ich kaum gehen.",
+        "Ich habe jemanden nachgemacht, Fehler.",
+        "Die Hose ist geplatzt.",
+        "Ich war nur am Automaten.",
+        "Ich klemmte unter der Stange.",
+        "Eins gemacht, zehn gezählt.",
+        "Ein Selfie, dann heim.",
+        "Ich lag auf der Matte und dachte nach.",
+        "Zerrung beim Gähnen.",
+        "Mein Ball traf einen Fremden.",
+        "Angemeldet und nie hingegangen."
       ]
     },
     "pt-BR": {
@@ -1233,6 +3361,20 @@
         "Me alonguei e precisei deitar.",
         "Passei uma hora escolhendo a música.",
         "Levei uma bolada da minha própria bola."
+      ],
+      "ideas": [
+        "Caí da esteira com elegância.",
+        "Fiquei dois dias sem andar direito.",
+        "Imitei alguém e me arrependi.",
+        "A calça rasgou.",
+        "Só usei a máquina de lanche.",
+        "Fiquei preso debaixo da barra.",
+        "Fiz uma e contei dez.",
+        "Tirei uma foto e fui embora.",
+        "Fiquei deitado no colchonete.",
+        "Distendi um músculo bocejando.",
+        "A bola fugiu e acertou um estranho.",
+        "Me matriculei e nunca fui."
       ]
     }
   },
@@ -1244,6 +3386,20 @@
         "I was petting a stranger's dog.",
         "My other shoe had plans.",
         "I left early and took a shortcut."
+      ],
+      "ideas": [
+        "I put my jumper on backwards twice.",
+        "The lift stopped on every floor.",
+        "I couldn't stop watching a crane.",
+        "My bike had a flat tyre.",
+        "I went back to check the iron.",
+        "I took the bus the wrong way.",
+        "I fell asleep in my coat.",
+        "A cat sat on me.",
+        "I was finishing a level.",
+        "My neighbour wanted to chat.",
+        "I trusted the old clock.",
+        "The keys were in the fridge."
       ]
     },
     "de": {
@@ -1252,6 +3408,20 @@
         "Ich habe einen fremden Hund gestreichelt.",
         "Mein zweiter Schuh hatte andere Pläne.",
         "Ich bin früh los und habe abgekürzt."
+      ],
+      "ideas": [
+        "Der Pulli war zweimal falsch herum.",
+        "Der Aufzug hielt überall.",
+        "Ich musste einem Kran zusehen.",
+        "Mein Rad hatte einen Platten.",
+        "Ich musste das Bügeleisen prüfen.",
+        "Ich saß im Bus in die Gegenrichtung.",
+        "Ich schlief in der Jacke ein.",
+        "Eine Katze saß auf mir.",
+        "Ich musste das Level beenden.",
+        "Die Nachbarin wollte quatschen.",
+        "Ich glaubte der alten Uhr.",
+        "Die Schlüssel lagen im Kühlschrank."
       ]
     },
     "pt-BR": {
@@ -1260,6 +3430,20 @@
         "Fiz carinho no cachorro de um desconhecido.",
         "Meu outro pé de sapato sumiu.",
         "Saí cedo e peguei um atalho."
+      ],
+      "ideas": [
+        "Vesti a blusa ao contrário duas vezes.",
+        "O elevador parou em todo andar.",
+        "Fiquei vendo um guindaste.",
+        "O pneu da bicicleta furou.",
+        "Voltei pra conferir o ferro.",
+        "Peguei o ônibus no sentido errado.",
+        "Dormi de casaco.",
+        "Um gato sentou em mim.",
+        "Estava terminando uma fase.",
+        "A vizinha puxou conversa.",
+        "Confiei no relógio atrasado.",
+        "A chave estava na geladeira."
       ]
     }
   },
@@ -1267,7 +3451,21 @@
     "id": "toddler",
     "en": {
       "question": "What makes you as grumpy as a toddler?",
-      "decoys": ["Being hungry at five.", "Wet sleeves.", "Someone else choosing the seat."]
+      "decoys": ["Being hungry at five.", "Wet sleeves.", "Someone else choosing the seat."],
+      "ideas": [
+        "Slow walkers.",
+        "Tags that scratch my neck.",
+        "Running out of battery.",
+        "Waiting for food.",
+        "Being woken from a nap.",
+        "A lost game of cards.",
+        "Stepping in water in socks.",
+        "Someone eating my last bite.",
+        "Too much sun in my eyes.",
+        "A straw that won't go in.",
+        "Being told to calm down.",
+        "Itchy jumpers."
+      ]
     },
     "de": {
       "question": "Was macht dich so quengelig wie ein Kleinkind?",
@@ -1275,26 +3473,96 @@
         "Hunger um fünf Uhr.",
         "Nasse Ärmel.",
         "Wenn jemand anderes meinen Platz aussucht."
+      ],
+      "ideas": [
+        "Langsame Fußgänger.",
+        "Kratzende Etiketten.",
+        "Leerer Akku.",
+        "Aufs Essen warten.",
+        "Aus dem Schläfchen geweckt werden.",
+        "Beim Kartenspielen verlieren.",
+        "Mit Socken in die Pfütze treten.",
+        "Jemand isst meinen letzten Bissen.",
+        "Sonne in den Augen.",
+        "Ein Strohhalm, der nicht reingeht.",
+        "„Beruhig dich“ zu hören.",
+        "Kratzige Pullover."
       ]
     },
     "pt-BR": {
       "question": "O que te deixa birrento como uma criança pequena?",
-      "decoys": ["Fome no fim da tarde.", "Manga molhada.", "Outra pessoa escolher meu lugar."]
+      "decoys": ["Fome no fim da tarde.", "Manga molhada.", "Outra pessoa escolher meu lugar."],
+      "ideas": [
+        "Gente andando devagar.",
+        "Etiqueta pinicando.",
+        "Bateria acabando.",
+        "Esperar a comida.",
+        "Ser acordado do cochilo.",
+        "Perder no baralho.",
+        "Pisar no molhado de meia.",
+        "Comerem minha última garfada.",
+        "Sol na cara.",
+        "Canudo que não entra.",
+        "Alguém mandando eu me acalmar.",
+        "Blusa que coça."
+      ]
     }
   },
   {
     "id": "tech",
     "en": {
       "question": "Which machine do you treat as your enemy?",
-      "decoys": ["The printer.", "The parking meter.", "The self-checkout."]
+      "decoys": ["The printer.", "The parking meter.", "The self-checkout."],
+      "ideas": [
+        "The TV remote.",
+        "The washing machine door.",
+        "The coffee machine.",
+        "My alarm clock.",
+        "The ticket machine.",
+        "The lift.",
+        "My own laptop fan.",
+        "The Wi-Fi box.",
+        "Automatic taps.",
+        "The hand dryer.",
+        "The vending machine.",
+        "The thermostat."
+      ]
     },
     "de": {
       "question": "Welches Gerät ist dein Erzfeind?",
-      "decoys": ["Der Drucker.", "Der Parkautomat.", "Die Selbstbedienungskasse."]
+      "decoys": ["Der Drucker.", "Der Parkautomat.", "Die Selbstbedienungskasse."],
+      "ideas": [
+        "Die Fernbedienung.",
+        "Die Waschmaschinentür.",
+        "Die Kaffeemaschine.",
+        "Mein Wecker.",
+        "Der Fahrkartenautomat.",
+        "Der Aufzug.",
+        "Der Lüfter meines Laptops.",
+        "Der Router.",
+        "Sensor-Wasserhähne.",
+        "Der Händetrockner.",
+        "Der Snackautomat.",
+        "Das Thermostat."
+      ]
     },
     "pt-BR": {
       "question": "Qual aparelho é seu inimigo declarado?",
-      "decoys": ["A impressora.", "O parquímetro.", "O caixa de autoatendimento."]
+      "decoys": ["A impressora.", "O parquímetro.", "O caixa de autoatendimento."],
+      "ideas": [
+        "O controle remoto.",
+        "A porta da máquina de lavar.",
+        "A cafeteira.",
+        "O despertador.",
+        "A máquina de bilhetes.",
+        "O elevador.",
+        "A ventoinha do notebook.",
+        "O roteador.",
+        "Torneira automática.",
+        "O secador de mãos.",
+        "A máquina de salgadinho.",
+        "O ar-condicionado."
+      ]
     }
   },
   {
@@ -1305,6 +3573,20 @@
         "I filled in a form.",
         "I waited for a bus, and it came.",
         "I washed one plate for hours."
+      ],
+      "ideas": [
+        "I was looking for a parking space.",
+        "I sorted paper clips.",
+        "I went to work, then woke for work.",
+        "I bought bread.",
+        "I brushed a very long rug.",
+        "I replied to one email.",
+        "I stood in a beige room.",
+        "I read a bus timetable.",
+        "I lost a button and found it.",
+        "I peeled potatoes.",
+        "I queued at the post office.",
+        "I charged my phone."
       ]
     },
     "de": {
@@ -1313,6 +3595,20 @@
         "Ich habe ein Formular ausgefüllt.",
         "Ich habe auf den Bus gewartet, und er kam.",
         "Ich habe stundenlang einen Teller gespült."
+      ],
+      "ideas": [
+        "Ich suchte einen Parkplatz.",
+        "Ich sortierte Büroklammern.",
+        "Ich ging arbeiten und wachte dazu auf.",
+        "Ich kaufte Brot.",
+        "Ich bürstete einen endlosen Teppich.",
+        "Ich beantwortete eine Mail.",
+        "Ich stand in einem beigen Raum.",
+        "Ich las einen Fahrplan.",
+        "Ich verlor einen Knopf und fand ihn.",
+        "Ich schälte Kartoffeln.",
+        "Ich stand bei der Post an.",
+        "Ich lud mein Handy."
       ]
     },
     "pt-BR": {
@@ -1321,6 +3617,20 @@
         "Preenchi um formulário.",
         "Esperei um ônibus e ele veio.",
         "Lavei um prato por horas."
+      ],
+      "ideas": [
+        "Eu procurava vaga.",
+        "Eu separava clipes.",
+        "Sonhei que trabalhava e fui trabalhar.",
+        "Eu comprava pão.",
+        "Eu escovava um tapete sem fim.",
+        "Eu respondia um e-mail.",
+        "Eu ficava numa sala bege.",
+        "Eu lia o horário do ônibus.",
+        "Perdi um botão e achei.",
+        "Eu descascava batata.",
+        "Eu pegava fila no correio.",
+        "Eu carregava o celular."
       ]
     }
   },
@@ -1332,6 +3642,20 @@
         "That I peel oranges beautifully.",
         "That I have a trustworthy chin.",
         "That my handwriting looks expensive."
+      ],
+      "ideas": [
+        "That I have nice earlobes.",
+        "That my soup was almost good.",
+        "That I park like a professional.",
+        "That I'm good with plants.",
+        "That I smell of biscuits.",
+        "That my laugh is catching.",
+        "That my socks are bold.",
+        "That I look well rested.",
+        "That I whistle in tune.",
+        "That I'm a calm driver.",
+        "That my emails are clear.",
+        "That I wrap presents nicely."
       ]
     },
     "de": {
@@ -1340,6 +3664,20 @@
         "Dass ich wunderschön Orangen schäle.",
         "Dass mein Kinn vertrauenswürdig ist.",
         "Dass meine Schrift teuer aussieht."
+      ],
+      "ideas": [
+        "Dass ich schöne Ohrläppchen habe.",
+        "Dass meine Suppe fast gut war.",
+        "Dass ich wie ein Profi parke.",
+        "Dass ich ein Händchen für Pflanzen habe.",
+        "Dass ich nach Keksen rieche.",
+        "Dass mein Lachen ansteckt.",
+        "Dass meine Socken mutig sind.",
+        "Dass ich ausgeschlafen aussehe.",
+        "Dass ich sauber pfeife.",
+        "Dass ich ruhig fahre.",
+        "Dass meine Mails verständlich sind.",
+        "Dass ich schön einpacke."
       ]
     },
     "pt-BR": {
@@ -1348,6 +3686,20 @@
         "Que descasco laranja lindamente.",
         "Que tenho um queixo confiável.",
         "Que minha letra parece cara."
+      ],
+      "ideas": [
+        "Que minhas orelhas são bonitas.",
+        "Que minha sopa estava quase boa.",
+        "Que estaciono como profissional.",
+        "Que tenho mão boa pra planta.",
+        "Que tenho cheiro de biscoito.",
+        "Que minha risada contagia.",
+        "Que minhas meias são ousadas.",
+        "Que estou com cara de descansado.",
+        "Que assobio afinado.",
+        "Que dirijo com calma.",
+        "Que meus e-mails são claros.",
+        "Que embrulho presente bem."
       ]
     }
   },
@@ -1355,11 +3707,39 @@
     "id": "garden",
     "en": {
       "question": "What is growing in your home that you did not plant?",
-      "decoys": ["A potato with ambitions.", "A pile of post.", "Something green on the sponge."]
+      "decoys": ["A potato with ambitions.", "A pile of post.", "Something green on the sponge."],
+      "ideas": [
+        "Mould with a personality.",
+        "An onion sprouting in the dark.",
+        "A mountain of unread mail.",
+        "A pile on the chair.",
+        "A mushroom in the bathroom.",
+        "Dust balls the size of pets.",
+        "Something in the old teapot.",
+        "A collection of spare chargers.",
+        "Weeds, very confident ones.",
+        "A forgotten avocado stone.",
+        "Cobwebs, fully furnished.",
+        "A beard on the cheese."
+      ]
     },
     "de": {
       "question": "Was wächst bei dir, das du nie gepflanzt hast?",
-      "decoys": ["Eine Kartoffel mit Ehrgeiz.", "Ein Stapel Post.", "Etwas Grünes am Schwamm."]
+      "decoys": ["Eine Kartoffel mit Ehrgeiz.", "Ein Stapel Post.", "Etwas Grünes am Schwamm."],
+      "ideas": [
+        "Schimmel mit Charakter.",
+        "Eine austreibende Zwiebel.",
+        "Ein Berg ungelesener Briefe.",
+        "Der Kleiderberg auf dem Stuhl.",
+        "Ein Pilz im Bad.",
+        "Wollmäuse in Haustiergröße.",
+        "Etwas in der alten Teekanne.",
+        "Eine Kabelkolonie.",
+        "Sehr selbstbewusstes Unkraut.",
+        "Ein vergessener Avocadokern.",
+        "Möblierte Spinnweben.",
+        "Ein Bart auf dem Käse."
+      ]
     },
     "pt-BR": {
       "question": "O que cresce na sua casa sem você ter plantado?",
@@ -1367,6 +3747,20 @@
         "Uma batata cheia de planos.",
         "Uma pilha de cartas.",
         "Uma coisa verde na esponja."
+      ],
+      "ideas": [
+        "Um mofo com personalidade.",
+        "Uma cebola brotando no escuro.",
+        "Uma montanha de cartas.",
+        "A pilha de roupa na cadeira.",
+        "Um cogumelo no banheiro.",
+        "Tufos de pó do tamanho de um bicho.",
+        "Alguma coisa no bule velho.",
+        "Uma colônia de carregadores.",
+        "Um mato muito confiante.",
+        "Um caroço de abacate esquecido.",
+        "Teias com mobília.",
+        "Uma barba no queijo."
       ]
     }
   },
@@ -1378,6 +3772,20 @@
         "The one who goes back for snacks.",
         "The one who says it's probably nothing.",
         "The one asleep until the credits."
+      ],
+      "ideas": [
+        "The one who trips at once.",
+        "The one filming instead of running.",
+        "The calm expert nobody believes.",
+        "The one who packs far too much.",
+        "The loud one who panics.",
+        "The hero's friend with the snacks.",
+        "The one who says split up.",
+        "The neighbour on the news.",
+        "The driver who never stops talking.",
+        "The one stuck in the lift.",
+        "The dog's personal bodyguard.",
+        "The one who misses it all."
       ]
     },
     "de": {
@@ -1386,6 +3794,20 @@
         "Wer wegen der Snacks zurückläuft.",
         "Wer sagt, das sei bestimmt nichts.",
         "Wer bis zum Abspann schläft."
+      ],
+      "ideas": [
+        "Die Person, die sofort stolpert.",
+        "Wer filmt, statt wegzurennen.",
+        "Der Experte, dem keiner glaubt.",
+        "Wer viel zu viel einpackt.",
+        "Wer laut in Panik gerät.",
+        "Der Kumpel mit dem Proviant.",
+        "Wer sagt: Wir trennen uns!",
+        "Die Nachbarin im Interview.",
+        "Der Fahrer, der ständig quasselt.",
+        "Wer im Aufzug festsitzt.",
+        "Der Leibwächter des Hundes.",
+        "Wer alles verpasst."
       ]
     },
     "pt-BR": {
@@ -1394,6 +3816,20 @@
         "Quem volta para buscar os petiscos.",
         "Quem diz que não deve ser nada.",
         "Quem dorme até os créditos."
+      ],
+      "ideas": [
+        "Quem tropeça logo de cara.",
+        "Quem filma em vez de correr.",
+        "O especialista que ninguém ouve.",
+        "Quem leva mala demais.",
+        "Quem grita em pânico.",
+        "O amigo com os lanches.",
+        "Quem sugere se separar.",
+        "O vizinho dando entrevista.",
+        "O motorista que não para de falar.",
+        "Quem fica preso no elevador.",
+        "O guarda-costas do cachorro.",
+        "Quem perde tudo."
       ]
     }
   },
@@ -1405,6 +3841,20 @@
         "Changing the toilet roll.",
         "Laughing at the same story again.",
         "Knowing where the scissors are."
+      ],
+      "ideas": [
+        "Replacing the bin bag.",
+        "Booking everything.",
+        "Refilling the water jug.",
+        "Remembering birthdays.",
+        "Holding doors.",
+        "Closing the cupboards.",
+        "Unloading the dishwasher.",
+        "Charging the shared speaker.",
+        "Buying the milk.",
+        "Cleaning the hairbrush.",
+        "Washing the tea towels.",
+        "Telling people about spinach in teeth."
       ]
     },
     "de": {
@@ -1413,6 +3863,20 @@
         "Für neues Klopapier.",
         "Fürs erneute Lachen über dieselbe Geschichte.",
         "Dafür, zu wissen, wo die Schere ist."
+      ],
+      "ideas": [
+        "Die neue Mülltüte einlegen.",
+        "Alles buchen.",
+        "Den Wasserkrug auffüllen.",
+        "An Geburtstage denken.",
+        "Türen aufhalten.",
+        "Schränke zumachen.",
+        "Spülmaschine ausräumen.",
+        "Die Box aufladen.",
+        "Milch kaufen.",
+        "Die Haarbürste säubern.",
+        "Geschirrtücher waschen.",
+        "Auf Spinat im Zahn hinweisen."
       ]
     },
     "pt-BR": {
@@ -1421,6 +3885,20 @@
         "Trocar o rolo de papel higiênico.",
         "Rir de novo da mesma história.",
         "Saber onde está a tesoura."
+      ],
+      "ideas": [
+        "Colocar saco novo no lixo.",
+        "Fazer todas as reservas.",
+        "Encher a jarra d'água.",
+        "Lembrar os aniversários.",
+        "Segurar a porta.",
+        "Fechar os armários.",
+        "Guardar a louça.",
+        "Carregar a caixinha de som.",
+        "Comprar o leite.",
+        "Limpar a escova.",
+        "Lavar os panos de prato.",
+        "Avisar do feijão no dente."
       ]
     }
   },
@@ -1432,6 +3910,20 @@
         "Drinking water like an adult.",
         "Reading the instructions.",
         "A very strict bedtime."
+      ],
+      "ideas": [
+        "Waking up early.",
+        "Eating vegetables.",
+        "Answering every message.",
+        "Learning the guitar.",
+        "Sorting the paperwork.",
+        "Going swimming before work.",
+        "No screens in bed.",
+        "Saving money.",
+        "Cooking real meals.",
+        "Calling my family.",
+        "A tidy desk.",
+        "Stretching every morning."
       ]
     },
     "de": {
@@ -1440,11 +3932,43 @@
         "Wasser trinken wie Erwachsene.",
         "Anleitungen lesen.",
         "Eine strenge Schlafenszeit."
+      ],
+      "ideas": [
+        "Früh aufstehen.",
+        "Gemüse essen.",
+        "Jede Nachricht beantworten.",
+        "Gitarre lernen.",
+        "Den Papierkram sortieren.",
+        "Vor der Arbeit schwimmen.",
+        "Kein Handy im Bett.",
+        "Geld sparen.",
+        "Richtig kochen.",
+        "Die Familie anrufen.",
+        "Ein aufgeräumter Schreibtisch.",
+        "Jeden Morgen dehnen."
       ]
     },
     "pt-BR": {
       "question": "O que você com certeza vai começar na segunda?",
-      "decoys": ["Beber água como gente grande.", "Ler o manual.", "Um horário rígido para dormir."]
+      "decoys": [
+        "Beber água como gente grande.",
+        "Ler o manual.",
+        "Um horário rígido para dormir."
+      ],
+      "ideas": [
+        "Acordar cedo.",
+        "Comer salada.",
+        "Responder todo mundo.",
+        "Aprender violão.",
+        "Organizar a papelada.",
+        "Nadar antes do trabalho.",
+        "Nada de celular na cama.",
+        "Guardar dinheiro.",
+        "Cozinhar de verdade.",
+        "Ligar pra família.",
+        "Arrumar a mesa.",
+        "Alongar toda manhã."
+      ]
     }
   }
 ]

@@ -89,6 +89,7 @@ export function Turn({ view, language, online, send }: PhoneProps) {
               alert={game.refused ? text.missingWord : null}
               send={text.send}
               maxLength={MAX_LINE_LENGTH}
+              ideas={{ list: game.ideas, language }}
               lang={game.language}
               online={online}
               onDraft={(value) => act({ kind: 'draft', text: value })}

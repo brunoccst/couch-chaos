@@ -213,3 +213,26 @@ describe('the stories that come with the game', () => {
     expect(loaded.useContent(null)).toEqual({ count: 12 });
   });
 });
+
+describe('lines to suggest', () => {
+  it('offers different lines, and puts the ghosts’ word into those of the living', () => {
+    const names = ['Ana', 'Ben', 'Cleo'];
+    const t = setUp(names);
+    t.start();
+    const lists = names.map((name) => t.phone(name).ideas);
+    for (const list of lists) expect(list).toHaveLength(3);
+    expect(new Set(lists.flat()).size).toBe(9);
+
+    chapter(t, names, 'Ana');
+    t.pass();
+    t.act('Ben', { kind: 'catch', playerId: t.idOf('Cleo') });
+    t.act('Ana', { kind: 'catch', playerId: t.idOf('Cleo') });
+    t.pass();
+    t.act('Cleo', { kind: 'word', word: t.phone('Cleo').wordChoices[0]! });
+    const word = t.game().word!;
+    expect(t.game().stage).toBe('write');
+    expect(t.phone('Ana').ideas).toHaveLength(3);
+    for (const idea of t.phone('Ana').ideas) expect(idea).toContain(word);
+    for (const idea of t.phone('Cleo').ideas) expect(idea).not.toContain(word);
+  });
+});
