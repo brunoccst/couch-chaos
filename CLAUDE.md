@@ -19,6 +19,10 @@ Every game offers ready-made ideas wherever a player has to write, draw or speak
 - The scripts that make the demos live in `tools/showcase` (`npm run showcase`). Change them with the feature.
 - Tell me what you could not test yourself, such as how the sound plays on a real phone.
 
+## Bots
+
+Bot players fill empty seats. Each new game brings `botMove`, so that one person can play it. A bot only uses what its own phone would show.
+
 ## How we work
 
 - Plan features, UI behaviour changes, and anything touching sync, data or many files first. Post the plan and wait for my OK.

@@ -48,22 +48,19 @@ describe('answer ideas', () => {
     }
   });
 
-  it(
-    'are 12 for each Bad Answers Only prompt, and 40 that fit any, in every language',
-    { timeout: 30_000 },
-    () => {
-      const prompts = read<{ id: string; ideas: Record<Language, string[]> }[]>('prompts.json');
-      const general = read<Record<Language, string[]>>('bad-answers/general-ideas.json');
-      for (const language of LANGUAGES) {
-        expectIdeas(general[language], 40, 100, `general ${language}`);
-        for (const { id, ideas } of prompts) {
-          expectIdeas(ideas[language], 12, 100, `${id} ${language}`);
-          // A short list of the host's own is topped up, so these may meet.
-          expectIdeas([...ideas[language], ...general[language]], 52, 100, `${id} ${language}`);
-        }
+  it('are 12 for each Bad Answers Only prompt, and 40 that fit any, in every language', () => {
+    const prompts = read<{ id: string; ideas: Record<Language, string[]> }[]>('prompts.json');
+    const general = read<Record<Language, string[]>>('bad-answers/general-ideas.json');
+    for (const language of LANGUAGES) {
+      expectIdeas(general[language], 40, 100, `general ${language}`);
+      for (const { id, ideas } of prompts) {
+        expectIdeas(ideas[language], 12, 100, `${id} ${language}`);
+        // A short list of the host's own is topped up, so these may meet.
+        expectIdeas([...ideas[language], ...general[language]], 52, 100, `${id} ${language}`);
       }
-    },
-  );
+    }
+    // It compares some 180,000 pairs, which takes a slow runner more than the usual 5 seconds.
+  }, 30_000);
 });
 
 /** A made-up answer must not pass for the true one, in any language, or for another lie. */
@@ -79,7 +76,7 @@ describe('the drawing prompts', () => {
     ({ id: string } & Record<Language, { prompt: string; decoys: string[]; ideas: string[] }>)[]
   >('thats-not-a-horse/prompts.json');
 
-  it('has 12 made-up titles to suggest for each, never the real one', { timeout: 30_000 }, () => {
+  it('has 12 made-up titles to suggest for each, never the real one', () => {
     for (const prompt of prompts) {
       const truths = LANGUAGES.map((language) => prompt[language].prompt);
       for (const language of LANGUAGES) {
@@ -88,7 +85,7 @@ describe('the drawing prompts', () => {
         expectLies(ideas, truths, decoys, `${prompt.id} ${language}`);
       }
     }
-  });
+  }, 30_000);
 
   it('has 120 prompts, each in every language with 4 made-up titles', () => {
     expect(prompts).toHaveLength(120);
@@ -132,7 +129,7 @@ describe('the facts', () => {
     }
   });
 
-  it('has 12 lies to suggest for each, never the truth', { timeout: 30_000 }, () => {
+  it('has 12 lies to suggest for each, never the truth', () => {
     for (const fact of facts) {
       const truths = LANGUAGES.map((language) => fact[language].truth);
       for (const language of LANGUAGES) {
@@ -141,7 +138,7 @@ describe('the facts', () => {
         expectLies(ideas, truths, decoys, `${fact.id} ${language}`);
       }
     }
-  });
+  }, 30_000);
 
   it('has two sources on different sites and a check date for every fact', () => {
     expect(Object.keys(sources).sort()).toEqual(facts.map((f) => f.id).sort());

@@ -121,6 +121,31 @@
   text-overflow: ellipsis;
 }
 
+.players .remove-bot {
+  align-self: center;
+  margin-left: 0.3em;
+  padding: 0 0.45em;
+  min-height: 0;
+  font-size: 0.8em;
+  line-height: 1.4;
+}
+
+.players .add-bot {
+  flex: 1;
+  width: 100%;
+  min-height: 5.4em;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  border-style: dashed;
+}
+
+.players .add-bot span {
+  font-size: 1.6em;
+  line-height: 1;
+}
+
 /* What is chosen on the left, and Start over the whole right half. */
 .start {
   display: grid;
@@ -203,6 +228,11 @@
 
   .players li {
     min-height: 0;
+  }
+
+  .players .add-bot {
+    min-height: 0;
+    box-shadow: none;
   }
 
   .players li .cushion {

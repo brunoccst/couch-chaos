@@ -2,7 +2,7 @@
  * Who holds the remote: the one player whose phone may control the game. The first to join
  * has it, until they pass it on. While they are away for long, another stands in.
  */
-import type { Player, PlayerId } from './lobby.ts';
+import { people, type Player, type PlayerId } from './lobby.ts';
 
 /** How long the holder can be disconnected before someone stands in. */
 export const STAND_IN_MS = 30_000;
@@ -30,8 +30,9 @@ function after(players: readonly Player[], at: number): Player[] {
   return [...players.slice(at + 1), ...players.slice(0, at)];
 }
 
-/** `players` are in joining order. */
-export function holdRemote(remote: Remote, players: readonly Player[], now: number): HeldRemote {
+/** `players` are in joining order. A bot never holds the remote. */
+export function holdRemote(remote: Remote, all: readonly Player[], now: number): HeldRemote {
+  const players = people(all);
   const at = Math.max(
     0,
     players.findIndex((player) => player.id === remote.owner),
@@ -56,8 +57,9 @@ export function passRemote(to: PlayerId): Remote {
 }
 
 /** Call before a player is removed, so that the next one in joining order gets it. */
-export function leaveRemote(remote: Remote, players: readonly Player[], leaving: PlayerId): Remote {
+export function leaveRemote(remote: Remote, all: readonly Player[], leaving: PlayerId): Remote {
   if (remote.owner !== leaving) return remote;
+  const players = people(all);
   const at = players.findIndex((player) => player.id === leaving);
   const rest = after(players, at);
   const next = rest.find((player) => player.connected) ?? rest[0];

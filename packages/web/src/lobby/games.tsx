@@ -101,7 +101,8 @@ export function GamesCard({
   // A game that was removed meanwhile cannot be chosen.
   const draft = view.games.some((game) => game.id === picked) ? picked! : view.selectedGame;
   const { library } = view;
-  const empty = view.players.length === 0;
+  // Bots do not count: nothing of theirs is lost.
+  const empty = view.players.every((player) => player.bot);
   const busy =
     library?.state === 'checking' ||
     library?.state === 'downloading' ||

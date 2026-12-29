@@ -40,6 +40,11 @@ export const ptBR: Messages = {
   // Game, shared screen
   start: 'Começar',
   needPlayers: 'São necessários pelo menos {min} jogadores.',
+  needPerson: 'Pelo menos uma pessoa precisa entrar.',
+  noBots: 'Este jogo ainda não funciona com bots.',
+  addBot: 'Adicionar bot',
+  addBotCount: '+ Adicionar bot ({count} no jogo)',
+  removeBot: 'Remover {name}',
   rounds: 'Rodadas',
   howToPlay: 'Como jogar',
   closeHelp: 'Fechar',

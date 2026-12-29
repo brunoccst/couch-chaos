@@ -277,6 +277,27 @@ export function createHandsOffTheCake(
 
     nobodyBusy: (state) => state.stage === 'reveal',
 
+    botMove(state, botId, context) {
+      if (!state.participants.includes(botId)) return [];
+      const { round, table } = state;
+      const some = (from: readonly TableTreat[]) =>
+        from[Math.floor(context.random() * from.length)]!.id;
+      const craving = state.cravings[botId]!;
+      if (state.stage === 'announce' && state.announced[botId] === undefined) {
+        // Half the time the craving, which others then have to believe.
+        const treat = context.random() < 0.5 ? craving : some(table);
+        return [{ kind: 'announce', round, treat }];
+      }
+      if (state.stage !== 'grab' || state.grabs[botId] !== undefined) return [];
+      // Two times in three it keeps its word.
+      const said = state.announced[botId];
+      const others = table.filter((treat) => treat.id !== said);
+      const keeps = said !== undefined && (context.random() < 2 / 3 || others.length === 0);
+      const treat = keeps ? said : some(others.length > 0 ? others : table);
+      const fork = !state.forkSpent[botId] && context.random() < 0.25;
+      return [{ kind: 'grab', round, treat, fork }];
+    },
+
     screenView(state, context) {
       const acted = state.stage === 'announce' ? state.announced : state.grabs;
       return {
