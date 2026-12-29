@@ -2,6 +2,7 @@
  * Films the videos with sound for docs/demos, which docs/index.html plays. Run with
  * `npm run showcase -- demos` after `npm run build`. Needs ffmpeg.
  */
+import { execFileSync } from 'node:child_process';
 import { generateKeyPairSync } from 'node:crypto';
 import { mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import { networkInterfaces, tmpdir } from 'node:os';
@@ -465,14 +466,21 @@ async function glide(screen: Page, way: 1 | -1): Promise<void> {
   await wait(1500);
 }
 
+/** A still of the screen as a WebP, for the documentation. */
+async function still(screen: Page, name: string): Promise<void> {
+  const png = path(mkdtempSync(path(tmpdir(), 'couch-chaos-still-')), 'still.png');
+  await screen.screenshot({ path: png });
+  execFileSync('ffmpeg', [
+    ...['-y', '-loglevel', 'error', '-i', png],
+    ...['-c:v', 'libwebp', '-quality', '82', `${media}/${name}.webp`],
+  ]);
+}
+
 newInstall('downloads', async ({ screen }) => {
+  newInstall.setTimeout(5 * 60_000);
   await shared(screen);
   await expect(screen.getByTestId('no-game')).toBeVisible();
-  const remove = (name: string) => async () => {
-    const button = screen.getByRole('button', { name: `Remove ${name}` });
-    await button.click();
-    await expect(button).toHaveCount(0, { timeout: 30_000 });
-  };
+  const bar = screen.locator('dialog header').getByRole('progressbar');
 
   const film = new Film(screen);
   await film.start();
@@ -480,7 +488,10 @@ newInstall('downloads', async ({ screen }) => {
     () => screen.getByTestId('game').click(),
     () => press(screen, 'Check for game updates'),
     // The games still to be downloaded, grayed out, and one of them on its own.
-    () => screen.locator('.games .offer').first().scrollIntoViewIfNeeded(),
+    async () => {
+      await screen.locator('.games .offer').first().scrollIntoViewIfNeeded();
+      await still(screen, 'grayed-games');
+    },
     () => glide(screen, 1),
     async () => {
       const get = screen.getByRole('button', { name: /^Download Couch Court/ });
@@ -491,21 +502,47 @@ newInstall('downloads', async ({ screen }) => {
     // Download all, stopped partway: what has arrived stays.
     async () => {
       await screen.getByRole('button', { name: /^Download all/ }).click();
-      await expect(screen.getByRole('progressbar')).toBeVisible();
+      await expect(bar).toBeVisible();
       await wait(3200);
+      await still(screen, 'download-bar');
     },
     async () => {
       await press(screen, 'Cancel download');
       await expect(screen.getByRole('button', { name: /^Download all/ })).toBeEnabled({
         timeout: 30_000,
       });
+      await still(screen, 'two-groups');
     },
     async () => {
       await screen.getByRole('button', { name: /^Download all/ }).click();
       await expect(screen.locator('.games .pick')).toHaveCount(8, { timeout: 60_000 });
     },
-    remove('Couch Court'),
-    remove('I Saw Everything'),
+    // One game is removed, with a bar in the header, and the list stays where it is.
+    async () => {
+      const remove = screen.getByRole('button', { name: 'Remove Couch Court' });
+      await remove.scrollIntoViewIfNeeded();
+      await wait(1000);
+      await remove.click();
+      await wait(450);
+      await still(screen, 'removing');
+      await expect(bar).toHaveCount(0, { timeout: 30_000 });
+    },
+    () => glide(screen, -1),
+    // All of them: it asks first.
+    () => press(screen, 'Remove all'),
+    () => press(screen, 'Keep'),
+    async () => {
+      await press(screen, 'Remove all');
+      await still(screen, 'remove-all');
+    },
+    async () => {
+      await press(screen, 'Yes, remove all');
+      await expect(screen.locator('.games .offer')).toHaveCount(8, { timeout: 30_000 });
+    },
+    async () => {
+      await screen.getByRole('button', { name: /^Download all/ }).click();
+      await expect(screen.locator('.games .pick')).toHaveCount(8, { timeout: 60_000 });
+    },
     () => screen.getByRole('button', { name: 'Hands Off the Cake', exact: true }).click(),
     () => press(screen, 'Save'),
   );
