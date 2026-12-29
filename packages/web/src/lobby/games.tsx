@@ -222,8 +222,7 @@ export function GamesCard({
   const offers = library?.available.filter((game) => !game.needsNewApp) ?? [];
   const batch = library?.batch;
   // Left out by an app that cannot do it.
-  const showAll =
-    batch !== undefined && (offers.length > 1 || (!!batch?.failed && offers.length > 0));
+  const showAll = batch !== undefined && offers.length > 0;
   const downloading = library?.state === 'downloading';
   const failures = batch?.failed ? fill(text.someFailed, { count: String(batch.failed) }) : null;
   const note = downloading || removal ? null : failed ? text.removeFailed : (failures ?? status);

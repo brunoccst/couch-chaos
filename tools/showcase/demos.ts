@@ -526,6 +526,9 @@ newInstall('downloads', async ({ screen }) => {
       await wait(450);
       await still(screen, 'removing');
       await expect(bar).toHaveCount(0, { timeout: 30_000 });
+      // "Download all" is back for the one that is missing.
+      await expect(screen.getByRole('button', { name: /^Download all/ })).toBeVisible();
+      await still(screen, 'download-all-one');
     },
     () => glide(screen, -1),
     // All of them: it asks first.
