@@ -31,7 +31,7 @@ Get a prompt, write the funniest wrong answer, and vote for the best.
 
 <a href="https://brunoccst.github.io/couch-chaos/#bad-answers"><img src="../demos/bad-answers.webp" width="640" alt="Bad Answers Only: one round, the shared screen beside a phone"></a>
 
-▶ **[Watch it with sound](https://brunoccst.github.io/couch-chaos/#bad-answers)** (23 seconds, 0.8 MB)
+▶ **[Watch it with sound](https://brunoccst.github.io/couch-chaos/#bad-answers)** (29 seconds, 1.1 MB)
 
 |                                      On a phone                                       | How to play                                                                                                                                                                                                                                                 |
 | :-----------------------------------------------------------------------------------: | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
@@ -67,7 +67,7 @@ Hide your lie next to a strange true fact, and see who falls for it.
 
 <a href="https://brunoccst.github.io/couch-chaos/#suspiciously-true"><img src="../demos/suspiciously-true.webp" width="640" alt="Suspiciously True: one round, the shared screen beside a phone"></a>
 
-▶ **[Watch it with sound](https://brunoccst.github.io/couch-chaos/#suspiciously-true)** (33 seconds, 0.8 MB)
+▶ **[Watch it with sound](https://brunoccst.github.io/couch-chaos/#suspiciously-true)** (33 seconds, 1.0 MB)
 
 |                                          On a phone                                          | How to play                                                                                                                                                                                                                                                                                                              |
 | :------------------------------------------------------------------------------------------: | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
@@ -98,7 +98,7 @@ Draw with your finger, then invent titles for each other’s drawings.
 
 <a href="https://brunoccst.github.io/couch-chaos/#thats-not-a-horse"><img src="../demos/thats-not-a-horse.webp" width="640" alt="That’s Not a Horse: one round, the shared screen beside a phone"></a>
 
-▶ **[Watch it with sound](https://brunoccst.github.io/couch-chaos/#thats-not-a-horse)** (38 seconds, 0.9 MB)
+▶ **[Watch it with sound](https://brunoccst.github.io/couch-chaos/#thats-not-a-horse)** (38 seconds, 1.1 MB)
 
 |                                          On a phone                                           | How to play                                                                                                                                                                                                                                                                                                      |
 | :-------------------------------------------------------------------------------------------: | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
@@ -135,7 +135,7 @@ Bargain over the treats on the table, then grab one in secret.
 
 <a href="https://brunoccst.github.io/couch-chaos/#hands-off-the-cake"><img src="../demos/hands-off-the-cake.webp" width="640" alt="Hands Off the Cake: one round, the shared screen beside a phone"></a>
 
-▶ **[Watch it with sound](https://brunoccst.github.io/couch-chaos/#hands-off-the-cake)** (19 seconds, 0.5 MB)
+▶ **[Watch it with sound](https://brunoccst.github.io/couch-chaos/#hands-off-the-cake)** (20 seconds, 0.6 MB)
 
 |                                           On a phone                                           | How to play                                                                                                                                                                                                                                                                                                                       |
 | :--------------------------------------------------------------------------------------------: | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
@@ -166,7 +166,7 @@ Answer honestly, but write like a friend so they get the blame.
 
 <a href="https://brunoccst.github.io/couch-chaos/#that-wasnt-me"><img src="../demos/that-wasnt-me.webp" width="640" alt="That Wasn’t Me: one round, the shared screen beside a phone"></a>
 
-▶ **[Watch it with sound](https://brunoccst.github.io/couch-chaos/#that-wasnt-me)** (38 seconds, 0.7 MB)
+▶ **[Watch it with sound](https://brunoccst.github.io/couch-chaos/#that-wasnt-me)** (38 seconds, 1.0 MB)
 
 |                                      On a phone                                       | How to play                                                                                                                                                                                                                                                                                                                |
 | :-----------------------------------------------------------------------------------: | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
@@ -203,7 +203,7 @@ Write a horror story together, one line at a time, and try to stay alive.
 
 <a href="https://brunoccst.github.io/couch-chaos/#nobody-leaves-the-attic"><img src="../demos/nobody-leaves-the-attic.webp" width="640" alt="Nobody Leaves the Attic: one round, the shared screen beside a phone"></a>
 
-▶ **[Watch it with sound](https://brunoccst.github.io/couch-chaos/#nobody-leaves-the-attic)** (23 seconds, 0.6 MB)
+▶ **[Watch it with sound](https://brunoccst.github.io/couch-chaos/#nobody-leaves-the-attic)** (22 seconds, 0.7 MB)
 
 |                                                On a phone                                                | How to play                                                                                                                                                                                                                                                                                                                        |
 | :------------------------------------------------------------------------------------------------------: | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
@@ -277,7 +277,7 @@ Watch a parade go by once, then decide whether to believe the witness.
 
 <a href="https://brunoccst.github.io/couch-chaos/#i-saw-everything"><img src="../demos/i-saw-everything.webp" width="640" alt="I Saw Everything: one round, the shared screen beside a phone"></a>
 
-▶ **[Watch it with sound](https://brunoccst.github.io/couch-chaos/#i-saw-everything)** (25 seconds, 0.7 MB)
+▶ **[Watch it with sound](https://brunoccst.github.io/couch-chaos/#i-saw-everything)** (25 seconds, 0.8 MB)
 
 |                                         On a phone                                         | How to play                                                                                                                                                                                                                                                                          |
 | :----------------------------------------------------------------------------------------: | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |

@@ -26,9 +26,11 @@ export function guessingSound(options: {
   /** Stages in which people make something up, then stages in which they choose. */
   making: readonly string[];
   choosing: readonly string[];
+  /** The tune under every other stage, such as the reveal. */
+  resting?: 'write' | 'guess';
   watch(game: unknown): Watched;
 }): GameSound {
-  const { manifest, urls, name, making, choosing } = options;
+  const { manifest, urls, name, making, choosing, resting = 'guess' } = options;
   const running = (view: ScreenView) => (view.game ? options.watch(view.game).stage : null);
   return {
     cues: Object.fromEntries(
@@ -47,7 +49,7 @@ export function guessingSound(options: {
       const stage = running(view);
       if (stage === null) return null;
       if (making.includes(stage)) return `${name}-write`;
-      return choosing.includes(stage) ? `${name}-guess` : null;
+      return `${name}-${choosing.includes(stage) ? 'guess' : resting}`;
     },
 
     effects(previous, next) {
@@ -72,6 +74,11 @@ export function guessingSound(options: {
         if (game.reveal.step >= game.reveal.totalSteps) effects.push('win-sting');
       }
       return effects;
+    },
+
+    quiet(view) {
+      const stage = running(view);
+      return !!stage && !making.includes(stage) && !choosing.includes(stage);
     },
 
     musicStart(view) {

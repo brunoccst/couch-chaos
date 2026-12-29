@@ -2,9 +2,11 @@
 import type { Cue } from '../game-ui.ts';
 import type { SoundLog } from './cues.ts';
 
-const FADE_SECONDS = 0.25;
+const FADE_SECONDS = 0.6;
 /** How far the music drops while a voice speaks. No voices are recorded yet. */
 const DUCKED = 0.3;
+/** How loud the music is, at most, while another sound plays. */
+const UNDER = 0.25;
 
 export interface Volumes {
   music: number;
@@ -25,12 +27,16 @@ export class SoundPlayer {
   private readonly context = new AudioContext();
   private readonly master = this.context.createGain();
   private readonly music = this.context.createGain();
+  private readonly level = this.context.createGain();
   private readonly duck = this.context.createGain();
   private readonly effects = this.context.createGain();
   private readonly voice = this.context.createGain();
   private readonly buffers = new Map<string, Promise<AudioBuffer | null>>();
   private playing: Playing | null = null;
   private musicOffset = 0;
+  /** How loud this moment wants the music, and until when other sounds hold it under that. */
+  private moment = 1;
+  private busyUntil = 0;
 
   private readonly cues: Record<string, Cue>;
   private readonly layers: Record<string, string>;
@@ -44,6 +50,7 @@ export class SoundPlayer {
     this.layers = layers;
     this.master.connect(this.context.destination);
     this.duck.connect(this.master);
+    this.level.connect(this.music);
     this.music.connect(this.duck);
     this.effects.connect(this.master);
     this.voice.connect(this.master);
@@ -75,8 +82,27 @@ export class SoundPlayer {
     this.log.music = id;
     this.log.snare = false;
     this.musicOffset = offset;
-    this.stopMusic();
+    // The old piece plays on until the new one is ready.
+    if (!id) this.stopMusic();
     if (id) void this.startMusic(id);
+  }
+
+  setLevel(level: number): void {
+    this.moment = level;
+    this.applyLevel();
+  }
+
+  /** Down fast when another sound starts, and back up gently once the last one has ended. */
+  private applyLevel(): void {
+    const now = this.context.currentTime;
+    const gain = this.level.gain;
+    gain.cancelScheduledValues(now);
+    if (this.busyUntil <= now) {
+      gain.setTargetAtTime(this.moment, now, 0.25);
+      return;
+    }
+    gain.setTargetAtTime(Math.min(this.moment, UNDER), now, 0.05);
+    gain.setTargetAtTime(this.moment, this.busyUntil, 0.3);
   }
 
   setSnare(on: boolean): void {
@@ -91,7 +117,10 @@ export class SoundPlayer {
     // A blocked context would save effects up and play them all at once later.
     if (!this.running) return;
     void this.load(id).then((buffer) => {
-      if (buffer) this.source(buffer, this.effects).start();
+      if (!buffer) return;
+      this.source(buffer, this.effects).start();
+      this.busyUntil = Math.max(this.busyUntil, this.context.currentTime + buffer.duration);
+      this.applyLevel();
     });
   }
 
@@ -132,7 +161,9 @@ export class SoundPlayer {
     for (const key of this.buffers.keys()) {
       if (this.cues[key]?.loop && key !== id && key !== layerId) this.buffers.delete(key);
     }
-    if (!buffer || this.log.music !== id || this.playing) return;
+    if (this.log.music !== id) return;
+    this.stopMusic();
+    if (!buffer) return;
 
     const loop = this.cues[id]?.loop;
     const start = this.context.currentTime + 0.05;
@@ -142,7 +173,7 @@ export class SoundPlayer {
     const gain = this.context.createGain();
     gain.gain.setValueAtTime(0, start);
     gain.gain.linearRampToValueAtTime(1, start + FADE_SECONDS);
-    gain.connect(this.music);
+    gain.connect(this.level);
 
     const begin = (data: AudioBuffer, to: AudioNode): AudioBufferSourceNode => {
       const source = this.source(data, to);

@@ -46,8 +46,10 @@ test('each stage asks for its own sound, and a reload replays nothing', async ({
   await expect.poll(async () => (await sound(screen)).music).toBe('answer');
   expect((await sound(screen)).effects).toEqual([]);
 
+  // The tune goes on, only quieter.
   await press(screen, 'Pause');
-  await expect.poll(async () => (await sound(screen)).music).toBeNull();
+  await expect(screen.getByRole('button', { name: 'Resume', exact: true })).toBeVisible();
+  expect((await sound(screen)).music).toBe('answer');
 });
 
 test('the game goes on silently when the audio cannot be played', async ({

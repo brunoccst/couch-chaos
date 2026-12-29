@@ -1,7 +1,7 @@
 {
   "bpm": 100,
   "barSeconds": 2.4,
-  "introStepSeconds": 4.8,
+  "introStepSeconds": 6,
   "sectionSeconds": 19.2,
   "cues": {
     "cake-intro": {

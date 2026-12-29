@@ -24,9 +24,15 @@ export const SHARED_CUES: Record<string, Cue> = Object.fromEntries(
 );
 
 export function musicFor(view: ScreenView, game: GameSound): string | null {
-  if (view.pause) return null;
   if (view.phase === 'lobby') return 'lobby';
+  // An introduction plays once, so it would run out during a pause.
+  if (view.pause && view.phase === 'intro') return 'lobby';
   return game.music(view);
+}
+
+export function levelFor(view: ScreenView, game: GameSound): number {
+  if (view.pause) return 0.25;
+  return view.phase === 'playing' && game.quiet?.(view) ? 0.4 : 1;
 }
 
 /** What was asked to play, whether or not the browser lets it be heard. Tests read this. */

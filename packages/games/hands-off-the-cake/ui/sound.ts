@@ -12,6 +12,8 @@ export const sound = guessingSound({
   name: 'cake',
   making: ['announce', 'talk'],
   choosing: ['grab'],
+  // The calm sneaking returns for the reveal, not the chase.
+  resting: 'write',
   watch(value) {
     const game = value as ScreenGame;
     return {
