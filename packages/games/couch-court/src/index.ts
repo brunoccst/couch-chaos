@@ -13,6 +13,7 @@ import {
 } from '@couch-chaos/core';
 import LINES from '../../../../content/couch-court/lines.json' with { type: 'json' };
 import { MAX_OBJECT_LENGTH, type Content } from './content.ts';
+import { TEXTS } from './texts.ts';
 
 export { MAX_OBJECT_LENGTH, parseContent } from './content.ts';
 export type { Content, Phrase } from './content.ts';
@@ -24,6 +25,9 @@ export const VOTE_MS = 25_000;
 export const VERDICT_MS = 8000;
 export const EXHIBIT_MS = 20_000;
 export const CLOSE_MS = 5000;
+/** A bot lawyer's pause before its first object, and the time to read each line. */
+export const BOT_OPEN_MS = 3000;
+export const BOT_LINE_MS = 7000;
 /** Shared by the two lawyers according to the votes. */
 export const TRIAL_POINTS = 300;
 /** For whoever thought of the object the winner found most useful. */
@@ -52,6 +56,8 @@ export interface Evidence {
   /** Null for one of the game's spare objects. */
   author: PlayerId | null;
   shown: boolean;
+  /** What a bot lawyer said about it. */
+  line?: string;
 }
 
 export interface State {
@@ -83,6 +89,8 @@ export interface ShownEvidence {
   text: string;
   /** Only once the verdict is in. */
   author: PlayerId | null;
+  /** What a bot lawyer said about it. */
+  line?: string;
 }
 
 export interface ScreenGame {
@@ -285,14 +293,68 @@ export function createCourt(content: Content): GameModule<State, Command, Screen
     };
   }
 
+  const botSpeaks = (state: State, side: Side, context: GameContext) =>
+    context.players.some((player) => player.id === state.lawyers[side] && player.bot === true);
+
+  /** A lawyer gets the floor. A bot needs only the time it takes to read its lines. */
+  const speech = (state: State, side: Side, context: GameContext): GameStep<State> =>
+    stage(state, side, botSpeaks(state, side, context) ? BOT_OPEN_MS : SPEECH_MS);
+
+  /** Puts a bot's next object on the desk, with a line about it. */
+  function argue(state: State, side: Side, context: GameContext): GameStep<State> {
+    const object = state.evidence[side].find((candidate) => !candidate.shown)!;
+    // Neither lawyer says the same sentence twice, whatever object it is about.
+    const said = new Set(
+      SIDES.flatMap((s) => state.evidence[s].map((o) => o.line?.replace(o.text, '{object}'))),
+    );
+    const fresh = TEXTS[state.language].botLines[side].filter((line) => !said.has(line));
+    const from = fresh.length > 0 ? fresh : TEXTS[state.language].botLines[side];
+    const line = from[Math.floor(context.random() * from.length)]!.replace('{object}', object.text);
+    const desk = state.evidence[side].map((candidate) =>
+      candidate.id === object.id ? { ...candidate, shown: true, line } : candidate,
+    );
+    return {
+      state: { ...state, evidence: { ...state.evidence, [side]: desk } },
+      effects: [timer(BOT_LINE_MS)],
+    };
+  }
+
+  /** What a bot does: name an object, vote, or pick the most useful one. Speeches run by time. */
+  function botMove(state: State, botId: PlayerId, context: GameContext): Command[] {
+    const { trial } = state;
+    const side = sideOf(state, botId);
+    if (state.stage === 'evidence') {
+      if (!state.jurors.includes(botId) || state.submitted[botId] !== undefined) return [];
+      // A host's own file may have too few ideas to deal everyone one.
+      const spare = content.objects[state.jurors.indexOf(botId) % content.objects.length]!;
+      const text = state.ideas[botId]?.[0] ?? spare[state.language];
+      return [{ kind: 'object', trial, text }];
+    }
+    if (state.stage === 'vote') {
+      if (!state.jurors.includes(botId) || state.votes[botId] !== undefined) return [];
+      // It leans towards whoever showed more objects.
+      const shown = (s: Side) => state.evidence[s].filter((object) => object.shown).length;
+      const lead = shown('prosecution') - shown('defence');
+      const chance = lead === 0 ? 0.5 : lead > 0 ? 0.75 : 0.25;
+      return [{ kind: 'vote', trial, side: context.random() < chance ? 'prosecution' : 'defence' }];
+    }
+    if (state.stage === 'exhibit' && side !== null && side === state.winner) {
+      const shown = state.evidence[side].filter((object) => object.shown);
+      const from = shown.length > 0 ? shown : state.evidence[side];
+      const object = from[Math.floor(context.random() * from.length)];
+      return object ? [{ kind: 'exhibit', trial, objectId: object.id }] : [];
+    }
+    return [];
+  }
+
   function next(state: State, context: GameContext): GameStep<State> {
     switch (state.stage) {
       case 'evidence':
         return prepare(state, context);
       case 'prepare':
-        return stage(state, 'prosecution', SPEECH_MS);
+        return speech(state, 'prosecution', context);
       case 'prosecution':
-        return stage(state, 'defence', SPEECH_MS);
+        return speech(state, 'defence', context);
       case 'defence':
         return stage(state, 'vote', VOTE_MS);
       case 'vote':
@@ -457,13 +519,25 @@ export function createCourt(content: Content): GameModule<State, Command, Screen
           return handleCommand(state, event.playerId, event.command, context);
         case 'roster':
           return roster(state, context);
-        case 'timeout':
+        case 'timeout': {
+          const speaking = SIDES.find((side) => side === state.stage);
+          return speaking &&
+            botSpeaks(state, speaking, context) &&
+            state.evidence[speaking].some((object) => !object.shown)
+            ? argue(state, speaking, context)
+            : next(state, context);
+        }
         case 'skip':
           return next(state, context);
       }
     },
 
-    nobodyBusy: (state) => state.stage === 'verdict' || state.stage === 'closed',
+    nobodyBusy: (state, context) =>
+      state.stage === 'verdict' ||
+      state.stage === 'closed' ||
+      SIDES.some((side) => state.stage === side && botSpeaks(state, side, context)),
+
+    botMove,
 
     screenView(state, context) {
       const judged = ['verdict', 'exhibit', 'closed'].includes(state.stage);
@@ -471,6 +545,7 @@ export function createCourt(content: Content): GameModule<State, Command, Screen
         id: object.id,
         text: object.text,
         author: judged ? object.author : null,
+        ...(object.line !== undefined && { line: object.line }),
       });
       const desk = (side: Side) =>
         state.evidence[side].filter((object) => object.shown || judged).map(shown);

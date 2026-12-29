@@ -36,6 +36,29 @@ const en = {
   exhibit: 'Most useful: {object}',
   thoughtBy: 'Thought of by {name}',
   fromCourt: 'From the court’s own cupboard',
+  /** What a bot lawyer says about an object. */
+  botLines: {
+    prosecution: [
+      'Exhibit: “{object}”. Explain that, if you can!',
+      '“{object}” was found at the scene. Coincidence? I think not.',
+      'Who else would own “{object}”? Nobody!',
+      'I held “{object}” myself, and it trembled with guilt.',
+      'Never heard of “{object}”? Then why the red cheeks?',
+      'Look closely at “{object}”. Do you see it? Guilt.',
+      'Without “{object}”, the whole plan would have failed.',
+      'My expert on “{object}” has one word: guilty.',
+    ],
+    defence: [
+      '“{object}”? My client only borrowed it.',
+      'Anyone could have left “{object}” there. My aunt does it weekly.',
+      '“{object}” proves my client was busy elsewhere.',
+      'I see “{object}”, and I see an honest misunderstanding.',
+      'My client is far too tidy to leave “{object}” behind.',
+      '“{object}” was a present, and a thoughtful one.',
+      'If “{object}” does not fit the crime, set my client free!',
+      'Ask “{object}” itself. It has nothing to say against us.',
+    ],
+  },
 };
 
 export type GameTexts = typeof en;
@@ -75,6 +98,29 @@ const de: GameTexts = {
   exhibit: 'Am nützlichsten: {object}',
   thoughtBy: 'Ausgedacht von {name}',
   fromCourt: 'Aus dem Schrank des Gerichts',
+  /** What a bot lawyer says about an object. */
+  botLines: {
+    prosecution: [
+      'Beweisstück: „{object}“. Erklär das mal!',
+      '„{object}“ lag am Tatort. Zufall? Wohl kaum.',
+      'Wem sonst gehört „{object}“? Niemandem!',
+      'Ich hielt „{object}“ selbst, und es zitterte vor Schuld.',
+      'Nie von „{object}“ gehört? Warum dann die roten Wangen?',
+      'Seht euch „{object}“ genau an. Da klebt Schuld.',
+      'Ohne „{object}“ wäre der ganze Plan geplatzt.',
+      'Mein Gutachten zu „{object}“ hat ein Wort: schuldig.',
+    ],
+    defence: [
+      '„{object}“? Das war nur ausgeliehen.',
+      '„{object}“ kann jeder liegen lassen. Meine Tante tut das wöchentlich.',
+      '„{object}“ beweist: Zur Tatzeit war man ganz woanders.',
+      'Ich sehe „{object}“ und ein ehrliches Missverständnis.',
+      'So ordentlich, wie wir sind, vergessen wir „{object}“ nie.',
+      '„{object}“ war ein Geschenk, und ein liebes.',
+      'Passt „{object}“ nicht zur Tat, dann Freispruch!',
+      'Fragt „{object}“ selbst. Gegen uns sagt es nichts.',
+    ],
+  },
 };
 
 const ptBR: GameTexts = {
@@ -112,6 +158,29 @@ const ptBR: GameTexts = {
   exhibit: 'Mais útil: {object}',
   thoughtBy: 'Ideia de {name}',
   fromCourt: 'Do armário do próprio tribunal',
+  /** What a bot lawyer says about an object. */
+  botLines: {
+    prosecution: [
+      'Prova: “{object}”. Explique isso, se puder!',
+      '“{object}” estava no local. Coincidência? Acho que não.',
+      'Quem mais teria “{object}”? Ninguém!',
+      'Eu peguei “{object}” na mão, e tremia de culpa.',
+      'Nunca ouviu falar de “{object}”? Então por que ficou vermelho?',
+      'Olhem bem para “{object}”. Estão vendo? Culpa.',
+      'Sem “{object}”, o plano inteiro daria errado.',
+      'Meu laudo sobre “{object}” tem uma palavra: culpado.',
+    ],
+    defence: [
+      '“{object}”? Era só emprestado.',
+      'Qualquer um esquece “{object}” por aí. Minha tia faz isso toda semana.',
+      '“{object}” prova que a gente estava bem longe.',
+      'Vejo “{object}” e vejo um mal-entendido honesto.',
+      'A gente é organizado demais para esquecer “{object}”.',
+      '“{object}” foi um presente, e muito carinhoso.',
+      'Se “{object}” não combina com o crime, liberdade já!',
+      'Perguntem a “{object}”. Nada tem contra nós.',
+    ],
+  },
 };
 
 export const TEXTS: Record<Language, GameTexts> = { en, de, 'pt-BR': ptBR };

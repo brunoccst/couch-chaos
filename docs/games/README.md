@@ -250,6 +250,12 @@ Two players argue a silly case out loud, and everyone else is the jury.
 
 <img src="media/couch-court-idea.png" width="200" alt="A juror’s phone with three objects to choose from"> <img src="media/couch-court-say.png" width="200" alt="A lawyer’s phone with their objects and three lines to say">
 
+**Short of players?** [Bots](../features/README.md#bot-players) play too. A bot names an object and votes as the jury, leaning towards the lawyer who showed more. As a lawyer it puts its objects on the desk one by one, each with a line on the shared screen, and then rests.
+
+<img src="media/couch-court-bots.webp" width="640" alt="Two bot lawyers with their objects and what they said about each">
+
+▶ **[Watch it with sound](https://brunoccst.github.io/couch-chaos/#bot-court)**
+
 **Scenery: the courtroom**
 
 <img src="media/couch-court-scenery.svg" width="480" alt="The courtroom">
