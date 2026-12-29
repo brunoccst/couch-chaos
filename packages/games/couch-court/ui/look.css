@@ -43,3 +43,14 @@
     transform: translateX(102%);
   }
 }
+
+/* A bot lawyer's words, under the object they are about. */
+.screen .cards li:has(.said) .answer {
+  font-size: 1.15em;
+}
+
+.screen .cards .said {
+  display: block;
+  font-size: 0.8em;
+  font-style: italic;
+}

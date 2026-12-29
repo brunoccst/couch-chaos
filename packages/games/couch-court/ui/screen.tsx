@@ -85,6 +85,7 @@ export function Stage({ view }: ScreenProps) {
             {game.desk[side].map((object) => (
               <p key={object.id} class="answer" lang={game.language}>
                 {object.text}
+                {object.line !== undefined && <span class="said">{object.line}</span>}
               </p>
             ))}
             {game.votes && (
