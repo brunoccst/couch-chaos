@@ -167,3 +167,18 @@ describe('a round', () => {
     expect(game.session.playerGame(joined.player.id)!.waiting).toBe(true);
   });
 });
+
+describe('lines to say', () => {
+  it('offers three to each player while everyone talks, different ones', () => {
+    const game = start();
+    expect(game.phone(0).lines).toEqual([]);
+    const treat = game.screen().table[0]!.id;
+    game.ids.forEach((_, i) => game.announce(i, treat));
+    const lines = game.ids.flatMap((_, i) => game.phone(i).lines.map((line) => line.en));
+    expect(lines).toHaveLength(9);
+    expect(new Set(lines).size).toBe(9);
+    expect(game.phone(0).lines[0]!.de).not.toBe(game.phone(0).lines[0]!.en);
+    game.skip();
+    expect(game.phone(0).lines).toEqual([]);
+  });
+});

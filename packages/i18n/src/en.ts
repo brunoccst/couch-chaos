@@ -142,6 +142,7 @@ export const en = {
   needIdea: 'Need an idea?',
   pickIdea: 'Pick an idea',
   selectIdea: 'Select',
+  sayOutLoud: 'Say one of these out loud:',
 };
 
 export type Messages = typeof en;

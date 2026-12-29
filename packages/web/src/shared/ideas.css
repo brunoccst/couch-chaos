@@ -5,12 +5,6 @@
   color: var(--ink);
 }
 
-.bulb {
-  width: 1.1em;
-  height: 1.3em;
-  vertical-align: -0.25em;
-}
-
 .ideas {
   width: min(100% - 1rem, 24rem);
   max-width: none;

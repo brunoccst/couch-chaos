@@ -30,6 +30,17 @@ const NAMES = ['Ana', 'Ben', 'Cleo', 'Dan'];
 const shared = (screen: Page) => screen.setViewportSize({ width: 1280, height: 800 });
 const pocket = (phone: Page, id: string) =>
   phone.screenshot({ path: `${media}/${id}-phone.png`, scale: 'css' });
+/** A picture of the lines a phone offers to say, with whatever is above them. */
+async function lines(phone: Page, id: string): Promise<void> {
+  await expect(phone.locator('.say li')).toHaveCount(3);
+  await wait(1500);
+  // They sit under the buttons, so the phone is scrolled as a player would.
+  await phone
+    .locator('.say')
+    .evaluate((say) => say.scrollIntoView({ behavior: 'smooth', block: 'end' }));
+  await wait(1500);
+  await phone.screenshot({ path: `${media}/${id}-say.png`, scale: 'css' });
+}
 
 async function choose(screen: Page, game: string): Promise<void> {
   await screen.getByTestId('game').click();
@@ -286,7 +297,8 @@ test.describe('hands off the cake', () => {
         await treat(phone, [0, 1, 1, 2][i]!).click();
         await wait(500);
       }
-      await wait(2500);
+      await lines(phones[0]!, 'hands-off-the-cake');
+      await wait(4000);
     });
     await press(screen, 'Skip');
     await reel.roll(async () => {
@@ -377,14 +389,18 @@ test.describe('the court', () => {
       if (await phone.getByRole('textbox').count()) jury.push(phone);
     }
     await pocket(jury[0]!, 'couch-court');
-    // The video follows a juror, who has something to do on the phone.
-    const reel = new Tape(screen, jury[0]!);
+    // The video follows a juror, who has something to type, and the lawyer who speaks first.
+    const lawyers = phones.filter((phone) => !jury.includes(phone));
+    let accuser = lawyers[0]!;
+    if (!(await accuser.getByText('You accuse').count())) accuser = lawyers[1]!;
+    const reel = new Tape(screen, jury[0]!, accuser);
     await reel.roll(2500);
     await reel.roll(() => useIdea(jury[0]!, 'couch-court'));
     await reel.roll(() => type(jury.slice(1), null, ['half a birthday candle']));
     await press(screen, 'Skip');
     await expect(screen.getByTestId('speaking')).toBeVisible();
-    await reel.roll(3000);
+    await lines(accuser, 'couch-court');
+    await reel.roll(4000);
     await press(screen, 'Skip');
     await reel.roll(2000);
     await press(screen, 'Skip');
@@ -402,6 +418,9 @@ test.describe('the court', () => {
 
 test.describe('the parade', () => {
   test.use({ laterGame: 'i-saw-everything' });
+  // The video has to start before anyone knows who the witness is, so it is filmed again
+  // until the phone beside the screen turns out to be theirs.
+  test.describe.configure({ retries: 30 });
   test('film', async ({ screen, openPhone }) => {
     const phones = await begin(screen, openPhone, 'I Saw Everything');
     const reel = new Tape(screen, phones[0]!);
@@ -418,9 +437,11 @@ test.describe('the parade', () => {
       await expect(phone.getByTestId('prompt')).toBeVisible();
       if (await phone.getByTestId('truth').count()) witness = phone;
     }
+    expect(witness, 'the filmed phone is the witness').toBe(phones[0]!);
     await pocket(witness, 'i-saw-everything');
+    await lines(witness, 'i-saw-everything');
     await reel.roll(async () => {
-      await wait(1500);
+      await wait(4000);
       await witness.locator('.choices button').first().click();
       await expect(screen.getByTestId('claim')).toBeVisible();
       await wait(2000);

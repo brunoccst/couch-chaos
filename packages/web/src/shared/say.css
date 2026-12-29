@@ -1,0 +1,16 @@
+/* Dashed, and no shadow: these are read out, not pressed. */
+.say ul {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.say li {
+  padding: 0.6rem 0.8rem;
+  border: 0.15rem dashed currentcolor;
+  border-radius: var(--wonky);
+  overflow-wrap: anywhere;
+}

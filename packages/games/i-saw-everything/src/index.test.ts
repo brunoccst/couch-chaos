@@ -200,3 +200,21 @@ describe('the parade that comes with the game', () => {
     expect(loaded.useContent(null)).toEqual({ count: 16 });
   });
 });
+
+describe('lines to say', () => {
+  it('gives them to the witness alone, until the reveal', () => {
+    const t = setUp(names);
+    t.start();
+    watch(t);
+    const witness = t.nameOf(t.game().witness!);
+    const juror = names.find((name) => name !== witness)!;
+    const lines = t.phone(witness).lines;
+    expect(lines).toHaveLength(3);
+    expect(t.phone(juror).lines).toEqual([]);
+    expect(JSON.stringify(t.screen())).not.toContain(lines[0]!);
+    t.skip();
+    expect(t.phone(witness).lines).toEqual(lines);
+    t.skip();
+    expect(t.phone(witness).lines).toEqual([]);
+  });
+});
