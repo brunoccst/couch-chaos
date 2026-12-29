@@ -1,10 +1,15 @@
 import type { ScreenView } from '@couch-chaos/protocol';
-import { effectsFor as allEffects, musicFor as anyMusic } from '../../../web/src/sound/cues.ts';
+import {
+  effectsFor as allEffects,
+  levelFor as anyLevel,
+  musicFor as anyMusic,
+} from '../../../web/src/sound/cues.ts';
 import { describe, expect, it } from 'vitest';
 import type { ScreenGame } from '../src/index.ts';
 import { sound } from './sound.ts';
 
 const musicFor = (view: ScreenView) => anyMusic(view, sound);
+const levelFor = (view: ScreenView) => anyLevel(view, sound);
 const effectsFor = (previous: ScreenView | null, next: ScreenView) =>
   allEffects(previous, next, sound);
 
@@ -58,15 +63,22 @@ const card = (id: string, votes: number | null, winner = false) => ({
 });
 
 describe('music', () => {
-  it('follows the stage and stops for a pause', () => {
+  it('follows the stage and never stops', () => {
     expect(musicFor(view())).toBe('lobby');
     expect(musicFor(view({ phase: 'intro' }))).toBe('intro');
-    expect(musicFor(playing({ stage: 'prompt' }))).toBeNull();
+    expect(musicFor(playing({ stage: 'prompt' }))).toBe('answer');
     expect(musicFor(playing())).toBe('answer');
     expect(musicFor(playing({ stage: 'vote' }))).toBe('vote');
-    expect(musicFor(playing({ stage: 'results' }))).toBeNull();
+    expect(musicFor(playing({ stage: 'results' }))).toBe('vote');
     expect(musicFor(view({ phase: 'final' }))).toBe('final');
-    expect(musicFor(view({ pause: 'host' }))).toBeNull();
+    expect(musicFor(view({ phase: 'intro', pause: 'host' }))).toBe('lobby');
+  });
+
+  it('plays quietly under the new question, the results and a pause', () => {
+    expect(levelFor(playing({ stage: 'prompt' }))).toBe(0.4);
+    expect(levelFor(playing())).toBe(1);
+    expect(levelFor(playing({ stage: 'results' }))).toBe(0.4);
+    expect(levelFor({ ...playing(), pause: 'host' })).toBe(0.25);
   });
 });
 

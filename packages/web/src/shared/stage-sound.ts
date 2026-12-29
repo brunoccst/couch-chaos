@@ -42,7 +42,7 @@ export function stageSound(options: {
       const stage = running(view)?.stage;
       if (stage === undefined) return null;
       if (making.includes(stage)) return `${name}-write`;
-      return choosing.includes(stage) ? `${name}-guess` : null;
+      return `${name}-guess`;
     },
 
     effects(previous, next) {
@@ -54,6 +54,11 @@ export function stageSound(options: {
       }
       if (game.done.length <= before.done.length) return [];
       return [choosing.includes(game.stage) ? 'ballot-drop' : 'player-done'];
+    },
+
+    quiet(view) {
+      const stage = running(view)?.stage;
+      return !!stage && !making.includes(stage) && !choosing.includes(stage);
     },
 
     musicStart(view) {

@@ -2,7 +2,7 @@
 import type { Cue } from '../game-ui.ts';
 import type { SoundLog } from './cues.ts';
 
-const FADE_SECONDS = 0.25;
+const FADE_SECONDS = 0.6;
 /** How far the music drops while a voice speaks. No voices are recorded yet. */
 const DUCKED = 0.3;
 
@@ -25,6 +25,7 @@ export class SoundPlayer {
   private readonly context = new AudioContext();
   private readonly master = this.context.createGain();
   private readonly music = this.context.createGain();
+  private readonly level = this.context.createGain();
   private readonly duck = this.context.createGain();
   private readonly effects = this.context.createGain();
   private readonly voice = this.context.createGain();
@@ -44,6 +45,7 @@ export class SoundPlayer {
     this.layers = layers;
     this.master.connect(this.context.destination);
     this.duck.connect(this.master);
+    this.level.connect(this.music);
     this.music.connect(this.duck);
     this.effects.connect(this.master);
     this.voice.connect(this.master);
@@ -75,8 +77,13 @@ export class SoundPlayer {
     this.log.music = id;
     this.log.snare = false;
     this.musicOffset = offset;
-    this.stopMusic();
+    // The old piece plays on until the new one is ready.
+    if (!id) this.stopMusic();
     if (id) void this.startMusic(id);
+  }
+
+  setLevel(level: number): void {
+    this.level.gain.setTargetAtTime(level, this.context.currentTime, 0.25);
   }
 
   setSnare(on: boolean): void {
@@ -132,7 +139,9 @@ export class SoundPlayer {
     for (const key of this.buffers.keys()) {
       if (this.cues[key]?.loop && key !== id && key !== layerId) this.buffers.delete(key);
     }
-    if (!buffer || this.log.music !== id || this.playing) return;
+    if (this.log.music !== id) return;
+    this.stopMusic();
+    if (!buffer) return;
 
     const loop = this.cues[id]?.loop;
     const start = this.context.currentTime + 0.05;
@@ -142,7 +151,7 @@ export class SoundPlayer {
     const gain = this.context.createGain();
     gain.gain.setValueAtTime(0, start);
     gain.gain.linearRampToValueAtTime(1, start + FADE_SECONDS);
-    gain.connect(this.music);
+    gain.connect(this.level);
 
     const begin = (data: AudioBuffer, to: AudioNode): AudioBufferSourceNode => {
       const source = this.source(data, to);

@@ -37,7 +37,12 @@ export const sound: GameSound = {
     if (view.phase === 'intro') return 'intro';
     if (view.phase === 'final') return 'final';
     const stage = (view.game as ScreenGame | null)?.stage;
-    return stage === 'answer' || stage === 'vote' ? stage : null;
+    if (!stage) return null;
+    return stage === 'prompt' || stage === 'answer' ? 'answer' : 'vote';
+  },
+  quiet(view) {
+    const stage = (view.game as ScreenGame | null)?.stage;
+    return stage === 'prompt' || stage === 'results';
   },
 
   effects(previous, next) {

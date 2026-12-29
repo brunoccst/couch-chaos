@@ -139,15 +139,18 @@ const final = (): Note[] => [
 ];
 
 /** One instrument joins at each of the four steps of the introduction. */
-const INTRO_STEP_BARS = 2;
+const INTRO_STEP_BARS = 2.5;
 const intro = (): Note[] => {
   const from = (step: number, notes: Note[]) =>
     notes.filter((each) => each.at >= step * INTRO_STEP_BARS * S.bar - 0.001);
+  // The tunes and their first bars again, to last as long as the pages do.
+  const bars = 4 * INTRO_STEP_BARS;
+  const again = <T>(lines: readonly T[]) => [...lines, ...lines.slice(0, bars - SECTION)];
   return [
-    ...from(0, S.tune('uke', PLUCK_A, 0.5, { pan: -0.2 })),
-    ...from(1, S.tune('bass', BASS_A, 0.7, { gap: 0.6 })),
-    ...from(2, clops(S.at, 0, SECTION, 0.22)),
-    ...from(3, S.tune('vibes', WOOD_B, 0.22, { pan: 0.25 })),
+    ...from(0, S.tune('uke', again(PLUCK_A), 0.5, { pan: -0.2 })),
+    ...from(1, S.tune('bass', again(BASS_A), 0.7, { gap: 0.6 })),
+    ...from(2, clops(S.at, 0, bars, 0.22)),
+    ...from(3, S.tune('vibes', again(WOOD_B), 0.22, { pan: 0.25 })),
   ];
 };
 

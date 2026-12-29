@@ -201,15 +201,19 @@ const final = (): Note[] => [
 ];
 
 /** One part of the band joins at each of the four steps of the introduction. */
-const INTRO_STEP_BARS = 2;
+const INTRO_STEP_BARS = 3;
 const intro = (): Note[] => {
   const from = (step: number, notes: Note[]) =>
     notes.filter((each) => each.at >= step * INTRO_STEP_BARS * B.bar - 0.001);
+  // The tune and its first half again, to last as long as the pages do.
+  const bars = 4 * INTRO_STEP_BARS;
+  const chords = [...HOME, ...HOME.slice(0, bars - SECTION)];
+  const lines = [...TUNE_HOME, ...TUNE_HOME.slice(0, bars - SECTION)];
   return [
-    ...from(0, oompah(HOME, 0, 0.6, 0)),
-    ...from(1, oompah(HOME, 0, 0, 0.3)),
-    ...from(2, blocks(0, SECTION, 0.18)),
-    ...from(3, B.tune('clarinet', TUNE_HOME, 0.24, { pan: 0.2, gap: 0.7 })),
+    ...from(0, oompah(chords, 0, 0.6, 0)),
+    ...from(1, oompah(chords, 0, 0, 0.3)),
+    ...from(2, blocks(0, bars, 0.18)),
+    ...from(3, B.tune('clarinet', lines, 0.24, { pan: 0.2, gap: 0.7 })),
   ];
 };
 
