@@ -51,6 +51,17 @@ shared one with the same id, such as `countdown` or `page-flip`.
 Large live drawings and clip paths froze the Android app. Draw scenery only through
 `backdrop()`, and keep what moves to a few flat shapes.
 
+## Answer ideas
+
+Every game offers them (the rule is in `CLAUDE.md`).
+
+1. Write at least 12 ideas for each question, in every language, in the game's content file.
+2. Deal them when the question starts with `dealIdeas` (`packages/core/src/ideas.ts`), keep
+   each player's in the state, and send a player only their own in `playerView`.
+3. On the phone, put `IdeaPicker` from `web/kit` under the field.
+4. Add the checks to `tools/content.test.ts`. An idea must never match the truth or one of the
+   game's own false answers.
+
 ## Adding a game
 
 Decide these from what the game is about, and check that no other game has the same place, main

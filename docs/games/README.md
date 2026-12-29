@@ -37,6 +37,10 @@ Get a prompt, write the funniest wrong answer, and vote for the best.
 | :-----------------------------------------------------------------------------------: | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | <img src="media/bad-answers-phone.png" width="200" alt="Bad Answers Only on a phone"> | 1. You get a prompt. Write the worst helpful answer you can.<br><br>2. Everyone’s answers appear without names.<br><br>3. Vote for your favourite. You can’t pick your own.<br><br>4. Each vote is worth 100 points. Most points after the last round wins. |
 
+**Stuck?** **Need an idea?** offers up to three ready-made answers, in the phone’s language. Tap one, then **Select**: it lands in your field, where you can still change it. No two players are offered the same one, and it scores like your own.
+
+<img src="media/bad-answers-idea.png" width="200" alt="A phone with three ideas to choose from, Cancel and Select">
+
 **Scenery: the comedy theatre**
 
 <img src="media/bad-answers-scenery.svg" width="480" alt="The comedy theatre">

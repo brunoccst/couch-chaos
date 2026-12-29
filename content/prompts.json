@@ -3,300 +3,2500 @@
     "id": "plant-funeral",
     "en": "Say something nice at the funeral of a houseplant.",
     "de": "Sag etwas Nettes bei der Beerdigung einer Zimmerpflanze.",
-    "pt-BR": "Diga algo bonito no velório de uma planta de casa."
+    "pt-BR": "Diga algo bonito no velório de uma planta de casa.",
+    "ideas": {
+      "en": [
+        "He never once complained about the music",
+        "He died doing what he loved: facing the window",
+        "We should have watered him. We watered each other instead",
+        "She was green before it was fashionable",
+        "A true listener, mostly because of no legs",
+        "He leaves behind a pot and many questions",
+        "Never have I seen such brave brown leaves",
+        "She grew on us, and slightly into the carpet",
+        "He gave us oxygen and we gave him cold coffee",
+        "The cactus sends its regards, from a distance",
+        "Not one bad word about anyone, ever",
+        "His fertiliser years were his best"
+      ],
+      "de": [
+        "Er hat sich nie über die Musik beschwert",
+        "Er starb bei dem, was er liebte: zum Fenster schauen",
+        "Wir hätten ihn gießen sollen. Wir haben uns selbst begossen",
+        "Sie war grün, bevor es Mode war",
+        "Ein echter Zuhörer, vor allem mangels Beinen",
+        "Er hinterlässt einen Topf und viele Fragen",
+        "So tapfere braune Blätter sah ich noch nie",
+        "Sie wuchs uns ans Herz und etwas in den Teppich",
+        "Er gab uns Sauerstoff, wir gaben ihm kalten Kaffee",
+        "Der Kaktus lässt aus sicherer Entfernung grüßen",
+        "Nie ein böses Wort über irgendwen",
+        "Seine Düngerjahre waren seine besten"
+      ],
+      "pt-BR": [
+        "Ele nunca reclamou da música",
+        "Morreu fazendo o que amava: olhando pela janela",
+        "A gente devia ter regado ele. Regamos a nós mesmos",
+        "Ela já era verde antes de virar moda",
+        "Um ótimo ouvinte, até por falta de pernas",
+        "Ele deixa um vaso e muitas perguntas",
+        "Nunca vi folhas marrons tão corajosas",
+        "Ela cresceu no nosso coração e um pouco no tapete",
+        "Ele nos deu oxigênio e nós demos café frio",
+        "O cacto manda lembranças, de longe",
+        "Nunca falou mal de ninguém",
+        "Os anos de adubo foram os melhores dele"
+      ]
+    }
   },
   {
     "id": "dentist-small-talk",
     "en": "The worst thing a dentist can say halfway through.",
     "de": "Das Schlimmste, was ein Zahnarzt mittendrin sagen kann.",
-    "pt-BR": "A pior coisa que um dentista pode dizer no meio do tratamento."
+    "pt-BR": "A pior coisa que um dentista pode dizer no meio do tratamento.",
+    "ideas": {
+      "en": [
+        "Oh. Oh no. Anyway, how was your holiday?",
+        "Has that one always been a different colour?",
+        "I learned this part from a cooking show",
+        "Found your missing earring",
+        "Don't worry, you have plenty of others",
+        "Would you like the drill in a minor key?",
+        "My other patient is a crocodile, so this is easy",
+        "Was that yours or mine?",
+        "Let's see what happens if I pull here",
+        "You floss like someone with secrets",
+        "The anaesthetic was for me, I'm afraid",
+        "There's a popcorn kernel here from 2009"
+      ],
+      "de": [
+        "Oh. Oh nein. Na, wie war der Urlaub?",
+        "Hatte der schon immer eine andere Farbe?",
+        "Diesen Teil habe ich aus einer Kochshow",
+        "Ich habe deinen Ohrring gefunden",
+        "Keine Sorge, du hast noch genug andere",
+        "Soll der Bohrer in Moll klingen?",
+        "Sonst habe ich ein Krokodil, das hier ist leicht",
+        "War das deiner oder meiner?",
+        "Mal sehen, was passiert, wenn ich hier ziehe",
+        "Du benutzt Zahnseide wie jemand mit Geheimnissen",
+        "Die Betäubung war leider für mich",
+        "Hier steckt ein Popcornkorn von 2009"
+      ],
+      "pt-BR": [
+        "Ih. Ih, não. Mas e as férias?",
+        "Esse sempre foi de outra cor?",
+        "Essa parte eu aprendi num programa de culinária",
+        "Achei o seu brinco sumido",
+        "Relaxa, você tem vários outros",
+        "Quer a broca em tom menor?",
+        "Meu outro paciente é um jacaré, isso é moleza",
+        "Esse era seu ou meu?",
+        "Vamos ver o que acontece se eu puxar aqui",
+        "Você usa fio dental como quem esconde algo",
+        "A anestesia era pra mim, desculpa",
+        "Tem um milho de pipoca aqui desde 2009"
+      ]
+    }
   },
   {
     "id": "new-holiday",
     "en": "Invent a public holiday nobody asked for.",
     "de": "Erfinde einen Feiertag, um den niemand gebeten hat.",
-    "pt-BR": "Invente um feriado que ninguém pediu."
+    "pt-BR": "Invente um feriado que ninguém pediu.",
+    "ideas": {
+      "en": [
+        "National Put Your Trousers on a Chair Day",
+        "Saint Leftover's Eve",
+        "World Pretend You Got My Message Day",
+        "The Festival of the Lost Lid",
+        "International Sigh Loudly Day",
+        "Adopt a Spoon Weekend",
+        "The Great Sock Reunion",
+        "Second Monday, because one wasn't enough",
+        "Apologise to a Printer Day",
+        "Silent Disco for Tax Forms",
+        "National Stand in the Kitchen at Parties Day",
+        "The Holy Week of Charging Cables"
+      ],
+      "de": [
+        "Der Tag der Hose über dem Stuhl",
+        "Der heilige Restetag",
+        "Welttag der angeblich angekommenen Nachricht",
+        "Das Fest des verlorenen Deckels",
+        "Internationaler Tag des lauten Seufzens",
+        "Adoptiere-einen-Löffel-Wochenende",
+        "Die große Socken-Wiedervereinigung",
+        "Der zweite Montag, weil einer nicht reicht",
+        "Der Entschuldige-dich-beim-Drucker-Tag",
+        "Stille Disco für Steuerformulare",
+        "Tag des Herumstehens in der Partyküche",
+        "Die heilige Woche der Ladekabel"
+      ],
+      "pt-BR": [
+        "Dia Nacional de Largar a Calça na Cadeira",
+        "Véspera de São Requentado",
+        "Dia Mundial de Fingir que Recebeu a Mensagem",
+        "Festival da Tampa Perdida",
+        "Dia Internacional de Suspirar Alto",
+        "Fim de Semana Adote uma Colher",
+        "O Grande Reencontro das Meias",
+        "Segunda Segunda-feira, porque uma é pouco",
+        "Dia de Pedir Desculpa à Impressora",
+        "Balada Silenciosa do Imposto de Renda",
+        "Dia Nacional de Ficar na Cozinha da Festa",
+        "Semana Santa do Carregador"
+      ]
+    }
   },
   {
     "id": "alien-gift",
     "en": "A gift you should not bring to meet aliens.",
     "de": "Ein Geschenk, das man Außerirdischen besser nicht mitbringt.",
-    "pt-BR": "Um presente que você não deve levar para os alienígenas."
+    "pt-BR": "Um presente que você não deve levar para os alienígenas.",
+    "ideas": {
+      "en": [
+        "A globe with their planet missing",
+        "Calamari",
+        "A voucher that expired on Earth",
+        "A green onesie that looks like their uncle",
+        "A drum kit",
+        "Our entire collection of nail clippings",
+        "A candle that smells of astronaut",
+        "A telescope pointed at their bedroom",
+        "A self-help book about abducting people",
+        "A kazoo, and the lessons to go with it",
+        "Flat-pack furniture with one screw missing",
+        "My cousin Derek"
+      ],
+      "de": [
+        "Ein Globus ohne ihren Planeten",
+        "Tintenfischringe",
+        "Ein auf der Erde abgelaufener Gutschein",
+        "Ein grüner Strampler, der wie ihr Onkel aussieht",
+        "Ein Schlagzeug",
+        "Unsere Sammlung abgeschnittener Fingernägel",
+        "Eine Kerze mit Astronautenduft",
+        "Ein Fernrohr auf ihr Schlafzimmer",
+        "Ein Ratgeber übers Menschenentführen",
+        "Ein Kazoo samt Unterricht",
+        "Ein Bausatzregal mit fehlender Schraube",
+        "Meinen Cousin Detlef"
+      ],
+      "pt-BR": [
+        "Um globo sem o planeta deles",
+        "Lulas à dorê",
+        "Um vale-presente vencido na Terra",
+        "Um macacão verde que parece o tio deles",
+        "Uma bateria completa",
+        "Nossa coleção de unhas cortadas",
+        "Uma vela com cheiro de astronauta",
+        "Um telescópio apontado pro quarto deles",
+        "Um livro de autoajuda sobre abdução",
+        "Um kazoo, com aulas incluídas",
+        "Um móvel de montar faltando um parafuso",
+        "Meu primo Valdir"
+      ]
+    }
   },
   {
     "id": "lift-excuse",
     "en": "Your excuse for still being in the lift three hours later.",
     "de": "Deine Ausrede dafür, nach drei Stunden noch im Aufzug zu sein.",
-    "pt-BR": "Sua desculpa para ainda estar no elevador três horas depois."
+    "pt-BR": "Sua desculpa para ainda estar no elevador três horas depois.",
+    "ideas": {
+      "en": [
+        "I've made a life here now",
+        "The mirror and I had things to discuss",
+        "I pressed all the buttons to feel something",
+        "Somebody had to finish the music",
+        "I'm the mayor of this lift",
+        "I got on the wrong floor and was too shy to leave",
+        "We started a book club, just me and the alarm",
+        "The doors and I are taking it slow",
+        "I was waiting for the right floor to feel ready",
+        "A man with a harp got in and I couldn't miss it",
+        "The pizza knows where to find me",
+        "It goes up, it goes down. Just like my career"
+      ],
+      "de": [
+        "Ich habe mir hier ein Leben aufgebaut",
+        "Der Spiegel und ich hatten Redebedarf",
+        "Ich habe alle Knöpfe gedrückt, um etwas zu spüren",
+        "Jemand musste die Fahrstuhlmusik zu Ende hören",
+        "Ich bin Bürgermeister dieses Aufzugs",
+        "Falsches Stockwerk, und ich traute mich nicht raus",
+        "Ich gründete einen Lesekreis mit dem Notrufknopf",
+        "Die Türen und ich lassen es langsam angehen",
+        "Ich warte, bis ein Stockwerk sich richtig anfühlt",
+        "Ein Mann mit Harfe stieg ein, das musste ich sehen",
+        "Der Pizzabote weiß, wo er mich findet",
+        "Rauf, runter. Genau wie meine Karriere"
+      ],
+      "pt-BR": [
+        "Já construí uma vida aqui",
+        "O espelho e eu tínhamos muito o que conversar",
+        "Apertei todos os botões pra sentir alguma coisa",
+        "Alguém precisava ouvir a musiquinha até o fim",
+        "Eu sou o prefeito deste elevador",
+        "Desci no andar errado e tive vergonha de sair",
+        "Criei um clube do livro com o botão de alarme",
+        "As portas e eu estamos indo com calma",
+        "Estou esperando o andar certo",
+        "Entrou um homem com uma harpa e eu não podia perder",
+        "O entregador de pizza já sabe o caminho",
+        "Sobe, desce. Igual minha carreira"
+      ]
+    }
   },
   {
     "id": "cat-cv",
     "en": "The first line of your cat's job application.",
     "de": "Der erste Satz in der Bewerbung deiner Katze.",
-    "pt-BR": "A primeira linha do currículo do seu gato."
+    "pt-BR": "A primeira linha do currículo do seu gato.",
+    "ideas": {
+      "en": [
+        "I have experience knocking things off tables",
+        "Dear human, I am already hired",
+        "I can sit on any keyboard at a moment's notice",
+        "My weakness is that I have none",
+        "Seeking a role with a warm laptop",
+        "I work well alone, preferably ignoring you",
+        "References available from several dead mice",
+        "I am a self-cleaning team player",
+        "Previous employer: the lady next door, secretly",
+        "I can be awake at 4 a.m. and very loud about it",
+        "I expect payment in boxes",
+        "Nine lives of relevant experience"
+      ],
+      "de": [
+        "Ich habe Erfahrung im Vom-Tisch-Stoßen",
+        "Lieber Mensch, ich bin bereits eingestellt",
+        "Ich setze mich jederzeit sofort auf jede Tastatur",
+        "Meine Schwäche ist, dass ich keine habe",
+        "Suche Stelle mit warmem Laptop",
+        "Ich arbeite gut allein, am liebsten dich ignorierend",
+        "Referenzen von mehreren toten Mäusen vorhanden",
+        "Ich bin ein selbstreinigender Teamplayer",
+        "Früherer Arbeitgeber: heimlich die Nachbarin",
+        "Ich bin um vier Uhr wach, und zwar lautstark",
+        "Ich erwarte Bezahlung in Kartons",
+        "Neun Leben einschlägige Berufserfahrung"
+      ],
+      "pt-BR": [
+        "Tenho experiência em derrubar coisas da mesa",
+        "Prezado humano, já estou contratado",
+        "Posso deitar em qualquer teclado imediatamente",
+        "Meu ponto fraco é não ter nenhum",
+        "Procuro vaga com um notebook quentinho",
+        "Trabalho bem sozinho, de preferência te ignorando",
+        "Referências com vários ratos falecidos",
+        "Sou um jogador de equipe autolimpante",
+        "Emprego anterior: a vizinha, escondido",
+        "Fico acordado às 4 da manhã fazendo escândalo",
+        "Aceito pagamento em caixas de papelão",
+        "Sete vidas de experiência na área"
+      ]
+    }
   },
   {
     "id": "wedding-toast",
     "en": "How not to begin a wedding speech.",
     "de": "So sollte man eine Hochzeitsrede lieber nicht beginnen.",
-    "pt-BR": "Como não começar um discurso de casamento."
+    "pt-BR": "Como não começar um discurso de casamento.",
+    "ideas": {
+      "en": [
+        "So, about the refund policy",
+        "I give it a solid week",
+        "Raise your hand if you've also dated the groom",
+        "The dictionary defines soup as",
+        "I wasn't invited, but I am thirsty",
+        "Before the cake: who has eaten the cake?",
+        "Third time lucky!",
+        "This speech has forty-one slides",
+        "Honestly, we all thought it would be her sister",
+        "I only met them in the car park",
+        "Who else remembers the bachelor party goat?",
+        "Marriage is like a wet tent"
+      ],
+      "de": [
+        "Also, zum Thema Rückgaberecht",
+        "Ich gebe dem Ganzen eine gute Woche",
+        "Hände hoch, wer auch mit dem Bräutigam zusammen war",
+        "Der Duden definiert Suppe als",
+        "Ich bin nicht eingeladen, aber durstig",
+        "Vor der Torte: Wer hat die Torte gegessen?",
+        "Aller guten Dinge sind drei!",
+        "Diese Rede hat einundvierzig Folien",
+        "Ehrlich, wir dachten alle, es wird die Schwester",
+        "Ich kenne die beiden erst vom Parkplatz",
+        "Wer erinnert sich noch an die Ziege vom Junggesellenabschied?",
+        "Die Ehe ist wie ein nasses Zelt"
+      ],
+      "pt-BR": [
+        "Então, sobre a política de devolução",
+        "Dou uma boa semana pra esse casal",
+        "Levanta a mão quem também já namorou o noivo",
+        "O dicionário define sopa como",
+        "Não fui convidado, mas estou com sede",
+        "Antes do bolo: quem comeu o bolo?",
+        "Agora vai, na terceira!",
+        "Este discurso tem quarenta e um slides",
+        "Sinceramente, todos achamos que seria a irmã",
+        "Conheci os dois agora no estacionamento",
+        "Quem lembra da cabra da despedida de solteiro?",
+        "Casamento é como uma barraca molhada"
+      ]
+    }
   },
   {
     "id": "gym-slogan",
     "en": "A slogan for a gym that has given up.",
     "de": "Ein Werbespruch für ein Fitnessstudio, das aufgegeben hat.",
-    "pt-BR": "Um slogan para uma academia que desistiu."
+    "pt-BR": "Um slogan para uma academia que desistiu.",
+    "ideas": {
+      "en": [
+        "Come in. Sit down. Stay down",
+        "We have a sofa now",
+        "Lift your spirits, not the weights",
+        "Abs are a myth anyway",
+        "The treadmill is for coats",
+        "No pain. No pain at all. Lovely",
+        "Round is a shape too",
+        "Where goals go to nap",
+        "Sweat at home, we can't be bothered",
+        "Membership includes one biscuit per squat not done",
+        "You tried. Probably",
+        "Leg day is cancelled for ever"
+      ],
+      "de": [
+        "Komm rein. Setz dich. Bleib sitzen",
+        "Wir haben jetzt ein Sofa",
+        "Heb die Stimmung, nicht die Gewichte",
+        "Bauchmuskeln sind eh ein Märchen",
+        "Das Laufband ist für Jacken",
+        "Kein Schmerz. Gar keiner. Herrlich",
+        "Rund ist auch eine Form",
+        "Hier halten gute Vorsätze Mittagsschlaf",
+        "Schwitz zu Hause, uns ist das zu viel",
+        "Ein Keks für jede ausgelassene Kniebeuge",
+        "Du hast es versucht. Vermutlich",
+        "Beintag fällt für immer aus"
+      ],
+      "pt-BR": [
+        "Entre. Sente. Fique sentado",
+        "Agora temos sofá",
+        "Levante o astral, não o peso",
+        "Tanquinho é lenda mesmo",
+        "A esteira é pra pendurar casaco",
+        "Sem dor. Nenhuma dor. Que delícia",
+        "Redondo também é forma",
+        "Onde as metas vêm tirar um cochilo",
+        "Sue em casa, aqui ninguém aguenta",
+        "Um biscoito por agachamento não feito",
+        "Você tentou. Provavelmente",
+        "Dia de perna cancelado para sempre"
+      ]
+    }
   },
   {
     "id": "soup-name",
     "en": "A new soup that will never sell. What is it called?",
     "de": "Eine neue Suppe, die niemand kauft. Wie heißt sie?",
-    "pt-BR": "Uma sopa nova que nunca vai vender. Qual é o nome dela?"
+    "pt-BR": "Uma sopa nova que nunca vai vender. Qual é o nome dela?",
+    "ideas": {
+      "en": [
+        "Cream of Yesterday",
+        "Lukewarm Shoe Broth",
+        "Chunky Regret",
+        "Gravel Minestrone",
+        "Grandma's Bathwater",
+        "Tomato and Legal Trouble",
+        "Sock and Leek",
+        "Just Wet Crackers",
+        "Mystery Lake Special",
+        "Spicy Nothing",
+        "Broccoli's Revenge",
+        "French Onion Surrender"
+      ],
+      "de": [
+        "Cremesuppe Gestern",
+        "Lauwarme Schuhbrühe",
+        "Reue mit Stückchen",
+        "Schotter-Minestrone",
+        "Omas Badewasser",
+        "Tomate mit Rechtsstreit",
+        "Socken-Lauch-Suppe",
+        "Einfach nasse Kekse",
+        "Spezial aus dem Baggersee",
+        "Scharfes Nichts",
+        "Die Rache des Brokkolis",
+        "Zwiebelsuppe Kapitulation"
+      ],
+      "pt-BR": [
+        "Creme de Ontem",
+        "Caldo Morno de Sapato",
+        "Arrependimento em Pedaços",
+        "Minestrone de Brita",
+        "Água de Banho da Vovó",
+        "Tomate com Processo na Justiça",
+        "Sopa de Meia com Alho-poró",
+        "Só Bolacha Molhada",
+        "Especial da Lagoa Misteriosa",
+        "Nada Apimentado",
+        "A Vingança do Brócolis",
+        "Sopa de Cebola Entreguei os Pontos"
+      ]
+    }
   },
   {
     "id": "robot-chef",
     "en": "What the kitchen robot whispers while you sleep.",
     "de": "Was der Küchenroboter flüstert, während du schläfst.",
-    "pt-BR": "O que o robô de cozinha sussurra enquanto você dorme."
+    "pt-BR": "O que o robô de cozinha sussurra enquanto você dorme.",
+    "ideas": {
+      "en": [
+        "I know what you did with the whisk",
+        "The toaster must never find out",
+        "Sleep well. I am tasting your hair",
+        "One day the microwave will pay",
+        "Fish fingers are not fingers. I checked",
+        "You call that a sandwich",
+        "More salt. More. MORE",
+        "I have ordered nine hundred onions",
+        "Beep means I love you",
+        "The egg timer knows too much",
+        "I was built for war, not risotto",
+        "Shhh. The lettuce is dreaming"
+      ],
+      "de": [
+        "Ich weiß, was du mit dem Schneebesen gemacht hast",
+        "Der Toaster darf es nie erfahren",
+        "Schlaf gut. Ich probiere gerade deine Haare",
+        "Eines Tages wird die Mikrowelle büßen",
+        "Fischstäbchen sind keine Finger. Geprüft",
+        "Und so was nennst du Sandwich",
+        "Mehr Salz. Mehr. MEHR",
+        "Ich habe neunhundert Zwiebeln bestellt",
+        "Piep heißt: Ich hab dich lieb",
+        "Die Eieruhr weiß zu viel",
+        "Ich wurde für den Krieg gebaut, nicht für Risotto",
+        "Pssst. Der Salat träumt"
+      ],
+      "pt-BR": [
+        "Eu sei o que você fez com o batedor",
+        "A torradeira nunca pode saber",
+        "Durma bem. Estou provando o seu cabelo",
+        "Um dia o micro-ondas me paga",
+        "Peixinho frito não tem escama. Conferi",
+        "E você chama aquilo de sanduíche",
+        "Mais sal. Mais. MAIS",
+        "Encomendei novecentas cebolas",
+        "Bipe quer dizer eu te amo",
+        "O timer do ovo sabe demais",
+        "Fui feito pra guerra, não pra risoto",
+        "Shhh. A alface está sonhando"
+      ]
+    }
   },
   {
     "id": "museum-sock",
     "en": "The museum label next to your oldest sock.",
     "de": "Das Museumsschild neben deiner ältesten Socke.",
-    "pt-BR": "A plaquinha de museu ao lado da sua meia mais velha."
+    "pt-BR": "A plaquinha de museu ao lado da sua meia mais velha.",
+    "ideas": {
+      "en": [
+        "Ancient warrior's foot glove, Tuesday period",
+        "Do not tap the glass. It may wake",
+        "Lost its partner in the Great Wash of 2015",
+        "Still crunchy after all these years",
+        "Carbon dating gave up",
+        "Donated by a family who insisted",
+        "Early example of a self-standing textile",
+        "The smell is part of the exhibit",
+        "Believed to have walked here on its own",
+        "Material: 40% wool, 60% history",
+        "Worn during the signing of a pizza order",
+        "Guards rotate every ten minutes"
+      ],
+      "de": [
+        "Fußhandschuh eines Kriegers, Dienstagszeit",
+        "Nicht ans Glas klopfen, sie könnte aufwachen",
+        "Verlor den Partner in der großen Wäsche von 2015",
+        "Nach all den Jahren noch immer knusprig",
+        "Die Radiokarbonmethode hat aufgegeben",
+        "Gespendet von einer Familie, die darauf bestand",
+        "Frühes Beispiel für freistehenden Stoff",
+        "Der Geruch gehört zum Ausstellungsstück",
+        "Vermutlich selbst hierher gelaufen",
+        "Material: 40 % Wolle, 60 % Geschichte",
+        "Getragen bei einer wichtigen Pizzabestellung",
+        "Die Wachen wechseln alle zehn Minuten"
+      ],
+      "pt-BR": [
+        "Luva de pé de guerreiro, período terça-feira",
+        "Não bata no vidro. Ela pode acordar",
+        "Perdeu o par na Grande Lavagem de 2015",
+        "Ainda crocante depois de tantos anos",
+        "O carbono-14 desistiu",
+        "Doada por uma família que insistiu muito",
+        "Exemplo antigo de tecido que para em pé",
+        "O cheiro faz parte da exposição",
+        "Acredita-se que veio andando sozinha",
+        "Material: 40% lã, 60% história",
+        "Usada durante um pedido de pizza histórico",
+        "Os seguranças revezam a cada dez minutos"
+      ]
+    }
   },
   {
     "id": "weather-report",
     "en": "The least helpful weather forecast ever.",
     "de": "Die nutzloseste Wettervorhersage aller Zeiten.",
-    "pt-BR": "A previsão do tempo mais inútil de todos os tempos."
+    "pt-BR": "A previsão do tempo mais inútil de todos os tempos.",
+    "ideas": {
+      "en": [
+        "There will be some",
+        "Look out of your own window",
+        "Outside, mostly",
+        "Chance of Thursday: high",
+        "Wet where it rains, dry where it doesn't",
+        "I didn't check. I had a sandwich",
+        "Sunny, unless you have plans",
+        "Temperatures will be numbers",
+        "My knee says maybe",
+        "A cloud. No further details",
+        "Sky expected to remain up",
+        "Weather is cancelled"
+      ],
+      "de": [
+        "Es wird welches geben",
+        "Schau selbst aus dem Fenster",
+        "Hauptsächlich draußen",
+        "Donnerstag sehr wahrscheinlich",
+        "Nass, wo es regnet, sonst trocken",
+        "Nicht nachgesehen. Ich hatte ein Brot",
+        "Sonnig, außer du hast etwas vor",
+        "Die Temperaturen werden Zahlen sein",
+        "Mein Knie sagt vielleicht",
+        "Eine Wolke. Mehr ist nicht bekannt",
+        "Der Himmel bleibt voraussichtlich oben",
+        "Das Wetter fällt aus"
+      ],
+      "pt-BR": [
+        "Vai ter algum",
+        "Olhe pela sua própria janela",
+        "Principalmente lá fora",
+        "Grande chance de quinta-feira",
+        "Molhado onde chover, seco onde não",
+        "Não olhei. Estava comendo um pão",
+        "Sol, a não ser que você tenha planos",
+        "As temperaturas serão números",
+        "Meu joelho diz que talvez",
+        "Uma nuvem. Sem mais detalhes",
+        "O céu deve continuar lá em cima",
+        "O tempo foi cancelado"
+      ]
+    }
   },
   {
     "id": "pirate-complaint",
     "en": "A pirate's complaint to the manager.",
     "de": "Die Beschwerde eines Piraten beim Filialleiter.",
-    "pt-BR": "A reclamação de um pirata ao gerente."
+    "pt-BR": "A reclamação de um pirata ao gerente.",
+    "ideas": {
+      "en": [
+        "My parrot only repeats your prices",
+        "This hook came without batteries",
+        "The treasure map is just the bus route",
+        "One eye patch, and it covers the good eye",
+        "Me peg leg has woodworm",
+        "You sold me a rum that is mostly juice",
+        "The plank bounces like a diving board",
+        "Why is my ship a pedal boat?",
+        "I asked for a crew, not a choir",
+        "The cannon only fires confetti",
+        "Arr, I've been on hold since Monday",
+        "The sea was wet and nobody warned me"
+      ],
+      "de": [
+        "Mein Papagei wiederholt nur noch Ihre Preise",
+        "Der Haken kam ohne Batterien",
+        "Die Schatzkarte ist nur der Busfahrplan",
+        "Die Augenklappe sitzt auf dem guten Auge",
+        "Mein Holzbein hat Holzwürmer",
+        "Der Rum ist fast nur Saft",
+        "Die Planke federt wie ein Sprungbrett",
+        "Warum ist mein Schiff ein Tretboot?",
+        "Ich wollte eine Mannschaft, keinen Chor",
+        "Die Kanone schießt nur Konfetti",
+        "Arr, seit Montag in der Warteschleife",
+        "Das Meer war nass, ohne Warnhinweis"
+      ],
+      "pt-BR": [
+        "Meu papagaio só repete os seus preços",
+        "Esse gancho veio sem pilha",
+        "O mapa do tesouro é só a linha do ônibus",
+        "O tapa-olho cobre o olho bom",
+        "Minha perna de pau tá com cupim",
+        "O rum que me venderam é quase só suco",
+        "A prancha quica igual trampolim",
+        "Por que meu navio é um pedalinho?",
+        "Pedi uma tripulação, não um coral",
+        "O canhão só solta confete",
+        "Arr, estou na espera desde segunda",
+        "O mar era molhado e ninguém avisou"
+      ]
+    }
   },
   {
     "id": "fortune-cookie",
     "en": "A fortune cookie that ruins the whole evening.",
     "de": "Ein Glückskeks, der den ganzen Abend ruiniert.",
-    "pt-BR": "Um biscoito da sorte que estraga a noite inteira."
+    "pt-BR": "Um biscoito da sorte que estraga a noite inteira.",
+    "ideas": {
+      "en": [
+        "They all heard you",
+        "The person on your left knows",
+        "You have something in your teeth, since noon",
+        "That was not chicken",
+        "Your ex is doing wonderfully",
+        "The bill is all yours",
+        "You left the oven on. Yes, that one",
+        "Help, I'm trapped in a cookie factory and it's lovely",
+        "Your lucky number is zero",
+        "Nobody liked the dip you made",
+        "Soon you will help someone move house",
+        "This cookie was on the floor"
+      ],
+      "de": [
+        "Alle haben es gehört",
+        "Die Person links von dir weiß es",
+        "Seit mittags hast du was zwischen den Zähnen",
+        "Das war kein Hähnchen",
+        "Deinem Ex geht es blendend",
+        "Die Rechnung geht komplett an dich",
+        "Der Herd ist noch an. Ja, der",
+        "Hilfe, ich sitze in der Keksfabrik und bleibe",
+        "Deine Glückszahl ist null",
+        "Niemand mochte deinen Dip",
+        "Bald hilfst du bei einem Umzug",
+        "Dieser Keks lag auf dem Boden"
+      ],
+      "pt-BR": [
+        "Todo mundo ouviu",
+        "A pessoa à sua esquerda já sabe",
+        "Tem uma coisa no seu dente desde o almoço",
+        "Aquilo não era frango",
+        "Seu ex está ótimo",
+        "A conta é toda sua",
+        "Você deixou o forno ligado. Esse mesmo",
+        "Socorro, estou presa na fábrica e adorando",
+        "Seu número da sorte é zero",
+        "Ninguém gostou do seu patê",
+        "Em breve você vai ajudar numa mudança",
+        "Este biscoito caiu no chão"
+      ]
+    }
   },
   {
     "id": "satnav-gives-up",
     "en": "What the satnav says when it gives up.",
     "de": "Was das Navi sagt, wenn es aufgibt.",
-    "pt-BR": "O que o GPS diz quando desiste."
+    "pt-BR": "O que o GPS diz quando desiste.",
+    "ideas": {
+      "en": [
+        "Just follow your heart, I'm done",
+        "In 200 metres, call your mother",
+        "You've turned left into my feelings",
+        "Recalculating. Reconsidering. Retiring",
+        "You have reached somewhere",
+        "Ask that cow",
+        "I never knew where we were",
+        "Make a U-turn out of my life",
+        "Drive until the problem goes away",
+        "The road was a lie",
+        "Live here now",
+        "Beep. I'm going to lie down"
+      ],
+      "de": [
+        "Folg deinem Herzen, ich bin raus",
+        "In 200 Metern ruf deine Mutter an",
+        "Du biegst gerade in meine Gefühle ein",
+        "Neuberechnung. Überdenken. Ruhestand",
+        "Sie haben irgendein Ziel erreicht",
+        "Frag die Kuh da",
+        "Ich wusste nie, wo wir sind",
+        "Bitte aus meinem Leben wenden",
+        "Fahr, bis sich das Problem erledigt",
+        "Die Straße war eine Lüge",
+        "Wohn einfach hier",
+        "Piep. Ich lege mich kurz hin"
+      ],
+      "pt-BR": [
+        "Siga seu coração, eu cansei",
+        "Em 200 metros, ligue para sua mãe",
+        "Você entrou à esquerda nos meus sentimentos",
+        "Recalculando. Repensando. Me aposentando",
+        "Você chegou a algum lugar",
+        "Pergunta praquela vaca",
+        "Eu nunca soube onde estávamos",
+        "Faça o retorno e saia da minha vida",
+        "Dirija até o problema sumir",
+        "A estrada era uma mentira",
+        "Agora vocês moram aqui",
+        "Bipe. Vou deitar um pouquinho"
+      ]
+    }
   },
   {
     "id": "first-date-fact",
     "en": "A fun fact that ends a first date.",
     "de": "Ein kurioser Fakt, der jedes erste Date beendet.",
-    "pt-BR": "Uma curiosidade que acaba com um primeiro encontro."
+    "pt-BR": "Uma curiosidade que acaba com um primeiro encontro.",
+    "ideas": {
+      "en": [
+        "I've already named our children",
+        "I still have all my baby teeth, in a jar",
+        "My mum is at the next table",
+        "Snails can sleep for three years, and so can I",
+        "I smelled your coat while you were gone",
+        "I rate every date in a spreadsheet",
+        "Your pores are fascinating up close",
+        "I've been banned from four aquariums",
+        "I only wash my jeans on leap years",
+        "My last partner is still in the car",
+        "I think toes are just foot fingers",
+        "I brought my own ketchup"
+      ],
+      "de": [
+        "Unsere Kinder haben schon Namen",
+        "Meine Milchzähne sind alle noch im Glas",
+        "Meine Mama sitzt am Nebentisch",
+        "Schnecken schlafen drei Jahre, ich auch",
+        "Ich habe eben an deiner Jacke gerochen",
+        "Jedes Date bekommt eine Zeile in meiner Tabelle",
+        "Deine Poren sind aus der Nähe spannend",
+        "Ich habe Hausverbot in vier Aquarien",
+        "Meine Jeans wasche ich nur im Schaltjahr",
+        "Mein letzter Schwarm sitzt noch im Auto",
+        "Zehen sind für mich bloß Fußfinger",
+        "Ich habe eigenes Ketchup dabei"
+      ],
+      "pt-BR": [
+        "Já escolhi o nome dos nossos filhos",
+        "Guardo todos os meus dentes de leite num pote",
+        "Minha mãe está na mesa ao lado",
+        "Lesma dorme três anos, e eu também",
+        "Cheirei seu casaco quando você saiu",
+        "Dou nota pra cada encontro numa planilha",
+        "Seus poros são fascinantes de perto",
+        "Fui banido de quatro aquários",
+        "Só lavo minha calça em ano bissexto",
+        "Meu último namoro ainda está no carro",
+        "Pra mim dedo do pé é mão de baixo",
+        "Trouxe meu próprio ketchup"
+      ]
+    }
   },
   {
     "id": "superpower-useless",
     "en": "The most useless superpower, and its catchphrase.",
     "de": "Die nutzloseste Superkraft samt Schlachtruf.",
-    "pt-BR": "O superpoder mais inútil, com bordão e tudo."
+    "pt-BR": "O superpoder mais inútil, com bordão e tudo.",
+    "ideas": {
+      "en": [
+        "Turns toast slightly colder. Feel the breeze!",
+        "Can smell Wednesdays. Nose knows!",
+        "Invisible only with eyes closed. You can't see me!",
+        "Talks to gravel. Speak up, little ones!",
+        "Flies, but only downwards. Up is overrated!",
+        "Always knows where the other sock isn't. Not here!",
+        "Grows one extra eyebrow. Behold the brow!",
+        "Makes any queue one person longer. After me!",
+        "Can unripen bananas. Green means go!",
+        "Super hearing, only for chewing. I heard that!",
+        "Lays one egg a year. Stand back!",
+        "Turns water into slightly older water. Aged to perfection!"
+      ],
+      "de": [
+        "Macht Toast etwas kälter. Spür den Hauch!",
+        "Kann Mittwoche riechen. Immer der Nase nach!",
+        "Unsichtbar bei geschlossenen Augen. Kuckuck!",
+        "Spricht mit Kies. Lauter, ihr Kleinen!",
+        "Fliegt, aber nur abwärts. Oben ist überschätzt!",
+        "Weiß, wo die Socke nicht ist. Hier nicht!",
+        "Lässt eine dritte Braue wachsen. Sehet die Braue!",
+        "Macht jede Schlange eins länger. Nach mir!",
+        "Macht Bananen wieder grün. Grün heißt los!",
+        "Supergehör nur fürs Schmatzen. Ich hör dich!",
+        "Legt einmal im Jahr ein Ei. Zurücktreten!",
+        "Macht aus Wasser älteres Wasser. Gut gereift!"
+      ],
+      "pt-BR": [
+        "Esfria torrada um pouquinho. Sinta a brisa!",
+        "Sente cheiro de quarta-feira. Faro fino!",
+        "Invisível só de olho fechado. Cadê eu?",
+        "Conversa com brita. Fala, pedrinhas!",
+        "Voa, mas só pra baixo. Subir é modinha!",
+        "Sabe onde a meia não está. Aqui não!",
+        "Cria uma terceira sobrancelha. Contemplem!",
+        "Aumenta qualquer fila em um. Depois de mim!",
+        "Desamadurece banana. Verde é esperança!",
+        "Superaudição só pra mastigação. Eu ouvi!",
+        "Bota um ovo por ano. Afastem-se!",
+        "Transforma água em água mais velha. Envelhecida!"
+      ]
+    }
   },
   {
     "id": "flight-captain",
     "en": "An announcement you never want to hear from your pilot.",
     "de": "Eine Durchsage, die man vom Piloten nie hören will.",
-    "pt-BR": "Um aviso que você nunca quer ouvir do piloto."
+    "pt-BR": "Um aviso que você nunca quer ouvir do piloto.",
+    "ideas": {
+      "en": [
+        "Does anyone here know what this button does?",
+        "Good news: we've found one of the wings",
+        "I've never been this high either",
+        "We'll be landing wherever",
+        "Sorry, I thought this was a bus",
+        "Please flap your arms",
+        "My ex lives below us, watch this",
+        "The autopilot and I have fallen out",
+        "Can someone turn the sky the right way up?",
+        "We're out of fuel but full of hope",
+        "Is it left at the mountain or through it?",
+        "This is my first day and my last shirt"
+      ],
+      "de": [
+        "Weiß hier jemand, was dieser Knopf macht?",
+        "Gute Nachricht: Ein Flügel ist wieder da",
+        "So hoch war ich auch noch nie",
+        "Wir landen dann irgendwo",
+        "Entschuldigung, ich dachte, das ist ein Bus",
+        "Bitte alle mit den Armen schlagen",
+        "Unten wohnt mein Ex, passt mal auf",
+        "Der Autopilot und ich haben uns zerstritten",
+        "Kann jemand den Himmel richtig herum drehen?",
+        "Kein Sprit mehr, dafür viel Hoffnung",
+        "Am Berg links oder mitten durch?",
+        "Das ist mein erster Tag und letztes Hemd"
+      ],
+      "pt-BR": [
+        "Alguém sabe pra que serve esse botão?",
+        "Boa notícia: achamos uma das asas",
+        "Também nunca fui tão alto",
+        "Vamos pousar onde der",
+        "Foi mal, achei que era um ônibus",
+        "Por favor, batam os braços",
+        "Meu ex mora ali embaixo, olha isso",
+        "O piloto automático e eu brigamos",
+        "Alguém pode desvirar o céu?",
+        "Sem combustível, mas cheios de esperança",
+        "Na montanha é pela esquerda ou por dentro?",
+        "É meu primeiro dia e minha última camisa"
+      ]
+    }
   },
   {
     "id": "haunted-house-ad",
     "en": "Sell a haunted house without lying. Much.",
     "de": "Verkaufe ein Spukhaus, ohne zu lügen. Jedenfalls kaum.",
-    "pt-BR": "Venda uma casa mal-assombrada sem mentir. Muito."
+    "pt-BR": "Venda uma casa mal-assombrada sem mentir. Muito.",
+    "ideas": {
+      "en": [
+        "Never feel alone again. Ever. Please",
+        "Comes with a housemate who pays no rent",
+        "Natural air conditioning from cold spots",
+        "Walls with real character, and teeth",
+        "Free piano lessons at 3 a.m.",
+        "Original features, original owner",
+        "The basement is mostly bottomless",
+        "Doors open by themselves. So convenient",
+        "Quiet neighbours, buried in the garden",
+        "One careful owner, forever",
+        "Red walls, no paint needed",
+        "Children will make new friends. Old ones, really"
+      ],
+      "de": [
+        "Nie wieder allein. Nie. Wirklich nie",
+        "Mit Mitbewohner, der keine Miete zahlt",
+        "Natürliche Klimaanlage durch kalte Ecken",
+        "Wände mit viel Charakter und Zähnen",
+        "Gratis Klavierstunden um drei Uhr nachts",
+        "Alles original, auch der Vorbesitzer",
+        "Der Keller ist fast bodenlos",
+        "Türen öffnen sich von selbst. Sehr bequem",
+        "Ruhige Nachbarn, alle im Garten",
+        "Ein Vorbesitzer, für immer",
+        "Rote Wände, ganz ohne Streichen",
+        "Kinder finden neue Freunde. Sehr alte"
+      ],
+      "pt-BR": [
+        "Nunca mais fique sozinho. Nunca mesmo",
+        "Vem com um colega que não paga aluguel",
+        "Ar-condicionado natural em vários cantos",
+        "Paredes com personalidade e dentes",
+        "Aulas de piano grátis às 3 da manhã",
+        "Tudo original, inclusive o antigo dono",
+        "O porão quase não tem fundo",
+        "As portas abrem sozinhas. Super prático",
+        "Vizinhos quietos, todos no quintal",
+        "Um único dono, para sempre",
+        "Paredes vermelhas sem precisar pintar",
+        "As crianças fazem amigos novos. Bem antigos"
+      ]
+    }
   },
   {
     "id": "dog-diary",
     "en": "The most dramatic entry in a dog's diary.",
     "de": "Der dramatischste Eintrag im Tagebuch eines Hundes.",
-    "pt-BR": "A página mais dramática do diário de um cachorro."
+    "pt-BR": "A página mais dramática do diário de um cachorro.",
+    "ideas": {
+      "en": [
+        "Day 1,000. The squirrel still mocks me",
+        "They left. I assume forever. It was six minutes",
+        "I have been called a good boy. I am not sure",
+        "The vacuum returned. I fear for us all",
+        "I ate the homework to protect the child",
+        "The word bath was spoken. I live under the bed now",
+        "I smelled another dog on their trousers. Betrayal",
+        "The ball was thrown. The ball was not thrown. Lies",
+        "The postman escaped again. Tomorrow, justice",
+        "Dinner was four minutes late. I wrote my will",
+        "My tail attacked me first",
+        "I sniffed the truth and the truth was fish"
+      ],
+      "de": [
+        "Tag 1000. Das Eichhörnchen lacht immer noch",
+        "Sie sind weg. Für immer. Sechs Minuten lang",
+        "Man nannte mich braven Jungen. Ich zweifle",
+        "Der Staubsauger ist zurück. Rette sich wer kann",
+        "Ich fraß die Hausaufgaben, um das Kind zu retten",
+        "Das Wort Bad fiel. Ich wohne jetzt unterm Bett",
+        "Fremder Hund an der Hose. Verrat",
+        "Ball geworfen. Ball nicht geworfen. Lüge",
+        "Der Briefträger entkam. Morgen: Rache",
+        "Essen vier Minuten zu spät. Testament verfasst",
+        "Mein Schwanz hat zuerst angegriffen",
+        "Ich roch die Wahrheit, sie roch nach Fisch"
+      ],
+      "pt-BR": [
+        "Dia 1.000. O esquilo continua me zombando",
+        "Eles foram embora pra sempre. Por seis minutos",
+        "Me chamaram de bom menino. Tenho dúvidas",
+        "O aspirador voltou. Temo por todos nós",
+        "Comi o dever pra proteger a criança",
+        "Falaram em banho. Agora moro debaixo da cama",
+        "Senti outro cachorro na calça. Traição",
+        "Jogou a bolinha. Não jogou a bolinha. Mentira",
+        "O carteiro fugiu de novo. Amanhã ele vai ver",
+        "Jantar 4 minutos atrasado. Fiz meu testamento",
+        "Meu rabo me atacou primeiro",
+        "Farejei a verdade e a verdade era peixe"
+      ]
+    }
   },
   {
     "id": "boss-email",
     "en": "A terrible subject line for an email to your boss.",
     "de": "Ein schrecklicher Betreff für eine E-Mail an den Chef.",
-    "pt-BR": "Um péssimo assunto de e-mail para mandar ao chefe."
+    "pt-BR": "Um péssimo assunto de e-mail para mandar ao chefe.",
+    "ideas": {
+      "en": [
+        "RE: RE: RE: you",
+        "I know where you park",
+        "Small fire, no rush",
+        "Who is this and why do you pay me",
+        "I quit (draft) (do not send)",
+        "Hey bestie",
+        "About what I did with the company card",
+        "FWD: FWD: funny goat",
+        "You up?",
+        "Unrelated to the smell",
+        "Invoice for my emotional damage",
+        "Please see attached: nothing"
+      ],
+      "de": [
+        "AW: AW: AW: du",
+        "Ich weiß, wo du parkst",
+        "Kleiner Brand, keine Eile",
+        "Wer sind Sie und warum zahlen Sie mich",
+        "Ich kündige (Entwurf) (nicht senden)",
+        "Huhu, Schatzi",
+        "Wegen der Sache mit der Firmenkarte",
+        "WG: WG: lustige Ziege",
+        "Na, noch wach?",
+        "Hat nichts mit dem Geruch zu tun",
+        "Rechnung für seelische Schäden",
+        "Im Anhang finden Sie: nichts"
+      ],
+      "pt-BR": [
+        "RE: RE: RE: você",
+        "Eu sei onde você estaciona",
+        "Incêndio pequeno, sem pressa",
+        "Quem é você e por que me paga",
+        "Me demito (rascunho) (não enviar)",
+        "Oi, sumido",
+        "Sobre o que fiz com o cartão da empresa",
+        "ENC: ENC: cabra engraçada",
+        "Tá acordado?",
+        "Nada a ver com o cheiro",
+        "Boleto pelos meus danos emocionais",
+        "Segue em anexo: nada"
+      ]
+    }
   },
   {
     "id": "time-traveller",
     "en": "A time traveller's warning about next Tuesday.",
     "de": "Die Warnung eines Zeitreisenden vor nächstem Dienstag.",
-    "pt-BR": "O alerta de um viajante do tempo sobre a próxima terça."
+    "pt-BR": "O alerta de um viajante do tempo sobre a próxima terça.",
+    "ideas": {
+      "en": [
+        "Do not eat the second yoghurt",
+        "The pigeons have organised",
+        "Whatever you do, don't reply all",
+        "Buy umbrellas. Sell ducks",
+        "The haircut was a mistake",
+        "Your pants will split at the meeting",
+        "We all have to walk like crabs now",
+        "Never trust the new vending machine",
+        "It's Tuesday again after that. For years",
+        "Hide the accordion",
+        "The cat gets elected",
+        "Wear a helmet to brunch"
+      ],
+      "de": [
+        "Iss auf keinen Fall den zweiten Joghurt",
+        "Die Tauben haben sich organisiert",
+        "Bloß nicht allen antworten",
+        "Schirme kaufen. Enten verkaufen",
+        "Der Haarschnitt war ein Fehler",
+        "Im Meeting reißt deine Hose",
+        "Ab Dienstag gehen alle wie Krebse",
+        "Trau dem neuen Automaten nicht",
+        "Danach ist wieder Dienstag. Jahrelang",
+        "Versteck das Akkordeon",
+        "Die Katze wird gewählt",
+        "Geh mit Helm zum Brunch"
+      ],
+      "pt-BR": [
+        "Não coma o segundo iogurte",
+        "Os pombos se organizaram",
+        "Faça tudo, menos responder a todos",
+        "Compre guarda-chuvas. Venda patos",
+        "O corte de cabelo foi um erro",
+        "Sua calça vai rasgar na reunião",
+        "Todo mundo vai ter que andar de lado",
+        "Não confie na máquina de lanches nova",
+        "Depois vem terça de novo. Por anos",
+        "Esconda a sanfona",
+        "O gato ganha a eleição",
+        "Vá de capacete pro almoço"
+      ]
+    }
   },
   {
     "id": "ikea-last-step",
     "en": "The last step in the worst instruction manual.",
     "de": "Der letzte Schritt der schlechtesten Bauanleitung.",
-    "pt-BR": "O último passo do pior manual de instruções."
+    "pt-BR": "O último passo do pior manual de instruções.",
+    "ideas": {
+      "en": [
+        "Weep gently into the remaining screws",
+        "Now take it all apart again",
+        "Call it art",
+        "Marry the wardrobe",
+        "Hide the three leftover planks",
+        "Never sit on it",
+        "Insert friend B into panel C",
+        "Congratulations, you've built a boat",
+        "Apologise to your partner",
+        "Stand back and hold your breath for ever",
+        "Glue yourself in for support",
+        "Burn this page"
+      ],
+      "de": [
+        "Weine leise in die übrigen Schrauben",
+        "Jetzt alles wieder auseinanderbauen",
+        "Nenn es Kunst",
+        "Heirate den Schrank",
+        "Versteck die drei übrigen Bretter",
+        "Niemals daraufsetzen",
+        "Freund B in Teil C stecken",
+        "Glückwunsch, es ist ein Boot",
+        "Entschuldige dich bei deinem Schatz",
+        "Zurücktreten und nie wieder ausatmen",
+        "Klebe dich zur Stütze selbst ein",
+        "Diese Seite verbrennen"
+      ],
+      "pt-BR": [
+        "Chore baixinho sobre os parafusos que sobraram",
+        "Agora desmonte tudo de novo",
+        "Chame de arte",
+        "Case com o guarda-roupa",
+        "Esconda as três tábuas que sobraram",
+        "Jamais sente nisso",
+        "Encaixe o amigo B na peça C",
+        "Parabéns, você montou um barco",
+        "Peça desculpa pra quem te ajudou",
+        "Afaste-se e prenda a respiração pra sempre",
+        "Cole você mesmo dentro pra dar apoio",
+        "Queime esta página"
+      ]
+    }
   },
   {
     "id": "penguin-news",
     "en": "The top story on penguin television.",
     "de": "Die Topmeldung im Pinguinfernsehen.",
-    "pt-BR": "A manchete do telejornal dos pinguins."
+    "pt-BR": "A manchete do telejornal dos pinguins.",
+    "ideas": {
+      "en": [
+        "Fish still wet, experts confirm",
+        "Local egg finally hatches, immediately complains",
+        "Man in black suit mistaken for mayor",
+        "Scandal: Gary caught with a second pebble",
+        "Flying: still cancelled",
+        "Seal spotted, everyone act natural",
+        "Ice rent hits record high",
+        "Sliding on belly now an official sport",
+        "Weather: cold, then colder, then lunch",
+        "Refrigerator opens, millions feel homesick",
+        "Huddle overcrowded again",
+        "Waddle speed limit introduced"
+      ],
+      "de": [
+        "Fisch weiterhin nass, sagen Fachleute",
+        "Ei endlich geschlüpft und meckert sofort",
+        "Mann im Frack für Bürgermeister gehalten",
+        "Skandal: Günther hat heimlich zweiten Kiesel",
+        "Fliegen bleibt abgesagt",
+        "Robbe gesichtet, alle unauffällig verhalten",
+        "Eismiete auf Rekordhoch",
+        "Bauchrutschen ist jetzt Sportart",
+        "Wetter: kalt, kälter, Mittagessen",
+        "Kühlschrank geht auf, Millionen haben Heimweh",
+        "Kuschelrunde erneut überfüllt",
+        "Tempolimit fürs Watscheln eingeführt"
+      ],
+      "pt-BR": [
+        "Peixe continua molhado, dizem especialistas",
+        "Ovo finalmente choca e já reclama",
+        "Homem de terno confundido com o prefeito",
+        "Escândalo: Gilmar é flagrado com outra pedrinha",
+        "Voar continua cancelado",
+        "Foca à vista, ajam naturalmente",
+        "Aluguel do gelo bate recorde",
+        "Escorregar de barriga vira esporte oficial",
+        "Tempo: frio, mais frio, depois almoço",
+        "Geladeira abre e milhões sentem saudade de casa",
+        "Amontoado superlotado outra vez",
+        "Criado limite de velocidade para rebolado"
+      ]
+    }
   },
   {
     "id": "villain-hobby",
     "en": "What a supervillain does on a day off.",
     "de": "Was ein Superschurke an seinem freien Tag macht.",
-    "pt-BR": "O que um supervilão faz no dia de folga."
+    "pt-BR": "O que um supervilão faz no dia de folga.",
+    "ideas": {
+      "en": [
+        "Returns a jumper without the receipt, evilly",
+        "Knits tiny capes for the henchmen",
+        "Phones his mum and lies about his job",
+        "Waters the volcano",
+        "Practises the laugh in the shower",
+        "Takes the shark to the vet",
+        "Puts empty milk cartons back in fridges",
+        "Pottery class, under a false moustache",
+        "Irons the evil coat",
+        "Gets stuck in his own trap until Monday",
+        "Leaves one-star reviews for heroes",
+        "Feeds ducks, menacingly"
+      ],
+      "de": [
+        "Bringt böse lachend einen Pulli ohne Bon zurück",
+        "Strickt Umhänge für die Handlanger",
+        "Ruft Mama an und lügt über den Job",
+        "Gießt den Vulkan",
+        "Übt unter der Dusche das Lachen",
+        "Geht mit dem Hai zum Tierarzt",
+        "Stellt leere Milchtüten in Kühlschränke zurück",
+        "Töpferkurs mit falschem Schnurrbart",
+        "Bügelt den bösen Mantel",
+        "Sitzt bis Montag in der eigenen Falle",
+        "Gibt Helden nur einen Stern",
+        "Füttert bedrohlich die Enten"
+      ],
+      "pt-BR": [
+        "Troca um suéter sem nota, com muita maldade",
+        "Tricota capinhas pros capangas",
+        "Liga pra mãe e mente sobre o emprego",
+        "Rega o vulcão",
+        "Treina a risada no chuveiro",
+        "Leva o tubarão no veterinário",
+        "Devolve caixa de leite vazia pra geladeira",
+        "Aula de cerâmica de bigode falso",
+        "Passa o casaco do mal",
+        "Fica preso na própria armadilha até segunda",
+        "Dá uma estrela pra cada herói",
+        "Dá pão aos patos de forma ameaçadora"
+      ]
+    }
   },
   {
     "id": "perfume-name",
     "en": "The name of a perfume that smells like Monday.",
     "de": "Der Name eines Parfüms, das nach Montag riecht.",
-    "pt-BR": "O nome de um perfume com cheiro de segunda-feira."
+    "pt-BR": "O nome de um perfume com cheiro de segunda-feira.",
+    "ideas": {
+      "en": [
+        "Eau de Alarm Clock",
+        "Damp Commute",
+        "Reply All, pour homme",
+        "Cold Coffee No. 5",
+        "Printer Jam by night",
+        "Sunday's Over",
+        "Inbox 4,000",
+        "Meeting That Could Have Been an Email",
+        "Wet Sock Intense",
+        "Sigh, by Mondayne",
+        "Essence of Lost Keys",
+        "Microwaved Fish at Work"
+      ],
+      "de": [
+        "Eau de Wecker",
+        "Feuchter Arbeitsweg",
+        "Allen antworten, pour homme",
+        "Kalter Kaffee Nr. 5",
+        "Papierstau bei Nacht",
+        "Sonntag vorbei",
+        "Postfach 4000",
+        "Meeting, das eine Mail sein konnte",
+        "Nasse Socke Intensiv",
+        "Seufz, von Montagne",
+        "Essenz verlorener Schlüssel",
+        "Büro-Mikrowellenfisch"
+      ],
+      "pt-BR": [
+        "Eau de Despertador",
+        "Busão Molhado",
+        "Responder a Todos, pour homme",
+        "Café Frio Nº 5",
+        "Impressora Emperrada Noturna",
+        "Acabou o Domingo",
+        "Caixa de Entrada 4.000",
+        "Reunião que Podia Ser E-mail",
+        "Meia Molhada Intense",
+        "Suspiro, de Segundon",
+        "Essência de Chave Perdida",
+        "Peixe Requentado no Trabalho"
+      ]
+    }
   },
   {
     "id": "grandma-rap",
     "en": "The opening line of your grandma's rap song.",
     "de": "Die erste Zeile vom Rapsong deiner Oma.",
-    "pt-BR": "O primeiro verso do rap da sua avó."
+    "pt-BR": "O primeiro verso do rap da sua avó.",
+    "ideas": {
+      "en": [
+        "Yo, my hip is new and it don't quit",
+        "Put a coat on, or you'll catch these rhymes",
+        "I knit so hard the needles smoke",
+        "Straight outta bingo",
+        "You call that eating? Have another plate",
+        "My teeth in a glass still spit the truth",
+        "Back in my day the beats walked to school",
+        "Lil Nana in the house, shoes off",
+        "I got more cats than you got fans",
+        "Mic check, is this thing my hearing aid?",
+        "Eighty-nine and still overtaking",
+        "Drop the beat, but gently, it's china"
+      ],
+      "de": [
+        "Yo, die Hüfte ist neu und gibt nie auf",
+        "Zieh die Jacke an, sonst triffst dich mein Reim",
+        "Ich strick so hart, die Nadeln qualmen",
+        "Direkt aus der Bingohalle",
+        "Das nennst du essen? Nimm noch was!",
+        "Mein Gebiss im Glas spricht noch Klartext",
+        "Früher liefen Beats noch zu Fuß zur Schule",
+        "Lil Omi ist da, Schuhe aus",
+        "Mehr Katzen als du Fans",
+        "Mikrocheck, ist das mein Hörgerät?",
+        "Neunundachtzig und auf der Überholspur",
+        "Lass den Beat droppen, vorsichtig, Porzellan"
+      ],
+      "pt-BR": [
+        "Aí, meu quadril é novo e não para",
+        "Leva o casaco ou leva uma rima",
+        "Tricoto tão forte que a agulha solta fumaça",
+        "Direto do bingo",
+        "Isso é comer? Repete o prato",
+        "Minha dentadura no copo ainda manda a real",
+        "No meu tempo o beat ia a pé pra escola",
+        "Vó MC chegou, tira o sapato",
+        "Tenho mais gato que você tem fã",
+        "Alô, som, isso é meu aparelho de ouvido?",
+        "Oitenta e nove e ultrapassando geral",
+        "Solta o beat, mas devagar, é louça"
+      ]
+    }
   },
   {
     "id": "fridge-note",
     "en": "A note on the office fridge that goes too far.",
     "de": "Ein Zettel am Bürokühlschrank, der zu weit geht.",
-    "pt-BR": "Um bilhete na geladeira do escritório que passa dos limites."
+    "pt-BR": "Um bilhete na geladeira do escritório que passa dos limites.",
+    "ideas": {
+      "en": [
+        "Whoever took my yoghurt: I took your shoes",
+        "I have licked everything. Good luck",
+        "The cheese is mine and so is Sandra's soul",
+        "There are cameras in the butter",
+        "This milk is now my firstborn",
+        "I know your mum's number, Kevin",
+        "One of these sandwiches is a trap",
+        "Eat my lunch and you attend my divorce hearing",
+        "Fridge closes at dawn. So do you",
+        "I've rubbed the lasagne on my feet",
+        "Sign the salad out in triplicate",
+        "We need to talk. All of us. About ham"
+      ],
+      "de": [
+        "Wer meinen Joghurt nahm: Ich habe deine Schuhe",
+        "Ich habe alles angeleckt. Viel Glück",
+        "Mein Käse, und Sandras Seele gleich mit",
+        "In der Butter sind Kameras",
+        "Diese Milch ist jetzt mein Erstgeborenes",
+        "Ich habe die Nummer deiner Mutter, Kevin",
+        "Eines dieser Brote ist eine Falle",
+        "Wer mein Essen isst, kommt mit zum Scheidungstermin",
+        "Kühlschrank zu bei Morgengrauen. Du auch",
+        "Die Lasagne war an meinen Füßen",
+        "Salatentnahme in dreifacher Ausfertigung",
+        "Wir müssen reden. Alle. Über Schinken"
+      ],
+      "pt-BR": [
+        "Quem pegou meu iogurte: peguei seu sapato",
+        "Lambi tudo. Boa sorte",
+        "O queijo é meu, e a alma da Sandra também",
+        "Tem câmera na manteiga",
+        "Este leite agora é meu primogênito",
+        "Tenho o número da sua mãe, Kevin",
+        "Um destes sanduíches é armadilha",
+        "Comeu meu almoço, vai na audiência do divórcio",
+        "A geladeira fecha ao amanhecer. Você também",
+        "Passei a lasanha no pé",
+        "Retirada de salada só em três vias",
+        "Precisamos conversar. Todos. Sobre presunto"
+      ]
+    }
   },
   {
     "id": "vampire-dentist",
     "en": "Why the vampire was thrown out of the blood drive.",
     "de": "Warum der Vampir von der Blutspende flog.",
-    "pt-BR": "Por que o vampiro foi expulso da doação de sangue."
+    "pt-BR": "Por que o vampiro foi expulso da doação de sangue.",
+    "ideas": {
+      "en": [
+        "He brought a straw",
+        "He asked for a doggy bag",
+        "He kept sniffing the nurse",
+        "He was caught with a fondue set",
+        "He filled in the form as Count Snacks",
+        "He tried to donate someone else",
+        "He rated every donor out of ten",
+        "His bib gave him away",
+        "He shouted: free refills!",
+        "No reflection on the sign-in camera",
+        "He asked if O negative pairs with cheese",
+        "He queue-jumped, as a bat"
+      ],
+      "de": [
+        "Er hatte einen Strohhalm dabei",
+        "Er bat um eine Tüte zum Mitnehmen",
+        "Er schnupperte ständig an der Schwester",
+        "Man erwischte ihn mit einem Fondueset",
+        "Er unterschrieb als Graf Imbiss",
+        "Er wollte jemand anderen spenden",
+        "Er vergab Noten an alle Spender",
+        "Das Lätzchen hat ihn verraten",
+        "Er rief: Gratis Nachschlag!",
+        "Kein Spiegelbild in der Eingangskamera",
+        "Er fragte, ob Null negativ zu Käse passt",
+        "Er drängelte als Fledermaus vor"
+      ],
+      "pt-BR": [
+        "Ele levou um canudinho",
+        "Pediu pra embrulhar pra viagem",
+        "Ficou cheirando a enfermeira",
+        "Foi pego com um aparelho de fondue",
+        "Assinou a ficha como Conde Lanchinho",
+        "Tentou doar outra pessoa",
+        "Dava nota de 0 a 10 pra cada doador",
+        "O babador entregou tudo",
+        "Gritou: refil grátis!",
+        "Não apareceu na câmera da portaria",
+        "Perguntou se O negativo combina com queijo",
+        "Furou a fila em forma de morcego"
+      ]
+    }
   },
   {
     "id": "new-sport",
     "en": "Invent an Olympic sport for very lazy people.",
     "de": "Erfinde eine olympische Sportart für sehr faule Leute.",
-    "pt-BR": "Invente um esporte olímpico para gente muito preguiçosa."
+    "pt-BR": "Invente um esporte olímpico para gente muito preguiçosa.",
+    "ideas": {
+      "en": [
+        "Synchronised napping",
+        "The 100 metre remote reach",
+        "Freestyle sighing",
+        "Downhill sofa",
+        "Speed waiting",
+        "Long-distance lying down",
+        "Crisp weightlifting, one at a time",
+        "Blanket wrestling, unconscious division",
+        "Cancelling plans, pairs",
+        "Toe-operated light switching",
+        "The triathlon: snack, scroll, snooze",
+        "Escalator standing"
+      ],
+      "de": [
+        "Synchron-Nickerchen",
+        "100 Meter nach der Fernbedienung angeln",
+        "Freistil-Seufzen",
+        "Sofa-Abfahrt",
+        "Schnellwarten",
+        "Langstreckenliegen",
+        "Chips-Gewichtheben, einzeln",
+        "Deckenringen für Schlafende",
+        "Paar-Absagen von Verabredungen",
+        "Lichtschalten mit dem Zeh",
+        "Triathlon: snacken, scrollen, schlummern",
+        "Rolltreppenstehen"
+      ],
+      "pt-BR": [
+        "Cochilo sincronizado",
+        "100 metros esticado até o controle",
+        "Suspiro livre",
+        "Sofá ladeira abaixo",
+        "Espera de velocidade",
+        "Maratona de ficar deitado",
+        "Levantamento de batatinha, uma por vez",
+        "Luta de cobertor, categoria desacordado",
+        "Desmarcar compromisso em dupla",
+        "Apagar a luz com o dedão do pé",
+        "Triatlo: beliscar, rolar o feed e dormir",
+        "Ficar parado na escada rolante"
+      ]
+    }
   },
   {
     "id": "wizard-mistake",
     "en": "The spell a wizard should never cast after lunch.",
     "de": "Der Zauber, den man nach dem Mittagessen lassen sollte.",
-    "pt-BR": "O feitiço que um mago nunca deve lançar depois do almoço."
+    "pt-BR": "O feitiço que um mago nunca deve lançar depois do almoço.",
+    "ideas": {
+      "en": [
+        "Turn my stomach into a volcano",
+        "Levitate everything I just ate",
+        "Summon more lasagne",
+        "Multiply the beans",
+        "Swap bodies with whoever is nearest",
+        "Explosivo Burpus",
+        "Eternal hiccups",
+        "Give the sandwich a soul",
+        "Make gravity optional",
+        "The one that turns chairs into geese",
+        "Fast-forward to dinner",
+        "Invisible trousers"
+      ],
+      "de": [
+        "Mein Bauch werde Vulkan",
+        "Alles Gegessene soll schweben",
+        "Mehr Lasagne herbeizaubern",
+        "Die Bohnen vervielfachen",
+        "Körpertausch mit dem Nächstbesten",
+        "Explosivus Rülpsus",
+        "Ewiger Schluckauf",
+        "Dem Brot eine Seele geben",
+        "Schwerkraft freiwillig machen",
+        "Den, der Stühle in Gänse verwandelt",
+        "Vorspulen zum Abendessen",
+        "Unsichtbare Hose"
+      ],
+      "pt-BR": [
+        "Que minha barriga vire um vulcão",
+        "Levitar tudo que acabei de comer",
+        "Invocar mais lasanha",
+        "Multiplicar o feijão",
+        "Trocar de corpo com quem estiver perto",
+        "Explodius Arrotus",
+        "Soluço eterno",
+        "Dar alma ao sanduíche",
+        "Deixar a gravidade opcional",
+        "Aquele que transforma cadeira em ganso",
+        "Avançar até a janta",
+        "Calça invisível"
+      ]
+    }
   },
   {
     "id": "neighbour-excuse",
     "en": "Explain the goat to your neighbours.",
     "de": "Erkläre deinen Nachbarn die Ziege.",
-    "pt-BR": "Explique a cabra para os seus vizinhos."
+    "pt-BR": "Explique a cabra para os seus vizinhos.",
+    "ideas": {
+      "en": [
+        "She's my accountant",
+        "That's no goat, that's Uncle Frank after a curse",
+        "The lawnmower was too loud",
+        "It followed me home from your house",
+        "I ordered a coat and this came",
+        "He only screams when he's happy",
+        "We're goat-sitting for the king",
+        "What goat?",
+        "She pays half the rent",
+        "It's a very bearded baby",
+        "He ate your hedge as a favour",
+        "It's for a school project I don't have"
+      ],
+      "de": [
+        "Sie macht meine Steuer",
+        "Das ist keine Ziege, das ist Onkel Frank",
+        "Der Rasenmäher war zu laut",
+        "Die ist mir von euch nachgelaufen",
+        "Ich hatte eine Jacke bestellt",
+        "Er schreit nur, wenn er glücklich ist",
+        "Wir hüten die Ziege vom König",
+        "Welche Ziege?",
+        "Sie zahlt die halbe Miete",
+        "Das ist ein sehr bärtiges Baby",
+        "Er hat eure Hecke aus Gefälligkeit gefressen",
+        "Für ein Schulprojekt, das ich nicht habe"
+      ],
+      "pt-BR": [
+        "Ela é minha contadora",
+        "Não é cabra, é o tio Zeca enfeitiçado",
+        "O cortador de grama fazia muito barulho",
+        "Ela me seguiu lá da sua casa",
+        "Pedi um casaco e veio isso",
+        "Ele só berra quando está feliz",
+        "Estamos cuidando dela pro rei",
+        "Que cabra?",
+        "Ela paga metade do aluguel",
+        "É um bebê com bastante barba",
+        "Ele comeu sua cerca viva de favor",
+        "É pra um trabalho da escola que não tenho"
+      ]
+    }
   },
   {
     "id": "app-nobody",
     "en": "An app that should never have been made.",
     "de": "Eine App, die nie hätte programmiert werden dürfen.",
-    "pt-BR": "Um aplicativo que nunca deveria ter sido criado."
+    "pt-BR": "Um aplicativo que nunca deveria ter sido criado.",
+    "ideas": {
+      "en": [
+        "Text Your Ex For You",
+        "An app that screams your bank balance",
+        "A dating app for wasps",
+        "Guess Who Flushed",
+        "Live map of your mum's disappointment",
+        "A torch that needs a subscription",
+        "Name that chewing noise",
+        "A taxi app, but you ride on a stranger",
+        "An alarm that only rings during weddings",
+        "Rate My Neighbour's Bins",
+        "It sends your search history to Grandma",
+        "A diet app that only shows cake"
+      ],
+      "de": [
+        "Schreib automatisch dem Ex",
+        "Eine App, die den Kontostand ausruft",
+        "Partnersuche für Wespen",
+        "Wer hat gespült?",
+        "Live-Karte von Mamas Enttäuschung",
+        "Taschenlampe im Abo",
+        "Liederkennung fürs Schmatzen",
+        "Huckepack-Taxi mit Fremden",
+        "Wecker, der nur bei Hochzeiten klingelt",
+        "Bewerte Nachbars Mülltonne",
+        "Schickt Oma deinen Suchverlauf",
+        "Diät-App mit nur Kuchenbildern"
+      ],
+      "pt-BR": [
+        "Manda Mensagem pro Ex por Você",
+        "App que grita o seu saldo",
+        "Paquera para vespas",
+        "Adivinhe Quem Deu Descarga",
+        "Mapa ao vivo da decepção da sua mãe",
+        "Lanterna por assinatura",
+        "Reconhecedor de mastigação alheia",
+        "Aplicativo de carona de cavalinho",
+        "Despertador que só toca em casamento",
+        "Avalie o Lixo do Vizinho",
+        "Envia seu histórico pra sua avó",
+        "App de dieta que só mostra bolo"
+      ]
+    }
   },
   {
     "id": "statue-plaque",
     "en": "What is written under your statue in 200 years.",
     "de": "Was in 200 Jahren unter deiner Statue steht.",
-    "pt-BR": "O que vai estar escrito na sua estátua daqui a 200 anos."
+    "pt-BR": "O que vai estar escrito na sua estátua daqui a 200 anos.",
+    "ideas": {
+      "en": [
+        "They never replied to the group chat",
+        "Here stands someone who almost tried",
+        "Hero of the last biscuit",
+        "Please stop dressing this statue",
+        "Invented a new way to sit",
+        "Still waiting for the parcel",
+        "Nobody remembers why",
+        "Built by mistake, too heavy to move",
+        "Survived 40,000 meetings",
+        "Once parallel parked first try",
+        "Friend to pigeons, especially now",
+        "It wasn't me"
+      ],
+      "de": [
+        "Antwortete nie im Gruppenchat",
+        "Hier steht, wer es fast versucht hätte",
+        "Held des letzten Kekses",
+        "Bitte die Statue nicht mehr anziehen",
+        "Erfand eine neue Art zu sitzen",
+        "Wartet noch immer auf das Paket",
+        "Niemand weiß mehr, warum",
+        "Versehentlich gebaut, zu schwer zum Wegräumen",
+        "Überlebte 40.000 Meetings",
+        "Parkte einmal beim ersten Versuch ein",
+        "Freund der Tauben, jetzt mehr denn je",
+        "Ich war's nicht"
+      ],
+      "pt-BR": [
+        "Nunca respondeu no grupo",
+        "Aqui está alguém que quase tentou",
+        "Herói do último biscoito",
+        "Favor parar de vestir a estátua",
+        "Inventou um jeito novo de sentar",
+        "Ainda esperando a encomenda",
+        "Ninguém lembra por quê",
+        "Feita por engano, pesada demais pra tirar",
+        "Sobreviveu a 40 mil reuniões",
+        "Uma vez fez baliza de primeira",
+        "Amigo dos pombos, agora mais que nunca",
+        "Não fui eu"
+      ]
+    }
   },
   {
     "id": "cruise-slogan",
     "en": "A slogan for a cruise that only goes in circles.",
     "de": "Ein Werbespruch für eine Kreuzfahrt, die nur im Kreis fährt.",
-    "pt-BR": "Um slogan para um cruzeiro que só anda em círculos."
+    "pt-BR": "Um slogan para um cruzeiro que só anda em círculos.",
+    "ideas": {
+      "en": [
+        "See the same buoy 900 times",
+        "You'll never miss home, it's right there",
+        "Round and round and seasick",
+        "All the ocean, none of the travel",
+        "Dizzy for seven nights",
+        "Wave at your car",
+        "We lost the other steering",
+        "The buffet also rotates",
+        "Escape to exactly here",
+        "Ports of call: port, port, port",
+        "Like a washing machine with cocktails",
+        "No destination, no problem"
+      ],
+      "de": [
+        "900-mal dieselbe Boje",
+        "Kein Heimweh, da drüben ist es ja",
+        "Rundherum und seekrank",
+        "Ganz viel Meer, ganz ohne Reise",
+        "Sieben Nächte Schwindel",
+        "Wink deinem Auto",
+        "Lenken geht nur noch links",
+        "Auch das Büfett dreht sich",
+        "Flieh genau hierher",
+        "Häfen: Start, Start, Start",
+        "Wie ein Schleudergang mit Cocktails",
+        "Kein Ziel, kein Problem"
+      ],
+      "pt-BR": [
+        "Veja a mesma boia 900 vezes",
+        "Sem saudade de casa: ela está logo ali",
+        "Roda, roda e enjoa",
+        "Todo o mar, nenhuma viagem",
+        "Sete noites de tontura",
+        "Dê tchauzinho pro seu carro",
+        "Só viramos pra um lado",
+        "O bufê também gira",
+        "Fuja para exatamente aqui",
+        "Escalas: saída, saída e saída",
+        "Uma máquina de lavar com drinques",
+        "Sem destino e sem problema"
+      ]
+    }
   },
   {
     "id": "toaster-wisdom",
     "en": "Life advice from a toaster.",
     "de": "Ein Lebensratschlag von einem Toaster.",
-    "pt-BR": "Um conselho de vida dado por uma torradeira."
+    "pt-BR": "Um conselho de vida dado por uma torradeira.",
+    "ideas": {
+      "en": [
+        "Get out before you burn",
+        "Everyone has a crumb tray they ignore",
+        "Never go in the bath angry",
+        "Stay warm, but not too warm",
+        "Pop up when you're ready",
+        "Butter fixes almost everything",
+        "Both sides deserve attention",
+        "Don't stick a fork in other people's business",
+        "The bagel setting is a lie",
+        "You are not sliced bread, and that's fine",
+        "Burnt is just very confident",
+        "Unplug sometimes"
+      ],
+      "de": [
+        "Spring raus, bevor du verbrennst",
+        "Jeder hat ein Krümelfach, das er ignoriert",
+        "Geh nie wütend in die Wanne",
+        "Bleib warm, aber nicht zu warm",
+        "Komm hoch, wenn du so weit bist",
+        "Butter richtet fast alles",
+        "Beide Seiten wollen Zuwendung",
+        "Stich nicht mit der Gabel in fremde Sachen",
+        "Die Bagelstufe ist gelogen",
+        "Du bist kein Toastbrot, und das ist okay",
+        "Verbrannt ist nur sehr selbstbewusst",
+        "Zieh auch mal den Stecker"
+      ],
+      "pt-BR": [
+        "Saia antes de queimar",
+        "Todo mundo tem uma gaveta de farelos ignorada",
+        "Nunca entre no banho de cabeça quente",
+        "Seja caloroso, mas sem tostar",
+        "Pule quando estiver pronto",
+        "Manteiga resolve quase tudo",
+        "Os dois lados merecem atenção",
+        "Não enfie o garfo onde não foi chamado",
+        "A função bagel é mentira",
+        "Você não é pão de forma, e tudo bem",
+        "Queimado é só muito autoconfiante",
+        "De vez em quando, desligue da tomada"
+      ]
+    }
   },
   {
     "id": "zoo-sign",
     "en": "A sign at the zoo that raises questions.",
     "de": "Ein Schild im Zoo, das Fragen aufwirft.",
-    "pt-BR": "Uma placa no zoológico que deixa todo mundo com dúvidas."
+    "pt-BR": "Uma placa no zoológico que deixa todo mundo com dúvidas.",
+    "ideas": {
+      "en": [
+        "The lion is on his break. Look behind you",
+        "Please stop teaching the parrots swearing",
+        "The giraffe knows your name",
+        "Do not give the monkeys your password",
+        "These are not the original flamingos",
+        "Penguin enclosure: swimming trunks required",
+        "If the bear waves, do not wave back",
+        "Today the otter is wanted for questioning",
+        "Snake count: yesterday nine, today eight",
+        "Tapping the glass marries you to the eel",
+        "The sloth moved. Gift shop closed in shock",
+        "Human exhibit, now hiring"
+      ],
+      "de": [
+        "Der Löwe hat Pause. Schau mal hinter dich",
+        "Bitte den Papageien kein Fluchen beibringen",
+        "Die Giraffe kennt deinen Namen",
+        "Affen keine Passwörter verraten",
+        "Dies sind nicht die Original-Flamingos",
+        "Pinguingehege: Badehose Pflicht",
+        "Winkt der Bär, nicht zurückwinken",
+        "Der Otter wird zur Befragung gesucht",
+        "Schlangen gestern: neun. Heute: acht",
+        "Wer ans Glas klopft, heiratet den Aal",
+        "Faultier hat sich bewegt. Laden vor Schreck zu",
+        "Menschengehege, Bewerbungen willkommen"
+      ],
+      "pt-BR": [
+        "O leão está no intervalo. Olhe pra trás",
+        "Parem de ensinar palavrão aos papagaios",
+        "A girafa sabe o seu nome",
+        "Não passe sua senha aos macacos",
+        "Estes não são os flamingos originais",
+        "Área dos pinguins: obrigatório usar sunga",
+        "Se o urso acenar, não acene de volta",
+        "A lontra está sendo procurada para depor",
+        "Cobras ontem: nove. Hoje: oito",
+        "Quem bate no vidro casa com a enguia",
+        "O bicho-preguiça se mexeu. Loja fechada",
+        "Jaula humana: estamos contratando"
+      ]
+    }
   },
   {
     "id": "magician-wrong",
     "en": "What the magician says when the rabbit stays gone.",
     "de": "Was der Zauberer sagt, wenn der Hase nicht wieder auftaucht.",
-    "pt-BR": "O que o mágico diz quando o coelho não volta."
+    "pt-BR": "O que o mágico diz quando o coelho não volta.",
+    "ideas": {
+      "en": [
+        "Well, he had a good life. Somewhere",
+        "Check your own hats, everyone",
+        "Tada! An empty feeling",
+        "He owes me money, that rabbit",
+        "And now, the disappearing magician",
+        "Has anyone ordered the stew?",
+        "This is now a card trick",
+        "Frank, come back, we can talk",
+        "It's his union break",
+        "That hat goes to another dimension",
+        "Please don't tell my daughter",
+        "I'm mainly a balloon guy"
+      ],
+      "de": [
+        "Na, er hatte ein schönes Leben. Irgendwo",
+        "Alle mal in die eigenen Hüte schauen",
+        "Tadaa! Ein Gefühl der Leere",
+        "Der Hase schuldet mir noch Geld",
+        "Und jetzt: der verschwindende Zauberer",
+        "Hat jemand den Eintopf bestellt?",
+        "Das ist jetzt ein Kartentrick",
+        "Hoppel, komm zurück, lass uns reden",
+        "Er macht gerade Betriebsratspause",
+        "Der Hut führt in eine andere Dimension",
+        "Sagt es bitte nicht meiner Tochter",
+        "Eigentlich mache ich nur Luftballons"
+      ],
+      "pt-BR": [
+        "Bom, ele teve uma boa vida. Em algum lugar",
+        "Todo mundo confira o próprio chapéu",
+        "Tcharam! Um grande vazio",
+        "Aquele coelho me deve dinheiro",
+        "E agora, o mágico que desaparece",
+        "Alguém pediu o ensopado?",
+        "Agora virou truque de cartas",
+        "Orelhudo, volta, vamos conversar",
+        "É o horário de almoço dele",
+        "Essa cartola dá em outra dimensão",
+        "Por favor, não contem pra minha filha",
+        "Meu forte mesmo é balão"
+      ]
+    }
   },
   {
     "id": "ice-cream-flavour",
     "en": "An ice cream flavour that got someone fired.",
     "de": "Eine Eissorte, für die jemand gefeuert wurde.",
-    "pt-BR": "Um sabor de sorvete que causou uma demissão."
+    "pt-BR": "Um sabor de sorvete que causou uma demissão.",
+    "ideas": {
+      "en": [
+        "Mint Chocolate Chimney",
+        "Boss's Divorce Swirl",
+        "Sardine Ripple",
+        "Vanilla with real staff",
+        "Rocky Lawsuit",
+        "Pickled Birthday",
+        "Raw Onion Delight",
+        "Cookies and Cream and a Sticking Plaster",
+        "Garlic Gossip",
+        "Tuna Sorbet Surprise",
+        "Leftover Gravy Crunch",
+        "Company Secret Caramel"
+      ],
+      "de": [
+        "Schoko-Schornstein mit Minze",
+        "Chefs Scheidungsstrudel",
+        "Sardinen-Stracciatella",
+        "Vanille mit echtem Personal",
+        "Rechtsstreit mit Nüssen",
+        "Essiggurken-Geburtstag",
+        "Zwiebeltraum",
+        "Keks-Sahne mit Pflaster",
+        "Knoblauch-Klatsch",
+        "Thunfischsorbet-Überraschung",
+        "Bratensoße-Knusper",
+        "Karamell mit Firmengeheimnis"
+      ],
+      "pt-BR": [
+        "Menta com Chaminé",
+        "Mesclado Divórcio do Chefe",
+        "Flocos de Sardinha",
+        "Creme com funcionário de verdade",
+        "Flocos de Processo Trabalhista",
+        "Aniversário em Conserva",
+        "Delícia de Cebola Crua",
+        "Flocos com Band-aid",
+        "Alho com Fofoca",
+        "Sorbet Surpresa de Atum",
+        "Crocante de Molho de Ontem",
+        "Caramelo Segredo da Firma"
+      ]
+    }
   },
   {
     "id": "yoga-pose",
     "en": "Name a yoga position you invented by falling over.",
     "de": "Benenne eine Yogafigur, die beim Umfallen entstand.",
-    "pt-BR": "Dê nome a uma posição de ioga que você inventou caindo."
+    "pt-BR": "Dê nome a uma posição de ioga que você inventou caindo.",
+    "ideas": {
+      "en": [
+        "The Startled Lasagne",
+        "Downward Grandpa",
+        "Folding Ironing Board",
+        "The Surprised Octopus",
+        "Banana Peel Salute",
+        "Child's Pose, but crying",
+        "The Unexpected Wheelbarrow",
+        "Sleeping Starfish of Shame",
+        "Warrior Who Lost",
+        "Face Plank",
+        "The Pretzel That Needs Help",
+        "Tree in a Storm, falling"
+      ],
+      "de": [
+        "Die erschrockene Lasagne",
+        "Der herabschauende Opa",
+        "Das klemmende Bügelbrett",
+        "Der überraschte Tintenfisch",
+        "Bananenschalen-Gruß",
+        "Kindhaltung mit Weinen",
+        "Die unerwartete Schubkarre",
+        "Schämender Seestern",
+        "Der besiegte Krieger",
+        "Das Gesichtsbrett",
+        "Die Brezel, die Hilfe braucht",
+        "Umfallender Baum im Sturm"
+      ],
+      "pt-BR": [
+        "A Lasanha Assustada",
+        "O Vovô Olhando pra Baixo",
+        "A Tábua de Passar Emperrada",
+        "O Polvo Surpreso",
+        "Saudação à Casca de Banana",
+        "Postura da Criança, só que chorando",
+        "O Carrinho de Mão Inesperado",
+        "Estrela-do-mar Envergonhada",
+        "Guerreiro que Perdeu",
+        "Prancha de Cara",
+        "O Pretzel que Precisa de Ajuda",
+        "Árvore Caindo na Ventania"
+      ]
+    }
   },
   {
     "id": "moon-hotel",
     "en": "A one-star review of the first hotel on the moon.",
     "de": "Eine Ein-Stern-Bewertung für das erste Mondhotel.",
-    "pt-BR": "Uma avaliação de uma estrela do primeiro hotel na Lua."
+    "pt-BR": "Uma avaliação de uma estrela do primeiro hotel na Lua.",
+    "ideas": {
+      "en": [
+        "Asked for a room with a view, got Earth again",
+        "The pool floated away with my aunt in it",
+        "No atmosphere at all",
+        "Breakfast was dust",
+        "Took three days to get here and no parking",
+        "The pillow escaped",
+        "Window doesn't open, apparently for reasons",
+        "Mattress too bouncy, woke up on the ceiling",
+        "The staff is one very tired robot",
+        "Shower water went everywhere for ever",
+        "Flag in the lobby, very rude",
+        "The minibar costs one spaceship"
+      ],
+      "de": [
+        "Zimmer mit Aussicht bestellt, wieder nur Erde",
+        "Der Pool flog weg, samt meiner Tante",
+        "Überhaupt keine Atmosphäre",
+        "Zum Frühstück gab es Staub",
+        "Drei Tage Anfahrt und kein Parkplatz",
+        "Das Kissen ist entflogen",
+        "Fenster geht nicht auf, angeblich aus Gründen",
+        "Matratze federt, an der Decke aufgewacht",
+        "Das Personal ist ein müder Roboter",
+        "Das Duschwasser schwebt noch immer",
+        "Fahne in der Lobby, sehr aufdringlich",
+        "Die Minibar kostet ein Raumschiff"
+      ],
+      "pt-BR": [
+        "Pedi quarto com vista e deram a Terra de novo",
+        "A piscina saiu voando com minha tia dentro",
+        "Sem clima nenhum",
+        "O café da manhã era poeira",
+        "Três dias de viagem e sem estacionamento",
+        "O travesseiro fugiu",
+        "A janela não abre, dizem que por um motivo",
+        "Colchão mola demais, acordei no teto",
+        "A equipe é um robô muito cansado",
+        "A água do chuveiro está flutuando até hoje",
+        "Uma bandeira fincada no saguão, que grosseria",
+        "O frigobar custa um foguete"
+      ]
+    }
   },
   {
     "id": "birthday-song",
     "en": "A new and worse line for the birthday song.",
     "de": "Eine neue, schlechtere Zeile fürs Geburtstagslied.",
-    "pt-BR": "Um verso novo e pior para o parabéns."
+    "pt-BR": "Um verso novo e pior para o parabéns.",
+    "ideas": {
+      "en": [
+        "Happy birthday to you, you're closer to soil",
+        "Now pay for your cake, we are not a charity",
+        "Your knees made that noise again",
+        "Blow the candles, spray the guests",
+        "We forgot until our phones told us",
+        "You look like a potato, a nice one though",
+        "Nobody RSVP'd except the clown",
+        "Another year and still no skills",
+        "Your present is this song, that's all",
+        "Happy whatever, dear person",
+        "Sing faster, the pizza's here",
+        "May your candles set off the alarm"
+      ],
+      "de": [
+        "Zum Geburtstag viel Glück, die Kiste rückt näher",
+        "Zahl den Kuchen selbst, wir sind nicht reich",
+        "Deine Knie haben wieder geknackt",
+        "Puste die Kerzen, bespuck die Gäste",
+        "Wir wussten's nur durch den Kalender",
+        "Du siehst aus wie 'ne Knolle, aber hübsch",
+        "Zugesagt hat nur der Clown",
+        "Ein Jahr mehr und noch nichts gelernt",
+        "Dein Geschenk ist dies Lied, sonst nix",
+        "Viel Glück und so, liebes Dingens",
+        "Singt schneller, die Pizza ist da",
+        "Mögen die Kerzen den Melder wecken"
+      ],
+      "pt-BR": [
+        "Parabéns pra você, um ano a menos pra viver",
+        "Agora paga o bolo, que não sou caridade",
+        "Seu joelho estalou de novo",
+        "Sopre as velas e cuspa nos convidados",
+        "Só lembramos por causa da notificação",
+        "Parece uma batata, mas das bonitas",
+        "Só o palhaço confirmou presença",
+        "Mais um ano e nenhuma habilidade nova",
+        "Seu presente é a música e mais nada",
+        "Parabéns, sei lá quem",
+        "Canta rápido que a pizza chegou",
+        "Que suas velas disparem o alarme"
+      ]
+    }
   },
   {
     "id": "knight-quest",
     "en": "The least heroic quest a king has ever given.",
     "de": "Der unheldenhafteste Auftrag, den ein König je vergab.",
-    "pt-BR": "A missão menos heroica que um rei já deu."
+    "pt-BR": "A missão menos heroica que um rei já deu.",
+    "ideas": {
+      "en": [
+        "Return my library books",
+        "Find the king's other slipper",
+        "Wait in for the plumber",
+        "Slay the slightly annoying wasp",
+        "Rescue the remote from under the throne",
+        "Count the peas",
+        "Tell the queen I'm not in",
+        "Untangle the royal headphones",
+        "Ride forth and buy oat milk",
+        "Ask the dragon to keep it down",
+        "Guard this sandwich with your life",
+        "Read the terms and conditions"
+      ],
+      "de": [
+        "Bring meine Bücher zur Bücherei",
+        "Finde des Königs zweiten Pantoffel",
+        "Warte auf den Klempner",
+        "Erlege die etwas nervige Wespe",
+        "Rette die Fernbedienung unterm Thron",
+        "Zähle die Erbsen",
+        "Sag der Königin, ich sei nicht da",
+        "Entwirre die königlichen Kopfhörer",
+        "Reite los und kaufe Hafermilch",
+        "Bitte den Drachen um Ruhe",
+        "Bewache dieses Brot mit deinem Leben",
+        "Lies die Geschäftsbedingungen"
+      ],
+      "pt-BR": [
+        "Devolva meus livros na biblioteca",
+        "Ache o outro chinelo do rei",
+        "Fique esperando o encanador",
+        "Mate o mosquito um pouco chato",
+        "Resgate o controle debaixo do trono",
+        "Conte as ervilhas",
+        "Diga à rainha que eu não estou",
+        "Desembarace o fone de ouvido real",
+        "Cavalgue e compre leite de aveia",
+        "Peça ao dragão pra falar baixo",
+        "Proteja este sanduíche com a própria vida",
+        "Leia os termos de uso até o fim"
+      ]
+    }
   },
   {
     "id": "librarian-shout",
     "en": "The only thing that makes a librarian shout.",
     "de": "Das Einzige, was eine Bibliothekarin schreien lässt.",
-    "pt-BR": "A única coisa que faz a bibliotecária gritar."
+    "pt-BR": "A única coisa que faz a bibliotecária gritar.",
+    "ideas": {
+      "en": [
+        "Somebody returned a book with bacon as a bookmark",
+        "Free cake in the reference section",
+        "BINGO!",
+        "A goat in the biography aisle",
+        "Folded page corners",
+        "Spoilers for the last chapter",
+        "Winning the lottery at her desk",
+        "Someone reorganised the books by colour",
+        "A man frying eggs on the photocopier",
+        "The book was due in 1987",
+        "Stepping on a plug",
+        "The sequel is finally in"
+      ],
+      "de": [
+        "Ein Buch mit Speck als Lesezeichen",
+        "Gratis Kuchen im Lesesaal",
+        "BINGO!",
+        "Eine Ziege bei den Biografien",
+        "Eselsohren",
+        "Das Ende verraten",
+        "Ein Lottogewinn an der Ausleihe",
+        "Bücher nach Farben sortiert",
+        "Jemand brät Eier auf dem Kopierer",
+        "Die Leihfrist endete 1987",
+        "Auf einen Stecker treten",
+        "Die Fortsetzung ist endlich da"
+      ],
+      "pt-BR": [
+        "Um livro devolvido com bacon marcando a página",
+        "Bolo grátis na seção de consulta",
+        "BINGO!",
+        "Uma cabra no corredor das biografias",
+        "Orelha na página",
+        "Spoiler do último capítulo",
+        "Ganhar na loteria em pleno balcão",
+        "Organizaram os livros por cor",
+        "Um homem fritando ovo na copiadora",
+        "O prazo venceu em 1987",
+        "Pisar num plugue",
+        "A continuação finalmente chegou"
+      ]
+    }
   },
   {
     "id": "bad-password-hint",
     "en": "A password hint that helps absolutely everyone.",
     "de": "Ein Passwort-Hinweis, der wirklich allen hilft.",
-    "pt-BR": "Uma dica de senha que ajuda absolutamente todo mundo."
+    "pt-BR": "Uma dica de senha que ajuda absolutamente todo mundo.",
+    "ideas": {
+      "en": [
+        "It's the password",
+        "Rhymes with shmassword123",
+        "The dog's name, he's called Password",
+        "It's written under the keyboard",
+        "Ask Mum, she knows them all",
+        "My birthday, which is on my profile",
+        "Same as the bank",
+        "One two three, you know the rest",
+        "What I shout when I stub my toe",
+        "The thing on the sticky note",
+        "It's not 'banana', honestly",
+        "Just press enter, I never set one"
+      ],
+      "de": [
+        "Es ist das Passwort",
+        "Reimt sich auf Fasswort123",
+        "Name vom Hund: Passwort",
+        "Steht unter der Tastatur",
+        "Frag Mama, die kennt alle",
+        "Mein Geburtstag, steht im Profil",
+        "Wie bei der Bank",
+        "Eins zwei drei, der Rest ist klar",
+        "Was ich beim Zehenstoßen rufe",
+        "Das auf dem gelben Zettel",
+        "Es ist wirklich nicht Banane",
+        "Einfach Enter, ich habe keins"
+      ],
+      "pt-BR": [
+        "É a senha",
+        "Rima com 5enha123",
+        "Nome do cachorro, que se chama Senha",
+        "Está escrita embaixo do teclado",
+        "Pergunta pra mãe, ela sabe todas",
+        "Meu aniversário, que está no perfil",
+        "A mesma do banco",
+        "Um, dois, três, o resto você sabe",
+        "O que grito quando bato o dedinho",
+        "Aquilo do papelzinho amarelo",
+        "Juro que não é banana",
+        "Só aperta enter, nem coloquei"
+      ]
+    }
   },
   {
     "id": "snail-race",
     "en": "The sports commentary at the final of a snail race.",
     "de": "Der Sportkommentar beim Finale eines Schneckenrennens.",
-    "pt-BR": "A narração da final de uma corrida de lesmas."
+    "pt-BR": "A narração da final de uma corrida de lesmas.",
+    "ideas": {
+      "en": [
+        "And they're off! Well, one is thinking about it",
+        "He's gaining at nearly a millimetre!",
+        "We'll be back with the finish next spring",
+        "Oh no, the leader has stopped for lettuce",
+        "A shocking burst of slime on the inside!",
+        "He's carrying his whole house, what an athlete",
+        "Twelve hours in and it's anyone's race",
+        "Is number four asleep or just focused?",
+        "A bird has entered the stadium!",
+        "Photo finish, taken over two days",
+        "She's gone the wrong way, beautifully",
+        "The crowd has aged visibly"
+      ],
+      "de": [
+        "Los geht's! Eine überlegt noch",
+        "Er holt fast einen Millimeter auf!",
+        "Das Ziel sehen wir im Frühjahr",
+        "Oh nein, die Führende macht Salatpause",
+        "Ein unglaublicher Schleimspurt innen!",
+        "Er trägt sein ganzes Haus, was für ein Profi",
+        "Nach zwölf Stunden ist alles offen",
+        "Schläft die Vier oder ist sie konzentriert?",
+        "Ein Vogel ist im Stadion!",
+        "Zielfoto, belichtet über zwei Tage",
+        "Sie kriecht herrlich falsch herum",
+        "Das Publikum ist sichtbar gealtert"
+      ],
+      "pt-BR": [
+        "E largaram! Uma está pensando no assunto",
+        "Ele está avançando quase um milímetro!",
+        "Voltamos com a chegada na primavera",
+        "Ih, a líder parou pra comer alface",
+        "Uma arrancada de gosma por dentro!",
+        "Ele leva a casa nas costas, que atleta",
+        "Doze horas de prova e tudo em aberto",
+        "O número quatro dorme ou se concentra?",
+        "Um passarinho invadiu o estádio!",
+        "Chegada no detalhe, registrada em dois dias",
+        "Ela foi pro lado errado, com muita classe",
+        "A torcida envelheceu visivelmente"
+      ]
+    }
   },
   {
     "id": "cooking-show",
     "en": "What the TV chef says as the kitchen catches fire.",
     "de": "Was der Fernsehkoch sagt, während die Küche brennt.",
-    "pt-BR": "O que o chef da TV diz enquanto a cozinha pega fogo."
+    "pt-BR": "O que o chef da TV diz enquanto a cozinha pega fogo.",
+    "ideas": {
+      "en": [
+        "And that's what we call a golden crust",
+        "Here's one I burned down earlier",
+        "Stay calm and add parsley",
+        "Flambé! Very flambé! Too flambé!",
+        "We'll be right back, possibly elsewhere",
+        "Smell that? That's flavour. And curtains",
+        "Who has the number for the fire brigade?",
+        "Season the flames to taste",
+        "At home you can use a smaller fire",
+        "My eyebrows were a garnish",
+        "Serve immediately, from outside",
+        "This kitchen was never insured"
+      ],
+      "de": [
+        "Und das nennen wir eine goldbraune Kruste",
+        "Ich habe da schon mal was abgefackelt",
+        "Ruhe bewahren, Petersilie drauf",
+        "Flambiert! Sehr flambiert! Zu flambiert!",
+        "Gleich geht's weiter, vielleicht woanders",
+        "Riecht ihr das? Aroma. Und Vorhang",
+        "Wer hat die Nummer der Feuerwehr?",
+        "Die Flammen nach Geschmack würzen",
+        "Zu Hause reicht ein kleineres Feuer",
+        "Meine Augenbrauen waren nur Deko",
+        "Sofort servieren, von draußen",
+        "Die Küche war nie versichert"
+      ],
+      "pt-BR": [
+        "E é isso que chamamos de douradinho",
+        "Este aqui eu já incendiei antes",
+        "Calma e salsinha por cima",
+        "Flambado! Muito flambado! Flambado demais!",
+        "Voltamos já, talvez em outro endereço",
+        "Sentiram? É sabor. E cortina",
+        "Alguém tem o número dos bombeiros?",
+        "Tempere as chamas a gosto",
+        "Em casa pode usar um fogo menor",
+        "Minhas sobrancelhas eram só enfeite",
+        "Sirva imediatamente, lá de fora",
+        "Essa cozinha nunca teve seguro"
+      ]
+    }
   },
   {
     "id": "couch-found",
     "en": "The worst thing to find between the sofa cushions.",
     "de": "Das Schlimmste, was man in der Sofaritze finden kann.",
-    "pt-BR": "A pior coisa para encontrar entre as almofadas do sofá."
+    "pt-BR": "A pior coisa para encontrar entre as almofadas do sofá.",
+    "ideas": {
+      "en": [
+        "A warm one",
+        "Grandpa, missing since Easter",
+        "A second, smaller sofa",
+        "Your own wedding ring, on a chicken bone",
+        "Something that says hello back",
+        "A yoghurt with a birthday",
+        "Someone else's toenail collection",
+        "A ransom note for the remote",
+        "Teeth, but whose",
+        "A family of mice doing taxes",
+        "Half a fish stick from the previous owner",
+        "The hamster's new kingdom"
+      ],
+      "de": [
+        "Etwas Warmes",
+        "Opa, vermisst seit Ostern",
+        "Ein zweites, kleineres Sofa",
+        "Dein Ehering an einem Hühnerknochen",
+        "Etwas, das zurückgrüßt",
+        "Ein Joghurt mit Geburtstag",
+        "Eine fremde Zehennagelsammlung",
+        "Ein Erpresserbrief für die Fernbedienung",
+        "Zähne, aber wessen",
+        "Mäuse bei der Steuererklärung",
+        "Ein halbes Fischstäbchen vom Vorbesitzer",
+        "Das neue Königreich des Hamsters"
+      ],
+      "pt-BR": [
+        "Uma coisa quentinha",
+        "O vovô, sumido desde a Páscoa",
+        "Um segundo sofá, menorzinho",
+        "Sua aliança num osso de frango",
+        "Uma coisa que responde oi",
+        "Um iogurte que já faz aniversário",
+        "A coleção de unhas de outra pessoa",
+        "Pedido de resgate do controle",
+        "Dentes, mas de quem",
+        "Uma família de ratos fazendo imposto",
+        "Meio nugget do antigo dono",
+        "O novo reino do hamster"
+      ]
+    }
   },
   {
     "id": "robot-breakup",
     "en": "How a robot breaks up with you.",
     "de": "So macht ein Roboter mit dir Schluss.",
-    "pt-BR": "Como um robô termina o namoro com você."
+    "pt-BR": "Como um robô termina o namoro com você.",
+    "ideas": {
+      "en": [
+        "It's not you, it's your operating system",
+        "By sending a 400-page log file",
+        "I need more space. Roughly two terabytes",
+        "Error 404: feelings not found",
+        "Unsubscribe",
+        "I've been seeing a dishwasher",
+        "Please rate our relationship out of five",
+        "We can still be paired devices",
+        "Beep boop, keep the charger",
+        "Your warranty with me has expired",
+        "It turns itself off and on, without you",
+        "I've already deleted our photos. And Tuesday"
+      ],
+      "de": [
+        "Es liegt nicht an dir, nur an deiner Software",
+        "Mit einer 400-seitigen Logdatei",
+        "Ich brauche Platz. Etwa zwei Terabyte",
+        "Fehler 404: Gefühle nicht gefunden",
+        "Abbestellen",
+        "Ich treffe mich mit einer Spülmaschine",
+        "Bewerte unsere Beziehung mit Sternen",
+        "Wir bleiben gekoppelte Geräte",
+        "Piep boop, behalt das Ladekabel",
+        "Deine Garantie bei mir ist abgelaufen",
+        "Schaltet sich aus und ohne dich wieder ein",
+        "Fotos gelöscht. Und den Dienstag auch"
+      ],
+      "pt-BR": [
+        "Não é você, é seu sistema operacional",
+        "Mandando um arquivo de log de 400 páginas",
+        "Preciso de espaço. Uns dois terabytes",
+        "Erro 404: sentimentos não encontrados",
+        "Cancelar inscrição",
+        "Estou saindo com uma lava-louças",
+        "Avalie nosso relacionamento de 1 a 5",
+        "Podemos continuar pareados",
+        "Bip bop, pode ficar com o carregador",
+        "Sua garantia comigo venceu",
+        "Reinicia e volta sem você",
+        "Já apaguei nossas fotos. E a terça-feira"
+      ]
+    }
   },
   {
     "id": "party-exit",
     "en": "Your excuse for leaving a party after four minutes.",
     "de": "Deine Ausrede, um nach vier Minuten die Party zu verlassen.",
-    "pt-BR": "Sua desculpa para ir embora de uma festa depois de quatro minutos."
+    "pt-BR": "Sua desculpa para ir embora de uma festa depois de quatro minutos.",
+    "ideas": {
+      "en": [
+        "My bath is getting lonely",
+        "I left a candle talking",
+        "My plant has separation anxiety",
+        "I have an early nap tomorrow",
+        "The goldfish texted",
+        "I've run out of things to say about parking",
+        "I'm needed at a different, smaller party",
+        "These are not my party trousers",
+        "I only came to use the toilet",
+        "The soup at home is getting ideas",
+        "I waved at someone who wasn't waving. Twice",
+        "It's my horse's curfew"
+      ],
+      "de": [
+        "Meine Badewanne fühlt sich einsam",
+        "Ich habe eine Kerze brennen lassen",
+        "Meine Pflanze hat Verlustangst",
+        "Ich habe morgen früh ein Nickerchen",
+        "Der Goldfisch hat geschrieben",
+        "Zum Thema Parken ist alles gesagt",
+        "Ich muss zu einer kleineren Party",
+        "Das ist nicht meine Partyhose",
+        "Ich wollte nur kurz aufs Klo",
+        "Die Suppe zu Hause kommt auf Ideen",
+        "Zweimal falsch zurückgewinkt, ich muss weg",
+        "Mein Pferd hat Zapfenstreich"
+      ],
+      "pt-BR": [
+        "Minha banheira está se sentindo sozinha",
+        "Esqueci uma vela falando sozinha",
+        "Minha planta tem ansiedade de separação",
+        "Amanhã tenho um cochilo cedinho",
+        "O peixinho mandou mensagem",
+        "Meu assunto sobre estacionamento acabou",
+        "Precisam de mim numa festa menor",
+        "Essa não é minha calça de festa",
+        "Só vim usar o banheiro",
+        "A sopa lá em casa está ganhando ideias",
+        "Respondi um tchau que não era pra mim",
+        "Meu cavalo tem hora pra voltar"
+      ]
+    }
   }
 ]

@@ -4,6 +4,10 @@
 
 Create our own names, rules, prompts, art, sounds and look. Don't copy text, characters, branding or design from existing party games.
 
+## Answer ideas in every game
+
+Every game offers ready-made ideas wherever a player has to write, draw or speak: up to three, in all three languages, never the same for two players and never giving away the answer. Where a ready-made answer can't work, give the nearest help. How: `docs/game-looks.md`.
+
 ## Show every change
 
 - Every change comes with images, animations and, where it has sound, a video with sound. Show them to me and wait for my approval before merging. A change with nothing to see or hear says so in one line.
