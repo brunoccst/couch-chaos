@@ -11,6 +11,7 @@ import {
   installGame,
   removeGame,
   restorable,
+  Run,
   setAutoUpdates,
   update,
   type Outcome,
@@ -40,6 +41,8 @@ export function librarian(
   let appCheck: NonNullable<Library['appCheck']> = 'idle';
   let working = false;
   let batch: NonNullable<Library['batch']> | null = null;
+  /** The download of games that is going on. */
+  let run: Run | null = null;
   /** The offers as "Download all" found them, so that they stay until the games appear. */
   let offered: Library['available'] | null = null;
 
@@ -50,6 +53,7 @@ export function librarian(
       state,
       appCheck,
       batch,
+      download: run?.current() ?? null,
       available: offered ?? availableGames(settings),
       ...(app && { app }),
     };
@@ -79,27 +83,44 @@ export function librarian(
         batch = null;
         show(during);
         const outcome = await task();
-        if (outcome === 'updated') await events.installed();
+        const kept = outcome === 'cancelled' && run?.kept;
+        run = null;
+        offered = null;
+        if (outcome === 'updated' || kept) await events.installed();
         return outcome;
       },
       (outcome) =>
-        show(outcome === 'failed' ? 'failed' : outcome === 'up-to-date' ? 'up-to-date' : 'idle'),
+        show(
+          outcome === 'failed' || outcome === 'up-to-date' || outcome === 'cancelled'
+            ? outcome
+            : 'idle',
+        ),
     );
 
-  const downloadAll = () =>
-    work('downloading', async () => {
+  /** A download of games, which the screens can follow and cancel. */
+  const fetchGames = (task: (run: Run) => Promise<Outcome>) =>
+    work('downloading', () => {
+      // The offers stay until the games appear.
       offered = availableGames(settings);
-      try {
-        const { outcome, failed } = await installAll(settings, (done, total) => {
-          batch = { done, total, failed: 0 };
-          events.changed(current());
-        });
-        batch = failed ? { done: 0, total: 0, failed } : null;
-        return outcome;
-      } finally {
-        offered = null;
-      }
+      return task(run!);
     });
+
+  /** Made before the task runs, so that the screens can cancel it from the first moment. */
+  const newRun = () => {
+    if (!working) run = new Run(() => events.changed(current()));
+  };
+
+  const downloadAll = () => {
+    newRun();
+    return fetchGames(async (run) => {
+      const progress = (done: number, total: number) => {
+        batch = { done, total, failed: 0 };
+      };
+      const { outcome, failed } = await installAll(settings, progress, run);
+      batch = failed ? { done: 0, total: 0, failed } : null;
+      return outcome;
+    });
+  };
 
   /** Its outcome is kept apart, so that it is not mistaken for the games' own. */
   const lookForApp = () =>
@@ -139,7 +160,12 @@ export function librarian(
             return 'busy';
           });
         case 'download':
-          return work('downloading', () => installGame(settings, request.game));
+          newRun();
+          return fetchGames((run) => installGame(settings, request.game, run));
+        case 'cancel-download':
+          // Not through the queue, which the download holds.
+          run?.cancel();
+          return;
         case 'download-all':
           return downloadAll();
         case 'remove':

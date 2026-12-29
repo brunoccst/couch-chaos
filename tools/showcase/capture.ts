@@ -30,6 +30,17 @@ const NAMES = ['Ana', 'Ben', 'Cleo', 'Dan'];
 const shared = (screen: Page) => screen.setViewportSize({ width: 1280, height: 800 });
 const pocket = (phone: Page, id: string) =>
   phone.screenshot({ path: `${media}/${id}-phone.png`, scale: 'css' });
+/** A picture of the lines a phone offers to say, with whatever is above them. */
+async function lines(phone: Page, id: string): Promise<void> {
+  await expect(phone.locator('.say li')).toHaveCount(3);
+  await wait(1500);
+  // They sit under the buttons, so the phone is scrolled as a player would.
+  await phone
+    .locator('.say')
+    .evaluate((say) => say.scrollIntoView({ behavior: 'smooth', block: 'end' }));
+  await wait(1500);
+  await phone.screenshot({ path: `${media}/${id}-say.png`, scale: 'css' });
+}
 
 async function choose(screen: Page, game: string): Promise<void> {
   await screen.getByTestId('game').click();
@@ -58,6 +69,22 @@ async function begin(screen: Page, openPhone: () => Promise<Page>, game: string)
   await press(screen, 'Start');
   for (const phone of phones) await press(phone, 'Got it');
   return phones;
+}
+
+/** Picks a ready-made answer, keeps a picture of the choice, sends it and returns it. */
+async function useIdea(phone: Page, id: string): Promise<string> {
+  await wait(1000);
+  await press(phone, 'Need an idea?');
+  await wait(1800);
+  const idea = phone.getByRole('dialog').locator('.ideas-body > button').nth(1);
+  const text = await idea.innerText();
+  await idea.click();
+  await wait(1200);
+  await phone.screenshot({ path: `${media}/${id}-idea.png`, scale: 'css' });
+  await press(phone, 'Select');
+  await wait(1500);
+  await press(phone, 'Send');
+  return text;
 }
 
 /** Each phone types its line and sends it, a beat apart. */
@@ -102,9 +129,10 @@ test('bad-answers', async ({ screen, openPhone }) => {
   await press(screen, 'Skip');
   await expect(phones[0]!.getByLabel('Your answer')).toBeVisible();
   await pocket(phones[0]!, 'bad-answers');
+  // The first player would rather pick an idea than make one up.
+  await reel.roll(() => useIdea(phones[0]!, 'bad-answers'));
   await reel.roll(() =>
-    type(phones, 'Your answer', [
-      'We are now flying mostly by vibes',
+    type(phones.slice(1), 'Your answer', [
       'Has anyone seen the left wing?',
       'I learned this from a video',
       'Free hugs in the cockpit',
@@ -137,7 +165,10 @@ test('suspiciously-true', async ({ screen, openPhone }) => {
   await expect(phones[0]!.getByLabel('Your lie')).toBeVisible();
   await pocket(phones[0]!, 'suspiciously-true');
   const lies = ['a committee', 'seven spoons', 'the moon', 'a small hat'];
-  await reel.roll(() => type(phones, 'Your lie', lies));
+  await reel.roll(async () => {
+    lies[0] = await useIdea(phones[0]!, 'suspiciously-true');
+  });
+  await reel.roll(() => type(phones.slice(1), 'Your lie', lies.slice(1)));
   await expect(screen.getByTestId('cards').getByRole('listitem')).toHaveCount(5);
   await reel.roll(async () => {
     await wait(1500);
@@ -215,11 +246,15 @@ const HORSE: [number, number][][] = [
 
 test('thats-not-a-horse', async ({ screen, openPhone }) => {
   const phones = await begin(screen, openPhone, 'That’s Not a Horse');
-  await expect(phones[0]!.getByTestId('prompt')).toBeVisible();
+  const offer = (phone: Page) => phone.locator('.choices button').first();
+  await expect(offer(phones[0]!)).toBeVisible();
+  await pocket(phones[0]!, 'thats-not-a-horse-choose');
   // Every phone draws it, so whichever drawing comes up first is worth seeing.
   const reel = new Tape(screen, phones[0]!);
-  await reel.start();
+  await reel.roll(1500);
   for (const [i, phone] of phones.entries()) {
+    await offer(phone).click();
+    await expect(phone.getByTestId('prompt')).toBeVisible();
     for (const line of HORSE) await stroke(phone, line);
     if (i === 0) await pocket(phone, 'thats-not-a-horse');
   }
@@ -232,7 +267,10 @@ test('thats-not-a-horse', async ({ screen, openPhone }) => {
     .getAttribute('aria-label');
   const others = phones.filter((_, i) => !artistLabel!.endsWith(NAMES[i]!));
   const titles = ['A table with ambitions', 'Giraffe on a budget', 'My uncle, jogging'];
-  await reel.roll(() => type(others, 'Your title', titles));
+  await reel.roll(async () => {
+    titles[0] = await useIdea(others[0]!, 'thats-not-a-horse');
+  });
+  await reel.roll(() => type(others.slice(1), 'Your title', titles.slice(1)));
   await expect(screen.getByTestId('cards').getByRole('listitem')).toHaveCount(5);
   await reel.roll(async () => {
     await wait(1500);
@@ -259,7 +297,8 @@ test.describe('hands off the cake', () => {
         await treat(phone, [0, 1, 1, 2][i]!).click();
         await wait(500);
       }
-      await wait(2500);
+      await lines(phones[0]!, 'hands-off-the-cake');
+      await wait(4000);
     });
     await press(screen, 'Skip');
     await reel.roll(async () => {
@@ -281,9 +320,9 @@ test.describe('that wasnt me', () => {
     await pocket(phones[0]!, 'that-wasnt-me');
     const reel = new Tape(screen, phones[0]!);
     await reel.roll(1500);
+    await reel.roll(() => useIdea(phones[0]!, 'that-wasnt-me'));
     await reel.roll(() =>
-      type(phones, 'Your true answer', [
-        'Cold pizza at midnight',
+      type(phones.slice(1), 'Your true answer', [
         'A very long nap',
         'Singing to the plants',
         'Alphabetising my socks',
@@ -317,9 +356,9 @@ test.describe('the attic', () => {
     await pocket(phones[0]!, 'nobody-leaves-the-attic');
     const reel = new Tape(screen, phones[0]!);
     await reel.roll(1500);
+    await reel.roll(() => useIdea(phones[0]!, 'nobody-leaves-the-attic'));
     await reel.roll(() =>
-      type(phones, 'Your line', [
-        'The wardrobe politely coughs',
+      type(phones.slice(1), 'Your line', [
         'Grandma’s portrait asks for snacks',
         'A sock crawls out, alone',
         'Someone has ironed the spider',
@@ -344,18 +383,24 @@ test.describe('the court', () => {
   test.use({ laterGame: 'couch-court' });
   test('film', async ({ screen, openPhone }) => {
     const phones = await begin(screen, openPhone, 'Couch Court');
-    const reel = new Tape(screen, phones[0]!);
-    await reel.roll(2500);
     const jury: Page[] = [];
     for (const phone of phones) {
       await expect(phone.getByTestId('prompt')).toBeVisible();
       if (await phone.getByRole('textbox').count()) jury.push(phone);
     }
     await pocket(jury[0]!, 'couch-court');
-    await reel.roll(() => type(jury, null, ['a suspicious rubber boot', 'half a birthday candle']));
+    // The video follows a juror, who has something to type, and the lawyer who speaks first.
+    const lawyers = phones.filter((phone) => !jury.includes(phone));
+    let accuser = lawyers[0]!;
+    if (!(await accuser.getByText('You accuse').count())) accuser = lawyers[1]!;
+    const reel = new Tape(screen, jury[0]!, accuser);
+    await reel.roll(2500);
+    await reel.roll(() => useIdea(jury[0]!, 'couch-court'));
+    await reel.roll(() => type(jury.slice(1), null, ['half a birthday candle']));
     await press(screen, 'Skip');
     await expect(screen.getByTestId('speaking')).toBeVisible();
-    await reel.roll(3000);
+    await lines(accuser, 'couch-court');
+    await reel.roll(4000);
     await press(screen, 'Skip');
     await reel.roll(2000);
     await press(screen, 'Skip');
@@ -373,6 +418,9 @@ test.describe('the court', () => {
 
 test.describe('the parade', () => {
   test.use({ laterGame: 'i-saw-everything' });
+  // The video has to start before anyone knows who the witness is, so it is filmed again
+  // until the phone beside the screen turns out to be theirs.
+  test.describe.configure({ retries: 30 });
   test('film', async ({ screen, openPhone }) => {
     const phones = await begin(screen, openPhone, 'I Saw Everything');
     const reel = new Tape(screen, phones[0]!);
@@ -389,9 +437,11 @@ test.describe('the parade', () => {
       await expect(phone.getByTestId('prompt')).toBeVisible();
       if (await phone.getByTestId('truth').count()) witness = phone;
     }
+    expect(witness, 'the filmed phone is the witness').toBe(phones[0]!);
     await pocket(witness, 'i-saw-everything');
+    await lines(witness, 'i-saw-everything');
     await reel.roll(async () => {
-      await wait(1500);
+      await wait(4000);
       await witness.locator('.choices button').first().click();
       await expect(screen.getByTestId('claim')).toBeVisible();
       await wait(2000);

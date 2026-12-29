@@ -7,6 +7,8 @@ export interface QuestionText {
   question: string;
   /** Answers the game can slip in as if a player had written them. */
   decoys: string[];
+  /** Ready-made answers offered to players. */
+  ideas?: string[];
 }
 
 export interface Question extends Record<Language, QuestionText> {
@@ -40,15 +42,22 @@ export function parseQuestions(json: string): Question[] {
       if (!Array.isArray(decoys) || decoys.length < DECOYS) {
         fail(`${DECOYS} "decoys" in "${language}"`);
       }
-      return {
-        question: text(block.question, `a "question" in "${language}"`),
-        decoys: (decoys as unknown[]).map((decoy) => {
-          const answer = text(decoy, `text in every decoy of "${language}"`);
+      const answers = (values: unknown[], what: string): string[] =>
+        values.map((value) => {
+          const answer = text(value, `text in every ${what} of "${language}"`);
           return answer.length <= MAX_ANSWER_LENGTH
             ? answer
-            : fail(`decoys of at most ${MAX_ANSWER_LENGTH} characters`);
-        }),
+            : fail(`${what}s of at most ${MAX_ANSWER_LENGTH} characters`);
+        });
+      const parsed: QuestionText = {
+        question: text(block.question, `a "question" in "${language}"`),
+        decoys: answers(decoys as unknown[], 'decoy'),
       };
+      if (block.ideas !== undefined) {
+        if (!Array.isArray(block.ideas)) fail(`a list of "ideas" in "${language}"`);
+        parsed.ideas = answers(block.ideas as unknown[], 'idea');
+      }
+      return parsed;
     };
     return { id, en: inLanguage('en'), de: inLanguage('de'), 'pt-BR': inLanguage('pt-BR') };
   });

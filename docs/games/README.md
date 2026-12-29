@@ -37,6 +37,14 @@ Get a prompt, write the funniest wrong answer, and vote for the best.
 | :-----------------------------------------------------------------------------------: | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | <img src="media/bad-answers-phone.png" width="200" alt="Bad Answers Only on a phone"> | 1. You get a prompt. Write the worst helpful answer you can.<br><br>2. Everyone’s answers appear without names.<br><br>3. Vote for your favourite. You can’t pick your own.<br><br>4. Each vote is worth 100 points. Most points after the last round wins. |
 
+**Stuck?** **Need an idea?** offers up to three ready-made answers, in the phone’s language. Tap one, then **Select**: it lands in your field, where you can still change it. No two players are offered the same one, and it scores like your own.
+
+**Short of players?** [Bot players](../features/README.md#bot-players) fill the seats: each sends a ready-made answer that nobody else is offered, and votes at random.
+
+<img src="media/bad-answers-bots.webp" width="640" alt="Bad Answers Only with one person and three bots, after the vote">
+
+<img src="media/bad-answers-idea.png" width="200" alt="A phone with three ideas to choose from, Cancel and Select">
+
 **Scenery: the comedy theatre**
 
 <img src="media/bad-answers-scenery.svg" width="480" alt="The comedy theatre">
@@ -59,11 +67,15 @@ Hide your lie next to a strange true fact, and see who falls for it.
 
 <a href="https://brunoccst.github.io/couch-chaos/#suspiciously-true"><img src="../demos/suspiciously-true.webp" width="640" alt="Suspiciously True: one round, the shared screen beside a phone"></a>
 
-▶ **[Watch it with sound](https://brunoccst.github.io/couch-chaos/#suspiciously-true)** (28 seconds, 0.8 MB)
+▶ **[Watch it with sound](https://brunoccst.github.io/couch-chaos/#suspiciously-true)** (33 seconds, 0.8 MB)
 
 |                                          On a phone                                          | How to play                                                                                                                                                                                                                                                                                                              |
 | :------------------------------------------------------------------------------------------: | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
 | <img src="media/suspiciously-true-phone.png" width="200" alt="Suspiciously True on a phone"> | 1. A strange true fact appears with a gap. Write a lie that sounds true.<br><br>2. All answers appear together. Find the true one. You can’t pick your own.<br><br>3. Score for finding the truth and for each player your lie fools.<br><br>4. Give one laugh to an answer you enjoyed. Later questions are worth more. |
+
+**Stuck?** **Need an idea?** offers up to three ready-made lies, in the game’s language. None of them is the truth, and no two players are offered the same one.
+
+<img src="media/suspiciously-true-idea.png" width="200" alt="A phone with three made-up answers to choose from">
 
 **Scenery: the detective’s office**
 
@@ -86,11 +98,21 @@ Draw with your finger, then invent titles for each other’s drawings.
 
 <a href="https://brunoccst.github.io/couch-chaos/#thats-not-a-horse"><img src="../demos/thats-not-a-horse.webp" width="640" alt="That’s Not a Horse: one round, the shared screen beside a phone"></a>
 
-▶ **[Watch it with sound](https://brunoccst.github.io/couch-chaos/#thats-not-a-horse)** (30 seconds, 0.8 MB)
+▶ **[Watch it with sound](https://brunoccst.github.io/couch-chaos/#thats-not-a-horse)** (38 seconds, 0.9 MB)
 
-|                                          On a phone                                           | How to play                                                                                                                                                                                                                                                                                          |
-| :-------------------------------------------------------------------------------------------: | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| <img src="media/thats-not-a-horse-phone.png" width="200" alt="That’s Not a Horse on a phone"> | 1. Your phone gives you something odd to draw. No eraser, no undo.<br><br>2. Each drawing is shown. Everyone else writes a title that sounds right.<br><br>3. Find the real title among the made-up ones.<br><br>4. Score for finding it, for having it found, and for each player your title fools. |
+|                                          On a phone                                           | How to play                                                                                                                                                                                                                                                                                                      |
+| :-------------------------------------------------------------------------------------------: | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| <img src="media/thats-not-a-horse-phone.png" width="200" alt="That’s Not a Horse on a phone"> | 1. Pick one of three odd things on your phone and draw it. No eraser, no undo.<br><br>2. Each drawing is shown. Everyone else writes a title that sounds right.<br><br>3. Find the real title among the made-up ones.<br><br>4. Score for finding it, for having it found, and for each player your title fools. |
+
+**Stuck?** Your phone offers three things to draw, so pick the one you can manage. When it is time for titles, **Need an idea?** offers up to three made-up ones, never the real one.
+
+<img src="media/thats-not-a-horse-choose-phone.png" width="200" alt="A phone with three things to choose from before drawing"> <img src="media/thats-not-a-horse-idea.png" width="200" alt="A phone with three made-up titles to choose from">
+
+**Short of players?** [Bots](../features/README.md#bot-players) play too. They draw our own 24 sketches, invent titles from the made-up ones and guess. A person is never offered a thing that a bot has a sketch for.
+
+<img src="media/thats-not-a-horse-bots.webp" width="640" alt="A bot’s drawing of a house built upside down, with the titles turned over"> <img src="media/thats-not-a-horse-bot-sketches.webp" width="640" alt="All 24 sketches that bots draw">
+
+▶ **[Watch bots draw, with sound](https://brunoccst.github.io/couch-chaos/#bot-drawings)**
 
 **Scenery: the painter’s studio**
 
@@ -113,11 +135,15 @@ Bargain over the treats on the table, then grab one in secret.
 
 <a href="https://brunoccst.github.io/couch-chaos/#hands-off-the-cake"><img src="../demos/hands-off-the-cake.webp" width="640" alt="Hands Off the Cake: one round, the shared screen beside a phone"></a>
 
-▶ **[Watch it with sound](https://brunoccst.github.io/couch-chaos/#hands-off-the-cake)** (15 seconds, 0.4 MB)
+▶ **[Watch it with sound](https://brunoccst.github.io/couch-chaos/#hands-off-the-cake)** (19 seconds, 0.5 MB)
 
 |                                           On a phone                                           | How to play                                                                                                                                                                                                                                                                                                                       |
 | :--------------------------------------------------------------------------------------------: | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | <img src="media/hands-off-the-cake-phone.png" width="200" alt="Hands Off the Cake on a phone"> | 1. Treats are on the table. Your phone shows your secret craving, worth double to you.<br><br>2. Everyone says which treat they want. Then talk. Lying is allowed.<br><br>3. Grab one in secret. Alone, it is yours. If two grab it, it is squashed.<br><br>4. Keep your word for 50 extra. Your fork wins one squabble per game. |
+
+**Stuck?** While everyone talks, your phone shows three lines you could say out loud, different from everyone else’s.
+
+<img src="media/hands-off-the-cake-say.png" width="200" alt="A phone with three lines to say about the treats">
 
 **Scenery: the pastry shop**
 
@@ -140,11 +166,21 @@ Answer honestly, but write like a friend so they get the blame.
 
 <a href="https://brunoccst.github.io/couch-chaos/#that-wasnt-me"><img src="../demos/that-wasnt-me.webp" width="640" alt="That Wasn’t Me: one round, the shared screen beside a phone"></a>
 
-▶ **[Watch it with sound](https://brunoccst.github.io/couch-chaos/#that-wasnt-me)** (32 seconds, 0.6 MB)
+▶ **[Watch it with sound](https://brunoccst.github.io/couch-chaos/#that-wasnt-me)** (38 seconds, 0.7 MB)
 
 |                                      On a phone                                       | How to play                                                                                                                                                                                                                                                                                                                |
 | :-----------------------------------------------------------------------------------: | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | <img src="media/that-wasnt-me-phone.png" width="200" alt="That Wasn’t Me on a phone"> | 1. A personal question appears. Answer it truthfully on your phone.<br><br>2. Your phone names a friend. Word your answer as they would, to frame them.<br><br>3. All answers appear without names. Match each one to a player.<br><br>4. 100 for each right match, and 100 for each player who blames your framed friend. |
+
+**Stuck?** **Need an idea?** offers up to three ready-made answers, in the game’s language, and no two players are offered the same one. Pick one that is true for you, or change it until it is.
+
+<img src="media/that-wasnt-me-idea.png" width="200" alt="A phone with three answers to a personal question to choose from">
+
+**Short of players?** [Bots](../features/README.md#bot-players) play too. They answer with ready-made ideas and guess at random. When your phone names a bot to sound like, it also says what kind of character that bot is.
+
+<img src="media/that-wasnt-me-bot-character.webp" width="200" alt="A phone naming Bot Crumb and describing its character"> <img src="media/that-wasnt-me-bots.webp" width="640" alt="One person’s answer among the bots’ answers, unmasked">
+
+▶ **[Watch it with sound](https://brunoccst.github.io/couch-chaos/#bot-answers)**
 
 **Scenery: the masked ball**
 
@@ -167,11 +203,21 @@ Write a horror story together, one line at a time, and try to stay alive.
 
 <a href="https://brunoccst.github.io/couch-chaos/#nobody-leaves-the-attic"><img src="../demos/nobody-leaves-the-attic.webp" width="640" alt="Nobody Leaves the Attic: one round, the shared screen beside a phone"></a>
 
-▶ **[Watch it with sound](https://brunoccst.github.io/couch-chaos/#nobody-leaves-the-attic)** (17 seconds, 0.5 MB)
+▶ **[Watch it with sound](https://brunoccst.github.io/couch-chaos/#nobody-leaves-the-attic)** (23 seconds, 0.6 MB)
 
 |                                                On a phone                                                | How to play                                                                                                                                                                                                                                                                                                                        |
 | :------------------------------------------------------------------------------------------------------: | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | <img src="media/nobody-leaves-the-attic-phone.png" width="200" alt="Nobody Leaves the Attic on a phone"> | 1. A horror story, five chapters long. Write the next line, then vote for the best.<br><br>2. The winning line joins the story, and its author picks who gets caught.<br><br>3. Caught? You are a ghost. Ghosts pick a word the living must use.<br><br>4. A ghost who wins comes back to life. Stay alive to the end for a bonus. |
+
+**Stuck?** **Need an idea?** offers up to three ready-made next lines that fit the chapter. When the ghosts have chosen a word, the lines of the living already carry it.
+
+<img src="media/nobody-leaves-the-attic-idea.png" width="200" alt="A phone with three lines for the story to choose from">
+
+**Short of players?** [Bots](../features/README.md#bot-players) play too. They write ready-made lines, vote, catch someone when they win and haunt when caught. When the ghosts choose a word, a living bot’s line quotes it.
+
+<img src="media/nobody-leaves-the-attic-bots.webp" width="640" alt="Bots’ lines quoting the word the ghosts chose, beside one person’s line">
+
+▶ **[Watch it with sound](https://brunoccst.github.io/couch-chaos/#bot-story)**
 
 **Scenery: the haunted attic**
 
@@ -194,11 +240,21 @@ Two players argue a silly case out loud, and everyone else is the jury.
 
 <a href="https://brunoccst.github.io/couch-chaos/#couch-court"><img src="../demos/couch-court.webp" width="640" alt="Couch Court: one round, the shared screen beside a phone"></a>
 
-▶ **[Watch it with sound](https://brunoccst.github.io/couch-chaos/#couch-court)** (16 seconds, 0.4 MB)
+▶ **[Watch it with sound](https://brunoccst.github.io/couch-chaos/#couch-court)** (26 seconds, 0.7 MB)
 
 |                                    On a phone                                    | How to play                                                                                                                                                                                                                                                                                                              |
 | :------------------------------------------------------------------------------: | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
 | <img src="media/couch-court-phone.png" width="200" alt="Couch Court on a phone"> | 1. Each trial has a silly charge and two lawyers: one accuses, one defends.<br><br>2. Everyone else is the jury, and names one object found at the scene.<br><br>3. The lawyers argue out loud, and must use the objects they are given.<br><br>4. The jury votes. Votes are points, and the best object earns some too. |
+
+**Stuck?** Jurors can press **Need an idea?** to pick an object, different from everyone else’s. The lawyers’ phones show three lines to say out loud, before and while they speak.
+
+<img src="media/couch-court-idea.png" width="200" alt="A juror’s phone with three objects to choose from"> <img src="media/couch-court-say.png" width="200" alt="A lawyer’s phone with their objects and three lines to say">
+
+**Short of players?** [Bots](../features/README.md#bot-players) play too. A bot names an object and votes as the jury, leaning towards the lawyer who showed more. As a lawyer it puts its objects on the desk one by one, each with a line on the shared screen, and then rests.
+
+<img src="media/couch-court-bots.webp" width="640" alt="Two bot lawyers with their objects and what they said about each">
+
+▶ **[Watch it with sound](https://brunoccst.github.io/couch-chaos/#bot-court)**
 
 **Scenery: the courtroom**
 
@@ -221,11 +277,15 @@ Watch a parade go by once, then decide whether to believe the witness.
 
 <a href="https://brunoccst.github.io/couch-chaos/#i-saw-everything"><img src="../demos/i-saw-everything.webp" width="640" alt="I Saw Everything: one round, the shared screen beside a phone"></a>
 
-▶ **[Watch it with sound](https://brunoccst.github.io/couch-chaos/#i-saw-everything)** (20 seconds, 0.6 MB)
+▶ **[Watch it with sound](https://brunoccst.github.io/couch-chaos/#i-saw-everything)** (25 seconds, 0.7 MB)
 
 |                                         On a phone                                         | How to play                                                                                                                                                                                                                                                                          |
 | :----------------------------------------------------------------------------------------: | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
 | <img src="media/i-saw-everything-phone.png" width="200" alt="I Saw Everything on a phone"> | 1. A parade passes by, once. Watch closely!<br><br>2. One of you is the star witness, who sees the right answer and may lie.<br><br>3. Everyone else picks an answer. Believe the witness, or not.<br><br>4. Right answers score. The witness scores for everyone who gets it wrong. |
+
+**Stuck?** The witness’s phone shows three lines to say out loud, to sound believable, true or not.
+
+<img src="media/i-saw-everything-say.png" width="200" alt="The witness’s phone with three lines to say">
 
 **Scenery: the witness parade**
 

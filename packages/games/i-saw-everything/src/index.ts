@@ -1,5 +1,6 @@
 /** I Saw Everything: watch a parade, then work out what you saw, with a witness who may lie. */
 import {
+  dealIdeas,
   seeded,
   shuffle,
   type Effect,
@@ -9,6 +10,7 @@ import {
   type Language,
   type PlayerId,
 } from '@couch-chaos/core';
+import LINES from '../../../../content/i-saw-everything/lines.json' with { type: 'json' };
 import { GOOSE, WALKERS, type Content, type Item, type Kind } from './content.ts';
 
 export { GOOSE, KINDS, parseContent, WALKERS } from './content.ts';
@@ -24,6 +26,9 @@ export const CORRECT_POINTS = 100;
 export const WITNESS_POINTS = 200;
 export const QUESTIONS = 3;
 const ANSWERS = 4;
+/** How often a bot remembers the parade, and how often a bot on the stand tells the truth. */
+export const BOT_MEMORY = 0.6;
+export const BOT_HONESTY = 0.5;
 
 export interface Walker {
   figure: string;
@@ -73,6 +78,8 @@ export interface State {
   parade: Walker[];
   questions: Question[];
   claim: string | null;
+  /** What the witness could say to be believed. */
+  lines: string[];
   picks: Record<PlayerId, string>;
   /** What the witness got for this question. */
   witnessPoints: number;
@@ -125,6 +132,8 @@ export interface PlayerGame {
   /** Only the witness is told before the reveal. */
   truth: string | null;
   claim: string | null;
+  /** Only the witness, while there is something to argue for. */
+  lines: string[];
   pick: string | null;
 }
 
@@ -219,6 +228,10 @@ export function createParade(content: Content): GameModule<State, Command, Scree
         order: witness ? [...order.filter((id) => id !== witness), witness] : order,
         witness,
         claim: null,
+        // A bot does not talk.
+        lines: context.players.some((player) => player.id === witness && !player.bot)
+          ? dealIdeas(LINES[state.language], [witness!], [], context.random)[witness!]!
+          : [],
         picks: {},
         witnessPoints: 0,
       },
@@ -349,6 +362,7 @@ export function createParade(content: Content): GameModule<State, Command, Scree
         parade: [],
         questions: [],
         claim: null,
+        lines: [],
         picks: {},
         witnessPoints: 0,
       };
@@ -377,6 +391,24 @@ export function createParade(content: Content): GameModule<State, Command, Scree
     },
 
     nobodyBusy: (state) => state.stage === 'reveal',
+
+    botMove(state, botId, context) {
+      if (!state.participants.includes(botId)) return [];
+      const witness = botId === state.witness;
+      const kind =
+        state.stage === 'testify' && witness
+          ? 'claim'
+          : state.stage === 'answer' && !witness && state.picks[botId] === undefined
+            ? 'pick'
+            : null;
+      if (kind === null) return [];
+      // A bot has no eyes, so its memory is a matter of luck: right, or one of the others.
+      const { truth, answers } = state.questions[state.question]!;
+      const right = context.random() < (kind === 'claim' ? BOT_HONESTY : BOT_MEMORY);
+      const wrong = answers.filter((id) => id !== truth);
+      const answer = right ? truth : wrong[Math.floor(context.random() * wrong.length)]!;
+      return [{ kind, turn: state.turn, answer }];
+    },
 
     screenView(state, context) {
       const done = state.stage === 'reveal';
@@ -420,6 +452,10 @@ export function createParade(content: Content): GameModule<State, Command, Scree
         ...words(state),
         truth: (witness && open) || state.stage === 'reveal' ? (asked?.truth ?? null) : null,
         claim: state.claim,
+        lines:
+          playerId === state.witness && (state.stage === 'testify' || state.stage === 'answer')
+            ? state.lines
+            : [],
         pick: state.picks[playerId] ?? null,
       };
     },

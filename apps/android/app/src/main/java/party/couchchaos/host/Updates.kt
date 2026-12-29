@@ -158,9 +158,100 @@ fun unpack(pack: ByteArray, entry: Listed): Map<String, ByteArray> {
     return files
 }
 
-enum class Outcome { UPDATED, UP_TO_DATE, BUSY, FAILED, NOT_DUE, INSTALLING }
+enum class Outcome { UPDATED, UP_TO_DATE, BUSY, FAILED, NOT_DUE, INSTALLING, CANCELLED }
 
 private class Busy : IOException()
+
+private class Cancelled : IOException()
+
+/** How often the screens hear how far a download has come. */
+private const val PROGRESS_MILLIS = 250L
+
+/** One run of downloading games, which can be watched and cancelled, as the desktop app's `Run`. */
+class Run(private val changed: () -> Unit) {
+    @Volatile var cancelled = false
+        private set
+
+    /** The connection being read, which a cancel closes so that a stalled server is left at once. */
+    @Volatile private var connection: HttpURLConnection? = null
+
+    private var game: String? = null
+    private var done = 0
+    private var total = 0
+    private var size = 0L
+    private var over = 0L
+    private var part = 0L
+    private var told = 0L
+    private val finished = mutableListOf<String>()
+
+    /** How many packages were stored. A cancelled run keeps them. */
+    var kept = 0
+        private set
+
+    /** The protocol's Download. */
+    @Synchronized
+    fun current(): JSONObject =
+        JSONObject()
+            .put("game", game ?: JSONObject.NULL)
+            .put("done", done)
+            .put("total", total)
+            .put("received", minOf(over + part, size))
+            .put("size", size)
+            .put("finished", JSONArray(finished))
+
+    /** Call it off the main thread: closing a connection is network work. */
+    fun cancel() {
+        cancelled = true
+        connection?.disconnect()
+    }
+
+    fun reading(open: HttpURLConnection?) {
+        connection = open
+        if (cancelled) open?.disconnect()
+    }
+
+    /** What the run is going to fetch. */
+    fun plan(entries: List<Listed>, games: Int) {
+        synchronized(this) {
+            size = entries.sumOf { it.size }
+            total = games
+        }
+        tell()
+    }
+
+    /** `id` is null for a newer version of what is installed already. */
+    fun begin(id: String?) {
+        synchronized(this) {
+            part = 0
+            game = id
+            if (id != null) done += 1
+        }
+        tell()
+    }
+
+    fun add(bytes: Int) {
+        synchronized(this) { part += bytes }
+        if (System.currentTimeMillis() - told >= PROGRESS_MILLIS) tell()
+    }
+
+    /** One that failed counts as over too, so that the bar never goes back. */
+    fun end(entry: Listed, stored: Boolean) {
+        synchronized(this) {
+            over += entry.size
+            part = 0
+            if (stored) {
+                kept += 1
+                game?.let { finished.add(it) }
+            }
+        }
+        tell()
+    }
+
+    private fun tell() {
+        told = System.currentTimeMillis()
+        changed()
+    }
+}
 
 /** `idle` is true while nobody has joined. Nothing is asked for otherwise. */
 class Updates(private val context: Context, private val idle: () -> Boolean) {
@@ -182,8 +273,8 @@ class Updates(private val context: Context, private val idle: () -> Boolean) {
     private fun installed(): List<Pack> = Pack.findAll(context, updateSource(context).publicKey)
 
     /** Fetches the list of updates, and keeps it if it is ours and not older than the last. */
-    private fun fetchList(source: UpdateSource): Pair<String, UpdateList> {
-        val signed = download(source.url + LIST_FILE, MAX_LIST_BYTES).decodeToString()
+    private fun fetchList(source: UpdateSource, run: Run? = null): Pair<String, UpdateList> {
+        val signed = download(source.url + LIST_FILE, MAX_LIST_BYTES, run).decodeToString()
         val list = checkNotNull(verifyList(signed, source.publicKey)) { "The list is not signed with the right key." }
         check(list.issued >= state().optLong("issued")) { "The list is older than the last one." }
         remember("issued", list.issued)
@@ -205,6 +296,8 @@ class Updates(private val context: Context, private val idle: () -> Boolean) {
             task()
         } catch (error: Busy) {
             Outcome.BUSY
+        } catch (error: Cancelled) {
+            Outcome.CANCELLED
         } catch (error: Exception) {
             Log.w("CouchChaos", "Looking for updates failed", error)
             Outcome.FAILED
@@ -237,24 +330,29 @@ class Updates(private val context: Context, private val idle: () -> Boolean) {
 
     /**
      * Downloads each of these packages, going on past one that fails. Returns how many did.
-     * Someone who joins ends it.
+     * Someone who joins ends it, and so does Cancel.
      */
     private fun keepEach(
         source: UpdateSource,
         signed: String,
         entries: List<Listed>,
-        starting: (Int) -> Unit = {},
+        run: Run? = null,
+        starting: (Int, String) -> Unit = { _, _ -> },
     ): Int {
         var failed = 0
         for ((index, entry) in entries.withIndex()) {
-            starting(index + 1)
+            starting(index + 1, entry.id)
             try {
-                keep(source, signed, entry)
+                keep(source, signed, entry, run)
+                run?.end(entry, true)
             } catch (error: Busy) {
+                throw error
+            } catch (error: Cancelled) {
                 throw error
             } catch (error: Exception) {
                 Log.w("CouchChaos", "${entry.id} could not be downloaded", error)
                 failed += 1
+                run?.end(entry, false)
             }
         }
         return failed
@@ -270,16 +368,21 @@ class Updates(private val context: Context, private val idle: () -> Boolean) {
      * Downloads every game that is not installed, along with anything newer that is. `progress`
      * is told which of how many games is being fetched. Returns how many could not be fetched.
      */
-    fun installAll(progress: (Int, Int) -> Unit): Pair<Outcome, Int> {
+    fun installAll(run: Run, progress: (Int, Int) -> Unit): Pair<Outcome, Int> {
         var failed = 0
         val outcome =
             attempt {
                 val source = updateSource(context)
-                val (signed, list) = fetchList(source)
+                val (signed, list) = fetchList(source, run)
                 val newer = wanted(list)
                 val games = missingGames(list)
-                val failedUpdates = keepEach(source, signed, newer)
-                val failedGames = keepEach(source, signed, games) { progress(it, games.size) }
+                run.plan(newer + games, games.size)
+                val failedUpdates = keepEach(source, signed, newer, run) { _, _ -> run.begin(null) }
+                val failedGames =
+                    keepEach(source, signed, games, run) { number, id ->
+                        progress(number, games.size)
+                        run.begin(id)
+                    }
                 restorable()
                 failed = failedUpdates + failedGames
                 if (newer.size + games.size == failed) {
@@ -289,7 +392,15 @@ class Updates(private val context: Context, private val idle: () -> Boolean) {
                     Outcome.UPDATED
                 }
             }
+        keepAfterCancel(outcome, run)
         return outcome to failed
+    }
+
+    /** After a cancel, what was stored before it stays. */
+    private fun keepAfterCancel(outcome: Outcome, run: Run) {
+        if (outcome != Outcome.CANCELLED || run.kept == 0) return
+        restorable()
+        prune()
     }
 
     /** Looks for newer versions of the installed packages and downloads them. */
@@ -375,17 +486,25 @@ class Updates(private val context: Context, private val idle: () -> Boolean) {
         }
 
     /** Downloads a game that is not installed, along with anything newer that is. */
-    fun install(id: String): Outcome =
+    fun install(id: String, run: Run): Outcome =
         attempt {
             val source = updateSource(context)
-            val (signed, list) = fetchList(source)
+            val (signed, list) = fetchList(source, run)
             val entry = list.packages.firstOrNull { it.id == id }
             check(entry != null && id != CONTENT_ID && entry.shell <= SHELL_API) { "$id cannot be downloaded." }
-            for (update in wanted(list)) keep(source, signed, update)
-            keep(source, signed, entry)
+            val newer = wanted(list)
+            run.plan(newer + entry, 1)
+            for (update in newer) {
+                run.begin(null)
+                keep(source, signed, update, run)
+                run.end(update, true)
+            }
+            run.begin(id)
+            keep(source, signed, entry, run)
+            run.end(entry, true)
             prune()
             Outcome.UPDATED
-        }
+        }.also { keepAfterCancel(it, run) }
 
     /** Removes a downloaded game. One that came with the app stays. */
     fun remove(id: String): Boolean {
@@ -421,8 +540,8 @@ class Updates(private val context: Context, private val idle: () -> Boolean) {
     }
 
     /** Written aside and moved, so that a version is either complete or not there. */
-    private fun keep(source: UpdateSource, signed: String, entry: Listed) {
-        val data = download(source.url + "${entry.id}-${entry.version}.pack", MAX_PACK_BYTES)
+    private fun keep(source: UpdateSource, signed: String, entry: Listed, run: Run? = null) {
+        val data = download(source.url + "${entry.id}-${entry.version}.pack", MAX_PACK_BYTES, run)
         check(data.size.toLong() == entry.size) { "${entry.id} is incomplete." }
         unpack(data, entry)
         val target = File(store, "${entry.id}/${entry.version}")
@@ -445,13 +564,15 @@ class Updates(private val context: Context, private val idle: () -> Boolean) {
         }
     }
 
-    private fun download(address: String, limit: Int): ByteArray =
-        ByteArrayOutputStream().also { download(address, limit, it) }.toByteArray()
+    private fun download(address: String, limit: Int, run: Run? = null): ByteArray =
+        ByteArrayOutputStream().also { download(address, limit, it, run) }.toByteArray()
 
-    private fun download(address: String, limit: Int, out: OutputStream) {
+    private fun download(address: String, limit: Int, out: OutputStream, run: Run? = null) {
+        if (run?.cancelled == true) throw Cancelled()
         if (!idle()) throw Busy()
         val connection = URL(address).openConnection() as HttpURLConnection
         try {
+            run?.reading(connection)
             connection.connectTimeout = TIMEOUT_MILLIS
             connection.readTimeout = TIMEOUT_MILLIS
             connection.useCaches = false
@@ -464,13 +585,22 @@ class Updates(private val context: Context, private val idle: () -> Boolean) {
                     if (read < 0) break
                     // Someone who joins stops the download.
                     if (!idle()) throw Busy()
+                    if (run?.cancelled == true) throw Cancelled()
                     out.write(buffer, 0, read)
+                    run?.add(read)
                     size += read
                     check(size <= limit) { "$address is too large." }
                 }
             }
+        } catch (error: Exception) {
+            // Whatever a closed connection threw, it was asked for.
+            if (run?.cancelled == true) throw Cancelled()
+            throw error
         } finally {
+            run?.reading(null)
             connection.disconnect()
         }
+        // A closed connection can also look like the end of the file.
+        if (run?.cancelled == true && out is ByteArrayOutputStream) throw Cancelled()
     }
 }

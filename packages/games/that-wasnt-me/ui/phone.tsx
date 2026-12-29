@@ -42,7 +42,12 @@ export function Round({ view, language, online, send }: PhoneProps) {
           {game.answer === null ? (
             <>
               {game.frame && (
-                <p data-testid="frame">{fill(text.soundLike, { name: game.frame.name })}</p>
+                <>
+                  <p data-testid="frame">{fill(text.soundLike, { name: game.frame.name })}</p>
+                  {game.frame.character !== null && (
+                    <p data-testid="character">{text.botCharacters[game.frame.character]}</p>
+                  )}
+                </>
               )}
               <AnswerForm
                 key={game.question}
@@ -52,6 +57,7 @@ export function Round({ view, language, online, send }: PhoneProps) {
                 alert={null}
                 send={text.send}
                 maxLength={MAX_ANSWER_LENGTH}
+                ideas={{ list: game.ideas, language }}
                 lang={game.language}
                 online={online}
                 onDraft={(value) => command({ kind: 'draft', text: value })}

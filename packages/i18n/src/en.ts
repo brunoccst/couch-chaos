@@ -40,6 +40,11 @@ export const en = {
   // Game, shared screen
   start: 'Start',
   needPlayers: 'At least {min} players are needed.',
+  needPerson: 'At least one person has to join.',
+  noBots: 'This game can’t play with bots yet.',
+  addBot: 'Add bot',
+  addBotCount: '+ Add bot ({count} in the game)',
+  removeBot: 'Remove {name}',
   rounds: 'Rounds',
   howToPlay: 'How to play',
   closeHelp: 'Close',
@@ -83,6 +88,12 @@ export const en = {
   getGame: 'Download {name} ({size} MB)',
   removeGame: 'Remove {name}',
   downloadGame: 'Download ({size} MB)',
+  cancelDownload: 'Cancel download',
+  cancelled: 'Download cancelled.',
+  megabytesOf: '{done} of {total} MB',
+  gameOf: '{done} of {total}',
+  updating: 'Updating…',
+  downloaded: 'Downloaded',
   needsNewApp: '{name}: update the app first',
   downloadAll: 'Download all ({size} MB)',
   downloadingAll: 'Downloading {done} of {total}…',
@@ -128,6 +139,10 @@ export const en = {
   screenLanguage: 'Language of the shared screen',
   tapToEndGame: 'Tap again to end the game',
   tapToRemove: 'Tap again to remove',
+  needIdea: 'Need an idea?',
+  pickIdea: 'Pick an idea',
+  selectIdea: 'Select',
+  sayOutLoud: 'Say one of these out loud:',
 };
 
 export type Messages = typeof en;

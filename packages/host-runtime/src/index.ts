@@ -3,6 +3,7 @@ import {
   leaveRemote,
   NO_REMOTE,
   passRemote,
+  people,
   Session,
   type GameModule,
   type Language,
@@ -65,7 +66,7 @@ export interface Host {
    * Call it before anything else.
    */
   restore(snapshot: string): void;
-  /** For the shell's own dialogs, such as confirming before closing. */
+  /** For the shell's own dialogs, such as confirming before closing. Bots are not counted. */
   status(): { playerCount: number; language: Language };
   settings(): Required<LobbySettings>;
   /** What the app knows about updates, for the screens that may control the game. */
@@ -222,7 +223,13 @@ export function createHost(ports: HostPorts, options: HostOptions): Host {
   }
 
   const screenPlayers = () =>
-    session.players.map(({ id, name, seat, connected }) => ({ id, name, seat, connected }));
+    session.players.map(({ id, name, seat, connected, bot }) => ({
+      id,
+      name,
+      seat,
+      connected,
+      ...(bot && { bot }),
+    }));
 
   const installed = () =>
     [...games.values()].map(({ module, names = {}, removable = false, path }) => ({
@@ -230,6 +237,7 @@ export function createHost(ports: HostPorts, options: HostOptions): Host {
       names,
       removable,
       ...(path && { path }),
+      bots: module.botMove !== undefined,
     }));
 
   function screenView(connection: Connection): ScreenView {
@@ -399,6 +407,8 @@ export function createHost(ports: HostPorts, options: HostOptions): Host {
         return session.phase === 'lobby';
       case 'remove-player':
         return session.phase === 'lobby' && message.playerId !== playerId;
+      case 'add-bot':
+        return session.phase === 'lobby';
       case 'play-again':
         return session.phase === 'final';
       case 'skip':
@@ -429,7 +439,8 @@ export function createHost(ports: HostPorts, options: HostOptions): Host {
   }
 
   function handRemote(playerId: PlayerId): boolean {
-    if (!session.players.some((player) => player.id === playerId && player.connected)) return false;
+    const heir = people(session.players).find((player) => player.id === playerId);
+    if (!heir?.connected) return false;
     remote = passRemote(playerId);
     return true;
   }
@@ -456,7 +467,7 @@ export function createHost(ports: HostPorts, options: HostOptions): Host {
       }
       case 'library':
         // Nothing is downloaded or removed while anyone has joined.
-        if (session.players.length === 0 || message.request.do === 'set-auto') {
+        if (people(session.players).length === 0 || message.request.do === 'set-auto') {
           ports.library?.(message.request);
         }
         return false;
@@ -477,6 +488,8 @@ export function createHost(ports: HostPorts, options: HostOptions): Host {
         return session.toLobby();
       case 'remove-player':
         return removePlayer(message.playerId);
+      case 'add-bot':
+        return games.size > 0 && session.addBot();
       case 'allow-screen':
         return allowScreen(message.code, message.allowed);
       case 'pass-remote':
@@ -612,7 +625,7 @@ export function createHost(ports: HostPorts, options: HostOptions): Host {
       scheduleWake();
     },
 
-    status: () => ({ playerCount: session.players.length, language: session.language }),
+    status: () => ({ playerCount: people(session.players).length, language: session.language }),
 
     settings: () => ({
       game: chosen.module.id,

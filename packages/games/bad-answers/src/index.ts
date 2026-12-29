@@ -1,15 +1,19 @@
 import {
   cleanText,
+  dealIdeas,
+  people,
   type Effect,
   type GameContext,
   type GameModule,
   type GameStep,
-  type Language,
   type PlayerId,
 } from '@couch-chaos/core';
 
+import { GENERAL_IDEAS, MAX_ANSWER_LENGTH, type Prompt, type PromptText } from './prompts.ts';
+
 export const POINTS_PER_VOTE = 100;
-export const MAX_ANSWER_LENGTH = 100;
+/** With this many ideas, four writers are offered three each and eight one each. */
+export const IDEAS_PER_PROMPT = 12;
 
 export const PROMPT_MS = 5000;
 export const ANSWER_MS = 75_000;
@@ -20,8 +24,6 @@ export const REVEAL_STEP_MS = 2500;
 /** How long the finished results stay before the next round. */
 export const RESULTS_MS = 8000;
 
-export type Prompt = { id: string } & Record<Language, string>;
-export type PromptText = Record<Language, string>;
 export type Stage = 'prompt' | 'answer' | 'vote' | 'results';
 
 /** `round` stops a command that arrives late from counting in the next round. */
@@ -46,6 +48,8 @@ export interface State {
   usedPromptIds: string[];
   /** Who was there when the round started. Later joiners wait. */
   participants: PlayerId[];
+  /** What each player is offered if they ask for an idea. */
+  ideas: Record<PlayerId, PromptText[]>;
   drafts: Record<PlayerId, string>;
   submitted: Record<PlayerId, string>;
   /** Filled when voting starts, in the order the cards are shown. */
@@ -84,47 +88,13 @@ export interface PlayerGame {
   waiting: boolean;
   /** The player's own answer, once sent. */
   answer: string | null;
+  /** Ready-made answers for this player, while they still have to write one. */
+  ideas: PromptText[];
   /** Filled while voting. */
   choices: { id: string; text: string; own: boolean }[];
   vote: string | null;
   /** The player's own result, only once every card is revealed. */
   result: { votes: number; points: number; winner: boolean } | null;
-}
-
-export const MAX_PROMPT_LENGTH = 200;
-
-/**
- * Reads a prompt file that a person may have edited. Each entry needs text in at least one
- * language; the others fall back to it. Throws an Error that says what to fix.
- */
-export function parsePrompts(json: string): Prompt[] {
-  let data: unknown;
-  try {
-    // Some Windows editors put an invisible mark at the start of a file.
-    data = JSON.parse(json.replace(/^\uFEFF/, ''));
-  } catch (error) {
-    throw new Error(`The file is not valid JSON. ${(error as Error).message}`, { cause: error });
-  }
-  if (!Array.isArray(data) || data.length === 0) {
-    throw new Error('The file must hold a list of at least one prompt.');
-  }
-  const ids = new Set<string>();
-  return data.map((entry: unknown, i) => {
-    const fields = (typeof entry === 'object' && entry !== null ? entry : {}) as Record<
-      string,
-      unknown
-    >;
-    const text = (language: Language) => {
-      const value = fields[language];
-      return typeof value === 'string' ? cleanText(value, MAX_PROMPT_LENGTH) : null;
-    };
-    const any = text('en') ?? text('de') ?? text('pt-BR');
-    if (any === null) throw new Error(`Prompt ${i + 1} has no text.`);
-    let id = typeof fields.id === 'string' && fields.id !== '' ? fields.id : `prompt-${i + 1}`;
-    while (ids.has(id)) id += '+';
-    ids.add(id);
-    return { id, en: text('en') ?? any, de: text('de') ?? any, 'pt-BR': text('pt-BR') ?? any };
-  });
 }
 
 export function createBadAnswers(
@@ -137,12 +107,21 @@ export function createBadAnswers(
     const reuse = fresh.length === 0;
     if (reuse) fresh = [...prompts];
     const prompt = fresh[Math.floor(context.random() * fresh.length)]!;
+    const own = prompt.ideas ?? [];
+    const pool = own.length < IDEAS_PER_PROMPT ? [...own, ...GENERAL_IDEAS] : own;
+    const participants = context.players.map((player) => player.id);
     const state: State = {
       stage: 'prompt',
       round,
       prompt,
       usedPromptIds: reuse ? [prompt.id] : [...used, prompt.id],
-      participants: context.players.map((player) => player.id),
+      participants,
+      ideas: dealIdeas(
+        pool,
+        people(context.players).map((player) => player.id),
+        context.players.filter((player) => player.bot).map((player) => player.id),
+        context.random,
+      ),
       drafts: {},
       submitted: {},
       answers: [],
@@ -247,6 +226,7 @@ export function createBadAnswers(
     return {
       ...state,
       participants: state.participants.filter((id) => present.has(id)),
+      ideas: keep(state.ideas),
       drafts: keep(state.drafts),
       submitted: keep(state.submitted),
       answers,
@@ -351,6 +331,22 @@ export function createBadAnswers(
 
     nobodyBusy: (state) => state.stage === 'prompt' || state.stage === 'results',
 
+    botMove(state, botId, context) {
+      if (!state.participants.includes(botId)) return [];
+      const { round } = state;
+      if (state.stage === 'answer' && state.submitted[botId] === undefined) {
+        // The idea dealt to it, which nobody else is offered, in the shared screen's language.
+        const idea = state.ideas[botId]?.[0];
+        return idea ? [{ kind: 'answer', round, text: idea[context.language] }] : [];
+      }
+      if (state.stage === 'vote' && state.votes[botId] === undefined) {
+        const others = state.answers.filter((answer) => answer.playerId !== botId);
+        const answer = others[Math.floor(context.random() * others.length)];
+        return answer ? [{ kind: 'vote', round, answerId: answer.id }] : [];
+      }
+      return [];
+    },
+
     screenView(state, context) {
       const done = state.stage === 'answer' ? state.submitted : state.votes;
       const hidden = state.stage === 'prompt' || state.stage === 'answer';
@@ -378,6 +374,10 @@ export function createBadAnswers(
         prompt: texts(state.prompt),
         waiting,
         answer: state.submitted[playerId] ?? own?.text ?? null,
+        ideas:
+          state.stage === 'answer' && state.submitted[playerId] === undefined
+            ? (state.ideas[playerId] ?? [])
+            : [],
         choices:
           state.stage === 'vote' && !waiting
             ? state.answers.map(({ id, text, playerId: author }) => ({
@@ -401,4 +401,5 @@ function texts({ en, de, 'pt-BR': ptBR }: Prompt): PromptText {
   return { en, de, 'pt-BR': ptBR };
 }
 
+export * from './prompts.ts';
 export * from './starter.ts';

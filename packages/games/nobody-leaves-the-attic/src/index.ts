@@ -2,6 +2,7 @@
 import {
   cleanText,
   comparable,
+  dealIdeas,
   seeded,
   shuffle,
   type Effect,
@@ -12,6 +13,7 @@ import {
   type PlayerId,
 } from '@couch-chaos/core';
 import { CHAPTERS, type Content, type Opening } from './content.ts';
+import { TEXTS } from './texts.ts';
 
 export { CHAPTERS, parseContent } from './content.ts';
 export type { Content, Opening, Word } from './content.ts';
@@ -62,6 +64,8 @@ export interface State {
   /** The word the living have to use in this chapter. */
   word: string | null;
   usedWords: string[];
+  /** Each player's own ready-made lines, without the ghosts' word. */
+  ideas: Record<PlayerId, string[]>;
   drafts: Record<PlayerId, string>;
   submitted: Record<PlayerId, string>;
   /** Living players whose last line lacked the word. */
@@ -123,6 +127,8 @@ export interface PlayerGame {
   word: string | null;
   answer: string | null;
   refused: boolean;
+  /** Ready-made lines, while this player still has to write. */
+  ideas: string[];
   choices: { id: string; text: string; own: boolean }[];
   vote: string | null;
   /** Only for the winner who may catch someone. */
@@ -154,6 +160,7 @@ export function createAttic(content: Content): GameModule<State, Command, Screen
       wordChoices: [],
       wordVotes: {},
       word: null,
+      ideas: {},
       drafts: {},
       submitted: {},
       refused: {},
@@ -165,7 +172,7 @@ export function createAttic(content: Content): GameModule<State, Command, Screen
       revived: null,
     };
     if (!present(next, context).some((player) => next.ghosts.includes(player.id))) {
-      return startWriting(next);
+      return startWriting(next, context);
     }
     const words = content.words.map((word) => word[next.language]);
     const fresh = words.filter((word) => !next.usedWords.includes(word));
@@ -176,10 +183,24 @@ export function createAttic(content: Content): GameModule<State, Command, Screen
     return { state: { ...next, stage: 'haunt', wordChoices }, effects: [timer(HAUNT_MS)] };
   }
 
-  const startWriting = (state: State): GameStep<State> => ({
-    state: { ...state, stage: 'write' },
-    effects: [timer(WRITE_MS)],
-  });
+  function startWriting(state: State, context: GameContext): GameStep<State> {
+    const here = context.players.filter((player) => state.participants.includes(player.id));
+    const ideas = dealIdeas(
+      state.opening[state.language].ideas?.[state.chapter - 1] ?? [],
+      here.filter((player) => !player.bot).map((player) => player.id),
+      here.filter((player) => player.bot).map((player) => player.id),
+      context.random,
+    );
+    return { state: { ...state, stage: 'write', ideas }, effects: [timer(WRITE_MS)] };
+  }
+
+  /** A player's ready-made lines. The living get the ghosts' word worked in. */
+  function ideasFor(state: State, playerId: PlayerId): string[] {
+    const hand = state.ideas[playerId] ?? [];
+    if (state.word === null || state.ghosts.includes(playerId)) return hand;
+    const whisper = TEXTS[state.language].whisper.replace('{word}', state.word);
+    return hand.map((idea) => `${idea} ${whisper}`);
+  }
 
   function chooseWord(state: State, context: GameContext): GameStep<State> {
     const count = (word: string) =>
@@ -189,7 +210,7 @@ export function createAttic(content: Content): GameModule<State, Command, Screen
       state.wordChoices.filter((choice) => count(choice) === most),
       context.random,
     );
-    return startWriting({ ...state, word, usedWords: [...state.usedWords, word] });
+    return startWriting({ ...state, word, usedWords: [...state.usedWords, word] }, context);
   }
 
   /** Who can vote: everyone present who has a line of someone else to vote for. */
@@ -352,6 +373,7 @@ export function createAttic(content: Content): GameModule<State, Command, Screen
       participants: state.participants.filter((id) => there.has(id)),
       ghosts: state.ghosts.filter((id) => there.has(id)),
       wordVotes: keep(state.wordVotes),
+      ideas: keep(state.ideas),
       drafts: keep(state.drafts),
       submitted: keep(state.submitted),
       refused: keep(state.refused),
@@ -419,6 +441,47 @@ export function createAttic(content: Content): GameModule<State, Command, Screen
     return catchPlayer(state, command.playerId);
   }
 
+  /** Haunts, writes, votes and catches, with nothing its phone would not show. */
+  function botMove(state: State, botId: PlayerId, context: GameContext): Command[] {
+    const { chapter } = state;
+    if (!state.participants.includes(botId)) return [];
+    switch (state.stage) {
+      case 'haunt':
+        return state.ghosts.includes(botId) && state.wordVotes[botId] === undefined
+          ? [{ kind: 'word', chapter, word: any(state.wordChoices, context.random) }]
+          : [];
+      case 'write': {
+        if (state.submitted[botId] !== undefined) return [];
+        const must = state.word !== null && !state.ghosts.includes(botId) ? state.word : null;
+        const texts = TEXTS[state.language];
+        // A host's own stories may come without ready-made lines.
+        const spare =
+          must === null
+            ? texts.botLines[state.participants.indexOf(botId) % texts.botLines.length]!
+            : texts.whisper.replace('{word}', must);
+        // A line too long to keep the word is refused, so the word then goes alone.
+        const text = state.refused[botId] ? spare : (ideasFor(state, botId)[0] ?? spare);
+        return [{ kind: 'line', chapter, text }];
+      }
+      case 'vote': {
+        if (state.votes[botId] !== undefined) return [];
+        const others = state.lines.filter((line) => line.author !== botId);
+        return others.length > 0
+          ? [{ kind: 'vote', chapter, lineId: any(others, context.random).id }]
+          : [];
+      }
+      case 'catch': {
+        if (state.catcher !== botId) return [];
+        const from = targets(state, context);
+        return from.length > 0
+          ? [{ kind: 'catch', chapter, playerId: any(from, context.random) }]
+          : [];
+      }
+      default:
+        return [];
+    }
+  }
+
   return {
     id: 'nobody-leaves-the-attic',
     length: { choices: [3, CHAPTERS], standard: CHAPTERS },
@@ -453,6 +516,7 @@ export function createAttic(content: Content): GameModule<State, Command, Screen
         wordVotes: {},
         word: null,
         usedWords: [],
+        ideas: {},
         drafts: {},
         submitted: {},
         refused: {},
@@ -483,6 +547,8 @@ export function createAttic(content: Content): GameModule<State, Command, Screen
 
     nobodyBusy: (state) =>
       state.stage === 'result' || state.stage === 'caught' || state.stage === 'story',
+
+    botMove,
 
     screenView(state, context) {
       const text = state.opening[state.language];
@@ -552,6 +618,10 @@ export function createAttic(content: Content): GameModule<State, Command, Screen
         word: state.stage === 'write' ? state.word : null,
         answer: state.submitted[playerId] ?? null,
         refused: state.stage === 'write' && state.refused[playerId] === true,
+        ideas:
+          state.stage === 'write' && state.submitted[playerId] === undefined
+            ? ideasFor(state, playerId)
+            : [],
         choices:
           state.stage === 'vote' && !waiting
             ? state.lines.map(({ id, text: line, author }) => ({

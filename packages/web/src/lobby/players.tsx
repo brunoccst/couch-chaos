@@ -51,17 +51,19 @@ export function PlayersCard({
       <ul class={view.players.length > 4 ? 'tiles people many' : 'tiles people'}>
         {view.players.map((player) => (
           <li key={player.id} class={marked.has(player.id) ? 'tile leaving' : 'tile'}>
-            <Cushion seat={player.seat} />
+            <Cushion seat={player.seat} bot={player.bot} />
             <span class="name">
               {player.id === shown && <RemoteIcon label={text.hasRemote} />} {player.name}
             </span>
-            <button
-              type="button"
-              disabled={player.id === shown || !player.connected || marked.has(player.id)}
-              onClick={() => setHolder(player.id)}
-            >
-              {text.giveRemote}
-            </button>
+            {!player.bot && (
+              <button
+                type="button"
+                disabled={player.id === shown || !player.connected || marked.has(player.id)}
+                onClick={() => setHolder(player.id)}
+              >
+                {text.giveRemote}
+              </button>
+            )}
             <button type="button" onClick={() => toggle(player.id)}>
               {marked.has(player.id) ? text.keep : text.remove}
             </button>

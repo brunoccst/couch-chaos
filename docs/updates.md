@@ -18,7 +18,11 @@ Downloads are kept in the app's own folder. Uninstalling the app on Android remo
 
 ## In the lobby
 
-The button beside **Selected game** names the chosen game. Its card lists the installed games and how each is played. Published games that are not installed are shown below them, grayed out, with their icon, how they are played and a **Download** button, which alone downloads them. **Download all** appears when two or more are missing. If one of them fails, the others go on, and the list says how many failed. Every installed game can be removed, and stays removed. With no game installed, the lobby shows no join code and nothing can be started.
+The button beside **Selected game** names the chosen game. Its card lists the installed games and how each is played. Published games that are not installed are shown below them, grayed out, with their icon, how they are played and a **Download** button, which alone downloads them. **Download all** stands in the card's header when two or more are missing. If one of them fails, the others go on, and the header says how many failed. Every installed game can be removed, and stays removed. With no game installed, the lobby shows no join code and nothing can be started.
+
+While anything downloads, the same place in the header holds a progress bar and **Cancel** instead. It stays there while the list scrolls. **Cancel** stops at once: games already finished stay and can be played, and the one being fetched starts from the beginning next time. An app that is too old for this shows only "Downloading…" until it is updated.
+
+<img src="demos/download-bar.webp" width="800" alt="Download all in progress: the third of seven games, with a bar and Cancel in the header">
 
 Apps from before this carried Bad Answers Only, Suspiciously True and That's Not a Horse. A host who updates from one gets those three downloaded again by itself, and the app keeps trying at each start until they are there. The same card has **Check for game updates**. Downloading works while nobody has joined.
 
@@ -28,9 +32,9 @@ Apps from before this carried Bad Answers Only, Suspiciously True and That's Not
 
 The icon and steps of a game that is not installed come from `web/catalogue.json`, which the build writes from each published game's own files (`tools/build-packages/catalogue.ts`). It travels in the shared package that every app updates by itself, so a new game has them once that package has been updated. Until then its card has its name and button.
 
-<a href="https://brunoccst.github.io/couch-chaos/#downloads"><img src="demos/downloads.webp" width="800" alt="A new install downloads one game, then all the others, removes two and chooses one"></a>
+<a href="https://brunoccst.github.io/couch-chaos/#downloads"><img src="demos/downloads.webp" width="800" alt="A new install downloads one game, starts on all the others, cancels, downloads them, removes two and chooses one"></a>
 
-▶ **[Watch it with sound](https://brunoccst.github.io/couch-chaos/#downloads)** (37 seconds, 1 MB)
+▶ **[Watch it with sound](https://brunoccst.github.io/couch-chaos/#downloads)** (47 seconds, 1.1 MB)
 
 ## The app itself
 

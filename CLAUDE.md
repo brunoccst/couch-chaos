@@ -4,6 +4,10 @@
 
 Create our own names, rules, prompts, art, sounds and look. Don't copy text, characters, branding or design from existing party games.
 
+## Answer ideas in every game
+
+Every game offers ready-made ideas wherever a player has to write, draw or speak: up to three, in all three languages, never the same for two players and never giving away the answer. Where a ready-made answer can't work, give the nearest help. How: `docs/game-looks.md`.
+
 ## Show every change
 
 - Every change comes with images, animations and, where it has sound, a video with sound. Show them to me and wait for my approval before merging. A change with nothing to see or hear says so in one line.
@@ -14,6 +18,10 @@ Create our own names, rules, prompts, art, sounds and look. Don't copy text, cha
 - No personal or sensitive data in any picture, video or sound.
 - The scripts that make the demos live in `tools/showcase` (`npm run showcase`). Change them with the feature.
 - Tell me what you could not test yourself, such as how the sound plays on a real phone.
+
+## Bots
+
+Bot players fill empty seats. Each new game brings `botMove`, so that one person can play it. A bot only uses what its own phone would show.
 
 ## How we work
 

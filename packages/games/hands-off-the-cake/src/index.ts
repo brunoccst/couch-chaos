@@ -1,13 +1,16 @@
 /** Hands Off the Cake: say which treat you want, then grab one in secret. */
 import {
+  dealIdeas,
   onlyPlayers,
   shuffle,
   type Effect,
   type GameContext,
   type GameModule,
+  type Language,
   type GameStep,
   type PlayerId,
 } from '@couch-chaos/core';
+import LINES from '../../../../content/hands-off-the-cake/lines.json' with { type: 'json' };
 import type { Treat } from './treats.ts';
 
 export { parseTreats } from './treats.ts';
@@ -54,6 +57,8 @@ export interface State {
   cravings: Record<PlayerId, string>;
   announced: Record<PlayerId, string>;
   grabs: Record<PlayerId, string>;
+  /** Which lines each player is given to say, this round. */
+  lines: Record<PlayerId, number[]>;
   /** Who raised their fork this round. */
   forks: Record<PlayerId, true>;
   /** Each player has one fork for the whole game. */
@@ -98,6 +103,8 @@ export interface PlayerGame {
   waiting: boolean;
   table: TableTreat[];
   craving: string | null;
+  /** What this player could say, while everyone talks. */
+  lines: Record<Language, string>[];
   announced: string | null;
   grabbed: string | null;
   hasFork: boolean;
@@ -144,6 +151,12 @@ export function createHandsOffTheCake(
         participants,
         table,
         cravings,
+        lines: dealIdeas(
+          [...LINES.en.keys()],
+          context.players.filter((player) => !player.bot).map((player) => player.id),
+          [],
+          context.random,
+        ),
         announced: {},
         grabs: {},
         forks: {},
@@ -210,6 +223,7 @@ export function createHandsOffTheCake(
       ...state,
       participants: state.participants.filter((id) => present.has(id)),
       cravings: keep(state.cravings),
+      lines: keep(state.lines),
       announced: keep(state.announced),
       grabs: keep(state.grabs),
       forks: keep(state.forks),
@@ -277,6 +291,27 @@ export function createHandsOffTheCake(
 
     nobodyBusy: (state) => state.stage === 'reveal',
 
+    botMove(state, botId, context) {
+      if (!state.participants.includes(botId)) return [];
+      const { round, table } = state;
+      const some = (from: readonly TableTreat[]) =>
+        from[Math.floor(context.random() * from.length)]!.id;
+      const craving = state.cravings[botId]!;
+      if (state.stage === 'announce' && state.announced[botId] === undefined) {
+        // Half the time the craving, which others then have to believe.
+        const treat = context.random() < 0.5 ? craving : some(table);
+        return [{ kind: 'announce', round, treat }];
+      }
+      if (state.stage !== 'grab' || state.grabs[botId] !== undefined) return [];
+      // Two times in three it keeps its word.
+      const said = state.announced[botId];
+      const others = table.filter((treat) => treat.id !== said);
+      const keeps = said !== undefined && (context.random() < 2 / 3 || others.length === 0);
+      const treat = keeps ? said : some(others.length > 0 ? others : table);
+      const fork = !state.forkSpent[botId] && context.random() < 0.25;
+      return [{ kind: 'grab', round, treat, fork }];
+    },
+
     screenView(state, context) {
       const acted = state.stage === 'announce' ? state.announced : state.grabs;
       return {
@@ -302,6 +337,15 @@ export function createHandsOffTheCake(
         waiting,
         table: state.table.map((treat) => ({ ...treat })),
         craving: state.cravings[playerId] ?? null,
+        // Every phone shows its own language, so a line goes out in all of them.
+        lines:
+          state.stage === 'talk'
+            ? (state.lines[playerId] ?? []).map((i) => ({
+                en: LINES.en[i]!,
+                de: LINES.de[i]!,
+                'pt-BR': LINES['pt-BR'][i]!,
+              }))
+            : [],
         announced: state.announced[playerId] ?? null,
         grabbed: state.grabs[playerId] ?? null,
         hasFork: !state.forkSpent[playerId],

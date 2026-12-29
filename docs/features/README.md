@@ -9,6 +9,7 @@ The games themselves are on [the games page](../games/README.md).
 - [Come back after losing the connection](#come-back-after-losing-the-connection)
 - [Download and remove games](#download-and-remove-games)
 - [Choose a game](#choose-a-game)
+- [Bot players](#bot-players)
 - [Lobby settings and players](#lobby-settings-and-players)
 - [The remote: the first player's phone](#the-remote-the-first-players-phone)
 - [While a game runs](#while-a-game-runs)
@@ -58,6 +59,22 @@ Press the button beside **Selected game**, pick one and save.
 <a href="https://brunoccst.github.io/couch-chaos/#choose-game"><img src="../demos/choose-game.webp" width="800" alt="The shared screen picks another game, and the first player’s phone follows"></a>
 
 ▶ **[Watch it with sound](https://brunoccst.github.io/couch-chaos/#choose-game)** (15 seconds, 0.5 MB)
+
+## Bot players
+
+**Add bot** fills the next free seat, from the shared screen or from the first player's phone. A bot wears two antennas and its name starts with “Bot”. One person is enough to play: a game needs three players, so add at least two bots. **✕** removes one, and if a person joins a full game, the newest bot makes room.
+
+Bots can play all eight games. With a downloaded game that is too old to know them, **Start** stays off and says so until you check for game updates.
+
+<a href="https://brunoccst.github.io/couch-chaos/#bot-players"><img src="../demos/bot-players.webp" width="800" alt="One person adds bots and plays a round of Bad Answers Only with them"></a>
+
+▶ **[Watch it with sound](https://brunoccst.github.io/couch-chaos/#bot-players)** (36 seconds, 1.1 MB)
+
+|                                        I Saw Everything                                        |                                    Suspiciously True                                     |
+| :--------------------------------------------------------------------------------------------: | :--------------------------------------------------------------------------------------: |
+| <img src="media/bots-i-saw-everything.webp" width="400" alt="Bots answering about the parade"> | <img src="media/bots-suspiciously-true.webp" width="400" alt="The lies that bots wrote"> |
+
+▶ **[Watch bots lie, with sound](https://brunoccst.github.io/couch-chaos/#bot-lies)**
 
 ## Lobby settings and players
 

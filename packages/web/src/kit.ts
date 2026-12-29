@@ -8,6 +8,8 @@ export { Art, Cushion } from './shared/art/art.tsx';
 export { HowToList } from './shared/how-to.tsx';
 export { Standings } from './shared/standings.tsx';
 export { load, save } from './storage.ts';
+export { IdeaPicker } from './shared/ideas.tsx';
+export { SayLines } from './shared/say.tsx';
 export type { GameColours } from './shared/theme.ts';
 export type { GameSound, GameUi, PhoneProps, ScreenProps } from './game-ui.ts';
 export {

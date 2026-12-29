@@ -181,6 +181,227 @@ async function steps(...actions: (() => Promise<unknown>)[]): Promise<void> {
   }
 }
 
+test('bot-players', async ({ screen, openPhone }) => {
+  await shared(screen);
+  const [ana] = await seat(openPhone, ['Ana']);
+
+  const film = new Film(screen, ana!);
+  await film.start();
+  await steps(
+    // One person fills the table from the shared screen and from the remote.
+    () => press(screen, 'Add bot'),
+    () => press(screen, 'Add bot'),
+    () => ana!.getByRole('button', { name: /Add bot/ }).click(),
+    () => press(screen, 'Remove Bot Zipper'),
+    () => press(screen, 'Add bot'),
+    () => press(screen, 'Start'),
+    () => press(ana!, 'Got it'),
+    async () => {
+      await press(screen, 'Skip');
+      await ana!.getByLabel('Your answer').fill('I learned this from a video');
+      await press(ana!, 'Send');
+    },
+    async () => {
+      // The bots answer one after another, and then everyone votes.
+      const vote = ana!.locator('.choices button:enabled').first();
+      await vote.click({ timeout: 20_000 });
+    },
+  );
+  // Until every card has been turned over.
+  await wait(14_000);
+  console.log(await film.save(`${media}/bot-players`));
+});
+
+test('bot-drawings', async ({ screen, openPhone }) => {
+  await shared(screen);
+  const [ana] = await seat(openPhone, ['Ana']);
+  await screen.getByTestId('game').click();
+  await screen.getByRole('button', { name: 'That’s Not a Horse', exact: true }).click();
+  await press(screen, 'Save');
+  for (let i = 0; i < 3; i += 1) await press(screen, 'Add bot');
+
+  const film = new Film(screen, ana!);
+  await film.start();
+  await steps(
+    () => press(screen, 'Start'),
+    () => press(ana!, 'Got it'),
+    async () => {
+      await press(screen, 'Skip');
+      // Ana draws nothing this time, so that the bots' drawings are shown.
+      await ana!.locator('.choices button').first().click();
+      await press(ana!, 'Done');
+    },
+    async () => {
+      await ana!.getByLabel('Your title').fill('a slow parcel delivery', { timeout: 20_000 });
+      await press(ana!, 'Send');
+    },
+    async () => {
+      await ana!.locator('.choices button:enabled').first().click({ timeout: 20_000 });
+    },
+  );
+  // Until every card has been turned over.
+  await wait(12_000);
+  console.log(await film.save(`${media}/bot-drawings`));
+});
+
+test.describe(() => {
+  test.use({ laterGame: 'that-wasnt-me' });
+
+  test('bot-answers', async ({ screen, openPhone }) => {
+    await shared(screen);
+    const [ana] = await seat(openPhone, ['Ana']);
+    await screen.getByTestId('game').click();
+    await screen.getByRole('button', { name: 'That Wasn’t Me', exact: true }).click();
+    await press(screen, 'Save');
+    for (let i = 0; i < 3; i += 1) await press(screen, 'Add bot');
+
+    const film = new Film(screen, ana!);
+    await film.start();
+    await steps(
+      () => press(screen, 'Start'),
+      () => press(ana!, 'Got it'),
+      async () => {
+        // Ana's phone names a bot to sound like, with its character.
+        await wait(3000);
+        await ana!.getByLabel('Your true answer').fill('a second helping of soup');
+        await press(ana!, 'Send');
+      },
+      async () => {
+        const picks = ana!.locator('.choices select');
+        await picks.first().waitFor({ timeout: 20_000 });
+        for (let i = 0; i < (await picks.count()); i += 1) {
+          await picks.nth(i).selectOption({ index: 1 });
+        }
+        await press(ana!, 'Done');
+      },
+    );
+    // Until every answer has been unmasked.
+    await wait(19_000);
+    console.log(await film.save(`${media}/bot-answers`));
+  });
+});
+
+test.describe(() => {
+  test.use({ laterGame: 'nobody-leaves-the-attic' });
+
+  test('bot-story', async ({ screen, openPhone }) => {
+    await shared(screen);
+    const [ana] = await seat(openPhone, ['Ana']);
+    await screen.getByTestId('game').click();
+    await screen.getByRole('button', { name: 'Nobody Leaves the Attic', exact: true }).click();
+    await press(screen, 'Save');
+    for (let i = 0; i < 3; i += 1) await press(screen, 'Add bot');
+
+    const film = new Film(screen, ana!);
+    await film.start();
+    await steps(
+      () => press(screen, 'Start'),
+      () => press(ana!, 'Got it'),
+      async () => {
+        await ana!.getByLabel('Your line').fill('The attic door locked behind us.');
+        await press(ana!, 'Send');
+      },
+      async () => {
+        await ana!.locator('.choices button:enabled').first().click({ timeout: 20_000 });
+      },
+    );
+    // The result, somebody being caught, and the next chapter with a ghost's word.
+    await wait(8000);
+    const target = ana!.locator('.choices button:enabled');
+    if ((await target.count()) > 0) await target.first().click();
+    // Ana writes with the ghost's word too, and the bots quote it.
+    const must = ana!.getByText('Your line must use:');
+    await must.waitFor({ timeout: 40_000 });
+    const word = (await must.textContent())!.split(': ')[1]!;
+    await wait(2000);
+    await ana!.getByLabel('Your line').fill(`The ${word} was here before us.`);
+    await press(ana!, 'Send');
+    await wait(8000);
+    console.log(await film.save(`${media}/bot-story`));
+  });
+});
+
+test.describe(() => {
+  test.use({ laterGame: 'couch-court' });
+
+  test('bot-court', async ({ screen, openPhone }) => {
+    await shared(screen);
+    const [ana] = await seat(openPhone, ['Ana']);
+    await screen.getByTestId('game').click();
+    await screen.getByRole('button', { name: 'Couch Court', exact: true }).click();
+    await press(screen, 'Save');
+    for (let i = 0; i < 3; i += 1) await press(screen, 'Add bot');
+
+    const film = new Film(screen, ana!);
+    await film.start();
+    await steps(
+      () => press(screen, 'Start'),
+      () => press(ana!, 'Got it'),
+    );
+    // Ana is a lawyer or in the jury, as the draw has it.
+    const object = ana!.getByLabel('An object found at the scene');
+    const rest = ana!.getByRole('button', { name: 'I rest my case', exact: true });
+    const vote = ana!.locator('.choices button:enabled');
+    const verdict = screen.getByTestId('verdict');
+    await expect(object.or(ana!.getByText('Get ready, you speak soon.'))).toBeVisible();
+    if (await object.isVisible()) {
+      await wait(2000);
+      await object.fill('a suspicious teaspoon');
+      await press(ana!, 'Send');
+    }
+    const until = Date.now() + 90_000;
+    while (!(await verdict.isVisible()) && Date.now() < until) {
+      if (await rest.isVisible()) {
+        // Ana presents their objects, one at a time, and rests.
+        for (let i = 0; i < 3; i += 1) {
+          await wait(2500);
+          await vote.first().click();
+        }
+        await wait(2500);
+        await rest.click();
+      }
+      const jury = ana!.getByText('Jury, who argued better? Vote on your phone.');
+      if ((await jury.first().isVisible()) && (await vote.count()) > 0) {
+        await wait(1500);
+        await vote.first().click();
+      }
+      await wait(500);
+    }
+    await wait(9000);
+    console.log(await film.save(`${media}/bot-court`));
+  });
+});
+
+test('bot-lies', async ({ screen, openPhone }) => {
+  await shared(screen);
+  const [ana] = await seat(openPhone, ['Ana']);
+  await screen.getByTestId('game').click();
+  await screen.getByRole('button', { name: 'Suspiciously True', exact: true }).click();
+  await press(screen, 'Save');
+  for (let i = 0; i < 3; i += 1) await press(screen, 'Add bot');
+
+  const film = new Film(screen, ana!);
+  await film.start();
+  await steps(
+    () => press(screen, 'Start'),
+    () => press(ana!, 'Got it'),
+  );
+  // Ana or a bot picks the topic, as the draw has it.
+  const lie = ana!.getByLabel('Your lie');
+  const topic = ana!.locator('.choices button:enabled').first();
+  await expect(lie.or(topic)).toBeVisible({ timeout: 20_000 });
+  if (!(await lie.isVisible())) {
+    await wait(1500);
+    await topic.click();
+  }
+  await lie.fill('penguins', { timeout: 20_000 });
+  await press(ana!, 'Send');
+  await ana!.locator('.choices button:enabled').first().click({ timeout: 20_000 });
+  // Until the cards have been turned over.
+  await wait(26_000);
+  console.log(await film.save(`${media}/bot-lies`));
+});
+
 test('choose-game', async ({ screen, openPhone }) => {
   await shared(screen);
   // Ana joins first and holds the remote, so their phone shows the choice too.
@@ -243,6 +464,21 @@ async function glide(screen: Page, way: 1 | -1): Promise<void> {
   await wait(1500);
 }
 
+/** A file that arrives in pieces, over a bit more than a second. */
+function trickle(data: Buffer, signal: AbortSignal): ReadableStream<Uint8Array> {
+  const piece = Math.max(1, Math.ceil(data.length / 8));
+  let at = 0;
+  return new ReadableStream({
+    async pull(controller) {
+      await wait(160);
+      if (signal.aborted) return controller.error(new Error('aborted'));
+      controller.enqueue(new Uint8Array(data.subarray(at, at + piece)));
+      at += piece;
+      if (at >= data.length) controller.close();
+    },
+  });
+}
+
 /** A new install, whose games all wait in a release made and signed here. */
 const newInstall = test.extend({
   // Playwright wants the pattern, also with no fixture in it.
@@ -270,11 +506,11 @@ const newInstall = test.extend({
         publicKey: keys.publicKey,
         builtIn: app,
         store: folders.downloaded.path,
-        fetch: async (url: string) => {
-          // Slow enough to see the count go up.
-          await wait(600);
-          return new Response(readFileSync(path(served, url.slice(url.lastIndexOf('/') + 1))));
-        },
+        // Slow enough to see the bar fill, and to cancel.
+        fetch: async (url: string, { signal }) =>
+          new Response(
+            trickle(readFileSync(path(served, url.slice(url.lastIndexOf('/') + 1))), signal),
+          ),
         idle: () => game.host.status().playerCount === 0,
       },
       {
@@ -332,6 +568,18 @@ newInstall('downloads', async ({ screen }) => {
       await expect(get).toHaveCount(0, { timeout: 30_000 });
     },
     () => glide(screen, -1),
+    // Download all, stopped partway: what has arrived stays.
+    async () => {
+      await screen.getByRole('button', { name: /^Download all/ }).click();
+      await expect(screen.getByRole('progressbar')).toBeVisible();
+      await wait(3200);
+    },
+    async () => {
+      await press(screen, 'Cancel download');
+      await expect(screen.getByRole('button', { name: /^Download all/ })).toBeEnabled({
+        timeout: 30_000,
+      });
+    },
     async () => {
       await screen.getByRole('button', { name: /^Download all/ }).click();
       await expect(screen.locator('.games .pick')).toHaveCount(8, { timeout: 60_000 });

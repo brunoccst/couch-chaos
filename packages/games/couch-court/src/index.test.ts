@@ -183,3 +183,38 @@ describe('the cases that come with the game', () => {
     expect(loaded.useContent(null)).toEqual({ count: 50 });
   });
 });
+
+describe('objects to suggest', () => {
+  it('offers each juror different objects and none to a lawyer', () => {
+    const names = ['Ana', 'Ben', 'Cleo', 'Dan', 'Eva'];
+    const t = setUp(names);
+    t.start();
+    const { accuser, defender, jury } = court(t, names);
+    expect(t.phone(accuser).ideas).toEqual([]);
+    expect(t.phone(defender).ideas).toEqual([]);
+    const lists = jury.map((name) => t.phone(name).ideas);
+    for (const list of lists) expect(list).toHaveLength(3);
+    expect(new Set(lists.flat()).size).toBe(9);
+    t.act(jury[0]!, { kind: 'object', text: lists[0]![0]! });
+    expect(t.phone(jury[0]!).ideas).toEqual([]);
+  });
+});
+
+describe('lines to say', () => {
+  it('gives each lawyer different ones, before and while speaking, and nobody else', () => {
+    const names = ['Ana', 'Ben', 'Cleo', 'Dan', 'Eva'];
+    const t = setUp(names);
+    t.start();
+    const { accuser, defender, jury } = court(t, names);
+    expect(t.phone(accuser).lines).toEqual([]);
+    jury.forEach((name) => t.act(name, { kind: 'object', text: `hat of ${name}` }));
+    const mine = t.phone(accuser).lines;
+    const theirs = t.phone(defender).lines;
+    expect(new Set([...mine, ...theirs]).size).toBe(6);
+    expect(t.phone(jury[0]!).lines).toEqual([]);
+    t.skip();
+    expect(t.phone(accuser).lines).toEqual(mine);
+    expect(t.phone(defender).lines).toEqual([]);
+    expect(JSON.stringify(t.screen())).not.toContain(mine[0]!);
+  });
+});

@@ -27,6 +27,8 @@ export type ClientMessage =
   /** `turn` is the stage the sender saw, so that one press skips one stage. */
   | { type: 'skip'; id: string; turn: number }
   | { type: 'remove-player'; id: string; playerId: PlayerId }
+  /** Fills the next free seat with a bot. Only in the lobby. */
+  | { type: 'add-bot'; id: string }
   /** Only the host device itself may give another screen the controls. */
   | { type: 'allow-screen'; id: string; code: string; allowed: boolean }
   /** Hands the remote to another player. */
@@ -61,15 +63,34 @@ export type ControlMessage = Exclude<
 >;
 
 export type LibraryRequest =
-  | { do: 'check' | 'check-app' | 'update-app' | 'download-all' }
+  | { do: 'check' | 'check-app' | 'update-app' | 'download-all' | 'cancel-download' }
   | { do: 'download' | 'remove'; game: string }
   | { do: 'set-auto'; on: boolean };
+
+/** One run of downloading games: "Download all", or one game. */
+export interface Download {
+  /** The game being fetched, or null while newer versions of what is installed are. */
+  game: string | null;
+  /** Which game is being fetched, counted from 1. */
+  done: number;
+  total: number;
+  /** In bytes, over everything the run fetches. `size` is 0 until that is known. */
+  received: number;
+  size: number;
+  /** The games this run has fetched so far. */
+  finished: string[];
+}
 
 /** What the app knows about updates and games that could be downloaded. */
 export interface Library {
   /** Whether the app looks for updates by itself. */
   auto: boolean;
-  state: 'idle' | 'checking' | 'downloading' | 'up-to-date' | 'failed';
+  state: 'idle' | 'checking' | 'downloading' | 'up-to-date' | 'failed' | 'cancelled';
+  /**
+   * How far the download of games has come, or null when none runs. Left out by an app that
+   * is too old to report it or to know `cancel-download`.
+   */
+  download?: Download | null;
   /**
    * How the last look for a newer app alone went. Left out by an app that is too old to know
    * the `check-app` request, so that its screens ask it to `check` instead.
@@ -111,6 +132,8 @@ export interface InstalledGame {
   removable: boolean;
   /** Where the pages load this game's screens from. */
   path?: string;
+  /** Whether bots can play it. */
+  bots: boolean;
 }
 
 export interface Clock {
@@ -169,6 +192,7 @@ export interface ScreenPlayer {
   name: string;
   seat: number;
   connected: boolean;
+  bot?: true;
 }
 
 export interface ScreenView extends SessionView {
@@ -272,6 +296,7 @@ export function parseClientMessage(raw: string): ClientMessage | null {
     case 'play-again':
     case 'to-lobby':
     case 'ready':
+    case 'add-bot':
       return { type, id };
     case 'allow-screen':
       return isText(code, MAX_ID_LENGTH) && typeof allowed === 'boolean'
@@ -319,7 +344,8 @@ function parseLibraryRequest(data: unknown): LibraryRequest | null {
     action === 'check' ||
     action === 'check-app' ||
     action === 'update-app' ||
-    action === 'download-all'
+    action === 'download-all' ||
+    action === 'cancel-download'
   ) {
     return { do: action };
   }

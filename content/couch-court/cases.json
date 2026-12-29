@@ -289,8 +289,8 @@
     },
     {
       "en": "a love letter to a fridge",
-      "de": "ein Liebesbrief an einen Kühlschrank",
-      "pt-BR": "uma carta de amor para a geladeira"
+      "de": "Liebesbrief an den Kühlschrank",
+      "pt-BR": "carta de amor pra geladeira"
     },
     {
       "en": "a suspicious feather",
@@ -350,7 +350,7 @@
     {
       "en": "a library card from 1923",
       "de": "ein Leseausweis von 1923",
-      "pt-BR": "uma carteirinha de biblioteca de 1923"
+      "pt-BR": "carteira de biblioteca de 1923"
     },
     {
       "en": "a left shoe",
@@ -374,8 +374,8 @@
     },
     {
       "en": "a garden hose tied in a bow",
-      "de": "ein Gartenschlauch mit Schleife",
-      "pt-BR": "uma mangueira amarrada num laço"
+      "de": "Gartenschlauch mit Schleife",
+      "pt-BR": "mangueira amarrada num laço"
     },
     {
       "en": "a receipt for eleven cakes",
@@ -450,7 +450,7 @@
     {
       "en": "an umbrella with one spoke",
       "de": "ein Schirm mit einer Speiche",
-      "pt-BR": "um guarda-chuva de uma vareta só"
+      "pt-BR": "guarda-chuva de uma vareta só"
     },
     {
       "en": "a bowl of cold noodles",
@@ -460,12 +460,12 @@
     {
       "en": "a framed photo of a potato",
       "de": "ein gerahmtes Kartoffelfoto",
-      "pt-BR": "um retrato emoldurado de uma batata"
+      "pt-BR": "o retrato de uma batata"
     },
     {
       "en": "a bar of soap with teeth marks",
       "de": "eine Seife mit Bissspuren",
-      "pt-BR": "um sabonete com marcas de dentes"
+      "pt-BR": "sabonete com marcas de dentes"
     },
     {
       "en": "a kite string",
@@ -519,11 +519,11 @@
     },
     {
       "en": "a chess piece covered in jam",
-      "de": "eine Schachfigur voller Marmelade",
-      "pt-BR": "uma peça de xadrez suja de geleia"
+      "de": "eine Marmeladen-Schachfigur",
+      "pt-BR": "peça de xadrez com geleia"
     },
     {
-      "en": "a fortune cookie with no fortune",
+      "en": "a fortune cookie, no fortune",
       "de": "ein Glückskeks ohne Spruch",
       "pt-BR": "um biscoito da sorte sem sorte"
     },
@@ -544,13 +544,315 @@
     },
     {
       "en": "a shopping list in code",
-      "de": "eine verschlüsselte Einkaufsliste",
+      "de": "eine geheime Einkaufsliste",
       "pt-BR": "uma lista de compras em código"
     },
     {
       "en": "a golden toilet brush",
       "de": "eine goldene Klobürste",
       "pt-BR": "uma escova de privada dourada"
+    }
+  ],
+  "ideas": [
+    {
+      "en": "a soggy waffle",
+      "de": "eine matschige Waffel",
+      "pt-BR": "um waffle encharcado"
+    },
+    {
+      "en": "a tiny accordion",
+      "de": "ein winziges Akkordeon",
+      "pt-BR": "uma sanfoninha"
+    },
+    {
+      "en": "a glove full of rice",
+      "de": "ein Handschuh voller Reis",
+      "pt-BR": "uma luva cheia de arroz"
+    },
+    {
+      "en": "a signed cabbage",
+      "de": "ein Kohlkopf mit Autogramm",
+      "pt-BR": "um repolho autografado"
+    },
+    {
+      "en": "half a pair of scissors",
+      "de": "eine halbe Schere",
+      "pt-BR": "meia tesoura"
+    },
+    {
+      "en": "a doorbell with no door",
+      "de": "eine Klingel ohne Tür",
+      "pt-BR": "uma campainha sem porta"
+    },
+    {
+      "en": "a jam-covered remote",
+      "de": "eine Marmeladenfernbedienung",
+      "pt-BR": "um controle sujo de geleia"
+    },
+    {
+      "en": "a paper moustache",
+      "de": "ein Bart aus Papier",
+      "pt-BR": "um bigode de papel"
+    },
+    {
+      "en": "a lukewarm thermos",
+      "de": "eine lauwarme Thermoskanne",
+      "pt-BR": "uma garrafa térmica morna"
+    },
+    {
+      "en": "a shoe made of bread",
+      "de": "ein Schuh aus Brot",
+      "pt-BR": "um sapato de pão"
+    },
+    {
+      "en": "a chewed pencil",
+      "de": "ein zerkauter Bleistift",
+      "pt-BR": "um lápis mordido"
+    },
+    {
+      "en": "a toupee on a stick",
+      "de": "ein Toupet am Stiel",
+      "pt-BR": "uma peruca no palito"
+    },
+    {
+      "en": "a rubber stamp saying NO",
+      "de": "ein Stempel mit NEIN",
+      "pt-BR": "um carimbo escrito NÃO"
+    },
+    {
+      "en": "an inflatable crown",
+      "de": "eine aufblasbare Krone",
+      "pt-BR": "uma coroa inflável"
+    },
+    {
+      "en": "a sleeping bag for a cat",
+      "de": "ein Katzenschlafsack",
+      "pt-BR": "um saco de dormir de gato"
+    },
+    {
+      "en": "a bag of odd socks",
+      "de": "ein Beutel Einzelsocken",
+      "pt-BR": "um saco de meias sem par"
+    },
+    {
+      "en": "a harmonica full of crumbs",
+      "de": "eine Mundharmonika voll Krümel",
+      "pt-BR": "uma gaita cheia de farelo"
+    },
+    {
+      "en": "a very long receipt",
+      "de": "ein endloser Kassenbon",
+      "pt-BR": "um cupom fiscal enorme"
+    },
+    {
+      "en": "a glass eye in a teacup",
+      "de": "ein Glasauge in der Tasse",
+      "pt-BR": "um olho de vidro na xícara"
+    },
+    {
+      "en": "a frozen sausage",
+      "de": "eine gefrorene Wurst",
+      "pt-BR": "uma linguiça congelada"
+    },
+    {
+      "en": "a compass that points down",
+      "de": "ein Kompass nach unten",
+      "pt-BR": "bússola que só aponta pro chão"
+    },
+    {
+      "en": "a sticker chart",
+      "de": "ein Sternchenplan",
+      "pt-BR": "uma cartela de adesivos"
+    },
+    {
+      "en": "a leaking water pistol",
+      "de": "eine leckende Wasserpistole",
+      "pt-BR": "uma arminha d’água vazando"
+    },
+    {
+      "en": "a single chopstick",
+      "de": "ein einzelnes Essstäbchen",
+      "pt-BR": "um hashi solitário"
+    },
+    {
+      "en": "a cactus in a sock",
+      "de": "ein Kaktus in einer Socke",
+      "pt-BR": "um cacto dentro da meia"
+    },
+    {
+      "en": "a map of a supermarket",
+      "de": "ein Lageplan vom Supermarkt",
+      "pt-BR": "o mapa de um mercado"
+    },
+    {
+      "en": "a whisk with a ribbon",
+      "de": "ein Schneebesen mit Schleife",
+      "pt-BR": "um batedor com laço"
+    },
+    {
+      "en": "a broken egg timer",
+      "de": "eine kaputte Eieruhr",
+      "pt-BR": "um timer de cozinha quebrado"
+    },
+    {
+      "en": "a mug saying Best Goat",
+      "de": "eine Tasse „Beste Ziege“",
+      "pt-BR": "uma caneca Melhor Cabra"
+    },
+    {
+      "en": "a pile of confused magnets",
+      "de": "ein Haufen wirrer Magnete",
+      "pt-BR": "um monte de ímãs confusos"
+    },
+    {
+      "en": "a squeaky rubber boot",
+      "de": "ein quietschender Gummistiefel",
+      "pt-BR": "uma galocha que chia"
+    },
+    {
+      "en": "a lost tooth in a box",
+      "de": "ein Zahn in der Schachtel",
+      "pt-BR": "um dente numa caixinha"
+    },
+    {
+      "en": "a parking cone hat",
+      "de": "ein Verkehrshut",
+      "pt-BR": "um chapéu de cone"
+    },
+    {
+      "en": "a feather duster wig",
+      "de": "eine Staubwedelperücke",
+      "pt-BR": "uma peruca de espanador"
+    },
+    {
+      "en": "a jigsaw with one piece",
+      "de": "ein Puzzle mit einem Teil",
+      "pt-BR": "um quebra-cabeça de uma peça"
+    },
+    {
+      "en": "a biscuit tin full of sand",
+      "de": "eine Keksdose voll Sand",
+      "pt-BR": "uma lata de biscoito com areia"
+    },
+    {
+      "en": "a voucher for one hug",
+      "de": "ein Gutschein für Umarmungen",
+      "pt-BR": "um vale-abraço"
+    },
+    {
+      "en": "a ladle with a face",
+      "de": "eine Kelle mit Gesicht",
+      "pt-BR": "uma concha com carinha"
+    },
+    {
+      "en": "a remote-controlled mop",
+      "de": "ein ferngesteuerter Mopp",
+      "pt-BR": "um esfregão de controle remoto"
+    },
+    {
+      "en": "a tiny wet umbrella",
+      "de": "ein nasses Schirmchen",
+      "pt-BR": "um guarda-chuvinha molhado"
+    },
+    {
+      "en": "a cardboard detective",
+      "de": "ein Detektiv aus Pappe",
+      "pt-BR": "um detetive de papelão"
+    },
+    {
+      "en": "a tangle of fairy lights",
+      "de": "ein Knäuel Lichterketten",
+      "pt-BR": "um bolo de pisca-pisca"
+    },
+    {
+      "en": "a wooden fish",
+      "de": "ein Holzfisch",
+      "pt-BR": "um peixe de madeira"
+    },
+    {
+      "en": "a deflated beach ball",
+      "de": "ein schlapper Wasserball",
+      "pt-BR": "uma bola de praia murcha"
+    },
+    {
+      "en": "an autographed napkin",
+      "de": "eine signierte Serviette",
+      "pt-BR": "um guardanapo autografado"
+    },
+    {
+      "en": "a bell from a goat",
+      "de": "eine Ziegenglocke",
+      "pt-BR": "um sino de cabra"
+    },
+    {
+      "en": "a tube of glow paint",
+      "de": "eine Tube Leuchtfarbe",
+      "pt-BR": "um tubo de tinta que brilha"
+    },
+    {
+      "en": "a half-knitted sleeve",
+      "de": "ein halb gestrickter Ärmel",
+      "pt-BR": "meia manga de tricô"
+    },
+    {
+      "en": "a ticket to a puppet show",
+      "de": "eine Karte fürs Puppentheater",
+      "pt-BR": "um ingresso de teatrinho"
+    },
+    {
+      "en": "a bucket of bottle caps",
+      "de": "ein Eimer Kronkorken",
+      "pt-BR": "um balde de tampinhas"
+    },
+    {
+      "en": "a recipe for fog",
+      "de": "ein Rezept für Nebel",
+      "pt-BR": "uma receita de neblina"
+    },
+    {
+      "en": "a shoehorn with initials",
+      "de": "ein Schuhlöffel mit Initialen",
+      "pt-BR": "uma calçadeira com iniciais"
+    },
+    {
+      "en": "a plastic frog on wheels",
+      "de": "ein Rollfrosch",
+      "pt-BR": "um sapo de rodinhas"
+    },
+    {
+      "en": "a torn superhero cape",
+      "de": "ein zerrissener Umhang",
+      "pt-BR": "uma capa de herói rasgada"
+    },
+    {
+      "en": "a very heavy marshmallow",
+      "de": "ein bleischweres Marshmallow",
+      "pt-BR": "um marshmallow pesadíssimo"
+    },
+    {
+      "en": "a diary in invisible ink",
+      "de": "ein Tagebuch in Geheimtinte",
+      "pt-BR": "um diário de tinta invisível"
+    },
+    {
+      "en": "a kettle that hums",
+      "de": "ein summender Wasserkocher",
+      "pt-BR": "uma chaleira que cantarola"
+    },
+    {
+      "en": "a lone ping-pong ball",
+      "de": "ein einsamer Tischtennisball",
+      "pt-BR": "uma bolinha de pingue-pongue"
+    },
+    {
+      "en": "a novelty ear trumpet",
+      "de": "ein Hörrohr aus Plastik",
+      "pt-BR": "uma corneta de ouvido"
+    },
+    {
+      "en": "a napkin folded like a swan",
+      "de": "ein Serviettenschwan",
+      "pt-BR": "um cisne de guardanapo"
     }
   ]
 }

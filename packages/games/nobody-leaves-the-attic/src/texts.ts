@@ -14,6 +14,7 @@ const en = {
   writeIn: 'Write in {language}.',
   mustUse: 'The living must use: {word}',
   mustUseYou: 'Your line must use: {word}',
+  whisper: 'Somebody whispered: “{word}”.',
   missingWord: 'Your line is missing the word. Try again.',
   yourLine: 'Your line',
   send: 'Send',
@@ -30,6 +31,17 @@ const en = {
   ghosts: 'Ghosts: {names}',
   youAreGhost: 'You are a ghost. Keep writing to get back!',
   theEnd: 'The whole story',
+  /** For a bot, where a story brings no ready-made lines. */
+  botLines: [
+    'The stairs creaked twice.',
+    'A candle went out on its own.',
+    'Somebody knocked from inside the wall.',
+    'The old clock started running backwards.',
+    'A small cold hand took mine.',
+    'The window opened without a sound.',
+    'We found a second set of footprints.',
+    'The music box began to play.',
+  ],
 };
 
 export type GameTexts = typeof en;
@@ -47,6 +59,7 @@ const de: GameTexts = {
   writeIn: 'Schreib auf {language}.',
   mustUse: 'Die Lebenden müssen benutzen: {word}',
   mustUseYou: 'Deine Zeile muss dieses Wort enthalten: {word}',
+  whisper: 'Jemand flüsterte: „{word}“.',
   missingWord: 'In deiner Zeile fehlt das Wort. Noch einmal.',
   yourLine: 'Deine Zeile',
   send: 'Senden',
@@ -63,6 +76,17 @@ const de: GameTexts = {
   ghosts: 'Geister: {names}',
   youAreGhost: 'Du bist ein Geist. Schreib weiter und komm zurück!',
   theEnd: 'Die ganze Geschichte',
+  /** For a bot, where a story brings no ready-made lines. */
+  botLines: [
+    'Die Treppe knarrte zweimal.',
+    'Eine Kerze ging von selbst aus.',
+    'Es klopfte von innen aus der Wand.',
+    'Die alte Uhr lief plötzlich rückwärts.',
+    'Eine kleine kalte Hand nahm meine.',
+    'Das Fenster ging lautlos auf.',
+    'Wir fanden eine zweite Fußspur.',
+    'Die Spieluhr fing an zu spielen.',
+  ],
 };
 
 const ptBR: GameTexts = {
@@ -78,6 +102,7 @@ const ptBR: GameTexts = {
   writeIn: 'Escreva em {language}.',
   mustUse: 'Os vivos têm de usar: {word}',
   mustUseYou: 'Sua linha tem de usar: {word}',
+  whisper: 'Alguém sussurrou: “{word}”.',
   missingWord: 'Falta a palavra na sua linha. Tente de novo.',
   yourLine: 'Sua linha',
   send: 'Enviar',
@@ -94,6 +119,17 @@ const ptBR: GameTexts = {
   ghosts: 'Fantasmas: {names}',
   youAreGhost: 'Você é um fantasma. Continue escrevendo para voltar!',
   theEnd: 'A história toda',
+  /** For a bot, where a story brings no ready-made lines. */
+  botLines: [
+    'A escada rangeu duas vezes.',
+    'Uma vela se apagou sozinha.',
+    'Bateram de dentro da parede.',
+    'O relógio velho começou a andar para trás.',
+    'Uma mãozinha gelada segurou a minha.',
+    'A janela se abriu sem um som.',
+    'Achamos um segundo par de pegadas.',
+    'A caixinha de música começou a tocar.',
+  ],
 };
 
 export const TEXTS: Record<Language, GameTexts> = { en, de, 'pt-BR': ptBR };
