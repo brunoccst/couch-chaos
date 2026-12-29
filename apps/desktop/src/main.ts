@@ -109,9 +109,11 @@ async function run(folders: Required<Pick<Folders, 'builtIn' | 'downloaded' | 'd
       async installed() {
         if (server.host.status().playerCount > 0) return;
         const settings = server.host.settings();
+        const { port, pagesVersion } = server;
         await server.close();
         server = await startGame(folders, { ...start(), settings });
-        if (window) show(window);
+        // A window that is open finds the new server by itself. Only new pages need loading.
+        if (window && (server.port !== port || server.pagesVersion !== pagesVersion)) show(window);
       },
     },
   );

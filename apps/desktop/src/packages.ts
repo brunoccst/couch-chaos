@@ -135,6 +135,8 @@ export interface Loaded {
   scripts: Scripts;
   /** The text of each game's content file. */
   content: Record<string, string>;
+  /** The version of the pages that every screen is made of. */
+  pagesVersion: number;
 }
 
 function open({ content, games }: Selection<Source>, builtIn: ReadonlySet<string>): Loaded {
@@ -169,6 +171,7 @@ function open({ content, games }: Selection<Source>, builtIn: ReadonlySet<string
     pages,
     scripts: { host: file(shared, 'host.js').toString('utf8'), rules, games: listed },
     content: data,
+    pagesVersion: content.manifest.version,
   };
 }
 

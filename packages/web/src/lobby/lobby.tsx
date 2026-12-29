@@ -41,7 +41,7 @@ export function Lobby({
   sound: Sound;
   motion: Motion;
 }) {
-  // The host reloads this page after it installs a game. The game list must still be open then.
+  // The host reloads this page when it has new pages. The game list must still be open then.
   const [open, setOpenNow] = useState<Open | null>(() =>
     loadForReload(OPEN_GAMES) ? 'games' : null,
   );

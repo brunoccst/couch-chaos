@@ -63,7 +63,9 @@ export type ControlMessage = Exclude<
 >;
 
 export type LibraryRequest =
-  | { do: 'check' | 'check-app' | 'update-app' | 'download-all' | 'cancel-download' }
+  | {
+      do: 'check' | 'check-app' | 'update-app' | 'download-all' | 'cancel-download' | 'remove-all';
+    }
   | { do: 'download' | 'remove'; game: string }
   | { do: 'set-auto'; on: boolean };
 
@@ -91,6 +93,8 @@ export interface Library {
    * is too old to report it or to know `cancel-download`.
    */
   download?: Download | null;
+  /** True if the app knows `remove-all`. Left out by one that is too old. */
+  removeAll?: boolean;
   /**
    * How the last look for a newer app alone went. Left out by an app that is too old to know
    * the `check-app` request, so that its screens ask it to `check` instead.
@@ -345,7 +349,8 @@ function parseLibraryRequest(data: unknown): LibraryRequest | null {
     action === 'check-app' ||
     action === 'update-app' ||
     action === 'download-all' ||
-    action === 'cancel-download'
+    action === 'cancel-download' ||
+    action === 'remove-all'
   ) {
     return { do: action };
   }

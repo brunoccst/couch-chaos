@@ -1,4 +1,4 @@
-/* "Download all" and the download that is going on, in the header of "Choose a game". */
+/* "Download all" and the download or removal that is going on, in the header of "Choose a game". */
 .downloads {
   display: flex;
   align-items: center;
@@ -35,6 +35,18 @@
   transition: width 0.25s linear;
 }
 
+.downloads .bar.removing div {
+  width: 100%;
+  animation: removing 0.9s ease-out;
+}
+
+@keyframes removing {
+  from {
+    width: 0;
+  }
+}
+
 :root:is([data-motion='calm'], [data-motion='simple']) .downloads .bar div {
   transition: none;
+  animation: none;
 }

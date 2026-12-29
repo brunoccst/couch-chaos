@@ -19,7 +19,11 @@ export interface Folders {
   data?: string;
 }
 
-export type Game = GameServer<ScriptHost> & { promptProblem?: string };
+export type Game = GameServer<ScriptHost> & {
+  /** The version of the pages being served. A screen is loaded again only if it changes. */
+  pagesVersion: number;
+  promptProblem?: string;
+};
 
 /** Serves the newest packages that work. */
 export async function openGame(
@@ -33,11 +37,12 @@ export async function openGame(
     scriptHost(next.scripts)({ port: 0, send: () => {}, close: () => {} }).stop?.();
     return next;
   });
-  const server = await startServer({
+  const started = await startServer({
     pages: loaded.pages,
     ports,
     createHost: scriptHost(loaded.scripts, start),
   });
+  const server = { ...started, pagesVersion: loaded.pagesVersion };
 
   const builtIn = loaded.content['bad-answers'];
   if (!folders.data || builtIn === undefined) return server;

@@ -13,6 +13,7 @@ import {
   downloadApp,
   installAll,
   installGame,
+  removeAllGames,
   removeGame,
   restorable,
   Run,
@@ -135,6 +136,13 @@ describe('looking for updates', () => {
     expect(removeGame(settings(), 'quiz')).toBe(false);
     expect(removeGame(settings(), 'extra')).toBe(true);
     expect(games()).toEqual([['quiz', false]]);
+
+    // All at once: the game that came with the app stays.
+    expect(await installGame(settings(), 'extra')).toBe('updated');
+    expect(removeAllGames(settings())).toBe(true);
+    expect(games()).toEqual([['quiz', false]]);
+    expect(availableGames(settings()).map((game) => game.id)).toEqual(['extra']);
+    expect(removeAllGames(settings())).toBe(false);
   });
 
   it('does not look by itself when that is off', async () => {
@@ -336,6 +344,14 @@ describe('a host without games', () => {
     expect(await update(upgraded())).toBe('not-due');
     removeGame(upgraded(), 'bad-answers');
     expect(await update(upgraded())).toBe('not-due');
+  });
+
+  it('does not bring back anything after all were removed', async () => {
+    release(2);
+    const upgraded = () => ({ ...settings(), upgraded: true });
+    restorable(upgraded());
+    removeAllGames(upgraded());
+    expect(restorable(upgraded())).toEqual([]);
   });
 
   it('does not bring back a game removed before the others arrived', async () => {

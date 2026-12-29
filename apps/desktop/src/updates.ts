@@ -516,6 +516,20 @@ export function removeGame(settings: UpdateSettings, id: string): boolean {
   return true;
 }
 
+/**
+ * Removes every downloaded game at once, so that the server restarts only once. Games that came
+ * with the app stay. True if any was removed.
+ */
+export function removeAllGames(settings: UpdateSettings): boolean {
+  const ids = new Set(installedPackages(settings).map(({ manifest }) => manifest.id));
+  let removed = false;
+  for (const id of ids) removed = removeGame(settings, id) || removed;
+  // Nothing is to come back by itself either.
+  const state = readState(settings.store);
+  if (state.restore) writeState(settings.store, { ...state, restore: [] });
+  return removed;
+}
+
 /** The published games that are not installed, as the last list had them. */
 export function availableGames(settings: UpdateSettings): Library['available'] {
   let list: UpdateList | null = null;

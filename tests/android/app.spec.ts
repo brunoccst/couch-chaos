@@ -535,7 +535,7 @@ test('updates itself, keeps the update offline and refuses what is not ours', as
     await expect
       .poll(log, { timeout: 90_000 })
       .toMatch(/Looked for updates: UPDATED[\s\S]*Looked for updates: UPDATED/);
-    // The page is loaded again for the new game, and its list is still open.
+    // The new game appears in the list, which stays open.
     await expect(screen.getByRole('button', { name: 'Tap First', exact: true })).toBeVisible({
       timeout: 30_000,
     });
@@ -561,6 +561,61 @@ test('updates itself, keeps the update offline and refuses what is not ours', as
     await expect(screen.getByTestId('word')).toHaveText('Now!', { timeout: 30_000 });
     await phones[1]!.getByRole('button', { name: 'Now!' }).click({ timeout: 30_000 });
     await expect(phones[1]!.getByTestId('score')).toHaveText('Your score: 1', { timeout: 30_000 });
+  } finally {
+    release = null;
+    adb('shell', 'am', 'force-stop', APP);
+    adb('shell', 'run-as', APP, 'rm', '-rf', 'files/packages');
+  }
+});
+
+/**
+ * How often the app that runs now has loaded its screen. Only its own lines are read, because an
+ * old emulator does not always clear the log of the app before it.
+ */
+const loads = () => {
+  const running = adb('shell', 'pidof', APP).toString().trim();
+  const own = adb('logcat', '-d', `--pid=${running}`, '-s', 'CouchChaos:I').toString();
+  return own.split('Loading the screen').length - 1;
+};
+
+test('games come and go without the screen loading again', async () => {
+  test.setTimeout(6 * 60_000);
+  try {
+    release = newRelease('Staying put');
+    await restart();
+    await expect.poll(log, { timeout: 90_000 }).toContain('Looked for updates: UPDATED');
+    await expect.poll(phonePage, { timeout: 60_000 }).toContain('Staying put');
+    // Newer pages than the app came with: for those the screen is loaded again, once.
+    await expect.poll(loads, { timeout: 60_000 }).toBe(2);
+
+    // The tablet's own screen, with its list of games open.
+    await shows('Bad Answers Only');
+    let button: string[] | null = null;
+    await expect
+      .poll(() => (button = middleOf(onScreen(), 'Bad Answers Only')), { timeout: 30_000 })
+      .not.toBeNull();
+    adb('shell', 'input', 'tap', ...button!);
+    await shows('Choose a game');
+
+    // Another screen of the host device asks, and the tablet's follows without loading.
+    const screen = await sharedScreen();
+    await screen.getByTestId('game').click({ timeout: 30_000 });
+    const list = screen.getByRole('dialog');
+    await list.getByRole('button', { name: /^Download Tap First/ }).click({ timeout: 30_000 });
+    await expect(list.getByRole('button', { name: 'Tap First', exact: true })).toBeVisible({
+      timeout: 90_000,
+    });
+    await list.getByRole('button', { name: 'Remove Tap First' }).click({ timeout: 30_000 });
+    await expect(list.getByRole('button', { name: 'Tap First', exact: true })).toHaveCount(0, {
+      timeout: 60_000,
+    });
+
+    // From three games to none, all at once.
+    await list.getByRole('button', { name: 'Remove all' }).click({ timeout: 30_000 });
+    await list.getByRole('button', { name: 'Yes, remove all' }).click();
+    await shows('No game installed yet');
+    await shows('Choose a game');
+    expect(loads()).toBe(2);
   } finally {
     release = null;
     adb('shell', 'am', 'force-stop', APP);
@@ -676,9 +731,11 @@ test('an update from an app with games fetches them, and every game can go', asy
     }
 
     for (const name of first) {
-      const remove = screen.getByRole('button', { name: `Remove ${name}` });
-      await remove.click({ timeout: 60_000 });
-      await expect(remove).toHaveCount(0, { timeout: 60_000 });
+      await screen.getByRole('button', { name: `Remove ${name}` }).click({ timeout: 60_000 });
+      // The button says "Removing…" at once, so the game itself is waited for.
+      await expect(list.getByRole('button', { name, exact: true })).toHaveCount(0, {
+        timeout: 60_000,
+      });
     }
     // Removed games stay removed, and nobody is asked to join a host without one.
     await restart();
