@@ -30,12 +30,13 @@ const expectIdeas = (ideas: string[], count: number, limit: number, where: strin
 };
 
 describe('answer ideas', () => {
-  /** Games that do not offer ideas yet. A new game may not be added to this list. */
-  const TO_COME = ['i-saw-everything', 'hands-off-the-cake'];
+  /** Games where the answer is spoken: their ideas are lines to read out. */
+  const SPOKEN = ['couch-court', 'i-saw-everything', 'hands-off-the-cake'];
 
   it('come with every game', () => {
     for (const [id, game] of Object.entries(GAMES)) {
-      if (TO_COME.includes(id)) continue;
+      // Court has both: objects to type and lines to say.
+      if (SPOKEN.includes(id) && id !== 'couch-court') continue;
       expect(readFileSync(join(import.meta.dirname, '..', game.content), 'utf8'), id).toContain(
         '"ideas"',
       );
@@ -196,4 +197,17 @@ describe('the court’s cupboard', () => {
       expectIdeas(all, objects.length + 60, 30, language);
     }
   });
+});
+
+describe('lines to say out loud', () => {
+  it.each(['couch-court', 'i-saw-everything', 'hands-off-the-cake'])(
+    'are 40 in every language for %s',
+    (game) => {
+      const lines = read<Record<Language, string[]>>(`${game}/lines.json`);
+      for (const language of LANGUAGES) {
+        expectIdeas(lines[language], 40, 45, `${game} ${language}`);
+      }
+    },
+    30_000,
+  );
 });

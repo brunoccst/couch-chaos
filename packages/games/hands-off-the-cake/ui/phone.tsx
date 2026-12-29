@@ -1,6 +1,12 @@
 /** One round on a phone. */
 import { fill, MESSAGES } from '@couch-chaos/i18n';
-import { Countdown, HowToList, newCommandId, type PhoneProps } from '@couch-chaos/web/kit';
+import {
+  Countdown,
+  HowToList,
+  newCommandId,
+  SayLines,
+  type PhoneProps,
+} from '@couch-chaos/web/kit';
 import { useState } from 'preact/hooks';
 import type { PlayerGame, TableTreat } from '../src/index.ts';
 import { TEXTS, type GameTexts } from '../src/texts.ts';
@@ -84,6 +90,7 @@ export function Round({ view, language, online, send }: PhoneProps) {
           {said}
           {clock}
           <h2>{text.talk}</h2>
+          <SayLines lines={game.lines.map((line) => line[language])} language={language} />
         </>
       );
     case 'grab':
