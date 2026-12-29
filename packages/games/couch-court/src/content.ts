@@ -11,6 +11,8 @@ export type Phrase = Record<Language, string>;
 export interface Content {
   charges: Phrase[];
   objects: Phrase[];
+  /** More objects, only ever offered to the jury as ideas. */
+  ideas?: Phrase[];
 }
 
 /** Throws an Error that says what to fix. */
@@ -31,8 +33,12 @@ export function parseContent(json: string): Content {
       return phrase;
     });
   };
-  return {
+  const content: Content = {
     charges: phrases(data?.charges, 1, MAX_CHARGE, 'charges'),
     objects: phrases(data?.objects, LEAST_SPARES, MAX_OBJECT_LENGTH, 'objects'),
   };
+  if (data?.ideas !== undefined) {
+    content.ideas = phrases(data.ideas, 0, MAX_OBJECT_LENGTH, 'ideas');
+  }
+  return content;
 }

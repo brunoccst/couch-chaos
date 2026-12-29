@@ -308,9 +308,9 @@ test.describe('that wasnt me', () => {
     await pocket(phones[0]!, 'that-wasnt-me');
     const reel = new Tape(screen, phones[0]!);
     await reel.roll(1500);
+    await reel.roll(() => useIdea(phones[0]!, 'that-wasnt-me'));
     await reel.roll(() =>
-      type(phones, 'Your true answer', [
-        'Cold pizza at midnight',
+      type(phones.slice(1), 'Your true answer', [
         'A very long nap',
         'Singing to the plants',
         'Alphabetising my socks',
@@ -344,9 +344,9 @@ test.describe('the attic', () => {
     await pocket(phones[0]!, 'nobody-leaves-the-attic');
     const reel = new Tape(screen, phones[0]!);
     await reel.roll(1500);
+    await reel.roll(() => useIdea(phones[0]!, 'nobody-leaves-the-attic'));
     await reel.roll(() =>
-      type(phones, 'Your line', [
-        'The wardrobe politely coughs',
+      type(phones.slice(1), 'Your line', [
         'Grandma’s portrait asks for snacks',
         'A sock crawls out, alone',
         'Someone has ironed the spider',
@@ -371,15 +371,17 @@ test.describe('the court', () => {
   test.use({ laterGame: 'couch-court' });
   test('film', async ({ screen, openPhone }) => {
     const phones = await begin(screen, openPhone, 'Couch Court');
-    const reel = new Tape(screen, phones[0]!);
-    await reel.roll(2500);
     const jury: Page[] = [];
     for (const phone of phones) {
       await expect(phone.getByTestId('prompt')).toBeVisible();
       if (await phone.getByRole('textbox').count()) jury.push(phone);
     }
     await pocket(jury[0]!, 'couch-court');
-    await reel.roll(() => type(jury, null, ['a suspicious rubber boot', 'half a birthday candle']));
+    // The video follows a juror, who has something to do on the phone.
+    const reel = new Tape(screen, jury[0]!);
+    await reel.roll(2500);
+    await reel.roll(() => useIdea(jury[0]!, 'couch-court'));
+    await reel.roll(() => type(jury.slice(1), null, ['half a birthday candle']));
     await press(screen, 'Skip');
     await expect(screen.getByTestId('speaking')).toBeVisible();
     await reel.roll(3000);

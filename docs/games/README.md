@@ -162,11 +162,15 @@ Answer honestly, but write like a friend so they get the blame.
 
 <a href="https://brunoccst.github.io/couch-chaos/#that-wasnt-me"><img src="../demos/that-wasnt-me.webp" width="640" alt="That Wasn’t Me: one round, the shared screen beside a phone"></a>
 
-▶ **[Watch it with sound](https://brunoccst.github.io/couch-chaos/#that-wasnt-me)** (32 seconds, 0.6 MB)
+▶ **[Watch it with sound](https://brunoccst.github.io/couch-chaos/#that-wasnt-me)** (38 seconds, 0.7 MB)
 
 |                                      On a phone                                       | How to play                                                                                                                                                                                                                                                                                                                |
 | :-----------------------------------------------------------------------------------: | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | <img src="media/that-wasnt-me-phone.png" width="200" alt="That Wasn’t Me on a phone"> | 1. A personal question appears. Answer it truthfully on your phone.<br><br>2. Your phone names a friend. Word your answer as they would, to frame them.<br><br>3. All answers appear without names. Match each one to a player.<br><br>4. 100 for each right match, and 100 for each player who blames your framed friend. |
+
+**Stuck?** **Need an idea?** offers up to three ready-made answers, in the game’s language, and no two players are offered the same one. Pick one that is true for you, or change it until it is.
+
+<img src="media/that-wasnt-me-idea.png" width="200" alt="A phone with three answers to a personal question to choose from">
 
 **Scenery: the masked ball**
 
@@ -189,11 +193,15 @@ Write a horror story together, one line at a time, and try to stay alive.
 
 <a href="https://brunoccst.github.io/couch-chaos/#nobody-leaves-the-attic"><img src="../demos/nobody-leaves-the-attic.webp" width="640" alt="Nobody Leaves the Attic: one round, the shared screen beside a phone"></a>
 
-▶ **[Watch it with sound](https://brunoccst.github.io/couch-chaos/#nobody-leaves-the-attic)** (17 seconds, 0.5 MB)
+▶ **[Watch it with sound](https://brunoccst.github.io/couch-chaos/#nobody-leaves-the-attic)** (23 seconds, 0.6 MB)
 
 |                                                On a phone                                                | How to play                                                                                                                                                                                                                                                                                                                        |
 | :------------------------------------------------------------------------------------------------------: | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | <img src="media/nobody-leaves-the-attic-phone.png" width="200" alt="Nobody Leaves the Attic on a phone"> | 1. A horror story, five chapters long. Write the next line, then vote for the best.<br><br>2. The winning line joins the story, and its author picks who gets caught.<br><br>3. Caught? You are a ghost. Ghosts pick a word the living must use.<br><br>4. A ghost who wins comes back to life. Stay alive to the end for a bonus. |
+
+**Stuck?** **Need an idea?** offers up to three ready-made next lines that fit the chapter. When the ghosts have chosen a word, the lines of the living already carry it.
+
+<img src="media/nobody-leaves-the-attic-idea.png" width="200" alt="A phone with three lines for the story to choose from">
 
 **Scenery: the haunted attic**
 
@@ -216,11 +224,15 @@ Two players argue a silly case out loud, and everyone else is the jury.
 
 <a href="https://brunoccst.github.io/couch-chaos/#couch-court"><img src="../demos/couch-court.webp" width="640" alt="Couch Court: one round, the shared screen beside a phone"></a>
 
-▶ **[Watch it with sound](https://brunoccst.github.io/couch-chaos/#couch-court)** (16 seconds, 0.4 MB)
+▶ **[Watch it with sound](https://brunoccst.github.io/couch-chaos/#couch-court)** (22 seconds, 0.5 MB)
 
 |                                    On a phone                                    | How to play                                                                                                                                                                                                                                                                                                              |
 | :------------------------------------------------------------------------------: | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
 | <img src="media/couch-court-phone.png" width="200" alt="Couch Court on a phone"> | 1. Each trial has a silly charge and two lawyers: one accuses, one defends.<br><br>2. Everyone else is the jury, and names one object found at the scene.<br><br>3. The lawyers argue out loud, and must use the objects they are given.<br><br>4. The jury votes. Votes are points, and the best object earns some too. |
+
+**Stuck?** Jurors can press **Need an idea?** to pick an object, different from everyone else’s.
+
+<img src="media/couch-court-idea.png" width="200" alt="A juror’s phone with three objects to choose from">
 
 **Scenery: the courtroom**
 

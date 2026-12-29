@@ -131,3 +131,15 @@ describe('a question', () => {
     expect(game.screen().cards).toHaveLength(4);
   });
 });
+
+describe('answers to suggest', () => {
+  it('offers three to each player, different ones, until they have answered', () => {
+    const game = start();
+    const lists = game.ids.map((_, i) => game.phone(i).ideas as string[]);
+    for (const list of lists) expect(list).toHaveLength(3);
+    expect(new Set(lists.flat()).size).toBe(9);
+    game.command(0, { kind: 'answer', text: lists[0]![0]! });
+    expect(game.phone(0).ideas).toEqual([]);
+    expect(JSON.stringify(game.screen())).not.toContain(lists[1]![0]!);
+  });
+});

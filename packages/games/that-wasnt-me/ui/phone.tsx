@@ -52,6 +52,7 @@ export function Round({ view, language, online, send }: PhoneProps) {
                 alert={null}
                 send={text.send}
                 maxLength={MAX_ANSWER_LENGTH}
+                ideas={{ list: game.ideas, language }}
                 lang={game.language}
                 online={online}
                 onDraft={(value) => command({ kind: 'draft', text: value })}
