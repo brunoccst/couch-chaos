@@ -1,13 +1,15 @@
 /** The attic on the shared screen. */
-import { fill, MESSAGES } from '@couch-chaos/i18n';
+import { fill } from '@couch-chaos/i18n';
 import {
   cardsClass,
   Countdown,
+  DoneCount,
   DoneList,
   LANGUAGE_NAMES,
   Play,
   playerNames,
   Standings,
+  Sticker,
   type ScreenProps,
 } from '@couch-chaos/web/kit';
 import type { ScreenGame } from '../src/index.ts';
@@ -46,12 +48,7 @@ export function Stage({ view }: ScreenProps) {
     </h2>
   );
   const tally = (game.stage === 'write' || game.stage === 'vote') && (
-    <p class="tally" data-testid="done">
-      {fill(MESSAGES[view.language].doneCount, {
-        done: String(game.done.length),
-        total: String(game.participants.length),
-      })}
-    </p>
+    <DoneCount view={view} done={game.done.length} total={game.participants.length} />
   );
   const instruction =
     game.stage === 'haunt'
@@ -109,10 +106,11 @@ export function Stage({ view }: ScreenProps) {
               </p>
               {line.result && (
                 <p class="result">
-                  {fill(text.lineBy, {
-                    name: name(line.result.author),
-                    votes: String(line.result.voters.length),
-                  })}
+                  <span>{fill(text.lineBy, { name: name(line.result.author) })}</span>
+                  <Sticker
+                    number={line.result.voters.length}
+                    word={line.result.voters.length === 1 ? text.oneVote : text.manyVotes}
+                  />
                 </p>
               )}
             </li>

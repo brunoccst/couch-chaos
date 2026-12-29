@@ -10,4 +10,5 @@ export const colours: GameColours = {
   'accent-text': '#21162b',
   phone: '#0f5f66',
   'phone-text': '#fff6e5',
+  sticker: '#c22a6a',
 };

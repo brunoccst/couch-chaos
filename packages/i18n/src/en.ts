@@ -59,6 +59,7 @@ export const en = {
   paused: 'Paused',
   tooFew: 'Waiting for at least {min} players.',
   doneCount: '{done} of {total} done',
+  doneWord: 'done',
   finalScores: 'Final scores',
   playAgain: 'Play again',
   backToLobby: 'Back to lobby',

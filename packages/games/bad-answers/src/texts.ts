@@ -8,6 +8,8 @@ const en = {
   voteNow: 'Vote for your favourite on your phone.',
   noAnswers: 'Nobody answered this time.',
   votes: 'Votes: {votes}',
+  oneVote: 'vote',
+  manyVotes: 'votes',
   points: '+{points}',
   winner: 'Winner',
   waitingForOthers: 'Waiting for the others…',
@@ -33,6 +35,8 @@ const de: GameTexts = {
   voteNow: 'Stimm auf dem Handy für deinen Favoriten.',
   noAnswers: 'Diesmal hat niemand geantwortet.',
   votes: 'Stimmen: {votes}',
+  oneVote: 'Stimme',
+  manyVotes: 'Stimmen',
   points: '+{points}',
   winner: 'Gewonnen',
   waitingForOthers: 'Warte auf die anderen…',
@@ -56,6 +60,8 @@ const ptBR: GameTexts = {
   voteNow: 'Vote na sua favorita pelo celular.',
   noAnswers: 'Ninguém respondeu desta vez.',
   votes: 'Votos: {votes}',
+  oneVote: 'voto',
+  manyVotes: 'votos',
   points: '+{points}',
   winner: 'Venceu',
   waitingForOthers: 'Esperando os outros…',
@@ -73,3 +79,7 @@ const ptBR: GameTexts = {
 };
 
 export const TEXTS: Record<Language, GameTexts> = { en, de, 'pt-BR': ptBR };
+
+export function voteWord(text: GameTexts, votes: number): string {
+  return votes === 1 ? text.oneVote : text.manyVotes;
+}

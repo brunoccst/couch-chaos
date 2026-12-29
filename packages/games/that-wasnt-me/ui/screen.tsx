@@ -1,13 +1,15 @@
 /** One question on the shared screen. */
-import { fill, MESSAGES } from '@couch-chaos/i18n';
+import { fill } from '@couch-chaos/i18n';
 import {
   cardsClass,
   Countdown,
+  DoneCount,
   DoneList,
   LANGUAGE_NAMES,
   Play,
   playerNames,
   Standings,
+  Sticker,
   type ScreenProps,
 } from '@couch-chaos/web/kit';
 import type { ScreenGame, Verdict } from '../src/index.ts';
@@ -30,6 +32,7 @@ function Unmasked({ view, result, text }: ScreenProps & { result: Verdict; text:
         {result.blamed.length > 0 &&
           ` ${fill(text.blamed, { names: playerNames(view, result.blamed) })}`}
       </span>
+      <Sticker number={result.correct.length} word={text.guessedWord} />
     </p>
   );
 }
@@ -67,12 +70,7 @@ export function Stage({ view }: ScreenProps) {
       right={
         game.stage !== 'reveal' && (
           <>
-            <p class="tally" data-testid="done">
-              {fill(MESSAGES[view.language].doneCount, {
-                done: String(game.done.length),
-                total: String(game.participants.length),
-              })}
-            </p>
+            <DoneCount view={view} done={game.done.length} total={game.participants.length} />
             <DoneList view={view} done={game.done} />
           </>
         )

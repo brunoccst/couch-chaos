@@ -35,7 +35,9 @@ test('a game with animations, ending in confetti', async ({ screen, openPhone })
   await expect(motion(screen)).toHaveAttribute('data-motion', 'full');
   const phones = await start(screen, openPhone);
   await toResults(screen, phones);
-  await expect(screen.getByTestId('cards')).toContainText('Ben · Votes: 2 +200 · Winner');
+  const won = screen.getByTestId('cards').locator('.winner');
+  await expect(won).toContainText('Ben+200Winner');
+  await expect(won.getByRole('img', { name: '2 votes' })).toBeVisible();
   for (let round = 2; round <= 3; round += 1) {
     await press(screen, 'Skip');
     await toResults(screen, phones);
@@ -80,6 +82,8 @@ test('a reload in the middle of the results shows the right state', async ({
   const phones = await start(screen, openPhone);
   await toResults(screen, phones);
   await screen.reload();
-  await expect(screen.getByTestId('cards')).toContainText('Ben · Votes: 2 +200 · Winner');
+  const won = screen.getByTestId('cards').locator('.winner');
+  await expect(won).toContainText('Ben+200Winner');
+  await expect(won.getByRole('img', { name: '2 votes' })).toBeVisible();
   await expect(screen.getByTestId('standings')).toContainText('Ben 200');
 });

@@ -33,6 +33,8 @@
   /* A game may replace these while it runs. They match GAME_COLOURS in shared/theme.ts. */
   --strip: #2f2545e6;
   --strip-text: var(--paper);
+  --sticker: #8f1626;
+  --sticker-text: #ffffff;
   --panel: var(--paper);
   --panel-text: var(--ink);
   --accent: var(--mustard);
@@ -146,7 +148,6 @@ input[type='range'] {
 
 .cushion,
 .intro-art,
-.ballot,
 .backdrop {
   display: block;
 }
@@ -158,7 +159,6 @@ input[type='range'] {
 
 .cushion svg,
 .intro-art svg,
-.ballot svg,
 .backdrop svg {
   display: block;
   width: 100%;
@@ -193,14 +193,6 @@ input[type='range'] {
   width: min(100%, 24rem);
   aspect-ratio: 2 / 1;
   margin: 0 auto;
-}
-
-.ballot {
-  width: 6rem;
-  height: 6rem;
-  padding: 0.3rem;
-  border-radius: 1rem;
-  background: #2f2545e6;
 }
 
 .backdrop {
@@ -634,8 +626,7 @@ textarea {
   font-size: 1.2em;
 }
 
-.screen .instruction,
-.screen .tally {
+.screen .instruction {
   padding: 0.35em 0.7em;
   border-radius: 0.6em;
   background: var(--strip);
@@ -649,10 +640,6 @@ textarea {
 
 .screen .instruction {
   font-size: 1.7em;
-}
-
-.screen .tally {
-  font-size: 1.5em;
 }
 
 /* Two to a row, so that seven of them do not squeeze the rest of the screen. */
@@ -687,9 +674,144 @@ textarea {
   font-size: 2.8em;
 }
 
-.screen .ballot {
-  width: 4.5em;
-  height: 4.5em;
+/*
+ * A number to read from the couch, as a round sticker stuck on slightly askew. Sized in em, so
+ * it follows the text around it.
+ */
+.sticker {
+  position: relative;
+  display: inline-flex;
+  flex: none;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  box-sizing: border-box;
+  width: 4.1em;
+  height: 4.1em;
+  border: 0.2em solid #fff;
+  border-radius: 50%;
+  background: var(--sticker);
+  color: var(--sticker-text);
+  box-shadow:
+    0 0 0 0.13em var(--ink),
+    0.12em 0.22em 0 0.13em #21162b55;
+  font-family: 'Nunito', system-ui, sans-serif;
+  font-weight: 800;
+  line-height: 1;
+  text-align: center;
+  rotate: -8deg;
+}
+
+.sticker b {
+  font-family: 'Chango', system-ui, sans-serif;
+  font-size: 2em;
+  font-weight: 400;
+  line-height: 0.95;
+}
+
+.sticker.long b {
+  font-size: 1.2em;
+}
+
+.sticker.longest b {
+  font-size: 1.05em;
+}
+
+.sticker small {
+  font-size: 0.72em;
+  line-height: 1.1;
+}
+
+.sticker.wordy small {
+  font-size: 0.6em;
+}
+
+.sticker.zero {
+  background: #6b6478;
+  color: #fff;
+}
+
+/*
+ * In the row under an answer the sticker hangs over the card's lower edge, so that it asks for
+ * little more height than the character beside it.
+ */
+.screen .cards .result:has(.sticker) {
+  justify-content: space-between;
+  gap: 0.35em;
+}
+
+.screen .cards .result:has(.sticker) > span:not(.gag, .sticker) {
+  flex: 1;
+}
+
+.screen .cards .result > .sticker {
+  margin-block: 0 -1.1em;
+  font-size: 0.85em;
+}
+
+.screen .cards .result:has(.gag) > .sticker {
+  margin-block: -0.25em -1em;
+  font-size: 1em;
+}
+
+.screen .cards .winner .sticker {
+  width: 4.7em;
+  height: 4.7em;
+}
+
+.screen .cards .winner .sticker b {
+  font-size: 2.4em;
+}
+
+.screen .cards .winner .sticker.long b {
+  font-size: 1.4em;
+}
+
+.screen .cards .winner .sticker.longest b {
+  font-size: 1.2em;
+}
+
+.screen .cards .winner .result > .sticker {
+  margin-block: 0 -1.5em;
+}
+
+.screen .cards .winner .result:has(.gag) > .sticker {
+  margin-block: -0.15em -1.6em;
+}
+
+.screen .cards li > .sticker.corner {
+  position: absolute;
+  top: -0.3em;
+  right: -0.2em;
+}
+
+.screen .cards li:has(> .sticker.corner) {
+  position: relative;
+}
+
+.screen .sticker.side {
+  font-size: 1.9em;
+}
+
+.screen .sticker.tally {
+  margin-block: -0.2em -0.4em;
+  font-size: 0.95em;
+}
+
+.screen .cards .sticker,
+.screen .sticker.side {
+  animation: stamp 0.35s ease-out 0.2s backwards;
+}
+
+@keyframes stamp {
+  from {
+    scale: 1.8;
+    opacity: 0;
+  }
+  60% {
+    scale: 0.9;
+    opacity: 1;
+  }
 }
 
 .screen .done {
@@ -1217,7 +1339,14 @@ textarea {
 }
 
 :root[data-motion='simple']
-  :is(.cards li, .players .cushion, .cushion[data-mood='asleep'], .done .cushion, .gag > *) {
+  :is(
+    .cards li,
+    .cards .sticker,
+    .players .cushion,
+    .cushion[data-mood='asleep'],
+    .done .cushion,
+    .gag > *
+  ) {
   animation: none;
 }
 

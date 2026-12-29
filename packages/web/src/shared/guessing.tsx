@@ -5,6 +5,7 @@ import { fill } from '@couch-chaos/i18n';
 import { useEffect, useRef, useState } from 'preact/hooks';
 import { load, save } from '../storage.ts';
 import { IdeaPicker } from './ideas.tsx';
+import { Sticker } from './sticker.tsx';
 
 /** How long typing must rest before the host is told, in case time runs out. */
 const DRAFT_DELAY_MS = 300;
@@ -159,6 +160,9 @@ export interface ResultTexts {
   madeByGame: string;
   fooled: string;
   fooledNobody: string;
+  /** Under the number on the sticker. */
+  fooledWord: string;
+  foundWord: string;
 }
 
 interface AnswerCardsProps {
@@ -194,16 +198,22 @@ export function AnswerCards({ view, cards, lang, texts }: AnswerCardsProps) {
             </p>
             {result?.kind === 'truth' && (
               <p class="result">
-                <strong>{texts.truth}</strong>{' '}
-                {pickers ? fill(texts.foundBy, { names: pickers }) : texts.nobodyFound}
+                <Sticker number={result.pickedBy.length} word={texts.foundWord} />
+                <span>
+                  <strong>{texts.truth}</strong>{' '}
+                  {pickers ? fill(texts.foundBy, { names: pickers }) : texts.nobodyFound}
+                </span>
               </p>
             )}
             {result && result.kind !== 'truth' && (
               <p class="result">
-                {result.kind === 'decoy'
-                  ? texts.madeByGame
-                  : fill(texts.lieBy, { names: playerNames(view, result.authors) })}{' '}
-                {pickers ? fill(texts.fooled, { names: pickers }) : texts.fooledNobody}
+                <Sticker number={result.pickedBy.length} word={texts.fooledWord} />
+                <span>
+                  {result.kind === 'decoy'
+                    ? texts.madeByGame
+                    : fill(texts.lieBy, { names: playerNames(view, result.authors) })}{' '}
+                  {pickers ? fill(texts.fooled, { names: pickers }) : texts.fooledNobody}
+                </span>
               </p>
             )}
           </li>

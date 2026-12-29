@@ -180,7 +180,3 @@
 .screen[data-game='thats-not-a-horse'] .play .instruction {
   font-size: 2.3em;
 }
-
-.screen[data-game='thats-not-a-horse'] .play .tally {
-  font-size: 2em;
-}

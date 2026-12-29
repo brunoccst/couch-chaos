@@ -2,6 +2,7 @@
 import type { Language } from '@couch-chaos/core';
 
 const en = {
+  guessedWord: 'guessed',
   length: 'Questions',
   questionOf: 'Question {question} of {questions}',
   writeNow: 'Answer truthfully on your phone, but sound like the friend it names.',
@@ -45,6 +46,7 @@ const en = {
 export type GameTexts = typeof en;
 
 const de: GameTexts = {
+  guessedWord: 'erraten',
   length: 'Fragen',
   questionOf: 'Frage {question} von {questions}',
   writeNow: 'Antworte ehrlich auf dem Handy, aber klinge wie die Person, die es nennt.',
@@ -86,6 +88,7 @@ const de: GameTexts = {
 };
 
 const ptBR: GameTexts = {
+  guessedWord: 'acertos',
   length: 'Perguntas',
   questionOf: 'Pergunta {question} de {questions}',
   writeNow: 'Responda a verdade no celular, mas escreva como o amigo que ele indicar.',

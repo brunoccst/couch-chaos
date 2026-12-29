@@ -410,7 +410,7 @@ test('the game goes on when Android ends the engine’s process', async () => {
   await expect(screen.getByText('Round 2 of')).toBeVisible({ timeout: 30_000 });
   await press(screen, 'Skip');
   await answer(ana, 'apple');
-  await expect(screen.getByTestId('done')).toHaveText('1 of 3 done');
+  await expect(screen.getByTestId('done')).toHaveAccessibleName('1 of 3 done');
 
   const [engine] = engines();
   expect(engine, 'a process for the engine').toBeDefined();
@@ -421,7 +421,7 @@ test('the game goes on when Android ends the engine’s process', async () => {
   expect(engines()).not.toContain(engine);
 
   // Ana's answer and everyone's points are still there, and nobody has to join again.
-  await expect(screen.getByTestId('done')).toHaveText('1 of 3 done');
+  await expect(screen.getByTestId('done')).toHaveAccessibleName('1 of 3 done');
   await answer(ben, 'banana');
   await answer(cleo, 'cherry');
   await vote();
