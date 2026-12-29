@@ -568,8 +568,15 @@ test('updates itself, keeps the update offline and refuses what is not ours', as
   }
 });
 
-/** How often the tablet has loaded its screen since the log was cleared. */
-const loads = () => log().split('Loading the screen').length - 1;
+/**
+ * How often the app that runs now has loaded its screen. Only its own lines are read, because an
+ * old emulator does not always clear the log of the app before it.
+ */
+const loads = () => {
+  const running = adb('shell', 'pidof', APP).toString().trim();
+  const own = adb('logcat', '-d', `--pid=${running}`, '-s', 'CouchChaos:I').toString();
+  return own.split('Loading the screen').length - 1;
+};
 
 test('games come and go without the screen loading again', async () => {
   test.setTimeout(6 * 60_000);
