@@ -252,6 +252,32 @@
   text-align: center;
 }
 
+/* The two groups of games: those on this device, and those that can be downloaded. */
+.shelves {
+  flex: 1 0 auto;
+  display: flex;
+  flex-direction: column;
+  gap: 0.8em;
+}
+
+/* A group's heading, with what can be done to all of it at the right. */
+.shelf {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  align-items: center;
+  gap: 0.4em 0.8em;
+  min-height: 3em;
+}
+
+.screen .shelf h3 {
+  margin: 0 auto 0 0;
+}
+
+.screen .shelf p {
+  margin: 0;
+}
+
 .screen .tiles.games {
   flex: 1 0 auto;
   grid-template-columns: repeat(3, minmax(0, 1fr));

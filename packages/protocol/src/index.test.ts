@@ -40,4 +40,10 @@ describe('library requests', () => {
     });
     expect(send({ do: 'cancel' })).toBeNull();
   });
+
+  it('accepts removing every game, with nothing else on it', () => {
+    expect(send({ do: 'remove-all', game: 'quiz' })).toMatchObject({
+      request: { do: 'remove-all' },
+    });
+  });
 });

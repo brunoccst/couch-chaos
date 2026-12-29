@@ -59,7 +59,7 @@ class GameHost(private val context: Context) {
     /** What is chosen in the lobby, for the host that replaces this one after an update. */
     private var settings: JSONObject? = null
 
-    /** Called with the port once the pages of new packages can be loaded. */
+    /** Called with the port once new pages can be loaded. Other games alone do not call it. */
     @Volatile var reloaded: (Int) -> Unit = {}
 
     @Volatile var playerCount = 0
@@ -116,9 +116,11 @@ class GameHost(private val context: Context) {
                 runCatching { engine?.close() }
                 engine = null
                 snapshot = null
+                val pages = packages?.content?.version
                 startServer()
                 checkAddresses()
-                reloaded(port)
+                // A screen that is open finds the new server by itself, on the same port.
+                if (packages?.content?.version != pages) reloaded(port)
             } catch (error: Throwable) {
                 Log.e("CouchChaos", "The update could not be loaded", error)
             }

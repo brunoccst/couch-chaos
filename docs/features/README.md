@@ -46,11 +46,11 @@ If a phone locks, reloads or drops off the Wi-Fi, its character falls asleep and
 
 ## Download and remove games
 
-A new install has no games. With internet, the card for choosing a game downloads one or **all** of them, and removes any you do not want. More in [Updates](../updates.md).
+A new install has no games. With internet, the card for choosing a game downloads one or **all** of them, and removes any you do not want, one at a time or with **Remove all**. Downloaded games are listed apart from those still to download, and the window stays still while games come and go. More in [Updates](../updates.md).
 
-<a href="https://brunoccst.github.io/couch-chaos/#downloads"><img src="../demos/downloads.webp" width="800" alt="A new install downloads every game, removes two and chooses one"></a>
+<a href="https://brunoccst.github.io/couch-chaos/#downloads"><img src="../demos/downloads.webp" width="800" alt="A new install downloads every game, removes one, removes all, downloads them again and chooses one"></a>
 
-▶ **[Watch it with sound](https://brunoccst.github.io/couch-chaos/#downloads)** (25 seconds, 0.5 MB)
+▶ **[Watch it with sound](https://brunoccst.github.io/couch-chaos/#downloads)** (73 seconds, 1.6 MB)
 
 ## Choose a game
 

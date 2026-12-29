@@ -386,3 +386,46 @@ test('"Download all" and the progress bar share one place in the header', async 
   await expect(place).toHaveText('Downloading…');
   await expect(place.getByRole('button')).toHaveCount(0);
 });
+
+/** The games as removable, which the ones beside the app are not, and a host that is mute. */
+async function removableGames(screen: Page): Promise<string[]> {
+  const asked: string[] = [];
+  await screen.routeWebSocket(/\/ws$/, (socket) => {
+    const host = socket.connectToServer();
+    socket.onMessage((data) => {
+      if (String(data).includes('"library"')) asked.push(String(data));
+      else host.send(data);
+    });
+    host.onMessage((data) =>
+      socket.send(String(data).replaceAll('"removable":false', '"removable":true')),
+    );
+  });
+  await screen.reload();
+  return asked;
+}
+
+test('"Remove all" is left out for an app that cannot do it', async ({ game, screen }) => {
+  await removableGames(screen);
+  game.host.setLibrary(library);
+  await screen.getByTestId('game').click();
+  await expect(card(screen).getByRole('heading', { name: 'Downloaded' })).toBeVisible();
+  await expect(button(screen, /^Remove /)).toHaveCount(3);
+  await expect(button(screen, 'Remove all')).toHaveCount(0);
+  game.host.setLibrary({ ...library, removeAll: true });
+  await expect(button(screen, 'Remove all')).toBeEnabled();
+});
+
+test('a removal that does not happen says so', async ({ game, screen }) => {
+  const asked = await removableGames(screen);
+  game.host.setLibrary({ ...library, removeAll: true });
+  await screen.getByTestId('game').click();
+  await button(screen, 'Remove Bad Answers Only').click();
+  await expect(card(screen).locator('header').getByRole('progressbar')).toBeVisible();
+  await expect.poll(() => asked.filter((frame) => frame.includes('"remove"'))).toHaveLength(1);
+  game.host.setLibrary({ ...library, removeAll: true, state: 'failed' });
+  await expect(card(screen).locator('header [role="status"]')).toHaveText(
+    'That could not be removed. Try again.',
+  );
+  await expect(card(screen).locator('header').getByRole('progressbar')).toHaveCount(0);
+  await expect(button(screen, 'Remove Bad Answers Only')).toBeEnabled();
+});
