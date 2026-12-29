@@ -47,7 +47,8 @@ A game's score is a file in `tools/render-audio/src/games/`, listed in `games/in
 shared one with the same id, such as `countdown` or `page-flip`.
 
 There is always some sound. Every moment has music: results and transitions keep a tune at 40%
-of its volume, and a pause at 25%. The introduction's music is at least as long as its pages.
+of its volume, and a pause at 25%. While any other sound plays, the tune drops to 25%, and it
+returns only when nothing else is playing. The introduction's music is at least as long as its pages.
 `tools/render-audio/silence.test.ts` checks this for every game.
 
 ## Android

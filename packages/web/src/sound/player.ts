@@ -5,6 +5,8 @@ import type { SoundLog } from './cues.ts';
 const FADE_SECONDS = 0.6;
 /** How far the music drops while a voice speaks. No voices are recorded yet. */
 const DUCKED = 0.3;
+/** How loud the music is, at most, while another sound plays. */
+const UNDER = 0.25;
 
 export interface Volumes {
   music: number;
@@ -32,6 +34,9 @@ export class SoundPlayer {
   private readonly buffers = new Map<string, Promise<AudioBuffer | null>>();
   private playing: Playing | null = null;
   private musicOffset = 0;
+  /** How loud this moment wants the music, and until when other sounds hold it under that. */
+  private moment = 1;
+  private busyUntil = 0;
 
   private readonly cues: Record<string, Cue>;
   private readonly layers: Record<string, string>;
@@ -83,7 +88,21 @@ export class SoundPlayer {
   }
 
   setLevel(level: number): void {
-    this.level.gain.setTargetAtTime(level, this.context.currentTime, 0.25);
+    this.moment = level;
+    this.applyLevel();
+  }
+
+  /** Down fast when another sound starts, and back up gently once the last one has ended. */
+  private applyLevel(): void {
+    const now = this.context.currentTime;
+    const gain = this.level.gain;
+    gain.cancelScheduledValues(now);
+    if (this.busyUntil <= now) {
+      gain.setTargetAtTime(this.moment, now, 0.25);
+      return;
+    }
+    gain.setTargetAtTime(Math.min(this.moment, UNDER), now, 0.05);
+    gain.setTargetAtTime(this.moment, this.busyUntil, 0.3);
   }
 
   setSnare(on: boolean): void {
@@ -98,7 +117,10 @@ export class SoundPlayer {
     // A blocked context would save effects up and play them all at once later.
     if (!this.running) return;
     void this.load(id).then((buffer) => {
-      if (buffer) this.source(buffer, this.effects).start();
+      if (!buffer) return;
+      this.source(buffer, this.effects).start();
+      this.busyUntil = Math.max(this.busyUntil, this.context.currentTime + buffer.duration);
+      this.applyLevel();
     });
   }
 
