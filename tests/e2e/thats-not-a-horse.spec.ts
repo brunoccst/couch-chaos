@@ -59,6 +59,8 @@ test('a full game of one drawing each, with a reload and a lost connection', asy
 
   const prompts = new Map<Page, string>();
   for (const phone of [ana, ben, cleo]) {
+    await expect(phone.locator('.choices button')).toHaveCount(3);
+    await phone.locator('.choices button').first().click();
     prompts.set(phone, (await phone.getByTestId('prompt').textContent())!);
   }
   await ana.screenshot({ path: 'test-results/drawing-pad.png' });
@@ -123,6 +125,7 @@ test('eight titles and a drawing fit one screen', async ({ screen, openPhone }) 
   await press(screen, 'Start');
   await press(screen, 'Skip');
   for (const phone of phones) {
+    await phone.locator('.choices button').first().click();
     await draw(phone, [0.1, 0.1], [0.9, 0.9]);
     await press(phone, 'Done');
   }

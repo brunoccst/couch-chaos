@@ -381,3 +381,29 @@ describe('the facts that come with the game', () => {
     expect(loaded.useContent(null)).toEqual({ count: content.length });
   });
 });
+
+describe('lies to suggest', () => {
+  const offering = facts.map((fact) => {
+    const ideas = (language: string) => Array.from({ length: 12 }, (_, n) => `${language}idea${n}`);
+    return {
+      ...fact,
+      en: { ...fact.en, ideas: ideas('en') },
+      de: { ...fact.de, ideas: ideas('de') },
+      'pt-BR': { ...fact['pt-BR'], ideas: ideas('pt') },
+    };
+  });
+
+  it('are three to a player, shared by nobody, until that player has answered', () => {
+    const names = ['Ana', 'Ben', 'Cleo'];
+    const t = setUp(names, createSuspiciouslyTrue(offering));
+    t.send('screen', { type: 'set-language', language: 'de' });
+    t.start();
+    t.act('Ana', { kind: 'topic', topic: t.phone('Ana').topics[0]! });
+    const offered = names.flatMap((name) => t.phone(name).ideas);
+    expect(offered).toHaveLength(9);
+    expect(new Set(offered).size).toBe(9);
+    expect(offered.every((idea) => idea.startsWith('deidea'))).toBe(true);
+    t.act('Ben', { kind: 'lie', text: t.phone('Ben').ideas[0]! });
+    expect(t.phone('Ben').ideas).toEqual([]);
+  });
+});

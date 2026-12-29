@@ -25,6 +25,8 @@ export interface FactText {
   truth: string;
   /** False answers of the game's own, for when players write too few. */
   decoys: string[];
+  /** Ready-made lies for players who ask for one. */
+  ideas?: string[];
 }
 
 export type Fact = { id: string; topic: Topic; source: string } & Record<Language, FactText>;
@@ -51,7 +53,7 @@ export function parseFacts(json: string): Fact[] {
     ids.add(id as string);
     const fact = { id, topic, source: line(fields.source, MAX_FACT_LENGTH) } as Fact;
     for (const language of LANGUAGES.filter(isLanguage)) {
-      const { text, truth, decoys } = record(fields[language]);
+      const { text, truth, decoys, ideas } = record(fields[language]);
       if (!Array.isArray(decoys)) fail('the decoys are missing');
       fact[language] = {
         text: line(text, MAX_FACT_LENGTH),
@@ -59,6 +61,9 @@ export function parseFacts(json: string): Fact[] {
         decoys: (decoys as unknown[]).map((decoy) => line(decoy, MAX_ANSWER_LENGTH)),
       };
       if (!fact[language].text.includes(GAP)) fail('the text has no gap');
+      if (Array.isArray(ideas)) {
+        fact[language].ideas = (ideas as unknown[]).map((idea) => line(idea, MAX_ANSWER_LENGTH));
+      }
     }
     return fact;
   });

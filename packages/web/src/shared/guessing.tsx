@@ -1,9 +1,10 @@
 /** What the games share in which players invent answers to hide the true one. */
-import type { PlayerId } from '@couch-chaos/core';
+import type { Language, PlayerId } from '@couch-chaos/core';
 import type { ScreenView } from '@couch-chaos/protocol';
 import { fill } from '@couch-chaos/i18n';
 import { useEffect, useRef, useState } from 'preact/hooks';
 import { load, save } from '../storage.ts';
+import { IdeaPicker } from './ideas.tsx';
 
 /** How long typing must rest before the host is told, in case time runs out. */
 const DRAFT_DELAY_MS = 300;
@@ -31,6 +32,8 @@ interface AnswerFormProps {
   /** The language to write in. */
   lang: string;
   online: boolean;
+  /** Ready-made answers, and the language of the phone's buttons. */
+  ideas?: { list: readonly string[]; language: Language };
   onDraft(text: string): void;
   onSubmit(text: string): void;
 }
@@ -48,6 +51,12 @@ export function AnswerForm(props: AnswerFormProps) {
     if (props.online && answer !== '') props.onDraft(answer);
   }, [props.online]);
   useEffect(() => () => window.clearTimeout(timer.current), []);
+
+  const write = (value: string) => {
+    setAnswer(value);
+    save('draft', `${props.draftKey}\n${value}`);
+    window.clearTimeout(timer.current);
+  };
 
   return (
     <form
@@ -68,9 +77,7 @@ export function AnswerForm(props: AnswerFormProps) {
         value={answer}
         onInput={(event) => {
           const value = event.currentTarget.value;
-          setAnswer(value);
-          save('draft', `${props.draftKey}\n${value}`);
-          window.clearTimeout(timer.current);
+          write(value);
           timer.current = window.setTimeout(() => props.onDraft(value), DRAFT_DELAY_MS);
         }}
       />
@@ -78,6 +85,16 @@ export function AnswerForm(props: AnswerFormProps) {
         {answer.length}/{props.maxLength}
       </small>
       {props.alert !== null && <p role="alert">{props.alert}</p>}
+      {props.ideas && (
+        <IdeaPicker
+          ideas={props.ideas.list}
+          language={props.ideas.language}
+          onSelect={(idea) => {
+            write(idea);
+            props.onDraft(idea);
+          }}
+        />
+      )}
       <button type="submit" disabled={!props.online}>
         {props.send}
       </button>

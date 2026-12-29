@@ -95,7 +95,15 @@ function setUp(names: string[], module = createThatsNotAHorse(prompts)) {
   };
   const card = (name: string, text: string) =>
     phone(name).choices.find((choice) => choice.text === text)!.id;
+  /** Takes the first of the things offered, unless one is taken already. */
+  const choose = (...artists: string[]) => {
+    for (const name of artists) {
+      const offer = phone(name).offers[0];
+      if (offer) act(name, { kind: 'choose', promptId: offer.id });
+    }
+  };
   const draw = (name: string, drawing = line()) => {
+    choose(name);
     act(name, { kind: 'part', from: 0, text: drawing });
     act(name, { kind: 'done' });
   };
@@ -115,6 +123,7 @@ function setUp(names: string[], module = createThatsNotAHorse(prompts)) {
     start,
     card,
     draw,
+    choose,
   };
 }
 
@@ -138,12 +147,36 @@ describe('a drawing', () => {
   });
 });
 
+describe('choosing what to draw', () => {
+  it('offers each artist three things of their own, and one is used up', () => {
+    const t = setUp(['Ana', 'Ben', 'Cleo']);
+    t.start();
+    const offers = ['Ana', 'Ben', 'Cleo'].map((name) => t.phone(name).offers);
+    expect(offers.map((each) => each.length)).toEqual([3, 3, 3]);
+    expect(new Set(offers.flat().map((offer) => offer.id)).size).toBe(9);
+    expect(t.phone('Ana').prompt).toBeNull();
+
+    // Nothing is drawn yet, and nobody takes what another was offered.
+    t.act('Ana', { kind: 'part', from: 0, text: line() });
+    t.act('Ana', { kind: 'choose', promptId: offers[1]![0]!.id });
+    expect(t.phone('Ana').drawing).toBe('');
+    expect(t.phone('Ana').prompt).toBeNull();
+
+    t.act('Ana', { kind: 'choose', promptId: offers[0]![2]!.id });
+    expect(t.phone('Ana').prompt).toEqual(offers[0]![2]!.prompt);
+    expect(t.phone('Ana').offers).toEqual([]);
+    t.act('Ana', { kind: 'choose', promptId: offers[0]![0]!.id });
+    expect(t.phone('Ana').prompt).toEqual(offers[0]![2]!.prompt);
+  });
+});
+
 describe('a turn', () => {
   it('runs from drawing to the reveal and scores the artist and the guesser', () => {
     const t = setUp(['Ana', 'Ben', 'Cleo']);
     t.start();
     expect(t.game().stage).toBe('draw');
     expect(t.game().rounds).toBe(2);
+    t.choose('Ana', 'Ben', 'Cleo');
     const given = ['Ana', 'Ben', 'Cleo'].map((name) => t.phone(name).prompt!.en);
     expect(new Set(given).size).toBe(3);
 
@@ -192,6 +225,7 @@ describe('a turn', () => {
       for (let round = 1; round <= rounds; round += 1) {
         expect(t.game().stage).toBe('draw');
         expect(t.game().round).toBe(round);
+        t.choose(...names);
         const given = new Map(names.map((name) => [name, t.phone(name).prompt!.en]));
         for (const prompt of given.values()) seenPrompts.add(prompt);
         const before = new Map(names.map((name) => [name, t.inbox.get(name)!.length]));
@@ -247,6 +281,7 @@ describe('a turn', () => {
   it('takes a drawing in parts, ignoring repeats and gaps', () => {
     const t = setUp(['Ana', 'Ben', 'Cleo']);
     t.start();
+    t.choose('Ana', 'Ben', 'Cleo');
     const drawing = THIN + Array.from({ length: 2000 }, (_, i) => encodePoint(i, i)).join('');
     const parts = [0, 3000, 6000].map((from) => ({
       kind: 'part',
@@ -270,6 +305,7 @@ describe('a turn', () => {
   it('tells a phone that reconnects how much the host has', () => {
     const t = setUp(['Ana', 'Ben', 'Cleo']);
     t.start();
+    t.choose('Ana', 'Ben', 'Cleo');
     t.act('Ana', { kind: 'part', from: 0, text: line() });
     // Another player finishing is when everyone hears from the host again.
     t.act('Ben', { kind: 'done' });
@@ -280,6 +316,7 @@ describe('a turn', () => {
   it('refuses a drawing that is too big or not a drawing', () => {
     const t = setUp(['Ana', 'Ben', 'Cleo']);
     t.start();
+    t.choose('Ana', 'Ben', 'Cleo');
     t.act('Ana', { kind: 'part', from: 0, text: '<script>' });
     for (let from = 0; from < MAX_DRAWING_LENGTH + MAX_PART_LENGTH; from += MAX_PART_LENGTH) {
       t.act('Ana', { kind: 'part', from, text: 'A'.repeat(MAX_PART_LENGTH) });
@@ -332,7 +369,7 @@ describe('a turn', () => {
       t.skip();
     }
     expect(t.game().stage).toBe('draw');
-    expect(t.phone('Dan').prompt).not.toBeNull();
+    expect(t.phone('Dan').offers).toHaveLength(3);
   });
 
   it('offers automatic, 1, 2 or 3 drawings each', () => {
@@ -348,6 +385,7 @@ describe('a turn', () => {
     const t = setUp(['Ana', 'Ben', 'Cleo']);
     t.send('screen', { type: 'set-language', language: 'de' });
     t.start();
+    t.choose('Ana', 'Ben', 'Cleo');
     expect(t.phone('Ana').prompt!['pt-BR']).toMatch(/^ptthing/);
     ['Ana', 'Ben', 'Cleo'].forEach((name) => t.draw(name));
     t.send('screen', { type: 'set-language', language: 'en' });
@@ -366,5 +404,33 @@ describe('the prompts that come with the game', () => {
     const loaded = definition.create(JSON.stringify(content));
     expect(loaded.useContent('[{}]')).toEqual({ error: expect.stringContaining('Prompt 1') });
     expect(loaded.useContent(null)).toEqual({ count: content.length });
+  });
+});
+
+describe('titles to suggest', () => {
+  const offering: Prompt[] = prompts.map((prompt) => {
+    const ideas = (language: string) =>
+      Array.from({ length: 12 }, (_, n) => `${language}idea${n} of ${prompt.id}`);
+    return {
+      ...prompt,
+      en: { ...prompt.en, ideas: ideas('en') },
+      de: { ...prompt.de, ideas: ideas('de') },
+      'pt-BR': { ...prompt['pt-BR'], ideas: ideas('pt') },
+    };
+  });
+
+  it('go to everyone but the artist, and nobody gets the same', () => {
+    const t = setUp(['Ana', 'Ben', 'Cleo', 'Dan'], createThatsNotAHorse(offering));
+    t.start();
+    ['Ana', 'Ben', 'Cleo', 'Dan'].forEach((name) => t.draw(name));
+    expect(t.game().stage).toBe('title');
+    const artist = t.game().artist!;
+    const others = ['Ana', 'Ben', 'Cleo', 'Dan'].filter((name) => t.idOf(name) !== artist);
+    expect(t.phone(t.nameOf(artist)).ideas).toEqual([]);
+    const offered = others.flatMap((name) => t.phone(name).ideas);
+    expect(offered).toHaveLength(9);
+    expect(new Set(offered).size).toBe(9);
+    t.act(others[0]!, { kind: 'title', text: t.phone(others[0]!).ideas[0]! });
+    expect(t.phone(others[0]!).ideas).toEqual([]);
   });
 });

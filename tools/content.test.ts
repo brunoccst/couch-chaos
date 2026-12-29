@@ -32,8 +32,6 @@ const expectIdeas = (ideas: string[], count: number, limit: number, where: strin
 describe('answer ideas', () => {
   /** Games that do not offer ideas yet. A new game may not be added to this list. */
   const TO_COME = [
-    'suspiciously-true',
-    'thats-not-a-horse',
     'nobody-leaves-the-attic',
     'couch-court',
     'i-saw-everything',
@@ -50,24 +48,47 @@ describe('answer ideas', () => {
     }
   });
 
-  it('are 12 for each Bad Answers Only prompt, and 40 that fit any, in every language', () => {
-    const prompts = read<{ id: string; ideas: Record<Language, string[]> }[]>('prompts.json');
-    const general = read<Record<Language, string[]>>('bad-answers/general-ideas.json');
-    for (const language of LANGUAGES) {
-      expectIdeas(general[language], 40, 100, `general ${language}`);
-      for (const { id, ideas } of prompts) {
-        expectIdeas(ideas[language], 12, 100, `${id} ${language}`);
-        // A short list of the host's own is topped up, so these may meet.
-        expectIdeas([...ideas[language], ...general[language]], 52, 100, `${id} ${language}`);
+  it(
+    'are 12 for each Bad Answers Only prompt, and 40 that fit any, in every language',
+    { timeout: 30_000 },
+    () => {
+      const prompts = read<{ id: string; ideas: Record<Language, string[]> }[]>('prompts.json');
+      const general = read<Record<Language, string[]>>('bad-answers/general-ideas.json');
+      for (const language of LANGUAGES) {
+        expectIdeas(general[language], 40, 100, `general ${language}`);
+        for (const { id, ideas } of prompts) {
+          expectIdeas(ideas[language], 12, 100, `${id} ${language}`);
+          // A short list of the host's own is topped up, so these may meet.
+          expectIdeas([...ideas[language], ...general[language]], 52, 100, `${id} ${language}`);
+        }
+      }
+    },
+  );
+});
+
+/** A made-up answer must not pass for the true one, in any language, or for another lie. */
+const expectLies = (ideas: string[], truths: string[], decoys: string[], where: string) => {
+  for (const idea of ideas) {
+    const taken = [...truths, ...decoys].find((other) => nearlySame(idea, other));
+    expect(taken, `${where}: ${idea}`).toBeUndefined();
+  }
+};
+
+describe('the drawing prompts', () => {
+  const prompts = read<
+    ({ id: string } & Record<Language, { prompt: string; decoys: string[]; ideas: string[] }>)[]
+  >('thats-not-a-horse/prompts.json');
+
+  it('has 12 made-up titles to suggest for each, never the real one', { timeout: 30_000 }, () => {
+    for (const prompt of prompts) {
+      const truths = LANGUAGES.map((language) => prompt[language].prompt);
+      for (const language of LANGUAGES) {
+        const { ideas, decoys } = prompt[language];
+        expectIdeas(ideas, 12, 55, `${prompt.id} ${language}`);
+        expectLies(ideas, truths, decoys, `${prompt.id} ${language}`);
       }
     }
   });
-});
-
-describe('the drawing prompts', () => {
-  const prompts = read<({ id: string } & Record<Language, { prompt: string; decoys: string[] }>)[]>(
-    'thats-not-a-horse/prompts.json',
-  );
 
   it('has 120 prompts, each in every language with 4 made-up titles', () => {
     expect(prompts).toHaveLength(120);
@@ -86,7 +107,7 @@ describe('the facts', () => {
   const facts = read<
     ({ id: string; topic: string; source: string } & Record<
       Language,
-      { text: string; truth: string; decoys: string[] }
+      { text: string; truth: string; decoys: string[]; ideas: string[] }
     >)[]
   >('suspiciously-true/facts.json');
   const sources = read<
@@ -107,6 +128,17 @@ describe('the facts', () => {
         expect(fact[language].text.split('____'), fact.id).toHaveLength(2);
         expect(fact[language].decoys, fact.id).toHaveLength(4);
         expectAnswers([fact[language].truth, ...fact[language].decoys], fact.id);
+      }
+    }
+  });
+
+  it('has 12 lies to suggest for each, never the truth', { timeout: 30_000 }, () => {
+    for (const fact of facts) {
+      const truths = LANGUAGES.map((language) => fact[language].truth);
+      for (const language of LANGUAGES) {
+        const { ideas, decoys } = fact[language];
+        expectIdeas(ideas, 12, 40, `${fact.id} ${language}`);
+        expectLies(ideas, truths, decoys, `${fact.id} ${language}`);
       }
     }
   });

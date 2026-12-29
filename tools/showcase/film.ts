@@ -179,7 +179,7 @@ export class Film {
       inputs.push('-i', file);
     }
     const mixed = recordings.map((_, i) => `[a${i}]`).join('');
-    filters.push(`${mixed}amix=inputs=${recordings.length}:normalize=0,apad[a]`);
+    filters.push(`${mixed}amix=inputs=${recordings.length}:normalize=0,apad=whole_dur=${seconds.toFixed(3)}[a]`);
 
     execFileSync('ffmpeg', [
       ...['-v', 'error', '-y', ...inputs, '-filter_complex', filters.join(';')],
