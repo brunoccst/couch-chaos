@@ -12,6 +12,7 @@ import android.graphics.Color
 import android.os.Build
 import android.os.Bundle
 import android.os.IBinder
+import android.util.Log
 import android.webkit.WebResourceRequest
 import android.webkit.WebResourceResponse
 import android.webkit.WebView
@@ -152,7 +153,11 @@ class MainActivity : Activity() {
     private fun show(result: Result<Int>) {
         if (isDestroyed) return
         result.fold(
-            onSuccess = { port -> web.loadUrl("http://127.0.0.1:$port/screen.html") },
+            onSuccess = { port ->
+                // The emulator tests count these, to see that the screen stays as it is.
+                Log.i("CouchChaos", "Loading the screen")
+                web.loadUrl("http://127.0.0.1:$port/screen.html")
+            },
             onFailure = { error ->
                 AlertDialog.Builder(this)
                     .setTitle("Couch Chaos could not start")

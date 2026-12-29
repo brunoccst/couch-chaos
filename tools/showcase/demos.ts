@@ -2,18 +2,20 @@
  * Films the videos with sound for docs/demos, which docs/index.html plays. Run with
  * `npm run showcase -- demos` after `npm run build`. Needs ffmpeg.
  */
+import { execFileSync } from 'node:child_process';
 import { generateKeyPairSync } from 'node:crypto';
-import { cpSync, mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
+import { mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import { networkInterfaces, tmpdir } from 'node:os';
 import { join as path } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import type { Page } from '@playwright/test';
 import { WebSocket } from 'ws';
 import { librarian } from '../../apps/desktop/src/librarian.ts';
-import { openGame, type Game } from '../../apps/desktop/src/shell.ts';
+import { openGame } from '../../apps/desktop/src/shell.ts';
 import { expect, join, test } from '../../tests/e2e/fixtures.ts';
+import { newInstall } from '../../tests/new-install.ts';
 import { appWithGames } from '../../tests/with-games.ts';
-import { publish, publishApp } from '../publish-updates/publish.ts';
+import { publishApp } from '../publish-updates/publish.ts';
 import { Film, listen } from './film.ts';
 import { wait } from './reel.ts';
 import { showTaps } from './taps.ts';
@@ -464,95 +466,21 @@ async function glide(screen: Page, way: 1 | -1): Promise<void> {
   await wait(1500);
 }
 
-/** A file that arrives in pieces, over a bit more than a second. */
-function trickle(data: Buffer, signal: AbortSignal): ReadableStream<Uint8Array> {
-  const piece = Math.max(1, Math.ceil(data.length / 8));
-  let at = 0;
-  return new ReadableStream({
-    async pull(controller) {
-      await wait(160);
-      if (signal.aborted) return controller.error(new Error('aborted'));
-      controller.enqueue(new Uint8Array(data.subarray(at, at + piece)));
-      at += piece;
-      if (at >= data.length) controller.close();
-    },
-  });
+/** A still of the screen as a WebP, for the documentation. */
+async function still(screen: Page, name: string): Promise<void> {
+  const png = path(mkdtempSync(path(tmpdir(), 'couch-chaos-still-')), 'still.png');
+  await screen.screenshot({ path: png });
+  execFileSync('ffmpeg', [
+    ...['-y', '-loglevel', 'error', '-i', png],
+    ...['-c:v', 'libwebp', '-quality', '82', `${media}/${name}.webp`],
+  ]);
 }
 
-/** A new install, whose games all wait in a release made and signed here. */
-const newInstall = test.extend({
-  // Playwright wants the pattern, also with no fixture in it.
-  // eslint-disable-next-line no-empty-pattern
-  game: async ({}, use) => {
-    const folder = mkdtempSync(path(tmpdir(), 'couch-chaos-demo-'));
-    const published = fileURLToPath(new URL('../../dist-packages', import.meta.url));
-    const app = path(folder, 'app');
-    cpSync(path(published, 'content'), path(app, 'content'), { recursive: true });
-    const keys = generateKeyPairSync('rsa', {
-      modulusLength: 2048,
-      publicKeyEncoding: { type: 'spki', format: 'pem' },
-      privateKeyEncoding: { type: 'pkcs8', format: 'pem' },
-    });
-    const served = path(folder, 'served');
-    publish(published, served, 1, keys);
-    const folders = {
-      builtIn: app,
-      downloaded: { path: path(folder, 'store'), publicKey: keys.publicKey },
-    };
-    let game: Game;
-    const books = librarian(
-      {
-        url: 'https://updates.invalid/',
-        publicKey: keys.publicKey,
-        builtIn: app,
-        store: folders.downloaded.path,
-        // Slow enough to see the bar fill, and to cancel.
-        fetch: async (url: string, { signal }) =>
-          new Response(
-            trickle(readFileSync(path(served, url.slice(url.lastIndexOf('/') + 1))), signal),
-          ),
-        idle: () => game.host.status().playerCount === 0,
-      },
-      {
-        changed: (library) => game.host.setLibrary(library),
-        async installed() {
-          const settings = game.host.settings();
-          const { port } = game;
-          await game.close();
-          game = await openGame(folders, [port], { ...start(), settings });
-          game.host.setAddresses(['192.168.1.20']);
-        },
-      },
-    );
-    const start = () => ({
-      library: books.current(),
-      onRequest: (request: Parameters<typeof books.handle>[0]) => void books.handle(request),
-    });
-    game = await openGame(folders, [0], start());
-    game.host.setAddresses(['192.168.1.20']);
-    // The host is replaced after each install, so this follows the current one.
-    await use({
-      get port() {
-        return game.port;
-      },
-      get host() {
-        return game.host;
-      },
-      close: () => game.close(),
-    } as Game);
-    await game.close();
-    rmSync(folder, { recursive: true, force: true });
-  },
-});
-
 newInstall('downloads', async ({ screen }) => {
+  newInstall.setTimeout(5 * 60_000);
   await shared(screen);
   await expect(screen.getByTestId('no-game')).toBeVisible();
-  const remove = (name: string) => async () => {
-    const button = screen.getByRole('button', { name: `Remove ${name}` });
-    await button.click();
-    await expect(button).toHaveCount(0, { timeout: 30_000 });
-  };
+  const bar = screen.locator('dialog header').getByRole('progressbar');
 
   const film = new Film(screen);
   await film.start();
@@ -560,7 +488,10 @@ newInstall('downloads', async ({ screen }) => {
     () => screen.getByTestId('game').click(),
     () => press(screen, 'Check for game updates'),
     // The games still to be downloaded, grayed out, and one of them on its own.
-    () => screen.locator('.games .offer').first().scrollIntoViewIfNeeded(),
+    async () => {
+      await screen.locator('.games .offer').first().scrollIntoViewIfNeeded();
+      await still(screen, 'grayed-games');
+    },
     () => glide(screen, 1),
     async () => {
       const get = screen.getByRole('button', { name: /^Download Couch Court/ });
@@ -571,21 +502,47 @@ newInstall('downloads', async ({ screen }) => {
     // Download all, stopped partway: what has arrived stays.
     async () => {
       await screen.getByRole('button', { name: /^Download all/ }).click();
-      await expect(screen.getByRole('progressbar')).toBeVisible();
+      await expect(bar).toBeVisible();
       await wait(3200);
+      await still(screen, 'download-bar');
     },
     async () => {
       await press(screen, 'Cancel download');
       await expect(screen.getByRole('button', { name: /^Download all/ })).toBeEnabled({
         timeout: 30_000,
       });
+      await still(screen, 'two-groups');
     },
     async () => {
       await screen.getByRole('button', { name: /^Download all/ }).click();
       await expect(screen.locator('.games .pick')).toHaveCount(8, { timeout: 60_000 });
     },
-    remove('Couch Court'),
-    remove('I Saw Everything'),
+    // One game is removed, with a bar in the header, and the list stays where it is.
+    async () => {
+      const remove = screen.getByRole('button', { name: 'Remove Couch Court' });
+      await remove.scrollIntoViewIfNeeded();
+      await wait(1000);
+      await remove.click();
+      await wait(450);
+      await still(screen, 'removing');
+      await expect(bar).toHaveCount(0, { timeout: 30_000 });
+    },
+    () => glide(screen, -1),
+    // All of them: it asks first.
+    () => press(screen, 'Remove all'),
+    () => press(screen, 'Keep'),
+    async () => {
+      await press(screen, 'Remove all');
+      await still(screen, 'remove-all');
+    },
+    async () => {
+      await press(screen, 'Yes, remove all');
+      await expect(screen.locator('.games .offer')).toHaveCount(8, { timeout: 30_000 });
+    },
+    async () => {
+      await screen.getByRole('button', { name: /^Download all/ }).click();
+      await expect(screen.locator('.games .pick')).toHaveCount(8, { timeout: 60_000 });
+    },
     () => screen.getByRole('button', { name: 'Hands Off the Cake', exact: true }).click(),
     () => press(screen, 'Save'),
   );

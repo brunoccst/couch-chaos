@@ -1,6 +1,7 @@
 import type { ClientMessage, HostMessage } from '@couch-chaos/protocol';
 
-const FIRST_RETRY_MS = 500;
+// Soon the first time: a host that has installed or removed a game is back within a moment.
+const FIRST_RETRY_MS = 150;
 const LAST_RETRY_MS = 4000;
 
 export interface Connection {

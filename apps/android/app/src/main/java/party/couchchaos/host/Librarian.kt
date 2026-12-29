@@ -41,6 +41,7 @@ class Librarian(
                 .put("auto", updates.auto)
                 .put("state", state)
                 .put("appCheck", appCheck)
+                .put("removeAll", true)
                 .put("batch", batch ?: JSONObject.NULL)
                 .put("download", run?.current() ?: JSONObject.NULL)
                 .put("available", offered ?: updates.available())
@@ -77,6 +78,10 @@ class Librarian(
             "remove" ->
                 if (idle()) {
                     work("idle") { if (updates.remove(request.getString("game"))) Outcome.UPDATED else Outcome.FAILED }
+                }
+            "remove-all" ->
+                if (idle()) {
+                    work("idle") { if (updates.removeAll()) Outcome.UPDATED else Outcome.FAILED }
                 }
         }
     }

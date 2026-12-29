@@ -1,6 +1,6 @@
 /**
  * The place in the header of "Choose a game" that holds "Download all", or while anything
- * downloads, how far it has come and Cancel. Never both.
+ * downloads, how far it has come and Cancel. Never both. A removal takes the same place.
  */
 import type { Language } from '@couch-chaos/core';
 import { fill, type Messages } from '@couch-chaos/i18n';
@@ -14,6 +14,22 @@ export const megabytes = (bytes: number, language: Language) =>
     minimumFractionDigits: 1,
     maximumFractionDigits: 1,
   }).format(bytes / 1024 / 1024);
+
+/** A removal in the place of the downloads. How far it is cannot be told, and it is soon over. */
+export function Removing(props: { label: string }) {
+  return (
+    <div class="downloads">
+      <div class="fetched">
+        <p>
+          <span class="what">{props.label}</span>
+        </p>
+        <div class="bar removing" role="progressbar" aria-label={props.label}>
+          <div />
+        </div>
+      </div>
+    </div>
+  );
+}
 
 export function Downloads(props: {
   view: ScreenView;
