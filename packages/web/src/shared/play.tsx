@@ -42,7 +42,7 @@ export function DoneList({ view, done }: { view: ScreenView; done: readonly Play
         .filter((player) => done.includes(player.id))
         .map((player) => (
           <li key={player.id}>
-            <Cushion seat={player.seat} mood="done" class="small-cushion" />
+            <Cushion seat={player.seat} bot={player.bot} mood="done" class="small-cushion" />
             <span class="name">{player.name} ✓</span>
           </li>
         ))}

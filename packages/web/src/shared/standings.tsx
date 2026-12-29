@@ -21,6 +21,7 @@ export function Standings({ view, ranking = false }: { view: ScreenView; ranking
         <li key={standing.id} value={standing.rank}>
           <Cushion
             seat={standing.seat}
+            bot={standing.bot}
             mood={mood(standing.rank, ranking ? view.standings.length : 0)}
             class="tiny"
           />{' '}

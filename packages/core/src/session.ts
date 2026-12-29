@@ -1,10 +1,12 @@
 import type { Effect, GameContext, GameEvent, GameModule } from './game.ts';
 import type { Language } from './language.ts';
 import {
+  addBot,
   claim,
   findByToken,
   join,
   MIN_PLAYERS,
+  people,
   setConnected,
   type JoinResult,
   type Player,
@@ -13,6 +15,9 @@ import {
 
 export const ROUND_CHOICES = [3, 5, 7] as const;
 export const DEFAULT_ROUNDS = 5;
+/** How long into a stage the first bot acts, and how long after it each further one. */
+export const BOT_FIRST_MS = { from: 1500, to: 3000 };
+export const BOT_NEXT_MS = { from: 300, to: 900 };
 
 export type Phase = 'lobby' | 'intro' | 'playing' | 'final';
 /** Why the clock is stopped. */
@@ -29,6 +34,7 @@ export interface Standing {
   id: PlayerId;
   name: string;
   seat: number;
+  bot?: true;
   score: number;
   /** 1 is first. Tied players share a rank. */
   rank: number;
@@ -72,6 +78,11 @@ export class Session<State, Command, ScreenGame, PlayerGame> {
   private pausedRemainingMs = 0;
   /** The games whose introduction has been shown. */
   private readonly shownIntros = new Set<string>();
+  // The bots' clock. It is not saved: after a reload it starts afresh.
+  /** When the next bot acts, or null while none has anything to do. */
+  private botAt: number | null = null;
+  /** Bots whose move was ignored. They are left alone until the next stage. */
+  private readonly stuckBots = new Set<PlayerId>();
 
   private module: GameModule<State, Command, ScreenGame, PlayerGame>;
   private readonly ports: SessionPorts;
@@ -123,6 +134,7 @@ export class Session<State, Command, ScreenGame, PlayerGame> {
     this.pausedRemainingMs = saved.pausedRemainingMs;
     this.shownIntros.clear();
     for (const id of saved.shownIntros) this.shownIntros.add(id);
+    this.restartBots();
   }
 
   // Players
@@ -131,9 +143,19 @@ export class Session<State, Command, ScreenGame, PlayerGame> {
     const result = join(this.players, name, () => this.ports.newSecret());
     if (result.ok) {
       this.players = result.players;
+      if (result.dropped !== undefined) this.forget(result.dropped);
       this.rosterChanged();
     }
     return result;
+  }
+
+  /** In the lobby only. */
+  addBot(): boolean {
+    if (this.phase !== 'lobby') return false;
+    const result = addBot(this.players, () => this.ports.newSecret());
+    if (!result) return false;
+    this.players = result.players;
+    return true;
   }
 
   claim(name: string): Player | null {
@@ -156,8 +178,7 @@ export class Session<State, Command, ScreenGame, PlayerGame> {
   remove(id: PlayerId): boolean {
     if (!this.players.some((player) => player.id === id)) return false;
     this.players = this.players.filter((player) => player.id !== id);
-    this.scores.delete(id);
-    this.ready.delete(id);
+    this.forget(id);
     this.rosterChanged();
     return true;
   }
@@ -191,8 +212,11 @@ export class Session<State, Command, ScreenGame, PlayerGame> {
     return true;
   }
 
+  /** Enough players, at least one of them a person, and a game that knows the bots there. */
   canStart(): boolean {
-    return this.players.filter((player) => player.connected).length >= MIN_PLAYERS;
+    const connected = this.players.filter((player) => player.connected);
+    if (connected.length < MIN_PLAYERS || !connected.some((player) => !player.bot)) return false;
+    return this.module.botMove !== undefined || !this.players.some((player) => player.bot);
   }
 
   /** From the lobby. The introduction is shown once, until the host app closes. */
@@ -280,12 +304,14 @@ export class Session<State, Command, ScreenGame, PlayerGame> {
 
   /** When wake() should next be called, or null. */
   wakeAt(): number | null {
-    return this.pause === null && this.timer ? this.timer.endsAt : null;
+    if (this.pause !== null || !this.timer) return null;
+    return Math.min(this.timer.endsAt, this.botAt ?? this.timer.endsAt);
   }
 
   wake(): boolean {
     const due = this.wakeAt();
     if (due === null || this.ports.now() < due) return false;
+    if (this.ports.now() < this.timer!.endsAt) return this.moveBot();
     this.timer = null;
     if (this.phase === 'intro') {
       if (this.introStep + 1 < this.module.introSteps.length) {
@@ -308,10 +334,11 @@ export class Session<State, Command, ScreenGame, PlayerGame> {
   }
 
   standings(): Standing[] {
-    const standings = this.players.map(({ id, name, seat }) => ({
+    const standings = this.players.map(({ id, name, seat, bot }) => ({
       id,
       name,
       seat,
+      ...(bot && { bot }),
       score: this.scores.get(id) ?? 0,
       rank: 0,
     }));
@@ -373,6 +400,8 @@ export class Session<State, Command, ScreenGame, PlayerGame> {
     const step = this.module.handle(this.game, event, this.context());
     this.game = step.state;
     this.apply(step.effects);
+    // What someone did may give a bot something to do.
+    if (event.type === 'command' && !step.quiet) this.wakeBots();
     return this.turn !== before || !step.quiet;
   }
 
@@ -394,6 +423,7 @@ export class Session<State, Command, ScreenGame, PlayerGame> {
   private startClock(durationMs: number): void {
     this.turn += 1;
     this.timer = { endsAt: this.ports.now() + durationMs, durationMs };
+    this.restartBots();
   }
 
   private stopClock(reason: Pause): void {
@@ -406,13 +436,64 @@ export class Session<State, Command, ScreenGame, PlayerGame> {
   private restartClock(): void {
     this.pause = null;
     if (this.timer) this.timer.endsAt = this.ports.now() + this.pausedRemainingMs;
+    this.restartBots();
     this.rosterChanged();
   }
 
+  /** Bots have nothing to read. */
   private startIfEveryoneReady(): void {
     if (this.phase !== 'intro' || this.pause) return;
-    const connected = this.players.filter((player) => player.connected);
+    const connected = people(this.players).filter((player) => player.connected);
     if (connected.every((player) => this.ready.has(player.id))) this.startGame();
+  }
+
+  private forget(id: PlayerId): void {
+    this.scores.delete(id);
+    this.ready.delete(id);
+  }
+
+  /** A moment from now, at random within the range. */
+  private soon({ from, to }: { from: number; to: number }): number {
+    return this.ports.now() + from + Math.floor(this.ports.random() * (to - from));
+  }
+
+  private hasBots(): boolean {
+    return this.players.some((player) => player.bot);
+  }
+
+  /** For a new stage, and when the clock runs again. */
+  private restartBots(): void {
+    this.stuckBots.clear();
+    this.botAt = this.hasBots() ? this.soon(BOT_FIRST_MS) : null;
+  }
+
+  private wakeBots(): void {
+    if (this.botAt === null && this.hasBots()) this.botAt = this.soon(BOT_NEXT_MS);
+  }
+
+  /** Lets the first bot that has something to do, do it. */
+  private moveBot(): boolean {
+    this.botAt = null;
+    if (this.phase !== 'playing' || this.game === null || !this.module.botMove) return false;
+    for (const bot of this.players) {
+      if (!bot.bot || this.stuckBots.has(bot.id)) continue;
+      const commands = this.module.botMove(this.game, bot.id, this.context());
+      if (commands.length === 0) continue;
+      const stage = this.turn;
+      const before = this.game;
+      let changed = false;
+      for (const command of commands) {
+        // A command may end the stage, and the rest were meant for it.
+        if (this.turn !== stage) break;
+        changed = this.dispatch({ type: 'command', playerId: bot.id, command }) || changed;
+      }
+      if (this.turn === stage) {
+        if (this.game === before) this.stuckBots.add(bot.id);
+        this.botAt = this.soon(BOT_NEXT_MS);
+      }
+      return changed;
+    }
+    return false;
   }
 
   private rosterChanged(): void {

@@ -61,7 +61,8 @@ describe('answer ideas', () => {
         expectIdeas([...ideas[language], ...general[language]], 52, 100, `${id} ${language}`);
       }
     }
-  });
+    // It compares some 180,000 pairs, which takes a slow runner more than the usual 5 seconds.
+  }, 30_000);
 });
 
 describe('the drawing prompts', () => {

@@ -181,6 +181,47 @@ async function steps(...actions: (() => Promise<unknown>)[]): Promise<void> {
   }
 }
 
+test.describe(() => {
+  // Not one of the games that the showcase starts with.
+  test.use({ laterGame: 'hands-off-the-cake' });
+
+  test('bot-players', async ({ screen, openPhone }) => {
+    await shared(screen);
+    const [ana] = await seat(openPhone, ['Ana']);
+    const tap = () => ana!.locator('.choices button').first().click();
+
+    const film = new Film(screen, ana!);
+    await film.start();
+    await steps(
+      // One person fills the table from the shared screen and from the remote.
+      () => press(screen, 'Add bot'),
+      () => press(screen, 'Add bot'),
+      () => ana!.getByRole('button', { name: /Add bot/ }).click(),
+      () => press(screen, 'Remove Bot Zipper'),
+      () => press(screen, 'Add bot'),
+      // Start is off until a game that knows bots is chosen.
+      () => screen.getByTestId('game').click(),
+      () => screen.getByRole('button', { name: 'Hands Off the Cake', exact: true }).click(),
+      () => press(screen, 'Save'),
+      () => press(screen, 'Start'),
+      () => press(ana!, 'Got it'),
+      async () => {
+        await tap();
+        await expect(screen.getByTestId('announced')).toContainText('Bot Zipper wants: ', {
+          timeout: 15_000,
+        });
+      },
+      () => press(screen, 'Skip'),
+      async () => {
+        await tap();
+        await expect(ana!.getByTestId('craving')).toHaveCount(0, { timeout: 15_000 });
+      },
+    );
+    await wait(5000);
+    console.log(await film.save(`${media}/bot-players`));
+  });
+});
+
 test('choose-game', async ({ screen, openPhone }) => {
   await shared(screen);
   // Ana joins first and holds the remote, so their phone shows the choice too.

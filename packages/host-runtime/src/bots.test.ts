@@ -1,0 +1,247 @@
+/** One person and some bots, through the shared host, on a clock under the test's control. */
+import { readFileSync } from 'node:fs';
+import { definition as cake } from '@couch-chaos/hands-off-the-cake/definition';
+import { LANGUAGES, seeded, type GameDefinition, type Language } from '@couch-chaos/core';
+import { definition as parade } from '../../games/i-saw-everything/src/definition.ts';
+import { definition as facts } from '../../games/suspiciously-true/src/definition.ts';
+import type { ClientMessage, HostMessage, PlayerView, ScreenView } from '@couch-chaos/protocol';
+import { describe, expect, it } from 'vitest';
+import { createHost, type HostedGame } from './index.ts';
+
+const content = (path: string) =>
+  readFileSync(new URL(`../../../content/${path}`, import.meta.url), 'utf8');
+const load = (definition: GameDefinition, file: string) =>
+  definition.create(content(`${definition.id}/${file}`)).module;
+
+type Without<T> = T extends unknown ? Omit<T, 'id'> : never;
+
+function setUp(module: HostedGame['module'], language: Language = 'en') {
+  let secrets = 0;
+  let command = 0;
+  let now = 0;
+  let due: number | null = null;
+  const inbox = new Map<string, HostMessage[]>();
+  const host = createHost(
+    {
+      port: 8321,
+      newSecret: () => `secret-${(secrets += 1)}-${(secrets * 7919) % 104729}`,
+      send: (id, message) => inbox.get(id)!.push(message),
+      close: () => {},
+      now: () => now,
+      wakeAt: (time) => (due = time),
+    },
+    { games: [{ module }], settings: { language } },
+  );
+  const open = (id: string, local = false) => {
+    inbox.set(id, []);
+    host.connect(id, { local });
+  };
+  const send = (from: string, message: Without<Exclude<ClientMessage, { type: 'watch' }>>) =>
+    host.receive(from, JSON.stringify({ ...message, id: `c${(command += 1)}` }));
+  const join = (name: string) => {
+    open(name);
+    send(name, { type: 'join', name });
+  };
+  const screen = (): ScreenView =>
+    inbox
+      .get('screen')!
+      .filter((message) => message.type === 'screen-view')
+      .at(-1)!.view;
+  const phone = (name: string): PlayerView =>
+    inbox
+      .get(name)!
+      .filter((message) => message.type === 'player-view')
+      .at(-1)!.view;
+  const bots = (count: number) => {
+    for (let i = 0; i < count; i += 1) send('screen', { type: 'add-bot' });
+  };
+  /** Runs the next timer. Returns how many milliseconds passed. */
+  const pass = () => {
+    expect(due, 'a timer is running').not.toBeNull();
+    const before = now;
+    now = due!;
+    due = null;
+    host.wake();
+    return now - before;
+  };
+
+  open('screen', true);
+  host.receive('screen', JSON.stringify({ type: 'watch' }));
+
+  return { host, send, join, open, screen, phone, bots, pass, time: () => now, due: () => due };
+}
+
+const games = {
+  'hands-off-the-cake': () => load(cake, 'treats.json'),
+  'i-saw-everything': () => load(parade, 'parade.json'),
+  'suspiciously-true': () => load(facts, 'facts.json'),
+};
+
+describe.each(Object.entries(games))('%s with bots', (_, module) => {
+  it.each(LANGUAGES.flatMap((language) => [2, 7].map((count) => ({ language, count }))))(
+    'plays to the end with one person and $count bots in $language',
+    ({ language, count }) => {
+      const { join, bots, send, screen, pass } = setUp(module(), language);
+      join('Ana');
+      bots(count);
+      send('screen', { type: 'start' });
+      for (let step = 0; step < 3000 && screen().phase !== 'final'; step += 1) pass();
+      expect(screen().phase).toBe('final');
+      expect(screen().standings).toHaveLength(count + 1);
+      expect(screen().standings.some((standing) => standing.bot && standing.score > 0)).toBe(true);
+    },
+  );
+});
+
+describe('bots in the lobby', () => {
+  const lobby = () => setUp(games['hands-off-the-cake']());
+
+  it('need a person before the game can start', () => {
+    const { bots, screen, join, send } = lobby();
+    bots(3);
+    expect(screen().players.map((player) => player.name)).toEqual([
+      'Bot Crumb',
+      'Bot Button',
+      'Bot Zipper',
+    ]);
+    expect(screen().canStart).toBe(false);
+    expect(screen().remote).toBeNull();
+    join('Ana');
+    expect(screen().canStart).toBe(true);
+    send('screen', { type: 'start' });
+    expect(screen().phase).toBe('intro');
+    // Only the person has to say "Got it".
+    send('Ana', { type: 'ready' });
+    expect(screen().phase).toBe('playing');
+  });
+
+  it('never hold the remote, which can add them', () => {
+    const { bots, screen, join, send, phone } = lobby();
+    bots(1);
+    join('Ana');
+    expect(screen().remote).toBe(phone('Ana').playerId);
+    send('Ana', { type: 'add-bot' });
+    expect(screen().players).toHaveLength(3);
+    const bot = screen().players[0]!;
+    send('Ana', { type: 'pass-remote', playerId: bot.id });
+    expect(screen().remote).toBe(phone('Ana').playerId);
+    send('Ana', { type: 'remove-player', playerId: bot.id });
+    expect(screen().players).toHaveLength(2);
+  });
+
+  it('stop at seven, and the newest makes room for a person', () => {
+    const { bots, screen, join, host } = lobby();
+    join('Ana');
+    bots(9);
+    expect(screen().players).toHaveLength(8);
+    join('Ben');
+    expect(screen().players.map((player) => player.name)).toContain('Ben');
+    expect(screen().players.map((player) => player.name)).not.toContain('Bot Thimble');
+    expect(screen().players).not.toContainEqual(expect.objectContaining({ name: 'Bot Patch' }));
+    // Bots are nobody to the closing question and to downloads.
+    expect(host.status().playerCount).toBe(2);
+  });
+
+  it('keep their names', () => {
+    const { bots, open, send, host, screen } = lobby();
+    bots(1);
+    open('x');
+    send('x', { type: 'claim', name: 'Bot Crumb' });
+    send('x', { type: 'rejoin', token: '' });
+    expect(screen().players).toHaveLength(1);
+    expect(host.status().playerCount).toBe(0);
+  });
+
+  it('cannot start a game that does not know them', () => {
+    const module = games['hands-off-the-cake']();
+    const old = { ...module };
+    delete old.botMove;
+    const { bots, screen, join } = setUp(old);
+    join('Ana');
+    bots(2);
+    expect(screen().canStart).toBe(false);
+    expect(screen().games[0]!.bots).toBe(false);
+  });
+});
+
+describe('the bots’ clock', () => {
+  const playing = () => {
+    const setup = setUp(games['hands-off-the-cake']());
+    setup.join('Ana');
+    setup.bots(7);
+    setup.send('screen', { type: 'start' });
+    setup.send('screen', { type: 'skip', turn: setup.screen().turn });
+    expect(setup.screen().phase).toBe('playing');
+    return setup;
+  };
+  const done = (screen: () => ScreenView) => (screen().game as { done: string[] }).done.length;
+
+  it('lets them act one after another, all within about eight seconds', () => {
+    const { screen, pass, time } = playing();
+    const start = time();
+    const waits = [];
+    while (done(screen) < 7) waits.push(pass());
+    expect(waits).toHaveLength(7);
+    expect(waits[0]).toBeGreaterThanOrEqual(1500);
+    expect(waits[0]).toBeLessThan(3000);
+    for (const wait of waits.slice(1)) {
+      expect(wait).toBeGreaterThanOrEqual(300);
+      expect(wait).toBeLessThan(900);
+    }
+    expect(time() - start).toBeLessThan(8500);
+  });
+
+  it('stops while the game is paused', () => {
+    const { send, screen, due } = playing();
+    send('screen', { type: 'pause' });
+    expect(due()).toBeNull();
+    send('screen', { type: 'resume' });
+    expect(due()).not.toBeNull();
+    expect(done(screen)).toBe(0);
+  });
+
+  it('pauses the game when every person is gone', () => {
+    const { host, screen, due } = playing();
+    host.disconnect('Ana');
+    expect(screen().pause).toBe('too-few');
+    expect(due()).not.toBe(0);
+    expect(done(screen)).toBe(0);
+  });
+
+  it('carries on after the host is reloaded', () => {
+    const first = playing();
+    first.pass();
+    const saved = first.host.snapshot();
+    const second = setUp(games['hands-off-the-cake']());
+    second.host.restore(saved);
+    expect(second.due()).not.toBeNull();
+  });
+});
+
+describe('fairness', () => {
+  /** How often a bot chooses the true answer, over many tries. */
+  const share = (module: HostedGame['module'], state: unknown, truth: string) => {
+    const random = seeded(() => 0.42);
+    const context = { players: [], rounds: 1, language: 'en' as const, paused: false, random };
+    let right = 0;
+    for (let i = 0; i < 4000; i += 1) {
+      const [command] = module.botMove!(state, 'bot', context) as Record<string, string>[];
+      if ((command!['answer'] ?? command!['cardId']) === truth) right += 1;
+    }
+    return right / 4000;
+  };
+  const state = { participants: ['bot'], picks: {}, turn: 1, question: 0 };
+
+  it('lets a bot remember the parade about six times in ten', () => {
+    const questions = [{ truth: 't', answers: ['a', 't', 'b', 'c'] }];
+    const asked = { ...state, stage: 'answer', witness: 'other', questions };
+    expect(share(games['i-saw-everything'](), asked, 't')).toBeCloseTo(0.6, 1);
+  });
+
+  it('lets a bot find a fact only by chance', () => {
+    const card = (id: string, authors: string[] = []) => ({ id, authors });
+    const cards = [card('a'), card('truth'), card('b'), card('c'), card('own', ['bot'])];
+    const guessing = { ...state, stage: 'guess', cards };
+    expect(share(games['suspiciously-true'](), guessing, 'truth')).toBeCloseTo(0.25, 1);
+  });
+});

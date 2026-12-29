@@ -20,20 +20,26 @@ import { ballotBoxSvg } from './art/stage.ts';
  * How an author takes the result. Both gags end on a held drawing, which is all that shows
  * when movement is turned off.
  */
-function Reaction(props: { seat: number; votes: number; winner: boolean; noVotes: string }) {
+function Reaction(props: {
+  seat: number;
+  bot?: boolean | undefined;
+  votes: number;
+  winner: boolean;
+  noVotes: string;
+}) {
   if (props.winner) {
     return (
       <span class="gag gag-winner">
         <span class="burst" />
-        <Cushion seat={props.seat} mood="cheer" />
+        <Cushion seat={props.seat} bot={props.bot} mood="cheer" />
       </span>
     );
   }
   if (props.votes === 0) {
     return (
       <span class="gag gag-flattened">
-        <Cushion seat={props.seat} mood="dizzy" class="after" />
-        <Cushion seat={props.seat} mood="flat" class="squashed" />
+        <Cushion seat={props.seat} bot={props.bot} mood="dizzy" class="after" />
+        <Cushion seat={props.seat} bot={props.bot} mood="flat" class="squashed" />
         <span class="slab" aria-hidden="true">
           {props.noVotes}
         </span>
@@ -42,7 +48,7 @@ function Reaction(props: { seat: number; votes: number; winner: boolean; noVotes
   }
   return (
     <span class="gag">
-      <Cushion seat={props.seat} />
+      <Cushion seat={props.seat} bot={props.bot} />
     </span>
   );
 }
@@ -61,7 +67,7 @@ function Points({ template, value }: { template: string; value: number }) {
 
 function Cards({ view, game }: { view: ScreenView; game: ScreenGame }) {
   const text = TEXTS[view.language];
-  const seatOf = (id: string) => view.players.find((player) => player.id === id)?.seat;
+  const playerOf = (id: string) => view.players.find((player) => player.id === id);
   if (game.cards.length === 0) return <p>{text.noAnswers}</p>;
   return (
     <ul class={cardsClass(game.cards.length)} data-testid="cards">
@@ -70,9 +76,10 @@ function Cards({ view, game }: { view: ScreenView; game: ScreenGame }) {
           <p class="answer">{card.text}</p>
           {card.result && (
             <p class="result">
-              {seatOf(card.result.playerId) !== undefined && (
+              {playerOf(card.result.playerId) && (
                 <Reaction
-                  seat={seatOf(card.result.playerId)!}
+                  seat={playerOf(card.result.playerId)!.seat}
+                  bot={playerOf(card.result.playerId)!.bot}
                   votes={card.result.votes}
                   winner={card.result.winner}
                   noVotes={fill(text.votes, { votes: '0' })}

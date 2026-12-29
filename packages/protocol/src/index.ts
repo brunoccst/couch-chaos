@@ -27,6 +27,8 @@ export type ClientMessage =
   /** `turn` is the stage the sender saw, so that one press skips one stage. */
   | { type: 'skip'; id: string; turn: number }
   | { type: 'remove-player'; id: string; playerId: PlayerId }
+  /** Fills the next free seat with a bot. Only in the lobby. */
+  | { type: 'add-bot'; id: string }
   /** Only the host device itself may give another screen the controls. */
   | { type: 'allow-screen'; id: string; code: string; allowed: boolean }
   /** Hands the remote to another player. */
@@ -130,6 +132,8 @@ export interface InstalledGame {
   removable: boolean;
   /** Where the pages load this game's screens from. */
   path?: string;
+  /** Whether bots can play it. */
+  bots: boolean;
 }
 
 export interface Clock {
@@ -188,6 +192,7 @@ export interface ScreenPlayer {
   name: string;
   seat: number;
   connected: boolean;
+  bot?: true;
 }
 
 export interface ScreenView extends SessionView {
@@ -291,6 +296,7 @@ export function parseClientMessage(raw: string): ClientMessage | null {
     case 'play-again':
     case 'to-lobby':
     case 'ready':
+    case 'add-bot':
       return { type, id };
     case 'allow-screen':
       return isText(code, MAX_ID_LENGTH) && typeof allowed === 'boolean'

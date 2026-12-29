@@ -2,8 +2,8 @@
  * The controls of the player who holds the remote: a panel in the lobby and on the final
  * scoreboard, and during a game one small button that opens them from the bottom.
  */
-import type { Language } from '@couch-chaos/core';
-import type { Messages } from '@couch-chaos/i18n';
+import { MAX_PLAYERS, type Language } from '@couch-chaos/core';
+import { fill, type Messages } from '@couch-chaos/i18n';
 import type { ClientMessage, PlayerView, RemoteView } from '@couch-chaos/protocol';
 import type { ComponentChildren } from 'preact';
 import { useLayoutEffect, useRef, useState } from 'preact/hooks';
@@ -13,6 +13,7 @@ import { GameIcon } from '../lobby/game-icon.tsx';
 import { GameName } from '../lobby/names.tsx';
 import { ConfirmButton } from '../screen-game.tsx';
 import { RemoteIcon } from '../shared/remote-icon.tsx';
+import { startHint } from '../start-hint.ts';
 import { GamesCard, PlayersCard, SettingsCard } from './cards.tsx';
 import './remote.css';
 
@@ -41,6 +42,7 @@ export function Remote(props: RemoteProps) {
   const press = (type: Press) => () => send({ type, id: newCommandId() });
   const { screen } = remote;
   const selected = remote.games.find(({ id }) => id === remote.selectedGame);
+  const bots = remote.players.filter((player) => player.bot).length;
 
   const muteButton = screen && (
     <button
@@ -121,6 +123,17 @@ export function Remote(props: RemoteProps) {
           onClick={press('start')}
         >
           {text.start}
+        </button>
+        {!remote.canStart && remote.players.some((player) => player.bot) && (
+          <p class="small">{startHint(remote.players, selected, text)}</p>
+        )}
+        <button
+          type="button"
+          class="plain"
+          disabled={!online || remote.players.length >= MAX_PLAYERS}
+          onClick={() => send({ type: 'add-bot', id: newCommandId() })}
+        >
+          {bots > 0 ? fill(text.addBotCount, { count: String(bots) }) : `+ ${text.addBot}`}
         </button>
         <div class="remote-grid">
           {settingsButton}

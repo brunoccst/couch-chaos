@@ -390,6 +390,8 @@ export function castSvg(
   expression: Expression = 'idle',
   id = `cast-${seat}-${expression}`,
   frame: 'full' | 'close' = 'full',
+  /** A bot wears two antennas, which move with every pose. */
+  bot = false,
 ): string {
   const who = character(seat);
   const pose = POSES[expression];
@@ -495,6 +497,7 @@ export function castSvg(
     `<svg xmlns="http://www.w3.org/2000/svg" viewBox="${frame === 'close' ? CLOSE_VIEW_BOX : CAST_VIEW_BOX}" role="img" aria-label="${who.name}">` +
     shadow +
     `<g class="character">` +
+    (bot ? antennas(posed) : '') +
     tassels +
     `<g class="legs">${leg(0)}${leg(1)}</g>` +
     (inFront('left') ? '' : left) +
@@ -506,6 +509,26 @@ export function castSvg(
     '</g>' +
     extras(expression) +
     '</svg>'
+  );
+}
+
+/** Two stalks from behind the head, each with a yellow bulb. */
+function antennas(posed: (point: Point) => Point): string {
+  return (
+    '<g class="antennas">' +
+    [-1, 1]
+      .map((side) => {
+        const [x, y] = posed([100 + side * 20, 90]);
+        const [tx, ty] = posed([100 + side * 42, -14]);
+        const stalk = `M${x} ${y}L${tx} ${ty}`;
+        return (
+          line(stalk, INK, 15) +
+          line(stalk, '#c9d3dc', 6) +
+          `<circle cx="${tx}" cy="${ty - 6}" r="14" fill="#ffd23e" stroke="${INK}" stroke-width="6"/>`
+        );
+      })
+      .join('') +
+    '</g>'
   );
 }
 

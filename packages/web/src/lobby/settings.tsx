@@ -177,7 +177,8 @@ function AppUpdates({
 }) {
   const library = view.library!;
   const { app } = library;
-  const empty = view.players.length === 0;
+  // Bots do not count: nothing of theirs is lost.
+  const empty = view.players.every((player) => player.bot);
   // An app from before the app's own check only knows the check for everything.
   const own = library.appCheck !== undefined;
   const state = own ? library.appCheck! : library.state;

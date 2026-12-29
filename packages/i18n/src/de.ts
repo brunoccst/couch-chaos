@@ -40,6 +40,11 @@ export const de: Messages = {
   // Game, shared screen
   start: 'Starten',
   needPlayers: 'Es braucht mindestens {min} Spieler.',
+  needPerson: 'Mindestens eine Person muss mitspielen.',
+  noBots: 'Dieses Spiel geht noch nicht mit Bots.',
+  addBot: 'Bot dazuholen',
+  addBotCount: '+ Bot dazuholen ({count} im Spiel)',
+  removeBot: '{name} entfernen',
   rounds: 'Runden',
   howToPlay: 'So wird gespielt',
   closeHelp: 'Schließen',
