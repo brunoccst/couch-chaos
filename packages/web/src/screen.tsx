@@ -32,9 +32,24 @@ declare global {
   }
 }
 
+/** A host that restarts for a moment is not worth a word. */
+const LOST_AFTER_MS = 2000;
+
+/** True once the connection has been gone for a while. */
+function useLost(online: boolean): boolean {
+  const [lost, setLost] = useState(false);
+  useEffect(() => {
+    if (online) return setLost(false);
+    const timer = window.setTimeout(() => setLost(true), LOST_AFTER_MS);
+    return () => window.clearTimeout(timer);
+  }, [online]);
+  return lost;
+}
+
 function Screen() {
   const [view, setView] = useState<ScreenView | null>(null);
   const [online, setOnline] = useState(false);
+  const lost = useLost(online);
   const connection = useRef<Connection | null>(null);
   const language = view?.language ?? pickLanguage(navigator.languages);
   const text = MESSAGES[language];
@@ -86,7 +101,7 @@ function Screen() {
     return (
       <main class="screen stage" {...gameLook(game)}>
         <Backdrop svg={game.backdrop()} />
-        {!online && <p role="status">{text.reconnecting}</p>}
+        {lost && <p role="status">{text.reconnecting}</p>}
         <ViewOnly view={view} text={text} />
         <Game
           view={view}
@@ -107,7 +122,7 @@ function Screen() {
       view={view}
       text={text}
       game={game}
-      online={online}
+      online={!lost}
       send={send}
       sound={sound}
       motion={motion}

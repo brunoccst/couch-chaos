@@ -21,12 +21,15 @@ export const test = base.extend<{
   laterGame: string | null;
   /** Start with no game installed, as a new app does. */
   noGames: boolean;
+  /** The host restarts during the test, so that a screen may find nobody there for a moment. */
+  restarts: boolean;
   game: Game;
   screen: Page;
   openPhone: (locale?: string) => Promise<Page>;
 }>({
   laterGame: [null, { option: true }],
   noGames: [false, { option: true }],
+  restarts: [false, { option: true }],
 
   game: async ({ laterGame, noGames }, use) => {
     let folder = builtIn;
@@ -47,7 +50,7 @@ export const test = base.extend<{
     if (folder !== builtIn) rmSync(folder, { recursive: true, force: true });
   },
 
-  context: async ({ context, game }, use) => {
+  context: async ({ context, game, restarts }, use) => {
     const outside: string[] = [];
     const watch = (url: string) => {
       const { protocol, host } = new URL(url);
@@ -58,7 +61,9 @@ export const test = base.extend<{
     context.on('page', (page) => page.on('websocket', (socket) => watch(socket.url())));
     // Includes anything the content security policy blocks.
     context.on('console', (message) => {
-      if (message.type() === 'error') errors.push(message.text());
+      if (message.type() !== 'error') return;
+      if (restarts && message.text().includes('ERR_CONNECTION_REFUSED')) return;
+      errors.push(message.text());
     });
     await use(context);
     expect(errors, 'errors in the page').toEqual([]);

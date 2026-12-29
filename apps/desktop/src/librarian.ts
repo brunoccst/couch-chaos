@@ -9,6 +9,7 @@ import {
   downloadApp,
   installAll,
   installGame,
+  removeAllGames,
   removeGame,
   restorable,
   Run,
@@ -52,6 +53,7 @@ export function librarian(
       auto: autoUpdates(settings.store),
       state,
       appCheck,
+      removeAll: true,
       batch,
       download: run?.current() ?? null,
       available: offered ?? availableGames(settings),
@@ -172,6 +174,11 @@ export function librarian(
           if (!settings.idle()) return;
           return work('idle', () =>
             Promise.resolve(removeGame(settings, request.game) ? 'updated' : 'failed'),
+          );
+        case 'remove-all':
+          if (!settings.idle()) return;
+          return work('idle', () =>
+            Promise.resolve(removeAllGames(settings) ? 'updated' : 'failed'),
           );
       }
     },

@@ -519,6 +519,18 @@ class Updates(private val context: Context, private val idle: () -> Boolean) {
         return true
     }
 
+    /**
+     * Removes every downloaded game at once, so that the server restarts only once. Games that
+     * came with the app stay. True if any was removed.
+     */
+    fun removeAll(): Boolean {
+        var removed = false
+        for (id in installed().map { it.id }.toSet()) removed = remove(id) || removed
+        // Nothing is to come back by itself either.
+        if (state().has("restore")) remember("restore", JSONArray())
+        return removed
+    }
+
     /** The published games that are not installed, as the last list had them. */
     fun available(): JSONArray {
         val list =
