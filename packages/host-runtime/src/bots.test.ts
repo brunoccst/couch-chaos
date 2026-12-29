@@ -1,5 +1,6 @@
 /** One person and some bots, through the shared host, on a clock under the test's control. */
 import { readFileSync } from 'node:fs';
+import { definition as answers } from '@couch-chaos/bad-answers/definition';
 import { definition as cake } from '@couch-chaos/hands-off-the-cake/definition';
 import { LANGUAGES, seeded, type GameDefinition, type Language } from '@couch-chaos/core';
 import { definition as parade } from '../../games/i-saw-everything/src/definition.ts';
@@ -10,8 +11,7 @@ import { createHost, type HostedGame } from './index.ts';
 
 const content = (path: string) =>
   readFileSync(new URL(`../../../content/${path}`, import.meta.url), 'utf8');
-const load = (definition: GameDefinition, file: string) =>
-  definition.create(content(`${definition.id}/${file}`)).module;
+const load = (definition: GameDefinition, path: string) => definition.create(content(path)).module;
 
 type Without<T> = T extends unknown ? Omit<T, 'id'> : never;
 
@@ -72,9 +72,10 @@ function setUp(module: HostedGame['module'], language: Language = 'en') {
 }
 
 const games = {
-  'hands-off-the-cake': () => load(cake, 'treats.json'),
-  'i-saw-everything': () => load(parade, 'parade.json'),
-  'suspiciously-true': () => load(facts, 'facts.json'),
+  'bad-answers': () => load(answers, 'prompts.json'),
+  'hands-off-the-cake': () => load(cake, 'hands-off-the-cake/treats.json'),
+  'i-saw-everything': () => load(parade, 'i-saw-everything/parade.json'),
+  'suspiciously-true': () => load(facts, 'suspiciously-true/facts.json'),
 };
 
 describe.each(Object.entries(games))('%s with bots', (_, module) => {
@@ -243,5 +244,24 @@ describe('fairness', () => {
     const cards = [card('a'), card('truth'), card('b'), card('c'), card('own', ['bot'])];
     const guessing = { ...state, stage: 'guess', cards };
     expect(share(games['suspiciously-true'](), guessing, 'truth')).toBeCloseTo(0.25, 1);
+  });
+});
+
+describe('a bot’s answer in Bad Answers Only', () => {
+  it('is in the screen’s language, and never one that a person is offered', () => {
+    const { join, bots, send, screen, phone, pass } = setUp(games['bad-answers'](), 'de');
+    join('Ana');
+    bots(7);
+    send('screen', { type: 'start' });
+    send('screen', { type: 'skip', turn: screen().turn });
+    const game = () => screen().game as { stage: string; cards: { text: string }[] };
+    while (game().stage !== 'answer') pass();
+    const offered = (phone('Ana').game as { ideas: { de: string }[] }).ideas;
+    expect(offered.length).toBeGreaterThan(0);
+    // Ana writes nothing, so every card is a bot's.
+    while (game().stage !== 'vote') pass();
+    const written = game().cards.map((card) => card.text);
+    expect(new Set(written).size).toBe(7);
+    for (const idea of offered) expect(written).not.toContain(idea.de);
   });
 });

@@ -64,9 +64,9 @@ Press the button beside **Selected game**, pick one and save.
 
 **Add bot** fills the next free seat, from the shared screen or from the first player's phone. A bot wears two antennas and its name starts with “Bot”. One person is enough to play: a game needs three players, so add at least two bots. **✕** removes one, and if a person joins a full game, the newest bot makes room.
 
-So far bots play **Hands Off the Cake**, **I Saw Everything** and **Suspiciously True**. With another game chosen, **Start** stays off and says so.
+So far bots play **Bad Answers Only**, **Hands Off the Cake**, **I Saw Everything** and **Suspiciously True**. With another game chosen, **Start** stays off and says so.
 
-<a href="https://brunoccst.github.io/couch-chaos/#bot-players"><img src="../demos/bot-players.webp" width="800" alt="One person adds bots and plays a round of Hands Off the Cake with them"></a>
+<a href="https://brunoccst.github.io/couch-chaos/#bot-players"><img src="../demos/bot-players.webp" width="800" alt="One person adds bots and plays a round of Bad Answers Only with them"></a>
 
 ▶ **[Watch it with sound](https://brunoccst.github.io/couch-chaos/#bot-players)** (36 seconds, 1.1 MB)
 
