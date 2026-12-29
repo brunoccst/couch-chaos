@@ -39,6 +39,10 @@ Get a prompt, write the funniest wrong answer, and vote for the best.
 
 **Stuck?** **Need an idea?** offers up to three ready-made answers, in the phone’s language. Tap one, then **Select**: it lands in your field, where you can still change it. No two players are offered the same one, and it scores like your own.
 
+**Short of players?** [Bot players](../features/README.md#bot-players) fill the seats: each sends a ready-made answer that nobody else is offered, and votes at random.
+
+<img src="media/bad-answers-bots.webp" width="640" alt="Bad Answers Only with one person and three bots, after the vote">
+
 <img src="media/bad-answers-idea.png" width="200" alt="A phone with three ideas to choose from, Cancel and Select">
 
 **Scenery: the comedy theatre**
