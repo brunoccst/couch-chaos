@@ -42,7 +42,12 @@ export function Round({ view, language, online, send }: PhoneProps) {
           {game.answer === null ? (
             <>
               {game.frame && (
-                <p data-testid="frame">{fill(text.soundLike, { name: game.frame.name })}</p>
+                <>
+                  <p data-testid="frame">{fill(text.soundLike, { name: game.frame.name })}</p>
+                  {game.frame.character !== null && (
+                    <p data-testid="character">{text.botCharacters[game.frame.character]}</p>
+                  )}
+                </>
               )}
               <AnswerForm
                 key={game.question}

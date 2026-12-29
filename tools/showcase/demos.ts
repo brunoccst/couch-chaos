@@ -244,6 +244,83 @@ test('bot-drawings', async ({ screen, openPhone }) => {
   console.log(await film.save(`${media}/bot-drawings`));
 });
 
+test.describe(() => {
+  test.use({ laterGame: 'that-wasnt-me' });
+
+  test('bot-answers', async ({ screen, openPhone }) => {
+    await shared(screen);
+    const [ana] = await seat(openPhone, ['Ana']);
+    await screen.getByTestId('game').click();
+    await screen.getByRole('button', { name: 'That Wasn’t Me', exact: true }).click();
+    await press(screen, 'Save');
+    for (let i = 0; i < 3; i += 1) await press(screen, 'Add bot');
+
+    const film = new Film(screen, ana!);
+    await film.start();
+    await steps(
+      () => press(screen, 'Start'),
+      () => press(ana!, 'Got it'),
+      async () => {
+        // Ana's phone names a bot to sound like, with its character.
+        await wait(3000);
+        await ana!.getByLabel('Your true answer').fill('a second helping of soup');
+        await press(ana!, 'Send');
+      },
+      async () => {
+        const picks = ana!.locator('.choices select');
+        await picks.first().waitFor({ timeout: 20_000 });
+        for (let i = 0; i < (await picks.count()); i += 1) {
+          await picks.nth(i).selectOption({ index: 1 });
+        }
+        await press(ana!, 'Done');
+      },
+    );
+    // Until every answer has been unmasked.
+    await wait(19_000);
+    console.log(await film.save(`${media}/bot-answers`));
+  });
+});
+
+test.describe(() => {
+  test.use({ laterGame: 'nobody-leaves-the-attic' });
+
+  test('bot-story', async ({ screen, openPhone }) => {
+    await shared(screen);
+    const [ana] = await seat(openPhone, ['Ana']);
+    await screen.getByTestId('game').click();
+    await screen.getByRole('button', { name: 'Nobody Leaves the Attic', exact: true }).click();
+    await press(screen, 'Save');
+    for (let i = 0; i < 3; i += 1) await press(screen, 'Add bot');
+
+    const film = new Film(screen, ana!);
+    await film.start();
+    await steps(
+      () => press(screen, 'Start'),
+      () => press(ana!, 'Got it'),
+      async () => {
+        await ana!.getByLabel('Your line').fill('The attic door locked behind us.');
+        await press(ana!, 'Send');
+      },
+      async () => {
+        await ana!.locator('.choices button:enabled').first().click({ timeout: 20_000 });
+      },
+    );
+    // The result, somebody being caught, and the next chapter with a ghost's word.
+    await wait(8000);
+    const target = ana!.locator('.choices button:enabled');
+    if ((await target.count()) > 0) await target.first().click();
+    // Ana writes with the ghost's word too, and the bots quote it.
+    const must = ana!.getByText('Your line must use:');
+    await must.waitFor({ timeout: 40_000 });
+    const word = (await must.textContent())!.split(': ')[1]!;
+    await wait(2000);
+    await ana!.getByLabel('Your line').fill(`The ${word} was here before us.`);
+    await press(ana!, 'Send');
+    await wait(8000);
+    console.log(await film.save(`${media}/bot-story`));
+  });
+});
+
 test('choose-game', async ({ screen, openPhone }) => {
   await shared(screen);
   // Ana joins first and holds the remote, so their phone shows the choice too.

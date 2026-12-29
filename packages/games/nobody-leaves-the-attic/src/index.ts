@@ -441,6 +441,47 @@ export function createAttic(content: Content): GameModule<State, Command, Screen
     return catchPlayer(state, command.playerId);
   }
 
+  /** Haunts, writes, votes and catches, with nothing its phone would not show. */
+  function botMove(state: State, botId: PlayerId, context: GameContext): Command[] {
+    const { chapter } = state;
+    if (!state.participants.includes(botId)) return [];
+    switch (state.stage) {
+      case 'haunt':
+        return state.ghosts.includes(botId) && state.wordVotes[botId] === undefined
+          ? [{ kind: 'word', chapter, word: any(state.wordChoices, context.random) }]
+          : [];
+      case 'write': {
+        if (state.submitted[botId] !== undefined) return [];
+        const must = state.word !== null && !state.ghosts.includes(botId) ? state.word : null;
+        const texts = TEXTS[state.language];
+        // A host's own stories may come without ready-made lines.
+        const spare =
+          must === null
+            ? texts.botLines[state.participants.indexOf(botId) % texts.botLines.length]!
+            : texts.whisper.replace('{word}', must);
+        // A line too long to keep the word is refused, so the word then goes alone.
+        const text = state.refused[botId] ? spare : (ideasFor(state, botId)[0] ?? spare);
+        return [{ kind: 'line', chapter, text }];
+      }
+      case 'vote': {
+        if (state.votes[botId] !== undefined) return [];
+        const others = state.lines.filter((line) => line.author !== botId);
+        return others.length > 0
+          ? [{ kind: 'vote', chapter, lineId: any(others, context.random).id }]
+          : [];
+      }
+      case 'catch': {
+        if (state.catcher !== botId) return [];
+        const from = targets(state, context);
+        return from.length > 0
+          ? [{ kind: 'catch', chapter, playerId: any(from, context.random) }]
+          : [];
+      }
+      default:
+        return [];
+    }
+  }
+
   return {
     id: 'nobody-leaves-the-attic',
     length: { choices: [3, CHAPTERS], standard: CHAPTERS },
@@ -506,6 +547,8 @@ export function createAttic(content: Content): GameModule<State, Command, Screen
 
     nobodyBusy: (state) =>
       state.stage === 'result' || state.stage === 'caught' || state.stage === 'story',
+
+    botMove,
 
     screenView(state, context) {
       const text = state.opening[state.language];
