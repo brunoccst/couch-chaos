@@ -172,6 +172,12 @@ Answer honestly, but write like a friend so they get the blame.
 
 <img src="media/that-wasnt-me-idea.png" width="200" alt="A phone with three answers to a personal question to choose from">
 
+**Short of players?** [Bots](../features/README.md#bot-players) play too. They answer with ready-made ideas and guess at random. When your phone names a bot to sound like, it also says what kind of character that bot is.
+
+<img src="media/that-wasnt-me-bot-character.webp" width="200" alt="A phone naming Bot Crumb and describing its character"> <img src="media/that-wasnt-me-bots.webp" width="640" alt="One person’s answer among the bots’ answers, unmasked">
+
+▶ **[Watch it with sound](https://brunoccst.github.io/couch-chaos/#bot-answers)**
+
 **Scenery: the masked ball**
 
 <img src="media/that-wasnt-me-scenery.svg" width="480" alt="The masked ball">
@@ -202,6 +208,12 @@ Write a horror story together, one line at a time, and try to stay alive.
 **Stuck?** **Need an idea?** offers up to three ready-made next lines that fit the chapter. When the ghosts have chosen a word, the lines of the living already carry it.
 
 <img src="media/nobody-leaves-the-attic-idea.png" width="200" alt="A phone with three lines for the story to choose from">
+
+**Short of players?** [Bots](../features/README.md#bot-players) play too. They write ready-made lines, vote, catch someone when they win and haunt when caught. When the ghosts choose a word, a living bot’s line quotes it.
+
+<img src="media/nobody-leaves-the-attic-bots.webp" width="640" alt="Bots’ lines quoting the word the ghosts chose, beside one person’s line">
+
+▶ **[Watch it with sound](https://brunoccst.github.io/couch-chaos/#bot-story)**
 
 **Scenery: the haunted attic**
 

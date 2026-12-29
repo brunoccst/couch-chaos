@@ -1,10 +1,12 @@
 /** That Wasn’t Me: answer a personal question in a friend's voice, then guess who wrote what. */
 import {
   answerText,
+  BOT_NAMES,
   cleanText,
   dealIdeas,
   nearlySame,
   onlyPlayers,
+  seeded,
   shuffle,
   type Effect,
   type GameContext,
@@ -102,8 +104,8 @@ export interface PlayerGame {
   language: Language;
   waiting: boolean;
   text: string;
-  /** The friend to sound like. */
-  frame: { id: PlayerId; name: string } | null;
+  /** The friend to sound like. A bot comes with the number of its character. */
+  frame: { id: PlayerId; name: string; character: number | null } | null;
   answer: string | null;
   /** Ready-made answers, while this player still has to write. */
   ideas: string[];
@@ -336,6 +338,48 @@ export function createThatWasntMe(
     return { state: { ...state, matches: { ...state.matches, [playerId]: mine } }, effects: [] };
   }
 
+  function frameOf(state: State, playerId: PlayerId, context: GameContext): PlayerGame['frame'] {
+    const target = context.players.find(
+      (player) => player.id === state.frames[playerId] && state.participants.includes(player.id),
+    );
+    if (!target) return null;
+    const character = target.bot
+      ? BOT_NAMES.indexOf(target.name as (typeof BOT_NAMES)[number])
+      : -1;
+    return { id: target.id, name: target.name, character: character < 0 ? null : character };
+  }
+
+  /** A ready-made answer, then one guess for every card. A bot cannot know who wrote them. */
+  function botMove(state: State, botId: PlayerId, context: GameContext): Command[] {
+    const { question } = state;
+    if (!state.participants.includes(botId)) return [];
+    if (state.stage === 'write') {
+      if (state.submitted[botId] !== undefined) return [];
+      // A host's own questions may come without ready-made answers.
+      const decoys = state.current[state.language].decoys;
+      const text =
+        state.ideas[botId]?.[0] ??
+        answerText(decoys[state.participants.indexOf(botId) % decoys.length]!);
+      return [{ kind: 'answer', question, text }];
+    }
+    if (state.stage !== 'match' || state.locked[botId]) return [];
+    const names = [
+      ...state.participants.filter((id) => id !== botId),
+      ...(hasFake(state) ? [GAME] : []),
+    ];
+    const cards = state.answers.filter((answer) => answer.author !== botId);
+    const guesses = shuffle(names, seeded(context.random));
+    return [
+      ...cards.map((card, i) => ({
+        kind: 'match' as const,
+        question,
+        answerId: card.id,
+        who: guesses[i % guesses.length]!,
+      })),
+      { kind: 'done', question },
+    ];
+  }
+
   const complete = (state: State): boolean =>
     state.stage === 'reveal' && state.revealStep >= state.answers.length;
 
@@ -378,6 +422,8 @@ export function createThatWasntMe(
 
     nobodyBusy: (state) => state.stage === 'reveal',
 
+    botMove,
+
     screenView(state, context) {
       const acted = state.stage === 'write' ? state.submitted : state.locked;
       return {
@@ -410,7 +456,7 @@ export function createThatWasntMe(
         language: state.language,
         waiting,
         text: state.current[state.language].question,
-        frame: named.find((player) => player.id === state.frames[playerId]) ?? null,
+        frame: frameOf(state, playerId, context),
         answer: state.submitted[playerId] ?? null,
         ideas:
           state.stage === 'write' && state.submitted[playerId] === undefined

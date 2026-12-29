@@ -1,5 +1,7 @@
 /** One person and some bots, through the shared host, on a clock under the test's control. */
 import { readFileSync } from 'node:fs';
+import { definition as attic } from '../../games/nobody-leaves-the-attic/src/definition.ts';
+import { definition as masks } from '../../games/that-wasnt-me/src/definition.ts';
 import { definition as answers } from '@couch-chaos/bad-answers/definition';
 import { definition as cake } from '@couch-chaos/hands-off-the-cake/definition';
 import { LANGUAGES, seeded, type GameDefinition, type Language } from '@couch-chaos/core';
@@ -82,7 +84,9 @@ const games = {
   'bad-answers': () => load(answers, 'prompts.json'),
   'hands-off-the-cake': () => load(cake, 'hands-off-the-cake/treats.json'),
   'i-saw-everything': () => load(parade, 'i-saw-everything/parade.json'),
+  'nobody-leaves-the-attic': () => load(attic, 'nobody-leaves-the-attic/stories.json'),
   'suspiciously-true': () => load(facts, 'suspiciously-true/facts.json'),
+  'that-wasnt-me': () => load(masks, 'that-wasnt-me/questions.json'),
   'thats-not-a-horse': () => load(horse, 'thats-not-a-horse/prompts.json'),
 };
 
@@ -306,5 +310,21 @@ describe('the bots’ sketches', () => {
     expect(seen.size).toBe(21);
     expect(new Set(seen.values()).size).toBe(21);
     for (const id of offered) expect(SKETCHED).not.toContain(id);
+  });
+});
+
+describe('a bot as the friend to sound like', () => {
+  it('comes with its character', () => {
+    const { join, bots, send, screen, phone, pass } = setUp(games['that-wasnt-me']());
+    join('Ana');
+    bots(2);
+    send('screen', { type: 'start' });
+    send('screen', { type: 'skip', turn: screen().turn });
+    while ((screen().game as { stage: string }).stage !== 'write') pass();
+    const { frame } = phone('Ana').game as {
+      frame: { name: string; character: number | null };
+    };
+    expect(['Bot Crumb', 'Bot Button']).toContain(frame.name);
+    expect(frame.character).toBe(frame.name === 'Bot Crumb' ? 0 : 1);
   });
 });
