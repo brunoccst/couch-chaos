@@ -76,6 +76,8 @@ newInstall('games come and go without the screen loading again', async ({ screen
   await expect(bar).toHaveCount(0);
   await expect(downloaded).toHaveCount(PUBLISHED - 1);
   expect(await scrolled(screen)).toBe(before);
+  // One game missing is enough for "Download all".
+  await expect(button(screen, /^Download all/)).toBeEnabled();
   expect(await loads()).toEqual(UNTOUCHED);
 
   // "Remove all" asks first. "Keep" covers where it was, so that a double tap keeps the games.

@@ -1,3 +1,4 @@
+import { DoneCount } from './shared/play.tsx';
 import { MIN_PLAYERS } from '@couch-chaos/core';
 import { fill, type Messages } from '@couch-chaos/i18n';
 import type { ClientMessage, ScreenView } from '@couch-chaos/protocol';
@@ -187,12 +188,11 @@ export function Game({
                   <p>
                     {view.intro.step + 1} / {view.intro.totalSteps}
                   </p>
-                  <p data-testid="done">
-                    {fill(text.doneCount, {
-                      done: String(view.intro.ready.length),
-                      total: String(view.players.filter((player) => player.connected).length),
-                    })}
-                  </p>
+                  <DoneCount
+                    view={view}
+                    done={view.intro.ready.length}
+                    total={view.players.filter((player) => player.connected).length}
+                  />
                 </div>
                 <div class="intro-main">
                   <h2>{text.howToPlay}</h2>

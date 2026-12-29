@@ -50,7 +50,7 @@ A new install has no games. With internet, the card for choosing a game download
 
 <a href="https://brunoccst.github.io/couch-chaos/#downloads"><img src="../demos/downloads.webp" width="800" alt="A new install downloads every game, removes one, removes all, downloads them again and chooses one"></a>
 
-▶ **[Watch it with sound](https://brunoccst.github.io/couch-chaos/#downloads)** (73 seconds, 1.6 MB)
+▶ **[Watch it with sound](https://brunoccst.github.io/couch-chaos/#downloads)** (74 seconds, 1.7 MB)
 
 ## Choose a game
 
@@ -144,3 +144,10 @@ npm run showcase
 ```
 
 It needs [ffmpeg](https://ffmpeg.org/). `npm run showcase -- demos` makes only the videos with sound. The downloads, the app update and the controller use stand-ins, so that no published release, Android device or controller is needed. The second screen is another browser on the same computer.
+
+## Number stickers
+
+Votes, points and how many players are done are shown on the shared screen as large round
+stickers, so they can be read from the couch. Each game has its own colour.
+
+<img src="media/number-stickers.webp" width="800" alt="The results of all eight games with their number stickers">

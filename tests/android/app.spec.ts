@@ -6,6 +6,7 @@ import { createServer, type Server } from 'node:http';
 import { tmpdir } from 'node:os';
 import { join as path } from 'node:path';
 import { expect, test, chromium, type Browser, type Page } from '@playwright/test';
+import { WebSocket } from 'ws';
 import { FIRST_GAMES, LIST_FILE, packName } from '../../packages/packs/src/index.ts';
 import { publish, publishApp } from '../../tools/publish-updates/publish.ts';
 
@@ -410,7 +411,7 @@ test('the game goes on when Android ends the engine’s process', async () => {
   await expect(screen.getByText('Round 2 of')).toBeVisible({ timeout: 30_000 });
   await press(screen, 'Skip');
   await answer(ana, 'apple');
-  await expect(screen.getByTestId('done')).toHaveText('1 of 3 done');
+  await expect(screen.getByTestId('done')).toHaveAccessibleName('1 of 3 done');
 
   const [engine] = engines();
   expect(engine, 'a process for the engine').toBeDefined();
@@ -421,7 +422,7 @@ test('the game goes on when Android ends the engine’s process', async () => {
   expect(engines()).not.toContain(engine);
 
   // Ana's answer and everyone's points are still there, and nobody has to join again.
-  await expect(screen.getByTestId('done')).toHaveText('1 of 3 done');
+  await expect(screen.getByTestId('done')).toHaveAccessibleName('1 of 3 done');
   await answer(ben, 'banana');
   await answer(cleo, 'cherry');
   await vote();
@@ -578,6 +579,53 @@ const loads = () => {
   return own.split('Loading the screen').length - 1;
 };
 
+/**
+ * Runs a line of script in the tablet's own page, through the debugger that test builds open.
+ * Android cannot always tell what an old WebView shows after its page has changed, but the page
+ * itself can.
+ */
+async function onTablet(expression: string): Promise<unknown> {
+  const running = adb('shell', 'pidof', APP).toString().trim();
+  adb('forward', 'tcp:18322', `localabstract:webview_devtools_remote_${running}`);
+  const pages = (await (await fetch('http://127.0.0.1:18322/json')).json()) as {
+    url: string;
+    webSocketDebuggerUrl: string;
+  }[];
+  const page = pages.find(({ url }) => url.includes('/screen.html'));
+  if (!page) return undefined;
+  const socket = new WebSocket(page.webSocketDebuggerUrl);
+  try {
+    return await new Promise((resolve, reject) => {
+      socket.on('error', reject);
+      socket.on('open', () =>
+        socket.send(
+          JSON.stringify({
+            id: 1,
+            method: 'Runtime.evaluate',
+            params: { expression, returnByValue: true },
+          }),
+        ),
+      );
+      socket.on('message', (data) => {
+        const answer = JSON.parse(String(data)) as {
+          id?: number;
+          result?: { result: { value?: unknown } };
+        };
+        if (answer.id === 1) resolve(answer.result?.result.value);
+      });
+    });
+  } finally {
+    socket.close();
+  }
+}
+
+/** The text of the tablet's open card, and whether its page is still the one that was marked. */
+const tabletCard = () =>
+  onTablet(
+    `(window.stayed ? 'same page: ' : 'loaded again: ') +
+      (document.querySelector('dialog[open]') || {}).innerText`,
+  );
+
 test('games come and go without the screen loading again', async () => {
   test.setTimeout(6 * 60_000);
   try {
@@ -595,7 +643,8 @@ test('games come and go without the screen loading again', async () => {
       .poll(() => (button = middleOf(onScreen(), 'Bad Answers Only')), { timeout: 30_000 })
       .not.toBeNull();
     adb('shell', 'input', 'tap', ...button!);
-    await shows('Choose a game');
+    await expect.poll(tabletCard, { timeout: 30_000 }).toContain('Choose a game');
+    await onTablet('window.stayed = true');
 
     // Another screen of the host device asks, and the tablet's follows without loading.
     const screen = await sharedScreen();
@@ -613,8 +662,8 @@ test('games come and go without the screen loading again', async () => {
     // From three games to none, all at once.
     await list.getByRole('button', { name: 'Remove all' }).click({ timeout: 30_000 });
     await list.getByRole('button', { name: 'Yes, remove all' }).click();
-    await shows('No game installed yet');
-    await shows('Choose a game');
+    await expect.poll(tabletCard, { timeout: 30_000 }).toContain('No game installed yet');
+    expect(await tabletCard()).toMatch(/^same page: [\s\S]*Choose a game/);
     expect(loads()).toBe(2);
   } finally {
     release = null;

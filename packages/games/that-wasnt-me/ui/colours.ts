@@ -8,4 +8,5 @@ export const colours = {
   'accent-text': '#141c46',
   phone: '#1d2a5e',
   'phone-text': '#eef1f8',
+  sticker: '#24408f',
 };

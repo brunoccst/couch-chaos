@@ -43,7 +43,7 @@ test('a full game of five questions', async ({ screen, openPhone }) => {
       await chooser.locator('.choices button').first().click();
     }
     await write(ana, `apple ${question}`);
-    await expect(screen.getByTestId('done')).toHaveText('1 of 3 done');
+    await expect(screen.getByTestId('done')).toHaveAccessibleName('1 of 3 done');
     await expect(screen.getByText(`apple ${question}`)).toBeHidden();
     await write(ben, `banana ${question}`);
     await write(cleo, `cherry ${question}`);

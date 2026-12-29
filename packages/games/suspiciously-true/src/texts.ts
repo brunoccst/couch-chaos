@@ -3,6 +3,8 @@ import type { Language } from '@couch-chaos/core';
 import type { Topic } from './facts.ts';
 
 const en = {
+  fooledWord: 'fooled',
+  foundWord: 'found it',
   length: 'Questions',
   caseClosed: 'Case closed',
   questionOf: 'Question {question} of {questions}',
@@ -52,6 +54,8 @@ const en = {
 export type GameTexts = typeof en;
 
 const de: GameTexts = {
+  fooledWord: 'getäuscht',
+  foundWord: 'gefunden',
   length: 'Fragen',
   caseClosed: 'Fall gelöst',
   questionOf: 'Frage {question} von {questions}',
@@ -100,6 +104,8 @@ const de: GameTexts = {
 };
 
 const ptBR: GameTexts = {
+  fooledWord: 'caíram',
+  foundWord: 'acharam',
   length: 'Perguntas',
   caseClosed: 'Caso encerrado',
   questionOf: 'Pergunta {question} de {questions}',

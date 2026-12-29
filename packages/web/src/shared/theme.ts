@@ -38,6 +38,8 @@ export const GAME_COLOURS = {
   'accent-text': COLOURS.ink,
   phone: COLOURS.night,
   'phone-text': COLOURS.paper,
+  sticker: '#8f1626',
+  'sticker-text': '#ffffff',
 } as const;
 
 export type GameColours = Partial<Record<keyof typeof GAME_COLOURS, string>>;
@@ -51,6 +53,7 @@ export const GAME_TEXT_PAIRS: readonly [
   ['panel-text', 'panel'],
   ['accent-text', 'accent'],
   ['phone-text', 'phone'],
+  ['sticker-text', 'sticker'],
 ];
 
 export const FONTS = {

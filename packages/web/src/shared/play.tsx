@@ -5,7 +5,9 @@
 import type { PlayerId } from '@couch-chaos/core';
 import type { ScreenView } from '@couch-chaos/protocol';
 import type { ComponentChildren } from 'preact';
+import { fill, MESSAGES } from '@couch-chaos/i18n';
 import { Cushion } from './art/art.tsx';
+import { Sticker } from './sticker.tsx';
 
 export function Play(props: {
   /** A short line over everything, such as the round. */
@@ -31,6 +33,28 @@ export function Play(props: {
       <div class="play-main">{children}</div>
       {right && <div class="play-right">{right}</div>}
     </div>
+  );
+}
+
+/** How many are done, as a sticker. */
+export function DoneCount({
+  view,
+  done,
+  total,
+}: {
+  view: ScreenView;
+  done: number;
+  total: number;
+}) {
+  const messages = MESSAGES[view.language];
+  return (
+    <Sticker
+      class="tally"
+      testId="done"
+      number={`${done}/${total}`}
+      word={messages.doneWord}
+      label={fill(messages.doneCount, { done: String(done), total: String(total) })}
+    />
   );
 }
 

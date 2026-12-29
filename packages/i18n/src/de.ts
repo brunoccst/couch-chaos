@@ -59,6 +59,7 @@ export const de: Messages = {
   paused: 'Pausiert',
   tooFew: 'Warte auf mindestens {min} Spieler.',
   doneCount: '{done} von {total} fertig',
+  doneWord: 'fertig',
   finalScores: 'Endstand',
   playAgain: 'Nochmal spielen',
   backToLobby: 'Zurück zur Lobby',

@@ -1,8 +1,9 @@
 /** One question on the shared screen. */
-import { fill, MESSAGES } from '@couch-chaos/i18n';
+import { fill } from '@couch-chaos/i18n';
 import {
   AnswerCards,
   Countdown,
+  DoneCount,
   DoneList,
   LANGUAGE_NAMES,
   Play,
@@ -76,12 +77,7 @@ export function Stage({ view }: ScreenProps) {
       right={
         acting && (
           <>
-            <p class="tally" data-testid="done">
-              {fill(MESSAGES[view.language].doneCount, {
-                done: String(game.done.length),
-                total: String(game.participants.length),
-              })}
-            </p>
+            <DoneCount view={view} done={game.done.length} total={game.participants.length} />
             <DoneList view={view} done={game.done} />
           </>
         )

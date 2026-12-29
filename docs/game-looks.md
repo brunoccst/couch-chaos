@@ -40,6 +40,12 @@ its children, the time and the instruction (`class="instruction"`) as `left`, an
 (`class="tally"`) with `DoneList` as `right`. Use the sides rather than a long thin line across
 the screen. The text is fitted to the room, so size everything in `em`.
 
+Show votes, points and counts with `Sticker` from `web/kit`: a large number with a word under it,
+read out as one phrase. Put it in a card's `.result` row, or give it the class `corner`. Use
+`DoneCount` for the done count. A game sets the sticker's colour with `sticker` in its colours.
+Long names and both German and Portuguese words must fit, and the sticker must not make the
+answers any smaller.
+
 ## Sound
 
 A game's score is a file in `tools/render-audio/src/games/`, listed in `games/index.ts`. Run

@@ -2,6 +2,8 @@
 import type { Language } from '@couch-chaos/core';
 
 const en = {
+  rightWord: 'right',
+  pointsWord: 'points',
   length: 'Parades',
   introWatch: 'A parade passes by, once. Watch closely!',
   introWitness: 'One of you is the star witness, who sees the right answer and may lie.',
@@ -32,6 +34,8 @@ const en = {
 export type GameTexts = typeof en;
 
 const de: GameTexts = {
+  rightWord: 'richtig',
+  pointsWord: 'Punkte',
   length: 'Umzüge',
   introWatch: 'Ein Umzug zieht einmal vorbei. Schaut genau hin!',
   introWitness: 'Jemand von euch ist Kronzeuge, sieht die richtige Antwort und darf lügen.',
@@ -60,6 +64,8 @@ const de: GameTexts = {
 };
 
 const ptBR: GameTexts = {
+  rightWord: 'certos',
+  pointsWord: 'pontos',
   length: 'Desfiles',
   introWatch: 'Um desfile passa uma única vez. Olhem bem!',
   introWitness: 'Um de vocês é a testemunha-chave, que vê a resposta certa e pode mentir.',
