@@ -10,6 +10,7 @@ import {
   makeChoices,
   nearlySame,
   onlyPlayers,
+  people,
   pickedBy,
   revealOrderOf,
   shuffle,
@@ -23,10 +24,12 @@ import {
 } from '@couch-chaos/core';
 import { isDrawingText, MAX_DRAWING_LENGTH, MAX_PART_LENGTH } from './drawing.ts';
 import { MAX_TITLE_LENGTH, type Prompt } from './prompts.ts';
+import { sketch, SKETCHED } from './sketches.ts';
 
 export * from './drawing.ts';
 export { MAX_TITLE_LENGTH, parsePrompts } from './prompts.ts';
 export type { Prompt } from './prompts.ts';
+export { sketch, SKETCHED } from './sketches.ts';
 
 /** Choosing what to draw takes some of it. */
 export const DRAW_MS = 100_000;
@@ -183,12 +186,24 @@ export function createThatsNotAHorse(
   ): GameStep<State> {
     let used = carried.usedPromptIds;
     const artists = context.players.map((player) => player.id);
+    const persons = people(context.players).map((player) => player.id);
+    const bots = context.players.filter((player) => player.bot).map((player) => player.id);
     let fresh = prompts.filter((prompt) => !used.includes(prompt.id));
     if (fresh.length < artists.length * IDEAS_SHOWN) {
       used = [];
       fresh = [...prompts];
     }
-    const offers = dealIdeas(fresh, artists, [], context.random);
+    let offers: Record<PlayerId, Prompt[]> = {};
+    if (bots.length > 0) {
+      // A bot can only draw what there is a sketch of, so those are kept for the bots.
+      const sketched = (list: readonly Prompt[]) => list.filter(({ id }) => SKETCHED.has(id));
+      let pool = sketched(fresh);
+      if (pool.length < bots.length) pool = sketched(prompts);
+      offers = dealIdeas(pool, [], bots, context.random);
+      fresh = fresh.filter(({ id }) => !SKETCHED.has(id));
+      if (fresh.length === 0) fresh = [...prompts];
+    }
+    Object.assign(offers, dealIdeas(fresh, persons, [], context.random));
     for (const artist of artists) {
       // A list too short to deal from: everyone still gets something to draw.
       if (offers[artist]!.length === 0) {
@@ -246,8 +261,8 @@ export function createThatsNotAHorse(
         participants,
         ideas: dealIdeas(
           state.prompts[artist]![state.language].ideas ?? [],
-          participants.filter((id) => id !== artist),
-          [],
+          people(context.players).flatMap(({ id }) => (id === artist ? [] : [id])),
+          context.players.flatMap(({ id, bot }) => (bot && id !== artist ? [id] : [])),
           context.random,
         ),
       },
@@ -578,6 +593,43 @@ export function createThatsNotAHorse(
       // Skipping the reveal shows every card. After that, someone may still want to laugh.
       (state.stage === 'reveal' &&
         (!complete(state) || laughsAreIn(state, context.players, state.cards))),
+
+    botMove(state, botId, context) {
+      if (!state.participants.includes(botId)) return [];
+      const { turn } = state;
+      if (state.stage === 'draw') {
+        const chosen = state.prompts[botId];
+        const prompt = chosen ?? state.offers[botId]?.[0];
+        if (!prompt || state.done[botId]) return [];
+        const commands: Command[] = chosen ? [] : [{ kind: 'choose', turn, promptId: prompt.id }];
+        const drawing = sketch(prompt.id);
+        const have = state.drawings[botId]?.length ?? 0;
+        for (let from = have; from < drawing.length; from += MAX_PART_LENGTH) {
+          const text = drawing.slice(from, from + MAX_PART_LENGTH);
+          commands.push({ kind: 'part', turn, from, text });
+        }
+        return [...commands, { kind: 'done', turn }];
+      }
+      if (botId === state.artist) return [];
+      if (state.stage === 'title' && state.submitted[botId] === undefined) {
+        const prompt = state.prompts[state.artist!]!;
+        // The title dealt to it, or else one of the game's own false ones.
+        const spare = prompt[state.language].decoys.filter(
+          (decoy) => !Object.values(state.submitted).some((other) => nearlySame(other, decoy)),
+        );
+        const text = [...(state.ideas[botId] ?? []), ...spare].find(
+          (title) => !isTruth(prompt, title),
+        );
+        return text ? [{ kind: 'title', turn, text }] : [];
+      }
+      if (state.stage === 'guess' && state.picks[botId] === undefined) {
+        // At random: it cannot see the drawing.
+        const others = state.cards.filter(({ authors }) => !authors.includes(botId));
+        const card = others[Math.floor(context.random() * others.length)];
+        return card ? [{ kind: 'pick', turn, cardId: card.id }] : [];
+      }
+      return [];
+    },
 
     screenView(state, context) {
       const showing =
