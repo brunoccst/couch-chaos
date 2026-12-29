@@ -59,6 +59,7 @@ export const ptBR: Messages = {
   paused: 'Pausado',
   tooFew: 'Esperando pelo menos {min} jogadores.',
   doneCount: '{done} de {total} prontos',
+  doneWord: 'prontos',
   finalScores: 'Placar final',
   playAgain: 'Jogar de novo',
   backToLobby: 'Voltar ao lobby',

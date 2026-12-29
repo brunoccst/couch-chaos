@@ -2,6 +2,8 @@
 import type { Language } from '@couch-chaos/core';
 
 const en = {
+  fooledWord: 'fooled',
+  foundWord: 'found it',
   length: 'Drawings each',
   masterpieces: 'Masterpieces',
   auto: 'Automatic',
@@ -47,6 +49,8 @@ const en = {
 export type GameTexts = typeof en;
 
 const de: GameTexts = {
+  fooledWord: 'getäuscht',
+  foundWord: 'gefunden',
   length: 'Bilder pro Person',
   masterpieces: 'Meisterwerke',
   auto: 'Automatisch',
@@ -92,6 +96,8 @@ const de: GameTexts = {
 };
 
 const ptBR: GameTexts = {
+  fooledWord: 'caíram',
+  foundWord: 'acharam',
   length: 'Desenhos por pessoa',
   masterpieces: 'Obras-primas',
   auto: 'Automático',

@@ -42,7 +42,7 @@ test('each stage asks for its own sound, and a reload replays nothing', async ({
   await expect.poll(async () => (await sound(screen)).effects).toContain('player-done');
 
   await screen.reload();
-  await expect(screen.getByTestId('done')).toHaveText('1 of 3 done');
+  await expect(screen.getByTestId('done')).toHaveAccessibleName('1 of 3 done');
   await expect.poll(async () => (await sound(screen)).music).toBe('answer');
   expect((await sound(screen)).effects).toEqual([]);
 

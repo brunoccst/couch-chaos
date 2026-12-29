@@ -1,20 +1,20 @@
 /** One round on the shared screen. */
-import { fill, MESSAGES } from '@couch-chaos/i18n';
+import { fill } from '@couch-chaos/i18n';
 import type { ScreenView } from '@couch-chaos/protocol';
 import {
-  Art,
   cardsClass,
   Countdown,
+  DoneCount,
   CountUp,
   Cushion,
   DoneList,
   Play,
   Standings,
+  Sticker,
   type ScreenProps,
 } from '@couch-chaos/web/kit';
 import type { ScreenGame } from '../src/index.ts';
-import { TEXTS } from '../src/texts.ts';
-import { ballotBoxSvg } from './art/stage.ts';
+import { TEXTS, voteWord } from '../src/texts.ts';
 
 /**
  * How an author takes the result. Both gags end on a held drawing, which is all that shows
@@ -87,16 +87,23 @@ function Cards({ view, game }: { view: ScreenView; game: ScreenGame }) {
               )}
               <span>
                 <span class="name">{card.result.author}</span>
-                {' · '}
-                {fill(text.votes, { votes: String(card.result.votes) })}
                 {card.result.votes > 0 && (
-                  <strong>
-                    {' '}
-                    <Points template={text.points} value={card.result.votes * 100} />
-                  </strong>
+                  <>
+                    <br />
+                    <strong>
+                      <Points template={text.points} value={card.result.votes * 100} />
+                    </strong>
+                    {/* On its own line, so that the card keeps its height while counting up. */}
+                    {card.result.winner && (
+                      <>
+                        <br />
+                        <strong>{text.winner}</strong>
+                      </>
+                    )}
+                  </>
                 )}
-                {card.result.winner && <strong> · {text.winner}</strong>}
               </span>
+              <Sticker number={card.result.votes} word={voteWord(text, card.result.votes)} />
             </p>
           )}
         </li>
@@ -134,13 +141,7 @@ export function Stage({ view }: ScreenProps) {
       right={
         acting && (
           <>
-            <p class="tally" data-testid="done">
-              {fill(MESSAGES[view.language].doneCount, {
-                done: String(game.done.length),
-                total: String(game.participants.length),
-              })}
-            </p>
-            {game.stage === 'vote' && <Art class="ballot" svg={ballotBoxSvg()} />}
+            <DoneCount view={view} done={game.done.length} total={game.participants.length} />
             <DoneList view={view} done={game.done} />
           </>
         )

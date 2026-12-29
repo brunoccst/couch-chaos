@@ -86,7 +86,7 @@
 [data-game='suspiciously-true'] .cards li[data-kind]::after {
   position: absolute;
   right: -0.2em;
-  bottom: -0.4em;
+  bottom: -0.75em;
   padding: 0.15em 0.3em 0;
   border: 0.14em solid #5a5570;
   background: #fdf7e2;

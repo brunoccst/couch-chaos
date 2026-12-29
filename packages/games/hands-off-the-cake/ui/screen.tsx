@@ -1,12 +1,14 @@
 /** One round on the shared screen. */
-import { fill, MESSAGES } from '@couch-chaos/i18n';
+import { fill } from '@couch-chaos/i18n';
 import {
   cardsClass,
   Countdown,
+  DoneCount,
   DoneList,
   Play,
   playerNames,
   Standings,
+  Sticker,
   type ScreenProps,
 } from '@couch-chaos/web/kit';
 import type { ScreenGame, TreatResult } from '../src/index.ts';
@@ -83,12 +85,7 @@ export function Stage({ view }: ScreenProps) {
       right={
         game.stage === 'reveal' ? null : game.stage === 'announce' || game.stage === 'grab' ? (
           <>
-            <p class="tally" data-testid="done">
-              {fill(MESSAGES[view.language].doneCount, {
-                done: String(game.done.length),
-                total: String(game.participants.length),
-              })}
-            </p>
+            <DoneCount view={view} done={game.done.length} total={game.participants.length} />
             {game.stage === 'grab' ? announced : <DoneList view={view} done={game.done} />}
           </>
         ) : (
@@ -108,7 +105,15 @@ export function Stage({ view }: ScreenProps) {
                 dangerouslySetInnerHTML={{ __html: treatSvg(treat.id) }}
               />
               <p class="answer">{treat[view.language]}</p>
-              <p>{fill(text.worth, { points: String(treat.value) })}</p>
+              {result ? (
+                <Sticker
+                  class="corner"
+                  number={result.winner === null ? 0 : `+${result.points}`}
+                  word={text.pointsWord}
+                />
+              ) : (
+                <Sticker class="corner" number={treat.value} word={text.pointsWord} />
+              )}
               {result && <Result view={view} result={result} text={text} />}
             </li>
           );

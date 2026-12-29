@@ -1,12 +1,14 @@
 /** The courtroom on the shared screen. */
-import { fill, MESSAGES } from '@couch-chaos/i18n';
+import { fill } from '@couch-chaos/i18n';
 import {
   Countdown,
+  DoneCount,
   Cushion,
   DoneList,
   Play,
   playerNames,
   Standings,
+  Sticker,
   type ScreenProps,
 } from '@couch-chaos/web/kit';
 import type { ScreenGame, Side } from '../src/index.ts';
@@ -54,12 +56,7 @@ export function Stage({ view }: ScreenProps) {
       right={
         counting && (
           <>
-            <p class="tally" data-testid="done">
-              {fill(MESSAGES[view.language].doneCount, {
-                done: String(game.done.length),
-                total: String(game.jurors.length),
-              })}
-            </p>
+            <DoneCount view={view} done={game.done.length} total={game.jurors.length} />
             <DoneList view={view} done={game.done} />
           </>
         )
@@ -89,7 +86,11 @@ export function Stage({ view }: ScreenProps) {
               </p>
             ))}
             {game.votes && (
-              <p class="result">{fill(text.votes, { count: String(game.votes[side]) })}</p>
+              <Sticker
+                class="corner"
+                number={game.votes[side]}
+                word={game.votes[side] === 1 ? text.oneVote : text.manyVotes}
+              />
             )}
           </li>
         ))}

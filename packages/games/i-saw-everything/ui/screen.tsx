@@ -1,12 +1,14 @@
 /** The parade and the questions about it, on the shared screen. */
-import { fill, MESSAGES } from '@couch-chaos/i18n';
+import { fill } from '@couch-chaos/i18n';
 import {
   Art,
   cardsClass,
   Countdown,
+  DoneCount,
   DoneList,
   Play,
   playerNames,
+  Sticker,
   type ScreenProps,
 } from '@couch-chaos/web/kit';
 import type { ScreenGame } from '../src/index.ts';
@@ -54,11 +56,14 @@ export function Stage({ view }: ScreenProps) {
       wide={game.stage === 'testify'}
       left={
         result ? (
-          <p class="instruction" data-testid="right">
-            {right.length > 0
-              ? fill(text.rightOnes, { names: playerNames(view, right) })
-              : text.nobody}
-          </p>
+          <>
+            <Sticker class="side" number={right.length} word={text.rightWord} />
+            <p class="instruction" data-testid="right">
+              {right.length > 0
+                ? fill(text.rightOnes, { names: playerNames(view, right) })
+                : text.nobody}
+            </p>
+          </>
         ) : (
           <>
             {clock}
@@ -66,12 +71,11 @@ export function Stage({ view }: ScreenProps) {
               {game.stage === 'testify' ? fill(text.testifying, { name: witness }) : text.pickNow}
             </p>
             {game.stage === 'answer' && (
-              <p class="tally" data-testid="done">
-                {fill(MESSAGES[view.language].doneCount, {
-                  done: String(game.done.length),
-                  total: String(game.participants.length - (game.witness === null ? 0 : 1)),
-                })}
-              </p>
+              <DoneCount
+                view={view}
+                done={game.done.length}
+                total={game.participants.length - (game.witness === null ? 0 : 1)}
+              />
             )}
           </>
         )
@@ -79,9 +83,12 @@ export function Stage({ view }: ScreenProps) {
       right={
         result
           ? witness !== '' && (
-              <p class="instruction">
-                {fill(text.witnessGets, { name: witness, points: String(result.witnessPoints) })}
-              </p>
+              <>
+                <Sticker class="side" number={`+${result.witnessPoints}`} word={text.pointsWord} />
+                <p class="instruction">
+                  {fill(text.witnessGets, { name: witness, points: String(result.witnessPoints) })}
+                </p>
+              </>
             )
           : game.stage === 'answer' && <DoneList view={view} done={game.done} />
       }

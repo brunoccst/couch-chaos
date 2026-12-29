@@ -2,6 +2,7 @@
 import type { Language } from '@couch-chaos/core';
 
 const en = {
+  pointsWord: 'points',
   roundOf: 'Round {round} of {rounds}',
   double: 'Last round: everything counts double!',
   announceNow: 'Say on your phone which treat you want. It does not have to be true.',
@@ -36,6 +37,7 @@ const en = {
 export type GameTexts = typeof en;
 
 const de: GameTexts = {
+  pointsWord: 'Punkte',
   roundOf: 'Runde {round} von {rounds}',
   double: 'Letzte Runde: alles zählt doppelt!',
   announceNow: 'Sag auf dem Handy, welches Teilchen du willst. Es muss nicht stimmen.',
@@ -69,6 +71,7 @@ const de: GameTexts = {
 };
 
 const ptBR: GameTexts = {
+  pointsWord: 'pontos',
   roundOf: 'Rodada {round} de {rounds}',
   double: 'Última rodada: tudo vale em dobro!',
   announceNow: 'Diga no celular qual doce você quer. Não precisa ser verdade.',

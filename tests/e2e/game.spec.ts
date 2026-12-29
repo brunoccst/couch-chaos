@@ -35,7 +35,7 @@ test('a full game, from the introduction to the final scoreboard', async ({
     await expect(screen.getByText(`Round ${round} of 3`)).toBeVisible();
     await press(screen, 'Skip');
     await answer(ana, `apple ${round}`);
-    await expect(screen.getByTestId('done')).toHaveText('1 of 3 done');
+    await expect(screen.getByTestId('done')).toHaveAccessibleName('1 of 3 done');
     await expect(screen.getByText(`apple ${round}`)).toBeHidden();
     await answer(ben, `banana ${round}`);
     await answer(cleo, `cherry ${round}`);
@@ -45,7 +45,9 @@ test('a full game, from the introduction to the final scoreboard', async ({
     await press(ben, `cherry ${round}`);
     await press(cleo, `banana ${round}`);
     await press(screen, 'Skip');
-    await expect(screen.getByTestId('cards')).toContainText('Ben · Votes: 2 +200 · Winner');
+    const won = screen.getByTestId('cards').locator('.winner');
+    await expect(won).toContainText('Ben+200Winner');
+    await expect(won.getByRole('img', { name: '2 votes' })).toBeVisible();
     await expect(ben.getByText('You got 200 points.')).toBeVisible();
     await press(screen, 'Skip');
   }

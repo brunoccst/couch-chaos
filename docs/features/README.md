@@ -144,3 +144,10 @@ npm run showcase
 ```
 
 It needs [ffmpeg](https://ffmpeg.org/). `npm run showcase -- demos` makes only the videos with sound. The downloads, the app update and the controller use stand-ins, so that no published release, Android device or controller is needed. The second screen is another browser on the same computer.
+
+## Number stickers
+
+Votes, points and how many players are done are shown on the shared screen as large round
+stickers, so they can be read from the couch. Each game has its own colour.
+
+<img src="media/number-stickers.webp" width="800" alt="The results of all eight games with their number stickers">
