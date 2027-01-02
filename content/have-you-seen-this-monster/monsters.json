@@ -1,0 +1,104 @@
+{
+  "monsters": [
+    {
+      "en": "Gnorbert",
+      "de": "Gnorbert",
+      "pt-BR": "Gnorberto"
+    },
+    {
+      "en": "Aunt Mildew",
+      "de": "Tante Moder",
+      "pt-BR": "Tia Mofo"
+    },
+    {
+      "en": "Sir Slurps-a-Lot",
+      "de": "Sir Schlürfalot",
+      "pt-BR": "Sir Sorve-Muito"
+    },
+    {
+      "en": "Bumble Grub",
+      "de": "Brummelmade",
+      "pt-BR": "Zé Larvinha"
+    },
+    {
+      "en": "Captain Crumbs",
+      "de": "Käpt’n Krümel",
+      "pt-BR": "Capitão Farelo"
+    },
+    {
+      "en": "Lady Gloop",
+      "de": "Lady Glibber",
+      "pt-BR": "Dona Gosma"
+    },
+    {
+      "en": "Mister Toes",
+      "de": "Herr Zehe",
+      "pt-BR": "Senhor Dedão"
+    },
+    {
+      "en": "Fuzzwick",
+      "de": "Flauschbert",
+      "pt-BR": "Peludinho"
+    },
+    {
+      "en": "The Sock Eater",
+      "de": "Der Sockenfresser",
+      "pt-BR": "O Comedor de Meias"
+    },
+    {
+      "en": "Wobbles",
+      "de": "Wackelpeter",
+      "pt-BR": "Tremelique"
+    },
+    {
+      "en": "Grandpa Grumble",
+      "de": "Opa Grummel",
+      "pt-BR": "Vô Resmungo"
+    },
+    {
+      "en": "Snaggletooth",
+      "de": "Schiefzahn",
+      "pt-BR": "Dentuço"
+    },
+    {
+      "en": "Pickle Face",
+      "de": "Gurkengesicht",
+      "pt-BR": "Cara de Picles"
+    },
+    {
+      "en": "Moss Boss",
+      "de": "Moosboss",
+      "pt-BR": "Chefe Musgo"
+    },
+    {
+      "en": "Dr. Itch",
+      "de": "Dr. Juckreiz",
+      "pt-BR": "Dra. Coceira"
+    },
+    {
+      "en": "Noodle Neck",
+      "de": "Nudelhals",
+      "pt-BR": "Pescoço de Macarrão"
+    },
+    {
+      "en": "Burpina",
+      "de": "Rülpsina",
+      "pt-BR": "Arrotina"
+    },
+    {
+      "en": "Count Mudpie",
+      "de": "Graf Matsch",
+      "pt-BR": "Conde Lamaçal"
+    },
+    {
+      "en": "Tiny Terror",
+      "de": "Winzling Wüterich",
+      "pt-BR": "Terrorzinho"
+    },
+    {
+      "en": "Boo-Boo Beast",
+      "de": "Aua-Biest",
+      "pt-BR": "Bicho Dodói"
+    }
+  ]
+}

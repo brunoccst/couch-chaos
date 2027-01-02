@@ -894,6 +894,11 @@ textarea {
   column-gap: 4em;
 }
 
+/* Everyone together: nobody has a place. */
+.standings.placeless {
+  list-style: none;
+}
+
 .screen.stage .intro-art {
   width: 30em;
 }

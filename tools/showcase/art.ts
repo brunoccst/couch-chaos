@@ -11,6 +11,10 @@ import {
 import { iconSvg as cakeIcon } from '../../packages/games/hands-off-the-cake/ui/art/icon.ts';
 import { stageSvg as cakeStage } from '../../packages/games/hands-off-the-cake/ui/art/stage.ts';
 import {
+  backdrop as lostStage,
+  icon as lostIcon,
+} from '../../packages/games/have-you-seen-this-monster/ui/art.ts';
+import {
   backdrop as paradeStage,
   icon as paradeIcon,
 } from '../../packages/games/i-saw-everything/ui/art.ts';
@@ -34,6 +38,7 @@ const ART: Record<string, [icon: () => string, scenery: () => string]> = {
   'nobody-leaves-the-attic': [atticIcon, atticStage],
   'couch-court': [courtIcon, courtStage],
   'i-saw-everything': [paradeIcon, paradeStage],
+  'have-you-seen-this-monster': [lostIcon, lostStage],
 };
 
 export function writeArt(folder: string): void {

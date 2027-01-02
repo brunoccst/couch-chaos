@@ -171,7 +171,7 @@ export function Game({
         {over ? (
           <>
             <h2>{game.finalTitle?.(view.language) ?? text.finalScores}</h2>
-            <Standings view={view} ranking />
+            <Standings view={view} ranking places={!game.together} />
           </>
         ) : (
           <>

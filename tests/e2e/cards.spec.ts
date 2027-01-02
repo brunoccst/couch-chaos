@@ -327,7 +327,7 @@ test('"Download all" and the progress bar share one place in the header', async 
   game.host.setLibrary(idle);
   await screen.reload();
   await screen.getByTestId('game').click();
-  await expect(downloadAll).toHaveText('Download all (10.5 MB)');
+  await expect(downloadAll).toHaveText('Download all (12.6 MB)');
   await expect(bar).toHaveCount(0);
 
   // The focus goes to Cancel with the swap, and back.
@@ -444,7 +444,9 @@ test('the filter leaves the games that have every pressed word', async ({ game, 
   await expect(card(screen).locator('.games > li')).toHaveCount(Object.keys(GAMES).length);
 
   await word('Drawing').click();
-  await expect.poll(() => shownGames(screen)).toEqual(['thats-not-a-horse']);
+  await expect
+    .poll(() => shownGames(screen))
+    .toEqual(['thats-not-a-horse', 'have-you-seen-this-monster']);
   // The game that is chosen is hidden, so it is still named.
   await expect(card(screen).locator('footer')).toContainText('Chosen: Bad Answers Only');
   await expect(word('Talking')).toBeDisabled();

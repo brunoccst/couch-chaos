@@ -61,6 +61,8 @@ export interface GameUi {
   scene?(view: ScreenView): string;
   /** The heading over the final ranking. */
   finalTitle?(language: Language): string;
+  /** Everyone won or lost as one, so the end gives nobody a place. */
+  together?: boolean;
   howToPlay(language: Language): string[];
   /** What the host picks in the lobby, if not "Rounds". */
   lengthLabel?(language: Language): string;

@@ -1,6 +1,6 @@
-/** Puts a drawing on a canvas, on the pad and on the shared screen alike. */
+/** Puts a drawing on a canvas, on a phone's pad and on the shared screen alike. */
 import { useEffect, useRef } from 'preact/hooks';
-import { decodeDrawing, SIZE, THICK } from '../src/drawing.ts';
+import { decodeDrawing, SIZE, THICK } from '@couch-chaos/core';
 
 /** Pixels inside the canvas. The page scales it to fit. */
 export const PIXELS = 800;

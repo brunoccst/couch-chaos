@@ -9,3 +9,4 @@ export * from './guessing.ts';
 export * from './ideas.ts';
 export * from './text.ts';
 export * from './session.ts';
+export * from './drawing.ts';

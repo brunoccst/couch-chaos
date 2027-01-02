@@ -34,6 +34,11 @@ import {
   backdrop as paradeStage,
   icon as paradeIcon,
 } from '../../packages/games/i-saw-everything/ui/art.ts';
+import {
+  backdrop as lostStage,
+  icon as lostIcon,
+} from '../../packages/games/have-you-seen-this-monster/ui/art.ts';
+import { colours as lostColours } from '../../packages/games/have-you-seen-this-monster/ui/colours.ts';
 import { colours as paradeColours } from '../../packages/games/i-saw-everything/ui/colours.ts';
 import {
   castName,
@@ -173,6 +178,16 @@ const GAMES = [
     font: 'bungee-latin-400-normal.woff2',
     question: 'Who was carrying the umbrella?',
     labels: music('parade', 'Watching the parade', 'Questioning the witness'),
+  },
+  {
+    id: 'have-you-seen-this-monster',
+    title: 'Have You Seen This Monster?: the lost-property office',
+    icon: lostIcon(),
+    stage: lostStage(),
+    colours: lostColours,
+    font: 'stardos-stencil-latin-700-normal.woff2',
+    question: 'Which one is Aunt Mildew?',
+    labels: music('office', 'Drawing', 'The line-up'),
   },
 ].map((game) => ({
   ...game,

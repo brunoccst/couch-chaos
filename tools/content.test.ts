@@ -37,6 +37,8 @@ describe('answer ideas', () => {
     for (const [id, game] of Object.entries(GAMES)) {
       // Court has both: objects to type and lines to say.
       if (SPOKEN.includes(id) && id !== 'couch-court') continue;
+      // Its answers are drawings, so its ideas are shapes in the code, not words.
+      if (id === 'have-you-seen-this-monster') continue;
       expect(readFileSync(join(import.meta.dirname, '..', game.content), 'utf8'), id).toContain(
         '"ideas"',
       );

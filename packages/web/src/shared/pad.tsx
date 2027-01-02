@@ -1,6 +1,4 @@
 /** The pad a phone draws on. The phone keeps its own copy and sends the host what is new. */
-import { load, save } from '@couch-chaos/web/kit';
-import { useEffect, useRef, useState } from 'preact/hooks';
 import {
   encodePoint,
   MAX_DRAWING_LENGTH,
@@ -9,36 +7,52 @@ import {
   THICK,
   THIN,
   type Tip,
-} from '../src/drawing.ts';
-import type { PlayerGame } from '../src/index.ts';
-import type { GameTexts } from '../src/texts.ts';
+} from '@couch-chaos/core';
+import type { ComponentChildren } from 'preact';
+import { useEffect, useRef, useState } from 'preact/hooks';
+import { load, save } from '../storage.ts';
 import { paint, PIXELS } from './canvas.tsx';
 
 const SEND_EVERY_MS = 500;
 /** Points closer together than this add nothing to see. */
 const MIN_STEP = 14;
 
+export interface PadLabels {
+  pad: string;
+  thin: string;
+  thick: string;
+  done: string;
+}
+
 interface Props {
-  game: PlayerGame;
-  text: GameTexts;
+  /** Names this drawing, so that a saved copy of another one is not picked up. */
+  sheet: string;
+  /** The drawing as far as the host has it. */
+  drawing: string;
+  /** Changes with every message from the host. */
+  heard: unknown;
+  text: PadLabels;
   online: boolean;
   paused: boolean;
   part(from: number, text: string): void;
   done(): void;
+  /** Shown under the pad. `add` draws ready-made lines onto it. */
+  extra?(add: (lines: string) => void): ComponentChildren;
 }
 
-export function Pad({ game, text, online, paused, part, done }: Props) {
+export function Pad(props: Props) {
+  const { sheet, heard, text, online, paused, part, done, extra } = props;
   const canvas = useRef<HTMLCanvasElement>(null);
   const [tip, setTip] = useState<Tip>(THIN);
   const drawing = useRef<string | null>(null);
   if (drawing.current === null) {
     // This phone's copy, or the host's if this phone has lost it.
-    const [sheet, saved = ''] = (load('drawing') ?? '').split('\n');
-    const own = sheet === game.sheet ? saved : '';
-    drawing.current = own.length > game.drawing.length ? own : game.drawing;
+    const [kept, saved = ''] = (load('drawing') ?? '').split('\n');
+    const own = kept === sheet ? saved : '';
+    drawing.current = own.length > props.drawing.length ? own : props.drawing;
   }
   /** How much the host has been sent. */
-  const sent = useRef(game.drawing.length);
+  const sent = useRef(props.drawing.length);
   const pen = useRef<{ id: number; x: number; y: number } | null>(null);
   const frame = useRef(0);
   const latest = useRef({ online, paused, part });
@@ -46,7 +60,7 @@ export function Pad({ game, text, online, paused, part, done }: Props) {
 
   const flush = () => {
     const all = drawing.current!;
-    save('drawing', `${game.sheet}\n${all}`);
+    save('drawing', `${sheet}\n${all}`);
     if (!latest.current.online) return;
     while (sent.current < all.length) {
       const next = all.slice(sent.current, sent.current + MAX_PART_LENGTH);
@@ -57,8 +71,8 @@ export function Pad({ game, text, online, paused, part, done }: Props) {
 
   // Whenever the host speaks, carry on from what it has. It does so after a reconnect.
   useEffect(() => {
-    sent.current = game.drawing.length;
-  }, [game]);
+    sent.current = props.drawing.length;
+  }, [heard]);
   useEffect(() => {
     const timer = window.setInterval(flush, SEND_EVERY_MS);
     return () => window.clearInterval(timer);
@@ -147,6 +161,10 @@ export function Pad({ game, text, online, paused, part, done }: Props) {
           {text.done}
         </button>
       </p>
+      {extra?.((lines) => {
+        add(lines);
+        flush();
+      })}
     </div>
   );
 }

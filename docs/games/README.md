@@ -4,16 +4,17 @@ All the games in Couch Chaos, filmed with simulated players: the shared screen b
 
 **About sound:** GitHub cannot play audio inside a page. A ▶ link opens the MP3 itself, which your browser plays or downloads.
 
-|                                                                      | Game                                                | Where                  | In one line                                                               |
-| :------------------------------------------------------------------: | --------------------------------------------------- | ---------------------- | ------------------------------------------------------------------------- |
-|       <img src="media/bad-answers-icon.svg" width="40" alt="">       | [Bad Answers Only](#bad-answers-only)               | The comedy theatre     | Get a prompt, write the funniest wrong answer, and vote for the best.     |
-|    <img src="media/suspiciously-true-icon.svg" width="40" alt="">    | [Suspiciously True](#suspiciously-true)             | The detective’s office | Hide your lie next to a strange true fact, and see who falls for it.      |
-|    <img src="media/thats-not-a-horse-icon.svg" width="40" alt="">    | [That’s Not a Horse](#thats-not-a-horse)            | The painter’s studio   | Draw with your finger, then invent titles for each other’s drawings.      |
-|   <img src="media/hands-off-the-cake-icon.svg" width="40" alt="">    | [Hands Off the Cake](#hands-off-the-cake)           | The pastry shop        | Bargain over the treats on the table, then grab one in secret.            |
-|      <img src="media/that-wasnt-me-icon.svg" width="40" alt="">      | [That Wasn’t Me](#that-wasnt-me)                    | The masked ball        | Answer honestly, but write like a friend so they get the blame.           |
-| <img src="media/nobody-leaves-the-attic-icon.svg" width="40" alt=""> | [Nobody Leaves the Attic](#nobody-leaves-the-attic) | The haunted attic      | Write a horror story together, one line at a time, and try to stay alive. |
-|       <img src="media/couch-court-icon.svg" width="40" alt="">       | [Couch Court](#couch-court)                         | The courtroom          | Two players argue a silly case out loud, and everyone else is the jury.   |
-|    <img src="media/i-saw-everything-icon.svg" width="40" alt="">     | [I Saw Everything](#i-saw-everything)               | The witness parade     | Watch a parade go by once, then decide whether to believe the witness.    |
+|                                                                         | Game                                                       | Where                    | In one line                                                               |
+| :---------------------------------------------------------------------: | ---------------------------------------------------------- | ------------------------ | ------------------------------------------------------------------------- |
+|        <img src="media/bad-answers-icon.svg" width="40" alt="">         | [Bad Answers Only](#bad-answers-only)                      | The comedy theatre       | Get a prompt, write the funniest wrong answer, and vote for the best.     |
+|     <img src="media/suspiciously-true-icon.svg" width="40" alt="">      | [Suspiciously True](#suspiciously-true)                    | The detective’s office   | Hide your lie next to a strange true fact, and see who falls for it.      |
+|     <img src="media/thats-not-a-horse-icon.svg" width="40" alt="">      | [That’s Not a Horse](#thats-not-a-horse)                   | The painter’s studio     | Draw with your finger, then invent titles for each other’s drawings.      |
+|     <img src="media/hands-off-the-cake-icon.svg" width="40" alt="">     | [Hands Off the Cake](#hands-off-the-cake)                  | The pastry shop          | Bargain over the treats on the table, then grab one in secret.            |
+|       <img src="media/that-wasnt-me-icon.svg" width="40" alt="">        | [That Wasn’t Me](#that-wasnt-me)                           | The masked ball          | Answer honestly, but write like a friend so they get the blame.           |
+|  <img src="media/nobody-leaves-the-attic-icon.svg" width="40" alt="">   | [Nobody Leaves the Attic](#nobody-leaves-the-attic)        | The haunted attic        | Write a horror story together, one line at a time, and try to stay alive. |
+|        <img src="media/couch-court-icon.svg" width="40" alt="">         | [Couch Court](#couch-court)                                | The courtroom            | Two players argue a silly case out loud, and everyone else is the jury.   |
+|      <img src="media/i-saw-everything-icon.svg" width="40" alt="">      | [I Saw Everything](#i-saw-everything)                      | The witness parade       | Watch a parade go by once, then decide whether to believe the witness.    |
+| <img src="media/have-you-seen-this-monster-icon.svg" width="40" alt=""> | [Have You Seen This Monster?](#have-you-seen-this-monster) | The lost-property office | Draw a missing monster from memory, so one of you can pick it out.        |
 
 ## All games compared
 
@@ -30,8 +31,8 @@ Every game is listed here, the proposed ones too, so that it is easy to see how 
 | Couch Court                                  | Argue nonsense with a straight face               | Win over the jury                               | Two lawyers argue aloud and must use the jury’s objects                  | Speech, then vote                      | 300 shared by votes, 100 for the best object                         | One against one, with a jury                      |
 | I Saw Everything                             | Trust your memory or a liar                       | Remember right, or mislead as witness           | Watch a parade once, hear the witness, pick an answer                    | Memory with one possible liar          | 100 per right answer, up to 200 for the witness                      | One against the rest, in turns                    |
 | Hands Off the Cake                           | Bargain and betray                                | Be alone on a good treat                        | Announce a treat, talk, then grab one in secret                          | Secret choice at the same time         | The treat’s worth, double for your craving, 50 for keeping your word | Everyone for themselves                           |
+| Have You Seen This Monster?                  | Succeed together in spite of the drawings         | Get the monster recognised                      | Each draws one part from memory, one player finds it in a line-up        | Shared drawing from memory             | 100 for everyone for each monster found                              | All together                                      |
 | That Wasn’t Me                               | Find out how well you know each other             | Match answers to people, get a friend blamed    | Answer truthfully but in a friend’s style, then match all answers        | Guess the author                       | 100 per right match, 100 per player misled                           | Everyone for themselves                           |
-| Have You Seen This Monster? (not built yet)  | Succeed together in spite of the drawings         | Get the monster recognised                      | Each draws one part from memory, one player finds it in a line-up        | Shared drawing from memory             | The same for everyone                                                | All together                                      |
 | The Dragon Is Only Napping (not built yet)   | Hold your nerve                                   | Carry off the most gold                         | Hold to grab, let go before the dragon looks                             | Timing and greed                       | The gold you keep; the dragon gets what is dropped                   | One against the rest, in turns                    |
 | It Was Straight a Minute Ago (not built yet) | Work together while everyone wants something else | Get your secret wish without toppling the tower | Add furniture in secret, talk, then guess a wish                         | Secret wishes on a shared tower        | 200 for your wish, 100 for guessing one, nothing if it falls         | Everyone for themselves, but all lose if it falls |
 | Roughly a Hippo (idea)                       | Trust your team’s bad guesses                     | Be the closer team                              | All guess a number; the team’s answer is its average                     | Estimating as a team                   | For the closer team, extra for the best single guess                 | Two teams                                         |
@@ -49,8 +50,8 @@ What players do in each. The ticks are the words of the filter in **Choose a gam
 | Couch Court                                  |         | ✓       | ✓       |          |        |                 |           |          | 12                  |
 | I Saw Everything                             |         |         | ✓       | ✓        | ✓      |                 | ✓         |          | 7                   |
 | Hands Off the Cake                           |         |         | ✓       | ✓        |        |                 | ✓         |          | 7                   |
+| Have You Seen This Monster?                  | ✓       |         |         |          | ✓      |                 | ✓         | ✓        | 8                   |
 | That Wasn’t Me                               |         | ✓       |         | ✓        |        | ✓               |           |          | 13                  |
-| Have You Seen This Monster? (not built yet)  | ✓       |         |         |          | ✓      |                 | ✓         | ✓        | 8                   |
 | The Dragon Is Only Napping (not built yet)   |         |         |         |          |        |                 | ✓         |          | 5                   |
 | It Was Straight a Minute Ago (not built yet) |         |         | ✓       | ✓        |        |                 | ✓         | ✓        | 8                   |
 | Roughly a Hippo (idea)                       |         |         | ✓       |          |        |                 | ✓         | ✓        | 8                   |
@@ -70,7 +71,8 @@ Minutes are for five players at the standard length, without the introduction, i
 | Bad Answers Only, Who Did the Sound? (idea)                      | Make something, vote for the best                   | Words or sounds                                        | Medium    |
 | That’s Not a Horse, Marble Doesn’t Giggle (idea)                 | Find the real title among wrong ones                | Nobody invents titles, and bodies replace drawings     | Medium    |
 | Hands Off the Cake, It Was Straight a Minute Ago (not built yet) | Talk, then choose in secret                         | Secret wishes, and a tower nobody may topple           | Medium    |
-| That’s Not a Horse, Have You Seen This Monster? (not built yet)  | Drawing with a finger                               | Everybody draws one picture and wins or loses together | Low       |
+| That’s Not a Horse, Have You Seen This Monster?                  | Drawing with a finger                               | Everybody draws one picture and wins or loses together | Low       |
+| I Saw Everything, Have You Seen This Monster?                    | Look once, then answer from memory                  | Drawing as a team, and nobody may lie                  | Low       |
 | Suspiciously True, Roughly a Hippo (idea)                        | Odd facts                                           | Numbers and teams, no lying                            | Low       |
 | The Dragon Is Only Napping (not built yet), any other            | One player against the rest, as in I Saw Everything | The only game about timing                             | Low       |
 
@@ -358,6 +360,35 @@ Watch a parade go by once, then decide whether to believe the witness.
 - ▶ [Final scoreboard](../../packages/games/i-saw-everything/ui/audio/parade-final.mp3?raw=true)
 
 **Effects:** [card slap](../../packages/games/i-saw-everything/ui/audio/card-slap.mp3?raw=true) · [card deal](../../packages/games/i-saw-everything/ui/audio/card-deal.mp3?raw=true) · [player done](../../packages/games/i-saw-everything/ui/audio/player-done.mp3?raw=true) · [ballot drop](../../packages/games/i-saw-everything/ui/audio/ballot-drop.mp3?raw=true) · [drum roll](../../packages/games/i-saw-everything/ui/audio/drum-roll.mp3?raw=true) · [win sting](../../packages/games/i-saw-everything/ui/audio/win-sting.mp3?raw=true) · [fanfare](../../packages/games/i-saw-everything/ui/audio/fanfare.mp3?raw=true) · [countdown](../../packages/games/i-saw-everything/ui/audio/countdown.mp3?raw=true) · [page flip](../../packages/games/i-saw-everything/ui/audio/page-flip.mp3?raw=true)
+
+## Have You Seen This Monster?
+
+_Wer hat dieses Monster gesehen?_ · _Você viu este monstro?_ · downloaded in the lobby
+
+A monster is missing. One player has to find it and has never seen it; the others draw it from memory, a part each.
+
+<a href="https://brunoccst.github.io/couch-chaos/#have-you-seen-this-monster"><img src="../demos/have-you-seen-this-monster.webp" width="640" alt="Have You Seen This Monster?: one search, the shared screen beside two phones"></a>
+
+▶ **[Watch it with sound](https://brunoccst.github.io/couch-chaos/#have-you-seen-this-monster)** (28 seconds, 0.7 MB)
+
+|                                                   On a phone                                                    | How to play                                                                                                                                                                                                                                                                                           |
+| :-------------------------------------------------------------------------------------------------------------: | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| <img src="media/have-you-seen-this-monster-phone.png" width="200" alt="Have You Seen This Monster? on a phone"> | 1. A monster is missing. One of you has to find it, and has never seen it.<br><br>2. Everyone else gets one short look at it, on their phones.<br><br>3. Then each draws one part of it from memory. The parts are sewn together.<br><br>4. Pick it out of the line-up. You all win, or you all lose. |
+
+**Stuck?** Behind “Need an idea?” are three plain shapes to draw over. With fewer than five players somebody draws two parts; with more than five there are also arms, horns and wings.
+
+**Scenery: the lost-property office**
+
+<img src="media/have-you-seen-this-monster-scenery.svg" width="480" alt="The lost-property office">
+
+**Soundtrack:** Lift music: a soft bossa with a vibraphone in front, brushes and a wood block.
+
+- ▶ [Introduction](../../packages/games/have-you-seen-this-monster/ui/audio/office-intro.mp3?raw=true)
+- ▶ [Drawing](../../packages/games/have-you-seen-this-monster/ui/audio/office-write.mp3?raw=true)
+- ▶ [The line-up](../../packages/games/have-you-seen-this-monster/ui/audio/office-guess.mp3?raw=true)
+- ▶ [Final scoreboard](../../packages/games/have-you-seen-this-monster/ui/audio/office-final.mp3?raw=true)
+
+**Effects:** [card slap](../../packages/games/have-you-seen-this-monster/ui/audio/card-slap.mp3?raw=true) · [card deal](../../packages/games/have-you-seen-this-monster/ui/audio/card-deal.mp3?raw=true) · [player done](../../packages/games/have-you-seen-this-monster/ui/audio/player-done.mp3?raw=true) · [ballot drop](../../packages/games/have-you-seen-this-monster/ui/audio/ballot-drop.mp3?raw=true) · [drum roll](../../packages/games/have-you-seen-this-monster/ui/audio/drum-roll.mp3?raw=true) · [win sting](../../packages/games/have-you-seen-this-monster/ui/audio/win-sting.mp3?raw=true) · [sad sting](../../packages/games/have-you-seen-this-monster/ui/audio/sad-sting.mp3?raw=true) · [fanfare](../../packages/games/have-you-seen-this-monster/ui/audio/fanfare.mp3?raw=true) · [countdown](../../packages/games/have-you-seen-this-monster/ui/audio/countdown.mp3?raw=true) · [page flip](../../packages/games/have-you-seen-this-monster/ui/audio/page-flip.mp3?raw=true)
 
 ## Updating this page
 

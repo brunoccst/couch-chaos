@@ -1,0 +1,264 @@
+@font-face {
+  font-family: 'Luggage Stencil';
+  font-weight: 700;
+  src: url('./fonts/stardos-stencil-latin-700-normal.woff2') format('woff2');
+}
+
+/* Words only: a stencil zero reads as a pair of brackets. */
+[data-game='have-you-seen-this-monster'] :is(h2, .prompt, .verdict) {
+  font-family: 'Luggage Stencil', system-ui, sans-serif;
+}
+
+[data-game='have-you-seen-this-monster'] .scene-change {
+  display: block;
+}
+
+/* Two shutters of a lost-property counter roll away. */
+[data-game='have-you-seen-this-monster'] .scene-change i {
+  position: fixed;
+  top: 0;
+  bottom: 0;
+  left: 0;
+  width: 50%;
+  background: repeating-linear-gradient(#6b7c8f 0 1.2em, #55677a 1.2em 1.4em);
+  border-right: 0.4em solid #21162b;
+  animation: office-left 0.9s ease-in forwards;
+}
+
+[data-game='have-you-seen-this-monster'] .scene-change i:last-child {
+  left: 50%;
+  border-right: 0;
+  border-left: 0.4em solid #21162b;
+  animation-name: office-right;
+}
+
+@keyframes office-left {
+  to {
+    transform: translateX(-102%);
+  }
+}
+
+@keyframes office-right {
+  to {
+    transform: translateX(102%);
+  }
+}
+
+/* A luggage tag: cream card with a punched hole. */
+[data-game='have-you-seen-this-monster'] .tag {
+  position: relative;
+  margin: 0;
+  padding: 0.9em 0.8em 0.6em;
+  background: #fff4e0;
+  color: #21162b;
+  border: 0.18em solid #21162b;
+  border-radius: 0.5em;
+  box-shadow: 0.25em 0.3em 0 #0004;
+}
+
+[data-game='have-you-seen-this-monster'] .tag::before {
+  content: '';
+  position: absolute;
+  top: 0.2em;
+  left: 50%;
+  width: 0.5em;
+  height: 0.5em;
+  margin-left: -0.25em;
+  border: 0.14em solid #21162b;
+  border-radius: 50%;
+  background: #ff9d2e;
+}
+
+[data-game='have-you-seen-this-monster'] .tag.empty {
+  width: 10em;
+  margin: 0 auto;
+  font-size: 1.4em;
+  text-align: center;
+}
+
+[data-game='have-you-seen-this-monster'] .tag.empty span {
+  font-size: 6em;
+  line-height: 1.5;
+  opacity: 0.35;
+}
+
+[data-game='have-you-seen-this-monster'] .jobs {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+[data-game='have-you-seen-this-monster'] .jobs li {
+  display: flex;
+  justify-content: space-between;
+  gap: 1.2em;
+  padding: 0.15em 0;
+  border-bottom: 0.08em dashed #21162b55;
+}
+
+[data-game='have-you-seen-this-monster'] .monster {
+  display: block;
+  color: #21162b;
+}
+
+[data-game='have-you-seen-this-monster'] .monster svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+[data-game='have-you-seen-this-monster'] .hunt {
+  /* As wide as its place, not as its content, so that the text fitting sees it stick out. */
+  width: 100%;
+  display: flex;
+  align-items: center;
+  /* Too wide, it sticks out on one side only, which the text fitting can measure. */
+  justify-content: safe center;
+  gap: 1em;
+}
+
+[data-game='have-you-seen-this-monster'] .sewn figcaption {
+  font-size: 0.7em;
+  text-align: center;
+}
+
+[data-game='have-you-seen-this-monster'] .hunt .sewn .monster {
+  width: 12em;
+  height: 14.4em;
+}
+
+[data-game='have-you-seen-this-monster'] .suspects {
+  display: grid;
+  grid-template-columns: repeat(3, auto);
+  gap: 0.5em;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+[data-game='have-you-seen-this-monster'] .hunt .suspects li {
+  position: relative;
+  padding: 0.3em;
+  background: #fff4e0;
+  border: 0.18em solid #21162b;
+  border-radius: 0.5em;
+}
+
+[data-game='have-you-seen-this-monster'] .hunt .suspects .monster {
+  width: 6.5em;
+  height: 7.8em;
+}
+
+[data-game='have-you-seen-this-monster'] .suspects .number {
+  position: absolute;
+  top: 0.1em;
+  left: 0.3em;
+  font-size: 1.1em;
+  color: #21162b;
+}
+
+[data-game='have-you-seen-this-monster'] .suspects li[data-picked] {
+  background: #ffd3d3;
+  border-style: dashed;
+}
+
+[data-game='have-you-seen-this-monster'] .suspects li[data-truth] {
+  background: #c9f0b8;
+  border-style: solid;
+  box-shadow: 0 0 0 0.3em #2e8b3d;
+}
+
+[data-game='have-you-seen-this-monster'] .verdict {
+  font-size: 1.8em;
+  margin: 0;
+}
+
+[data-game='have-you-seen-this-monster'] .gallery {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.6em;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+[data-game='have-you-seen-this-monster'] .gallery li {
+  padding: 0.4em 0.5em;
+  background: #fff4e0;
+  color: #21162b;
+  border: 0.18em solid #21162b;
+  border-radius: 0.5em;
+  text-align: center;
+}
+
+[data-game='have-you-seen-this-monster'] .gallery li[data-found='yes'] {
+  background: #c9f0b8;
+}
+
+[data-game='have-you-seen-this-monster'] .gallery p {
+  margin: 0.2em 0 0;
+  font-size: 0.8em;
+}
+
+[data-game='have-you-seen-this-monster'] .gallery .pair {
+  display: flex;
+  gap: 0.3em;
+}
+
+[data-game='have-you-seen-this-monster'] .gallery .monster {
+  width: 4.6em;
+  height: 5.5em;
+}
+
+[data-game='have-you-seen-this-monster'] .sr {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+}
+
+/* On a phone: the sketch, then the line-up as six buttons. */
+.phone[data-game='have-you-seen-this-monster'] .sewn .monster {
+  width: min(60vw, 30vh);
+  height: min(72vw, 36vh);
+  margin: 0 auto;
+}
+
+.phone[data-game='have-you-seen-this-monster'] .suspects {
+  grid-template-columns: repeat(3, 1fr);
+}
+
+.phone[data-game='have-you-seen-this-monster'] .suspects button {
+  position: relative;
+  width: 100%;
+  padding: 0.3em;
+  background: #fff4e0;
+}
+
+.phone[data-game='have-you-seen-this-monster'] .suspects button[aria-pressed='true'] {
+  background: #ff9d2e;
+}
+
+.phone[data-game='have-you-seen-this-monster'] .suspects .monster {
+  aspect-ratio: 5 / 6;
+}
+
+[data-game='have-you-seen-this-monster'] .shape {
+  display: flex;
+  align-items: center;
+  gap: 1em;
+}
+
+[data-game='have-you-seen-this-monster'] .outline {
+  display: block;
+  width: 4em;
+  height: 4em;
+}
+
+[data-game='have-you-seen-this-monster'] .legend {
+  margin: 0 auto 0.4em;
+  font-size: 0.8em;
+  text-align: center;
+}
