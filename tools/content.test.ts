@@ -39,6 +39,8 @@ describe('answer ideas', () => {
       if (SPOKEN.includes(id) && id !== 'couch-court') continue;
       // Its answers are drawings, so its ideas are shapes in the code, not words.
       if (id === 'have-you-seen-this-monster') continue;
+      // Nothing is written, drawn or said: a finger is held down.
+      if (id === 'the-dragon-is-only-napping') continue;
       expect(readFileSync(join(import.meta.dirname, '..', game.content), 'utf8'), id).toContain(
         '"ideas"',
       );

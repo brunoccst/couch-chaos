@@ -83,6 +83,17 @@ export const GAMES: Record<string, Game> = {
     icon: ['ui/art.ts', 'icon'],
     ships: 'download',
   },
+  'the-dragon-is-only-napping': {
+    folder: 'packages/games/the-dragon-is-only-napping',
+    content: 'content/the-dragon-is-only-napping/caves.json',
+    names: {
+      en: 'The Dragon Is Only Napping',
+      de: 'Der Drache macht nur ein Nickerchen',
+      'pt-BR': 'O dragão só está cochilando',
+    },
+    icon: ['ui/art.ts', 'icon'],
+    ships: 'download',
+  },
   'that-wasnt-me': {
     folder: 'packages/games/that-wasnt-me',
     content: 'content/that-wasnt-me/questions.json',

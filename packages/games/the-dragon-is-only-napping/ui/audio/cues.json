@@ -1,0 +1,61 @@
+{
+  "bpm": 96,
+  "barSeconds": 2.500045351473923,
+  "introStepSeconds": 7.500136054421769,
+  "cues": {
+    "cave-intro": {
+      "file": "cave-intro.mp3"
+    },
+    "cave-write": {
+      "file": "cave-write.mp3",
+      "loop": {
+        "start": 1,
+        "end": 21.000362811791383
+      }
+    },
+    "cave-guess": {
+      "file": "cave-guess.mp3",
+      "loop": {
+        "start": 1,
+        "end": 41.00072562358277
+      }
+    },
+    "cave-final": {
+      "file": "cave-final.mp3",
+      "loop": {
+        "start": 1,
+        "end": 61.00108843537415
+      }
+    },
+    "card-slap": {
+      "file": "card-slap.mp3"
+    },
+    "card-deal": {
+      "file": "card-deal.mp3"
+    },
+    "player-done": {
+      "file": "player-done.mp3"
+    },
+    "ballot-drop": {
+      "file": "ballot-drop.mp3"
+    },
+    "drum-roll": {
+      "file": "drum-roll.mp3"
+    },
+    "fanfare": {
+      "file": "fanfare.mp3"
+    },
+    "win-sting": {
+      "file": "win-sting.mp3"
+    },
+    "sad-sting": {
+      "file": "sad-sting.mp3"
+    },
+    "countdown": {
+      "file": "countdown.mp3"
+    },
+    "page-flip": {
+      "file": "page-flip.mp3"
+    }
+  }
+}

@@ -101,6 +101,7 @@ export const ptBR: Messages = {
   filterFriends: 'Conhecer os amigos',
   filterNoTyping: 'Sem digitar',
   filterTeamwork: 'Trabalho em equipe',
+  filterQuickFingers: 'Dedos rápidos',
   chosenGame: 'Escolhido: {name}',
   removing: 'Removendo…',
   removingGame: 'Removendo {name}…',

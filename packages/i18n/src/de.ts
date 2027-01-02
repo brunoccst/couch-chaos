@@ -101,6 +101,7 @@ export const de: Messages = {
   filterFriends: 'Freunde kennen',
   filterNoTyping: 'Ohne Tippen',
   filterTeamwork: 'Teamwork',
+  filterQuickFingers: 'Flinke Finger',
   chosenGame: 'Gewählt: {name}',
   removing: 'Wird entfernt…',
   removingGame: '{name} wird entfernt…',

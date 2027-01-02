@@ -1,0 +1,27 @@
+[
+  {
+    "source": "Composed and synthesised for Couch Chaos by tools/render-audio",
+    "licence": "Original work, part of this project",
+    "files": [
+      "audio/ballot-drop.mp3",
+      "audio/card-deal.mp3",
+      "audio/card-slap.mp3",
+      "audio/cave-final.mp3",
+      "audio/cave-guess.mp3",
+      "audio/cave-intro.mp3",
+      "audio/cave-write.mp3",
+      "audio/countdown.mp3",
+      "audio/drum-roll.mp3",
+      "audio/fanfare.mp3",
+      "audio/page-flip.mp3",
+      "audio/player-done.mp3",
+      "audio/sad-sting.mp3",
+      "audio/win-sting.mp3"
+    ]
+  },
+  {
+    "source": "Uncial Antiqua by Astigmatic, latin subset from the @fontsource/uncial-antiqua 6.0.0 package",
+    "licence": "SIL Open Font License 1.1, see fonts/LICENSE-uncial-antiqua.md",
+    "files": ["fonts/uncial-antiqua-latin-400-normal.woff2"]
+  }
+]

@@ -13,6 +13,7 @@ export const FILTERS = [
   'friends',
   'no-typing',
   'teamwork',
+  'quick-fingers',
 ] as const;
 
 export type Filter = (typeof FILTERS)[number];

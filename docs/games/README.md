@@ -15,6 +15,7 @@ All the games in Couch Chaos, filmed with simulated players: the shared screen b
 |        <img src="media/couch-court-icon.svg" width="40" alt="">         | [Couch Court](#couch-court)                                | The courtroom            | Two players argue a silly case out loud, and everyone else is the jury.   |
 |      <img src="media/i-saw-everything-icon.svg" width="40" alt="">      | [I Saw Everything](#i-saw-everything)                      | The witness parade       | Watch a parade go by once, then decide whether to believe the witness.    |
 | <img src="media/have-you-seen-this-monster-icon.svg" width="40" alt=""> | [Have You Seen This Monster?](#have-you-seen-this-monster) | The lost-property office | Draw a missing monster from memory, so one of you can pick it out.        |
+| <img src="media/the-dragon-is-only-napping-icon.svg" width="40" alt=""> | [The Dragon Is Only Napping](#the-dragon-is-only-napping)  | The dragon’s cave        | Hold to grab gold, and let go before the dragon opens its eye.            |
 
 ## All games compared
 
@@ -32,8 +33,8 @@ Every game is listed here, the proposed ones too, so that it is easy to see how 
 | I Saw Everything                             | Trust your memory or a liar                       | Remember right, or mislead as witness           | Watch a parade once, hear the witness, pick an answer                    | Memory with one possible liar          | 100 per right answer, up to 200 for the witness                      | One against the rest, in turns                    |
 | Hands Off the Cake                           | Bargain and betray                                | Be alone on a good treat                        | Announce a treat, talk, then grab one in secret                          | Secret choice at the same time         | The treat’s worth, double for your craving, 50 for keeping your word | Everyone for themselves                           |
 | Have You Seen This Monster?                  | Succeed together in spite of the drawings         | Get the monster recognised                      | Each draws one part from memory, one player finds it in a line-up        | Shared drawing from memory             | 100 for everyone for each monster found                              | All together                                      |
+| The Dragon Is Only Napping                   | Hold your nerve                                   | Carry off the most gold                         | Hold to grab, let go before the dragon looks                             | Timing and greed                       | The gold you keep; the dragon gets what is dropped                   | One against the rest, in turns                    |
 | That Wasn’t Me                               | Find out how well you know each other             | Match answers to people, get a friend blamed    | Answer truthfully but in a friend’s style, then match all answers        | Guess the author                       | 100 per right match, 100 per player misled                           | Everyone for themselves                           |
-| The Dragon Is Only Napping (not built yet)   | Hold your nerve                                   | Carry off the most gold                         | Hold to grab, let go before the dragon looks                             | Timing and greed                       | The gold you keep; the dragon gets what is dropped                   | One against the rest, in turns                    |
 | It Was Straight a Minute Ago (not built yet) | Work together while everyone wants something else | Get your secret wish without toppling the tower | Add furniture in secret, talk, then guess a wish                         | Secret wishes on a shared tower        | 200 for your wish, 100 for guessing one, nothing if it falls         | Everyone for themselves, but all lose if it falls |
 | Roughly a Hippo (idea)                       | Trust your team’s bad guesses                     | Be the closer team                              | All guess a number; the team’s answer is its average                     | Estimating as a team                   | For the closer team, extra for the best single guess                 | Two teams                                         |
 | Who Did the Sound? (idea)                    | Make silly noises without embarrassment           | Make the favourite soundtrack                   | Put sounds on a silent cartoon, then vote                                | Build with sounds, then vote           | 100 per vote                                                         | Everyone for themselves                           |
@@ -41,22 +42,22 @@ Every game is listed here, the proposed ones too, so that it is easy to see how 
 
 What players do in each. The ticks are the words of the filter in **Choose a game**.
 
-| Game                                         | Drawing | Writing | Talking | Bluffing | Memory | Knowing friends | No typing | Teamwork | Longest, in minutes |
-| -------------------------------------------- | ------- | ------- | ------- | -------- | ------ | --------------- | --------- | -------- | ------------------- |
-| Bad Answers Only                             |         | ✓       |         |          |        |                 |           |          | 11                  |
-| Suspiciously True                            |         | ✓       |         | ✓        |        |                 |           |          | 17                  |
-| That’s Not a Horse                           | ✓       | ✓       |         | ✓        |        |                 |           |          | 21                  |
-| Nobody Leaves the Attic                      |         | ✓       |         |          |        |                 |           |          | 16                  |
-| Couch Court                                  |         | ✓       | ✓       |          |        |                 |           |          | 12                  |
-| I Saw Everything                             |         |         | ✓       | ✓        | ✓      |                 | ✓         |          | 7                   |
-| Hands Off the Cake                           |         |         | ✓       | ✓        |        |                 | ✓         |          | 7                   |
-| Have You Seen This Monster?                  | ✓       |         |         |          | ✓      |                 | ✓         | ✓        | 8                   |
-| That Wasn’t Me                               |         | ✓       |         | ✓        |        | ✓               |           |          | 13                  |
-| The Dragon Is Only Napping (not built yet)   |         |         |         |          |        |                 | ✓         |          | 5                   |
-| It Was Straight a Minute Ago (not built yet) |         |         | ✓       | ✓        |        |                 | ✓         | ✓        | 8                   |
-| Roughly a Hippo (idea)                       |         |         | ✓       |          |        |                 | ✓         | ✓        | 8                   |
-| Who Did the Sound? (idea)                    |         |         |         |          |        |                 | ✓         |          | 10                  |
-| Marble Doesn’t Giggle (idea)                 |         |         |         |          |        |                 | ✓         |          | 8                   |
+| Game                                         | Drawing | Writing | Talking | Bluffing | Memory | Knowing friends | No typing | Teamwork | Quick fingers | Longest, in minutes |
+| -------------------------------------------- | ------- | ------- | ------- | -------- | ------ | --------------- | --------- | -------- | ------------- | ------------------- |
+| Bad Answers Only                             |         | ✓       |         |          |        |                 |           |          |               | 11                  |
+| Suspiciously True                            |         | ✓       |         | ✓        |        |                 |           |          |               | 17                  |
+| That’s Not a Horse                           | ✓       | ✓       |         | ✓        |        |                 |           |          |               | 21                  |
+| Nobody Leaves the Attic                      |         | ✓       |         |          |        |                 |           |          |               | 16                  |
+| Couch Court                                  |         | ✓       | ✓       |          |        |                 |           |          |               | 12                  |
+| I Saw Everything                             |         |         | ✓       | ✓        | ✓      |                 | ✓         |          |               | 7                   |
+| Hands Off the Cake                           |         |         | ✓       | ✓        |        |                 | ✓         |          |               | 7                   |
+| Have You Seen This Monster?                  | ✓       |         |         |          | ✓      |                 | ✓         | ✓        |               | 8                   |
+| The Dragon Is Only Napping                   |         |         |         |          |        |                 | ✓         |          | ✓             | 7                   |
+| That Wasn’t Me                               |         | ✓       |         | ✓        |        | ✓               |           |          |               | 13                  |
+| It Was Straight a Minute Ago (not built yet) |         |         | ✓       | ✓        |        |                 | ✓         | ✓        |               | 8                   |
+| Roughly a Hippo (idea)                       |         |         | ✓       |          |        |                 | ✓         | ✓        |               | 8                   |
+| Who Did the Sound? (idea)                    |         |         |         |          |        |                 | ✓         |          |               | 10                  |
+| Marble Doesn’t Giggle (idea)                 |         |         |         |          |        |                 | ✓         |          |               | 8                   |
 
 Minutes are for five players at the standard length, without the introduction, if every timer runs out. For games that are not built they are estimates.
 
@@ -71,10 +72,10 @@ Minutes are for five players at the standard length, without the introduction, i
 | Bad Answers Only, Who Did the Sound? (idea)                      | Make something, vote for the best                   | Words or sounds                                        | Medium    |
 | That’s Not a Horse, Marble Doesn’t Giggle (idea)                 | Find the real title among wrong ones                | Nobody invents titles, and bodies replace drawings     | Medium    |
 | Hands Off the Cake, It Was Straight a Minute Ago (not built yet) | Talk, then choose in secret                         | Secret wishes, and a tower nobody may topple           | Medium    |
+| I Saw Everything, The Dragon Is Only Napping                     | One player against the rest, in turns               | Nerve and timing, with nothing to remember or say      | Low       |
 | That’s Not a Horse, Have You Seen This Monster?                  | Drawing with a finger                               | Everybody draws one picture and wins or loses together | Low       |
 | I Saw Everything, Have You Seen This Monster?                    | Look once, then answer from memory                  | Drawing as a team, and nobody may lie                  | Low       |
 | Suspiciously True, Roughly a Hippo (idea)                        | Odd facts                                           | Numbers and teams, no lying                            | Low       |
-| The Dragon Is Only Napping (not built yet), any other            | One player against the rest, as in I Saw Everything | The only game about timing                             | Low       |
 
 ## The lobby
 
@@ -389,6 +390,35 @@ A monster is missing. One player has to find it and has never seen it; the other
 - ▶ [Final scoreboard](../../packages/games/have-you-seen-this-monster/ui/audio/office-final.mp3?raw=true)
 
 **Effects:** [card slap](../../packages/games/have-you-seen-this-monster/ui/audio/card-slap.mp3?raw=true) · [card deal](../../packages/games/have-you-seen-this-monster/ui/audio/card-deal.mp3?raw=true) · [player done](../../packages/games/have-you-seen-this-monster/ui/audio/player-done.mp3?raw=true) · [ballot drop](../../packages/games/have-you-seen-this-monster/ui/audio/ballot-drop.mp3?raw=true) · [drum roll](../../packages/games/have-you-seen-this-monster/ui/audio/drum-roll.mp3?raw=true) · [win sting](../../packages/games/have-you-seen-this-monster/ui/audio/win-sting.mp3?raw=true) · [sad sting](../../packages/games/have-you-seen-this-monster/ui/audio/sad-sting.mp3?raw=true) · [fanfare](../../packages/games/have-you-seen-this-monster/ui/audio/fanfare.mp3?raw=true) · [countdown](../../packages/games/have-you-seen-this-monster/ui/audio/countdown.mp3?raw=true) · [page flip](../../packages/games/have-you-seen-this-monster/ui/audio/page-flip.mp3?raw=true)
+
+## The Dragon Is Only Napping
+
+_Der Drache macht nur ein Nickerchen_ · _O dragão só está cochilando_ · downloaded in the lobby
+
+One player is a dragon over its gold. The others hold a finger on their phones to fill their sacks, and let go before the dragon looks.
+
+<a href="https://brunoccst.github.io/couch-chaos/#the-dragon-is-only-napping"><img src="../demos/the-dragon-is-only-napping.webp" width="640" alt="The Dragon Is Only Napping: one look, the shared screen beside a thief’s phone and the dragon’s"></a>
+
+▶ **[Watch it with sound](https://brunoccst.github.io/couch-chaos/#the-dragon-is-only-napping)** (20 seconds, 0.6 MB)
+
+|                                                   On a phone                                                   | How to play                                                                                                                                                                                                                                                                                                                                              |
+| :------------------------------------------------------------------------------------------------------------: | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| <img src="media/the-dragon-is-only-napping-phone.png" width="200" alt="The Dragon Is Only Napping on a phone"> | 1. Hold your finger on the phone to fill your sack with gold. The longer you hold, the faster it fills.<br><br>2. Lift your finger to keep it. You may reach in again.<br><br>3. When the dragon opens an eye, anyone still holding drops everything. Beware of fake snorts!<br><br>4. The dragon picks up what is dropped. Everyone is the dragon once. |
+
+**Good to know:** the dragon looks three times a turn and may snort falsely twice. Once the eye starts to open, a finger has one second to come up.
+
+**Scenery: the dragon’s cave**
+
+<img src="media/the-dragon-is-only-napping-scenery.svg" width="480" alt="The dragon’s cave">
+
+**Soundtrack:** a lute and low drums, which get faster the longer the thieves hold on.
+
+- ▶ [Introduction](../../packages/games/the-dragon-is-only-napping/ui/audio/cave-intro.mp3?raw=true)
+- ▶ [Grabbing](../../packages/games/the-dragon-is-only-napping/ui/audio/cave-write.mp3?raw=true)
+- ▶ [The cave at rest](../../packages/games/the-dragon-is-only-napping/ui/audio/cave-guess.mp3?raw=true)
+- ▶ [Final scoreboard](../../packages/games/the-dragon-is-only-napping/ui/audio/cave-final.mp3?raw=true)
+
+**Effects:** [the dragon settles](../../packages/games/the-dragon-is-only-napping/ui/audio/card-slap.mp3?raw=true) · [coins](../../packages/games/the-dragon-is-only-napping/ui/audio/card-deal.mp3?raw=true) · [fake snort](../../packages/games/the-dragon-is-only-napping/ui/audio/drum-roll.mp3?raw=true) · [the eye opens](../../packages/games/the-dragon-is-only-napping/ui/audio/fanfare.mp3?raw=true) · [player done](../../packages/games/the-dragon-is-only-napping/ui/audio/player-done.mp3?raw=true) · [nothing dropped](../../packages/games/the-dragon-is-only-napping/ui/audio/win-sting.mp3?raw=true) · [gold dropped](../../packages/games/the-dragon-is-only-napping/ui/audio/sad-sting.mp3?raw=true) · [countdown](../../packages/games/the-dragon-is-only-napping/ui/audio/countdown.mp3?raw=true) · [page flip](../../packages/games/the-dragon-is-only-napping/ui/audio/page-flip.mp3?raw=true) · [ballot drop](../../packages/games/the-dragon-is-only-napping/ui/audio/ballot-drop.mp3?raw=true)
 
 ## Updating this page
 

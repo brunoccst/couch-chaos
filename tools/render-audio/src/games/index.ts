@@ -2,6 +2,7 @@
 import type { GameScore } from '../cue.ts';
 import { attic } from './attic.ts';
 import { badAnswers } from './bad-answers.ts';
+import { cave } from './cave.ts';
 import { court } from './court.ts';
 import { handsOffTheCake } from './hands-off-the-cake.ts';
 import { office } from './office.ts';
@@ -20,4 +21,5 @@ export const SCORES: readonly GameScore[] = [
   handsOffTheCake,
   thatWasntMe,
   office,
+  cave,
 ];

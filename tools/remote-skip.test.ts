@@ -22,6 +22,7 @@ const STAGES: Record<string, Record<string, boolean>> = {
   'i-saw-everything': { ready: false, parade: false, testify: false, answer: false, reveal: true },
   'hands-off-the-cake': { announce: false, talk: false, grab: false, reveal: true },
   'that-wasnt-me': { write: false },
+  'the-dragon-is-only-napping': { ready: true, grab: false, wake: false, caught: true },
   'have-you-seen-this-monster': {
     ready: false,
     look: false,

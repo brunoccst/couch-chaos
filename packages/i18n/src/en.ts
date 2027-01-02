@@ -100,6 +100,7 @@ export const en = {
   filterFriends: 'Knowing friends',
   filterNoTyping: 'No typing',
   filterTeamwork: 'Teamwork',
+  filterQuickFingers: 'Quick fingers',
   chosenGame: 'Chosen: {name}',
   removing: 'Removing…',
   removingGame: 'Removing {name}…',

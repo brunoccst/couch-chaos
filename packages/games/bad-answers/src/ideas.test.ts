@@ -15,6 +15,7 @@ const context = {
   rounds: 3,
   language: 'en' as const,
   paused: false,
+  elapsedMs: 0,
   random: () => 0.5,
 };
 const builtIn = JSON.stringify(

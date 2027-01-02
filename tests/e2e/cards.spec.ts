@@ -327,7 +327,7 @@ test('"Download all" and the progress bar share one place in the header', async 
   game.host.setLibrary(idle);
   await screen.reload();
   await screen.getByTestId('game').click();
-  await expect(downloadAll).toHaveText('Download all (12.6 MB)');
+  await expect(downloadAll).toHaveText('Download all (14.7 MB)');
   await expect(bar).toHaveCount(0);
 
   // The focus goes to Cancel with the swap, and back.

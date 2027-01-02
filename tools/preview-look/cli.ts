@@ -35,6 +35,11 @@ import {
   icon as paradeIcon,
 } from '../../packages/games/i-saw-everything/ui/art.ts';
 import {
+  backdrop as caveStage,
+  icon as caveIcon,
+} from '../../packages/games/the-dragon-is-only-napping/ui/art.ts';
+import { colours as caveColours } from '../../packages/games/the-dragon-is-only-napping/ui/colours.ts';
+import {
   backdrop as lostStage,
   icon as lostIcon,
 } from '../../packages/games/have-you-seen-this-monster/ui/art.ts';
@@ -188,6 +193,16 @@ const GAMES = [
     font: 'stardos-stencil-latin-700-normal.woff2',
     question: 'Which one is Aunt Mildew?',
     labels: music('office', 'Drawing', 'The line-up'),
+  },
+  {
+    id: 'the-dragon-is-only-napping',
+    title: 'The Dragon Is Only Napping: the dragon’s cave',
+    icon: caveIcon(),
+    stage: caveStage(),
+    colours: caveColours,
+    font: 'uncial-antiqua-latin-400-normal.woff2',
+    question: 'Grab the gold!',
+    labels: music('cave', 'Grabbing', 'The cave at rest'),
   },
 ].map((game) => ({
   ...game,
