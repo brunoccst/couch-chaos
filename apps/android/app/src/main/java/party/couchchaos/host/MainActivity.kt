@@ -13,6 +13,7 @@ import android.os.Build
 import android.os.Bundle
 import android.os.IBinder
 import android.util.Log
+import android.webkit.WebResourceError
 import android.webkit.WebResourceRequest
 import android.webkit.WebResourceResponse
 import android.webkit.WebView
@@ -60,7 +61,7 @@ class MainActivity : Activity() {
             settings.javaScriptEnabled = true
             settings.domStorageEnabled = true
             settings.mediaPlaybackRequiresUserGesture = false
-            webViewClient = OnlyThisDevice()
+            webViewClient = LoadsAgain()
             // Only our own pages load here, so no one else can call this.
             addJavascriptInterface(Shell(), "CouchChaosShell")
         }
@@ -80,6 +81,26 @@ class MainActivity : Activity() {
 
         startForegroundService(HostService.intent(this))
         bindService(HostService.intent(this), connection, BIND_AUTO_CREATE)
+    }
+
+    /**
+     * The server is away for a moment while new games or pages are taken in. A page that was
+     * loading just then stays empty or shows an error for good, so it is loaded again.
+     */
+    private inner class LoadsAgain : OnlyThisDevice() {
+        private var waiting = false
+
+        override fun onReceivedError(view: WebView, request: WebResourceRequest, error: WebResourceError) {
+            val url = request.url
+            val part = url.path.orEmpty().let { it.endsWith(".js") || it.endsWith(".css") }
+            if (waiting || url.host != "127.0.0.1" || !(request.isForMainFrame || part)) return
+            waiting = true
+            Log.w("CouchChaos", "The screen did not load: ${error.description}. Loading it again.")
+            view.postDelayed({
+                waiting = false
+                if (!isDestroyed) view.reload()
+            }, LOAD_AGAIN_MILLIS)
+        }
     }
 
     /** What the shared screen can ask of the app. */
@@ -194,8 +215,10 @@ class MainActivity : Activity() {
     }
 }
 
+private const val LOAD_AGAIN_MILLIS = 1000L
+
 /** Blocks every request that would leave this device. */
-private class OnlyThisDevice : WebViewClient() {
+private open class OnlyThisDevice : WebViewClient() {
     override fun shouldInterceptRequest(view: WebView, request: WebResourceRequest): WebResourceResponse? {
         val url = request.url
         if (url.scheme == "data" || url.host == "127.0.0.1") return null
