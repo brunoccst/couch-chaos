@@ -43,6 +43,21 @@ The icon and steps of a game that is not installed come from `web/catalogue.json
 
 ▶ **[Watch it with sound](https://brunoccst.github.io/couch-chaos/#downloads)** (74 seconds, 1.7 MB)
 
+## Downloading the app for the first time
+
+Every build from main that passes its tests is a release, marked Latest (`tools/release/publish.sh`). Its files carry the version in their names, and four of them are uploaded a second time under a name that never changes, so that the [download buttons](../README.md#download) keep working:
+
+| Fixed name                     | Copy of                                      |
+| ------------------------------ | -------------------------------------------- |
+| `CouchChaos-android.apk`       | `CouchChaos-<version>-android.apk`           |
+| `CouchChaos-windows-setup.exe` | `CouchChaos-Setup-<version>.exe`             |
+| `CouchChaos-linux.AppImage`    | `CouchChaos-<version>-linux-x64.AppImage`    |
+| `CouchChaos-mac.dmg`           | `CouchChaos-<version>-mac-apple-silicon.dmg` |
+
+The Mac build runs on runners that can take hours to come. A release made without it takes the Mac file of the newest earlier release that has one, uploads it as `CouchChaos-mac.dmg` only and says so in its notes. If no release has one, the release is published without it.
+
+Installed apps do not use these files. They update from the release tagged `updates`, as described below, which must never be deleted.
+
 ## The app itself
 
 A newer version of the app is announced by a dot on the lobby's **Settings** button, and offered inside it. It is never installed without a tap, and only while nobody has joined.
