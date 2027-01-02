@@ -94,6 +94,17 @@ export const GAMES: Record<string, Game> = {
     icon: ['ui/art.ts', 'icon'],
     ships: 'download',
   },
+  'it-was-straight-a-minute-ago': {
+    folder: 'packages/games/it-was-straight-a-minute-ago',
+    content: 'content/it-was-straight-a-minute-ago/sites.json',
+    names: {
+      en: 'It Was Straight a Minute Ago',
+      de: 'Eben stand er noch gerade',
+      'pt-BR': 'Estava reto agora há pouco',
+    },
+    icon: ['ui/art.ts', 'icon'],
+    ships: 'download',
+  },
   'that-wasnt-me': {
     folder: 'packages/games/that-wasnt-me',
     content: 'content/that-wasnt-me/questions.json',

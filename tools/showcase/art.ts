@@ -19,6 +19,10 @@ import {
   icon as caveIcon,
 } from '../../packages/games/the-dragon-is-only-napping/ui/art.ts';
 import {
+  backdrop as siteStage,
+  icon as siteIcon,
+} from '../../packages/games/it-was-straight-a-minute-ago/ui/art.ts';
+import {
   backdrop as paradeStage,
   icon as paradeIcon,
 } from '../../packages/games/i-saw-everything/ui/art.ts';
@@ -44,6 +48,7 @@ const ART: Record<string, [icon: () => string, scenery: () => string]> = {
   'i-saw-everything': [paradeIcon, paradeStage],
   'have-you-seen-this-monster': [lostIcon, lostStage],
   'the-dragon-is-only-napping': [caveIcon, caveStage],
+  'it-was-straight-a-minute-ago': [siteIcon, siteStage],
 };
 
 export function writeArt(folder: string): void {

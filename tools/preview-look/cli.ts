@@ -40,6 +40,11 @@ import {
 } from '../../packages/games/the-dragon-is-only-napping/ui/art.ts';
 import { colours as caveColours } from '../../packages/games/the-dragon-is-only-napping/ui/colours.ts';
 import {
+  backdrop as siteStage,
+  icon as siteIcon,
+} from '../../packages/games/it-was-straight-a-minute-ago/ui/art.ts';
+import { colours as siteColours } from '../../packages/games/it-was-straight-a-minute-ago/ui/colours.ts';
+import {
   backdrop as lostStage,
   icon as lostIcon,
 } from '../../packages/games/have-you-seen-this-monster/ui/art.ts';
@@ -203,6 +208,16 @@ const GAMES = [
     font: 'uncial-antiqua-latin-400-normal.woff2',
     question: 'Grab the gold!',
     labels: music('cave', 'Grabbing', 'The cave at rest'),
+  },
+  {
+    id: 'it-was-straight-a-minute-ago',
+    title: 'It Was Straight a Minute Ago: the building site',
+    icon: siteIcon(),
+    stage: siteStage(),
+    colours: siteColours,
+    font: 'passion-one-latin-700-normal.woff2',
+    question: 'What goes on floor 2?',
+    labels: music('site', 'Building', 'Talking it over'),
   },
 ].map((game) => ({
   ...game,

@@ -7,6 +7,7 @@ import { court } from './court.ts';
 import { handsOffTheCake } from './hands-off-the-cake.ts';
 import { office } from './office.ts';
 import { parade } from './parade.ts';
+import { site } from './site.ts';
 import { suspiciouslyTrue } from './suspiciously-true.ts';
 import { thatWasntMe } from './that-wasnt-me.ts';
 import { thatsNotAHorse } from './thats-not-a-horse.ts';
@@ -22,4 +23,5 @@ export const SCORES: readonly GameScore[] = [
   thatWasntMe,
   office,
   cave,
+  site,
 ];

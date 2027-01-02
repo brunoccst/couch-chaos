@@ -31,7 +31,13 @@ const expectIdeas = (ideas: string[], count: number, limit: number, where: strin
 
 describe('answer ideas', () => {
   /** Games where the answer is spoken: their ideas are lines to read out. */
-  const SPOKEN = ['couch-court', 'i-saw-everything', 'hands-off-the-cake'];
+  const SPOKEN = [
+    'couch-court',
+    'i-saw-everything',
+    'hands-off-the-cake',
+    // Things are picked, and what is said is said out loud.
+    'it-was-straight-a-minute-ago',
+  ];
 
   it('come with every game', () => {
     for (const [id, game] of Object.entries(GAMES)) {
@@ -204,7 +210,12 @@ describe('the court’s cupboard', () => {
 });
 
 describe('lines to say out loud', () => {
-  it.each(['couch-court', 'i-saw-everything', 'hands-off-the-cake'])(
+  it.each([
+    'couch-court',
+    'i-saw-everything',
+    'hands-off-the-cake',
+    'it-was-straight-a-minute-ago',
+  ])(
     'are 40 in every language for %s',
     (game) => {
       const lines = read<Record<Language, string[]>>(`${game}/lines.json`);
