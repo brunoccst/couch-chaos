@@ -126,7 +126,7 @@ jobs:
       fail-fast: false
       matrix:
         # A pull request tries the oldest and the newest, main all four.
-        api-level: ${{ fromJSON(github.event_name == 'pull_request' && '[29, 35]' || '[29, 31, 34, 35]') }}
+        api-level: ${{ fromJSON(github.event_name == 'pull_request' && '[29, 31, 35]' || '[29, 31, 34, 35]') }}
     # A hung emulator would otherwise hold back publishing for hours.
     timeout-minutes: 25
     runs-on: ubuntu-latest

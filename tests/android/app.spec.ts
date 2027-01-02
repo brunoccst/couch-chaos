@@ -709,6 +709,39 @@ test('a download can be cancelled, and started again', async () => {
   }
 });
 
+test('the tablet’s screen comes back if it was loading while the games changed', async () => {
+  test.setTimeout(5 * 60_000);
+  const lobby = () => onTablet('!window.armed && !!document.querySelector("[data-testid=game]")');
+  try {
+    release = newRelease('Back again');
+    await restart();
+    await expect.poll(log, { timeout: 90_000 }).toContain('Looked for updates: UPDATED');
+    await expect.poll(phonePage, { timeout: 60_000 }).toContain('Back again');
+    await expect.poll(loads, { timeout: 60_000 }).toBe(2);
+    await expect.poll(lobby, { timeout: 60_000 }).toBe(true);
+    // The tablet's page loads itself again the moment the server is away, which it is for a
+    // moment while it takes in a game.
+    await onTablet(`window.armed = setInterval(() => fetch('/', { cache: 'no-store' }).catch(() => {
+      clearInterval(window.armed);
+      location.reload();
+    }), 30)`);
+
+    const screen = await sharedScreen();
+    await screen.getByTestId('game').click({ timeout: 30_000 });
+    await screen.getByRole('button', { name: /^Download Tap First/ }).click({ timeout: 30_000 });
+    await expect(screen.getByRole('button', { name: 'Tap First', exact: true })).toBeVisible({
+      timeout: 90_000,
+    });
+    await expect.poll(lobby, { timeout: 30_000 }).toBe(true);
+    // Otherwise the moment was missed, and nothing has been shown.
+    expect(log()).toContain('The screen did not load');
+  } finally {
+    release = null;
+    adb('shell', 'am', 'force-stop', APP);
+    adb('shell', 'run-as', APP, 'rm', '-rf', 'files/packages');
+  }
+});
+
 test('the parade passes on the tablet without freezing it', async ({ browserName }, info) => {
   void browserName;
   test.setTimeout(5 * 60_000);
