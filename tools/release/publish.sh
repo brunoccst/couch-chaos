@@ -1,8 +1,8 @@
 #!/usr/bin/env bash
 # Usage: publish.sh <android build number> <apk>
 # Puts a tested build from main on the repository's front page: a normal release, marked Latest,
-# with the APK and whatever desktop builds of the same commit passed. Run by android.yml, after
-# the Android tests. See docs/updates.md.
+# with the APK and whatever desktop builds of the same commit passed, and a copy of each download
+# under a name that never changes. Run by android.yml, after the Android tests. See docs/updates.md.
 set -euo pipefail
 number=$1
 apk=$2
@@ -39,6 +39,33 @@ if [ "$(result mac-app)" = success ]; then
   gh run download "$checks" --repo "$repo" --name couch-chaos-mac --dir "$files"
 fi
 
+# The same downloads again under names without a version, so that a link to
+# releases/latest/download/<name> never breaks. The README's download buttons use these.
+cp "$files"/CouchChaos-*-android.apk "$files/CouchChaos-android.apk"
+cp "$files"/CouchChaos-Setup-*.exe "$files/CouchChaos-windows-setup.exe"
+cp "$files"/CouchChaos-*-linux-x64.AppImage "$files/CouchChaos-linux.AppImage"
+
+# Without a Mac build of this commit, the Mac link gets the file of the newest release that has one.
+mac_note=
+if compgen -G "$files/CouchChaos-*-mac-apple-silicon.dmg" > /dev/null; then
+  cp "$files"/CouchChaos-*-mac-apple-silicon.dmg "$files/CouchChaos-mac.dmg"
+else
+  older=$(gh api "repos/$repo/releases?per_page=100" --jq '[.[]
+    | select((.draft | not) and (.tag_name | test("^android-[0-9]+$")))
+    | { tag: .tag_name, file: ([.assets[].name
+        | select(. == "CouchChaos-mac.dmg" or endswith("-mac-apple-silicon.dmg"))] | first) }
+    | select(.file)]
+    | max_by(.tag | ltrimstr("android-") | tonumber) // empty | "\(.tag) \(.file)"') || older=
+  if [ -n "$older" ] &&
+    gh release download "${older% *}" --repo "$repo" --pattern "${older#* }" --dir older-mac; then
+    mv "older-mac/${older#* }" "$files/CouchChaos-mac.dmg"
+    mac_note="
+**\`CouchChaos-mac.dmg\` is from an older version.** The Mac build of this one was not ready."
+  else
+    echo "::warning::No Mac build, here or in an earlier release, so the macOS download is missing."
+  fi
+fi
+
 # A run for an older commit can finish last. It must not take Latest back.
 latest=true
 previous=$(gh api "repos/$repo/releases/latest" --jq .tag_name 2>/dev/null) || previous=
@@ -56,6 +83,10 @@ A party game for 3 to 8 players on the same Wi-Fi, in English, German and Brazil
 - **Windows:** the \`Setup\` file installs, the \`Portable\` file runs without installing.
 - **Linux and Steam Deck:** the \`AppImage\`, or the \`tar.gz\`.
 - **macOS** (Apple chip), when listed: the \`.dmg\`.
+
+The files without a version number in their name are the same downloads, for links that always
+fetch the newest.
+$mac_note
 
 An installed app looks for updates by itself.
 NOTES

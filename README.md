@@ -2,6 +2,15 @@
 
 An original party game for 3 to 8 players in one room, with one shared screen. Game languages: English, German and Brazilian Portuguese.
 
+## Download
+
+[![Download for Android](https://img.shields.io/badge/Download-Android-2e7d32?style=for-the-badge)](https://github.com/brunoccst/couch-chaos/releases/latest/download/CouchChaos-android.apk)
+[![Download for Windows](https://img.shields.io/badge/Download-Windows-1565c0?style=for-the-badge)](https://github.com/brunoccst/couch-chaos/releases/latest/download/CouchChaos-windows-setup.exe)
+[![Download for Linux](https://img.shields.io/badge/Download-Linux-b3541e?style=for-the-badge)](https://github.com/brunoccst/couch-chaos/releases/latest/download/CouchChaos-linux.AppImage)
+[![Download for macOS](https://img.shields.io/badge/Download-macOS-5e35b1?style=for-the-badge)](https://github.com/brunoccst/couch-chaos/releases/latest/download/CouchChaos-mac.dmg)
+
+Android 10 or later, Windows, Linux and Steam Deck, and Macs with an Apple chip. Each button downloads the newest build, except that the Mac file can be from an older release when the newest has no Mac build yet. [All files and older versions](https://github.com/brunoccst/couch-chaos/releases)
+
 Players join the same Wi-Fi, scan the QR code on the shared screen and enter their name. They need no app, account or room code. Everything runs on the local network, with no internet connection needed.
 
 Games are downloaded from the lobby, so a new install needs internet once. The first game is **Bad Answers Only**: get a prompt, write a funny answer, then vote anonymously for the best one.
