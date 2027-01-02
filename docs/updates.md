@@ -56,6 +56,8 @@ Every build from main that passes its tests is a release, marked Latest (`tools/
 
 The Mac build runs on runners that can take hours to come. A release made without it takes the Mac file of the newest earlier release that has one, uploads it as `CouchChaos-mac.dmg` only and says so in its notes. If no release has one, the release is published without it.
 
+<a href="../README.md#download"><img src="demos/download-buttons.webp" width="800" alt="The Download section of the README, with buttons for Android, Windows, Linux and macOS"></a>
+
 Installed apps do not use these files. They update from the release tagged `updates`, as described below, which must never be deleted.
 
 ## The app itself
