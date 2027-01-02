@@ -80,6 +80,21 @@
   justify-content: flex-end;
 }
 
+.card footer .note {
+  margin: 0 auto 0 0;
+}
+
+/* Where the buttons leave no room for it, a phone shows it on a line above them. */
+.phone .card footer {
+  flex-wrap: wrap;
+}
+
+.phone .card footer .note {
+  flex-basis: 100%;
+  margin: 0;
+  text-align: center;
+}
+
 .card footer button {
   min-width: 8em;
 }

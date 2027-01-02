@@ -4,6 +4,10 @@
 
 Create our own names, rules, prompts, art, sounds and look. Don't copy text, characters, branding or design from existing party games.
 
+## Compare every game
+
+Before a new game is built, compare it with all the others: a proposal goes into `tools/compare/proposals.ts`, and a built game says what it is like in its `about.ts`. `npm run compare` writes both into the table in `docs/games/README.md`, and "Which games are most alike" below it is written by hand. The filter in "Choose a game" goes by the same files.
+
 ## Answer ideas in every game
 
 Every game offers ready-made ideas wherever a player has to write, draw or speak: up to three, in all three languages, never the same for two players and never giving away the answer. Where a ready-made answer can't work, give the nearest help. How: `docs/game-looks.md`.

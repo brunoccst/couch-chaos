@@ -89,6 +89,10 @@ colour or musical style:
 
 Then:
 
+- Compare it with the other games before building it. Write its `about.ts` (see
+  `packages/core/src/about.ts`), take it out of `tools/compare/proposals.ts`, run
+  `npm run compare` and update "Which games are most alike" in `docs/games/README.md`. A new
+  filter word goes into `FILTERS`, every language in `packages/i18n` and the table's headings.
 - Draw each running phase with `Play` (see Layout), so it can be read from the couch.
 - Make the writing music long: at least three sections of eight bars with another instrument in
   front, and set `sectionSeconds` and `musicStart` so each round starts somewhere else.

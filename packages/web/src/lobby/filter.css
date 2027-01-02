@@ -1,0 +1,26 @@
+/* The words that narrow the games down, on the shared screen and on a phone with the remote. */
+.card .filter {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.6em;
+}
+
+.card .filter b {
+  margin-left: 0.25em;
+  font-weight: 600;
+  font-size: 0.8em;
+  opacity: 0.7;
+}
+
+.phone .card .filter {
+  gap: 0.5rem;
+}
+
+.phone .card .filter button {
+  width: auto;
+  min-height: 2.6rem;
+  margin: 0;
+  padding: 0.3rem 0.7rem;
+  font-size: 1rem;
+}

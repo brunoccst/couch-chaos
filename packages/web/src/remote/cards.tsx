@@ -1,11 +1,15 @@
 /** The full pages of the remote: choosing a game, settings and players. */
 import { isLanguage, LANGUAGES } from '@couch-chaos/core';
 import type { ScreenSettings } from '@couch-chaos/protocol';
+import { fill } from '@couch-chaos/i18n';
 import { useState } from 'preact/hooks';
 import { newCommandId } from '../connection.ts';
 import { LANGUAGE_NAMES } from '../languages.ts';
 import { Card } from '../lobby/card.tsx';
+import { FilterRow, useFilter } from '../lobby/filter.tsx';
 import { Choice } from '../lobby/games.tsx';
+import { gameName } from '../lobby/names.tsx';
+import { useCatalogue } from '../lobby/use-catalogue.ts';
 import { ConfirmButton } from '../screen-game.tsx';
 import { Cushion } from '../shared/art/art.tsx';
 import { RemoteIcon } from '../shared/remote-icon.tsx';
@@ -19,8 +23,14 @@ export function GamesCard({ view, language, text, send, close }: Props) {
   // A game that was removed meanwhile cannot be chosen.
   const draft = remote.games.some((game) => game.id === picked) ? picked! : remote.selectedGame;
 
+  const { fits, row } = useFilter(useCatalogue(), remote.games);
+  const chosen = remote.games.find((game) => game.id === draft);
+
   return (
     <Card
+      note={
+        chosen && !fits(chosen.id) && fill(text.chosenGame, { name: gameName(chosen, language) })
+      }
       title={text.chooseGame}
       size="full"
       text={text}
@@ -32,18 +42,22 @@ export function GamesCard({ view, language, text, send, close }: Props) {
         }
       }}
     >
+      <FilterRow {...row} text={text} />
       <ul class="tiles games">
-        {remote.games.map((game, index) => (
-          <li key={game.id} class={game.id === draft ? 'tile chosen' : 'tile'}>
-            <Choice
-              game={game}
-              language={language}
-              seat={(index * 2) % 8}
-              chosen={game.id === draft}
-              pick={() => setPicked(game.id)}
-            />
-          </li>
-        ))}
+        {remote.games.map(
+          (game, index) =>
+            fits(game.id) && (
+              <li key={game.id} class={game.id === draft ? 'tile chosen' : 'tile'}>
+                <Choice
+                  game={game}
+                  language={language}
+                  seat={(index * 2) % 8}
+                  chosen={game.id === draft}
+                  pick={() => setPicked(game.id)}
+                />
+              </li>
+            ),
+        )}
       </ul>
     </Card>
   );

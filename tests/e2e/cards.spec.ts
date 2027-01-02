@@ -429,3 +429,58 @@ test('a removal that does not happen says so', async ({ game, screen }) => {
   await expect(card(screen).locator('header').getByRole('progressbar')).toHaveCount(0);
   await expect(button(screen, 'Remove Bad Answers Only')).toBeEnabled();
 });
+
+const shownGames = (screen: Page) =>
+  card(screen)
+    .locator('.games > li')
+    .evaluateAll((tiles) => tiles.map((tile) => tile.getAttribute('data-game')));
+
+test('the filter leaves the games that have every pressed word', async ({ game, screen }) => {
+  game.host.setLibrary(offering(FIRST_GAMES));
+  await screen.reload();
+  await screen.getByTestId('game').click();
+  const row = card(screen).getByRole('group', { name: 'Filter games' });
+  const word = (name: string) => row.getByRole('button', { name: new RegExp(`^${name} \\d+$`) });
+  await expect(card(screen).locator('.games > li')).toHaveCount(Object.keys(GAMES).length);
+
+  await word('Drawing').click();
+  await expect.poll(() => shownGames(screen)).toEqual(['thats-not-a-horse']);
+  // The game that is chosen is hidden, so it is still named.
+  await expect(card(screen).locator('footer')).toContainText('Chosen: Bad Answers Only');
+  await expect(word('Talking')).toBeDisabled();
+
+  await word('Drawing').click();
+  await word('Talking').click();
+  await word('Bluffing').click();
+  await expect
+    .poll(async () => (await shownGames(screen)).sort())
+    .toEqual(['hands-off-the-cake', 'i-saw-everything']);
+  await word('All games').click();
+  await expect(card(screen).locator('footer .note')).toHaveCount(0);
+
+  for (const size of SIZES) {
+    await screen.setViewportSize(size);
+    expect.soft(await overflow(screen), `at ${size.width}`).toEqual([0, 0, 0]);
+  }
+
+  // Closing the window forgets it.
+  await word('Drawing').click();
+  await screen.locator('dialog [data-back]').click();
+  await screen.getByTestId('game').click();
+  await expect(word('All games')).toHaveAttribute('aria-pressed', 'true');
+});
+
+test('the first player’s phone filters the games too', async ({ openPhone }) => {
+  const phone = await openPhone();
+  await join(phone, 'Ana');
+  await phone.getByTestId('remote-game').click();
+  const row = card(phone).getByRole('group', { name: 'Filter games' });
+  await row.getByRole('button', { name: /^Drawing 1$/ }).click();
+  await expect(card(phone).locator('.games > li')).toHaveCount(1);
+  await expect(card(phone).locator('footer')).toContainText('Chosen: Bad Answers Only');
+  await phone.setViewportSize({ width: 320, height: 568 });
+  // The page behind may scroll on a phone, but nothing reaches past its sides.
+  const [page, , body] = await overflow(phone);
+  expect([page, body]).toEqual([0, 0]);
+  await phone.screenshot({ path: 'test-results/cards/phone-filter.png' });
+});

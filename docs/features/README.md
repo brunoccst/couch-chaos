@@ -60,6 +60,16 @@ Press the button beside **Selected game**, pick one and save.
 
 ▶ **[Watch it with sound](https://brunoccst.github.io/couch-chaos/#choose-game)** (15 seconds, 0.5 MB)
 
+## Filter the games
+
+Above the games in **Choose a game** are words such as **Drawing**, **Talking** or **No typing**. Press one and only the games with it stay, downloaded or not. Press several and a game needs all of them. The number on each word says how many games it leaves, and a word that would leave none is off, so the list is never empty. If the chosen game is hidden, the line at the bottom still names it. Closing the window forgets the filter, and **Download all** and **Remove all** still mean every game. The first player's phone has the same words. How every game compares is in [The games](../games/README.md#all-games-compared).
+
+<a href="https://brunoccst.github.io/couch-chaos/#filter-games"><img src="../demos/filter-games.webp" width="800" alt="The words above the games narrow them down, on the shared screen and then on the first player’s phone"></a>
+
+▶ **[Watch it with sound](https://brunoccst.github.io/couch-chaos/#filter-games)** (25 seconds, 0.7 MB)
+
+<img src="../demos/filter-drawing.webp" width="400" alt="Only the drawing game is left"> <img src="../demos/filter-talking-bluffing.webp" width="400" alt="The games with both talking and bluffing">
+
 ## Bot players
 
 **Add bot** fills the next free seat, from the shared screen or from the first player's phone. A bot wears two antennas and its name starts with “Bot”. One person is enough to play: a game needs three players, so add at least two bots. **✕** removes one, and if a person joins a full game, the newest bot makes room.
