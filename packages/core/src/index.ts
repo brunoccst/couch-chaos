@@ -1,3 +1,4 @@
+export * from './about.ts';
 export * from './language.ts';
 export * from './names.ts';
 export * from './remote.ts';

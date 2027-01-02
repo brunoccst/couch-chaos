@@ -10,7 +10,8 @@ describe('the catalogue of games to download', () => {
     const found = await catalogue(root, GAMES);
     const published = Object.keys(GAMES).filter((id) => GAMES[id]!.ships !== 'later');
     expect(Object.keys(found)).toEqual(published);
-    for (const [id, { icon, steps }] of Object.entries(found)) {
+    for (const [id, { icon, steps, filters }] of Object.entries(found)) {
+      expect(filters.length, id).toBeGreaterThan(0);
       expect(icon, id).toMatch(/^<svg .*<\/svg>$/s);
       expect(Object.keys(steps), id).toEqual(['en', 'de', 'pt-BR']);
       for (const list of Object.values(steps)) {

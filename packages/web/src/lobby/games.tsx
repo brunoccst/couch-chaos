@@ -8,6 +8,7 @@ import { HowToList } from '../shared/how-to.tsx';
 import { useGame } from '../shared/use-game.ts';
 import { Card } from './card.tsx';
 import { Downloads, megabytes, Removing } from './downloads.tsx';
+import { FilterRow, useFilter } from './filter.tsx';
 import { GameIcon } from './game-icon.tsx';
 import { gameName, GameName } from './names.tsx';
 import { useCatalogue, type Catalogue } from './use-catalogue.ts';
@@ -186,6 +187,15 @@ export function GamesCard({
   const { library } = view;
   const { removal, failed, forget, start } = useRemoval(view);
   const focus = useFocusWithGame();
+  const { fits, row } = useFilter(catalogue, [...view.games, ...(library?.available ?? [])]);
+  // With the place each game has in its full list, which its cushion goes by.
+  const installed = view.games
+    .map((game, index) => ({ game, index }))
+    .filter((g) => fits(g.game.id));
+  const available = (library?.available ?? [])
+    .map((game, index) => ({ game, index: view.games.length + index }))
+    .filter((g) => fits(g.game.id));
+  const chosen = view.games.find((game) => game.id === draft);
   // Bots do not count: nothing of theirs is lost.
   const empty = view.players.every((player) => player.bot);
   const busy =
@@ -254,6 +264,11 @@ export function GamesCard({
         ),
         end: note && <p role="status">{note}</p>,
       })}
+      note={
+        chosen &&
+        !fits(chosen.id) &&
+        fill(text.chosenGame, { name: gameName(chosen, view.language) })
+      }
       dirty={draft !== view.selectedGame}
       save={() => {
         if (draft !== view.selectedGame) {
@@ -261,9 +276,10 @@ export function GamesCard({
         }
       }}
     >
+      <FilterRow {...row} text={text} />
       <div class="shelves" ref={focus.list} onFocusCapture={focus.remember}>
         {view.games.length === 0 && <p>{text.noGameYet}</p>}
-        {library && view.games.length > 0 && (
+        {library && installed.length > 0 && (
           <div class="shelf">
             <h3 id="games-downloaded">{text.gamesDownloaded}</h3>
             {library.removeAll && removable > 1 && (
@@ -276,9 +292,9 @@ export function GamesCard({
             )}
           </div>
         )}
-        {view.games.length > 0 && (
+        {installed.length > 0 && (
           <ul class="tiles games" aria-labelledby={library ? 'games-downloaded' : undefined}>
-            {view.games.map((game, index) => (
+            {installed.map(({ game, index }) => (
               <li
                 key={game.id}
                 data-game={game.id}
@@ -307,19 +323,19 @@ export function GamesCard({
           </ul>
         )}
         {/* Once the catalogue has been read, or has turned out to be missing. */}
-        {library && catalogue && library.available.length > 0 && (
+        {library && catalogue && available.length > 0 && (
           <>
             <div class="shelf">
               <h3 id="games-available">{text.gamesAvailable}</h3>
             </div>
             <ul class="tiles games" aria-labelledby="games-available">
-              {library.available.map((game, index) => (
+              {available.map(({ game, index }) => (
                 <Offer
                   key={game.id}
                   game={game}
                   entry={catalogue[game.id]}
                   language={view.language}
-                  seat={((view.games.length + index) * 2) % 8}
+                  seat={(index * 2) % 8}
                   text={text}
                   disabled={!empty || busy}
                   fetching={

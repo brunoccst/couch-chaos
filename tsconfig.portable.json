@@ -8,6 +8,7 @@
   "include": [
     "packages/core/src",
     "packages/games/*/src",
+    "packages/games/*/about.ts",
     "packages/protocol/src",
     "packages/host-runtime/src",
     "packages/i18n/src",

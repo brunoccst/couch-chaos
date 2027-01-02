@@ -1,26 +1,37 @@
 /**
- * The icon and steps of every published game, which the lobby shows for a game that is not
- * installed yet. Both come from the files the game itself draws them with.
+ * The icon, steps and filter words of every published game. The lobby shows the first two for
+ * a game that is not installed yet, and sorts all games by the third. Each comes from the
+ * game's own files.
  */
 import { join } from 'node:path';
 import { build } from 'esbuild';
-import { LANGUAGES, type Language } from '../../packages/core/src/index.ts';
+import {
+  LANGUAGES,
+  type About,
+  type Filter,
+  type Language,
+} from '../../packages/core/src/index.ts';
 import type { Game } from './games.ts';
 
-export type Catalogue = Record<string, { icon: string; steps: Record<Language, string[]> }>;
+export type Catalogue = Record<
+  string,
+  { icon: string; steps: Record<Language, string[]>; filters: readonly Filter[] }
+>;
 
 interface Parts {
   icon(): string;
   howToPlay(language: Language): string[];
+  about: About;
 }
 
-/** One game's two functions, bundled without its screens, sounds or stylesheets. */
+/** What the catalogue takes from one game, bundled without its screens, sounds or stylesheets. */
 async function parts(root: string, game: Game): Promise<Parts> {
   const [file, name] = game.icon;
   const result = await build({
     stdin: {
       contents: `export { ${name} as icon } from './${file}';
-export { howToPlay } from './ui/how-to.ts';`,
+export { howToPlay } from './ui/how-to.ts';
+export { about } from './about.ts';`,
       resolveDir: join(root, game.folder),
       loader: 'ts',
     },
@@ -39,11 +50,11 @@ export async function catalogue(root: string, games: Record<string, Game>): Prom
     Object.entries(games)
       .filter(([, game]) => game.ships !== 'later')
       .map(async ([id, game]) => {
-        const { icon, howToPlay } = await parts(root, game);
+        const { icon, howToPlay, about } = await parts(root, game);
         const steps = Object.fromEntries(
           LANGUAGES.map((language) => [language, howToPlay(language)]),
         ) as Record<Language, string[]>;
-        return [id, { icon: icon(), steps }] as const;
+        return [id, { icon: icon(), steps, filters: about.filters }] as const;
       }),
   );
   return Object.fromEntries(entries);

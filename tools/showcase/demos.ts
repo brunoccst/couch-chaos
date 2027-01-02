@@ -10,11 +10,13 @@ import { join as path } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import type { Page } from '@playwright/test';
 import { WebSocket } from 'ws';
+import { FIRST_GAMES } from '../../packages/packs/src/index.ts';
 import { librarian } from '../../apps/desktop/src/librarian.ts';
 import { openGame } from '../../apps/desktop/src/shell.ts';
 import { expect, join, test } from '../../tests/e2e/fixtures.ts';
 import { newInstall } from '../../tests/new-install.ts';
 import { appWithGames } from '../../tests/with-games.ts';
+import { GAMES } from '../build-packages/games.ts';
 import { publishApp } from '../publish-updates/publish.ts';
 import { Film, listen } from './film.ts';
 import { wait } from './reel.ts';
@@ -423,6 +425,44 @@ test('choose-game', async ({ screen, openPhone }) => {
   );
   await wait(2000);
   console.log(await film.save(`${media}/choose-game`));
+});
+
+test('filter-games', async ({ game, screen, openPhone }) => {
+  // The three games of the test install, and the rest as games still to be downloaded.
+  game.host.setLibrary({
+    auto: true,
+    state: 'idle',
+    appCheck: 'idle',
+    available: Object.entries(GAMES)
+      .filter(([id]) => !FIRST_GAMES.includes(id))
+      .map(([id, { names }]) => ({ id, names, size: 550_000, needsNewApp: false })),
+  });
+  await shared(screen);
+  const [ana] = await seat(openPhone, ['Ana', 'Ben', 'Cleo']);
+  const word = (page: Page, name: string) => () =>
+    page
+      .getByRole('dialog')
+      .getByRole('button', { name: new RegExp(`^${name} \\d+$`) })
+      .click();
+
+  const film = new Film(screen, ana!);
+  await film.start();
+  await steps(
+    () => screen.getByTestId('game').click(),
+    word(screen, 'Drawing'),
+    () => still(screen, 'filter-drawing'),
+    word(screen, 'Drawing'),
+    word(screen, 'Talking'),
+    word(screen, 'Bluffing'),
+    () => still(screen, 'filter-talking-bluffing'),
+    word(screen, 'All games'),
+    () => screen.locator('dialog [data-back]').click(),
+    // The first player's phone has the same words.
+    () => ana!.getByTestId('remote-game').click(),
+    word(ana!, 'Drawing'),
+  );
+  await wait(2000);
+  console.log(await film.save(`${media}/filter-games`));
 });
 
 test('lobby-settings', async ({ screen, openPhone }) => {

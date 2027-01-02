@@ -17,9 +17,11 @@ export function Card(props: {
   /** Stays beside the title while the content scrolls: in the middle, and at the right end. */
   middle?: ComponentChildren;
   end?: ComponentChildren;
+  /** Said at the left of the buttons below. */
+  note?: ComponentChildren;
   children: ComponentChildren;
 }) {
-  const { title, text, dirty, save, close, middle, end } = props;
+  const { title, text, dirty, save, close, middle, end, note } = props;
   const dialog = useRef<HTMLDialogElement>(null);
   const [asking, setAsking] = useState(false);
 
@@ -71,6 +73,7 @@ export function Card(props: {
       <div class="card-body">{props.children}</div>
       {save && (
         <footer>
+          {note && <p class="note">{note}</p>}
           {asking && dirty ? (
             <>
               <p role="alert">{text.saveQuestion}</p>
