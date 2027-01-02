@@ -2,6 +2,7 @@
 import { readFileSync } from 'node:fs';
 import { definition as court } from '../../games/couch-court/src/definition.ts';
 import { definition as attic } from '../../games/nobody-leaves-the-attic/src/definition.ts';
+import { definition as monster } from '../../games/have-you-seen-this-monster/src/definition.ts';
 import { definition as masks } from '../../games/that-wasnt-me/src/definition.ts';
 import { definition as answers } from '@couch-chaos/bad-answers/definition';
 import { definition as cake } from '@couch-chaos/hands-off-the-cake/definition';
@@ -85,6 +86,7 @@ const games = {
   'bad-answers': () => load(answers, 'prompts.json'),
   'couch-court': () => load(court, 'couch-court/cases.json'),
   'hands-off-the-cake': () => load(cake, 'hands-off-the-cake/treats.json'),
+  'have-you-seen-this-monster': () => load(monster, 'have-you-seen-this-monster/monsters.json'),
   'i-saw-everything': () => load(parade, 'i-saw-everything/parade.json'),
   'nobody-leaves-the-attic': () => load(attic, 'nobody-leaves-the-attic/stories.json'),
   'suspiciously-true': () => load(facts, 'suspiciously-true/facts.json'),

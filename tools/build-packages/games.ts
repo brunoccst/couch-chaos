@@ -72,6 +72,17 @@ export const GAMES: Record<string, Game> = {
     icon: ['ui/art/icon.ts', 'iconSvg'],
     ships: 'download',
   },
+  'have-you-seen-this-monster': {
+    folder: 'packages/games/have-you-seen-this-monster',
+    content: 'content/have-you-seen-this-monster/monsters.json',
+    names: {
+      en: 'Have You Seen This Monster?',
+      de: 'Wer hat dieses Monster gesehen?',
+      'pt-BR': 'Você viu este monstro?',
+    },
+    icon: ['ui/art.ts', 'icon'],
+    ships: 'download',
+  },
   'that-wasnt-me': {
     folder: 'packages/games/that-wasnt-me',
     content: 'content/that-wasnt-me/questions.json',

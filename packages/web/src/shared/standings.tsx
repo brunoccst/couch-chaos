@@ -11,10 +11,26 @@ function mood(rank: number, finalists: number): Expression {
   return rank === finalists ? 'sad' : 'idle';
 }
 
-export function Standings({ view, ranking = false }: { view: ScreenView; ranking?: boolean }) {
+export function Standings({
+  view,
+  ranking = false,
+  places = true,
+}: {
+  view: ScreenView;
+  ranking?: boolean;
+  /** False where everyone won or lost as one. */
+  places?: boolean;
+}) {
   return (
     <ol
-      class={`standings ${ranking ? 'ranking' : ''} ${view.standings.length > 4 ? 'long' : ''}`}
+      class={[
+        'standings',
+        ranking && 'ranking',
+        view.standings.length > 4 && 'long',
+        !places && 'placeless',
+      ]
+        .filter(Boolean)
+        .join(' ')}
       data-testid="standings"
     >
       {view.standings.map((standing) => (
@@ -22,7 +38,7 @@ export function Standings({ view, ranking = false }: { view: ScreenView; ranking
           <Cushion
             seat={standing.seat}
             bot={standing.bot}
-            mood={mood(standing.rank, ranking ? view.standings.length : 0)}
+            mood={places ? mood(standing.rank, ranking ? view.standings.length : 0) : 'cheer'}
             class="tiny"
           />{' '}
           <span class="name">{standing.name}</span>{' '}

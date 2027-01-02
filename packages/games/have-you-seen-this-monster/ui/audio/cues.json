@@ -1,0 +1,62 @@
+{
+  "bpm": 120,
+  "barSeconds": 2,
+  "introStepSeconds": 6,
+  "sectionSeconds": 16,
+  "cues": {
+    "office-intro": {
+      "file": "office-intro.mp3"
+    },
+    "office-write": {
+      "file": "office-write.mp3",
+      "loop": {
+        "start": 1,
+        "end": 97
+      }
+    },
+    "office-guess": {
+      "file": "office-guess.mp3",
+      "loop": {
+        "start": 1,
+        "end": 97
+      }
+    },
+    "office-final": {
+      "file": "office-final.mp3",
+      "loop": {
+        "start": 1,
+        "end": 49
+      }
+    },
+    "card-slap": {
+      "file": "card-slap.mp3"
+    },
+    "card-deal": {
+      "file": "card-deal.mp3"
+    },
+    "player-done": {
+      "file": "player-done.mp3"
+    },
+    "ballot-drop": {
+      "file": "ballot-drop.mp3"
+    },
+    "drum-roll": {
+      "file": "drum-roll.mp3"
+    },
+    "win-sting": {
+      "file": "win-sting.mp3"
+    },
+    "sad-sting": {
+      "file": "sad-sting.mp3"
+    },
+    "fanfare": {
+      "file": "fanfare.mp3"
+    },
+    "countdown": {
+      "file": "countdown.mp3"
+    },
+    "page-flip": {
+      "file": "page-flip.mp3"
+    }
+  }
+}

@@ -458,3 +458,107 @@ test.describe('the parade', () => {
     await reel.save(`${videos}/i-saw-everything`, 2500);
   });
 });
+
+/** Goes over one part of the monster on the phone's screen with the finger, a little unsteadily. */
+async function trace(phone: Page, strokes: [number, number][][]): Promise<void> {
+  const box = (await phone.getByRole('img', { name: 'Your drawing pad' }).boundingBox())!;
+  const all = strokes.flat();
+  const xs = all.map(([x]) => x);
+  const ys = all.map(([, y]) => y);
+  const left = Math.min(...xs);
+  const top = Math.min(...ys);
+  const size = Math.max(Math.max(...xs) - left, Math.max(...ys) - top);
+  const at = ([x, y]: [number, number], i: number): [number, number] => [
+    box.x + box.width * (0.15 + (0.7 * (x - left)) / size) + Math.sin(i) * 2,
+    box.y + box.height * (0.15 + (0.7 * (y - top)) / size) + Math.cos(i) * 2,
+  ];
+  for (const stroke of strokes) {
+    await phone.mouse.move(...at(stroke[0]!, 0));
+    await phone.mouse.down();
+    for (const [i, point] of stroke.entries())
+      await phone.mouse.move(...at(point, i), { steps: 2 });
+    await phone.mouse.up();
+    await wait(250);
+  }
+}
+
+test.describe('the lost property office', () => {
+  test.use({ laterGame: 'have-you-seen-this-monster' });
+  test('film', async ({ screen, openPhone }) => {
+    const id = 'have-you-seen-this-monster';
+    const phones = await begin(screen, openPhone, 'Have You Seen This Monster?');
+    // Only the artists are shown the monster.
+    await expect(screen.getByTestId('prompt')).toBeVisible();
+    await expect
+      .poll(
+        async () =>
+          (await Promise.all(phones.map((p) => p.getByTestId('monster').count()))).filter(Boolean)
+            .length,
+        { timeout: 15_000 },
+      )
+      .toBe(3);
+    const artists: Page[] = [];
+    let searcher = phones[0]!;
+    for (const phone of phones) {
+      if (await phone.getByTestId('monster').count()) artists.push(phone);
+      else searcher = phone;
+    }
+    const artist = artists[0]!;
+    // An artist who draws, beside the screen and the one who searches.
+    const reel = new Tape(screen, artist, searcher);
+    const monster = artist.getByTestId('monster').locator('.monster');
+    await reel.roll(1500);
+    await pocket(artist, id);
+    /** The lines of each part of the monster, as the phones showed them. */
+    const parts: Record<string, [number, number][][]> = await monster.evaluate((picture) =>
+      Object.fromEntries(
+        [...picture.querySelectorAll('g[data-part]')].map((group) => [
+          group.getAttribute('data-part'),
+          [...group.querySelector('g')!.querySelectorAll('polyline')].map((line) =>
+            [...line.points].map((point) => [point.x, point.y]),
+          ),
+        ]),
+      ),
+    );
+    const shown = await monster.innerHTML();
+    const names: Record<string, string> = {
+      head: 'the head',
+      belly: 'the belly',
+      legs: 'the legs',
+      tail: 'the tail',
+    };
+    for (const phone of artists) {
+      await expect(phone.getByTestId('monster')).toHaveCount(0, { timeout: 15_000 });
+      for (;;) {
+        await expect(phone.getByTestId('task')).toBeVisible();
+        const task = await phone.getByTestId('task').innerText();
+        const part = Object.keys(names).find((key) => task.endsWith(names[key]!));
+        if (!part) break;
+        const draw = async () => {
+          await trace(phone, parts[part]!);
+          await wait(500);
+          await press(phone, 'Done');
+          await expect(phone.getByTestId('task')).not.toHaveText(task);
+        };
+        // Only the filmed phone's drawing is filmed.
+        if (phone === artist) await reel.roll(draw);
+        else await draw();
+      }
+    }
+    await expect(screen.getByTestId('suspects')).toBeVisible();
+    await reel.roll(async () => {
+      await wait(3000);
+      const suspects = searcher.locator('.suspects button');
+      let right = 0;
+      for (let i = 0; i < 6; i += 1) {
+        if ((await suspects.nth(i).locator('.monster').innerHTML()) === shown) right = i;
+      }
+      await suspects.nth(right).click();
+      await wait(1200);
+      await press(searcher, 'That’s the one!');
+      await expect(screen.getByTestId('verdict')).toBeVisible();
+      await wait(4500);
+    });
+    await reel.save(`${videos}/${id}`, 2500);
+  });
+});

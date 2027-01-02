@@ -4,6 +4,7 @@ import { attic } from './attic.ts';
 import { badAnswers } from './bad-answers.ts';
 import { court } from './court.ts';
 import { handsOffTheCake } from './hands-off-the-cake.ts';
+import { office } from './office.ts';
 import { parade } from './parade.ts';
 import { suspiciouslyTrue } from './suspiciously-true.ts';
 import { thatWasntMe } from './that-wasnt-me.ts';
@@ -18,4 +19,5 @@ export const SCORES: readonly GameScore[] = [
   parade,
   handsOffTheCake,
   thatWasntMe,
+  office,
 ];

@@ -22,6 +22,14 @@ const STAGES: Record<string, Record<string, boolean>> = {
   'i-saw-everything': { ready: false, parade: false, testify: false, answer: false, reveal: true },
   'hands-off-the-cake': { announce: false, talk: false, grab: false, reveal: true },
   'that-wasnt-me': { write: false },
+  'have-you-seen-this-monster': {
+    ready: false,
+    look: false,
+    draw: false,
+    guess: false,
+    reveal: true,
+    together: true,
+  },
 };
 
 async function load(id: string) {

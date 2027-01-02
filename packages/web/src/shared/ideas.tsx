@@ -1,5 +1,6 @@
 /** Ready-made answers on a phone: a button, and behind it up to three to choose from. */
 import type { Language } from '@couch-chaos/core';
+import type { ComponentChildren } from 'preact';
 import { MESSAGES } from '@couch-chaos/i18n';
 import { useLayoutEffect, useRef, useState } from 'preact/hooks';
 import { Bulb } from './bulb.tsx';
@@ -10,9 +11,11 @@ interface IdeaPickerProps {
   language: Language;
   /** The player chose one, to put in their field. */
   onSelect(idea: string): void;
+  /** How an idea is shown, if not as its words: a picture with its number. */
+  show?(idea: string, number: number): ComponentChildren;
 }
 
-export function IdeaPicker({ ideas, language, onSelect }: IdeaPickerProps) {
+export function IdeaPicker({ ideas, language, onSelect, show }: IdeaPickerProps) {
   const [open, setOpen] = useState(false);
   if (ideas.length === 0) return null;
   return (
@@ -24,6 +27,7 @@ export function IdeaPicker({ ideas, language, onSelect }: IdeaPickerProps) {
         <Ideas
           ideas={ideas}
           language={language}
+          {...(show && { show })}
           onSelect={(idea) => {
             setOpen(false);
             onSelect(idea);
@@ -35,7 +39,7 @@ export function IdeaPicker({ ideas, language, onSelect }: IdeaPickerProps) {
   );
 }
 
-function Ideas({ ideas, language, onSelect, close }: IdeaPickerProps & { close(): void }) {
+function Ideas({ ideas, language, onSelect, show, close }: IdeaPickerProps & { close(): void }) {
   const dialog = useRef<HTMLDialogElement>(null);
   const [marked, setMarked] = useState<string | null>(null);
   const text = MESSAGES[language];
@@ -59,7 +63,7 @@ function Ideas({ ideas, language, onSelect, close }: IdeaPickerProps & { close()
         <h3>
           <Bulb /> {text.pickIdea}
         </h3>
-        {ideas.map((idea) => (
+        {ideas.map((idea, i) => (
           <button
             key={idea}
             type="button"
@@ -67,7 +71,7 @@ function Ideas({ ideas, language, onSelect, close }: IdeaPickerProps & { close()
             aria-pressed={marked === idea}
             onClick={() => setMarked(idea)}
           >
-            {idea}
+            {show ? show(idea, i + 1) : idea}
           </button>
         ))}
         <div class="ideas-actions">

@@ -8,8 +8,11 @@ import { useEffect, useRef } from 'preact/hooks';
 const SMALLEST = 8;
 /** The largest text, as a share of the room, so that one line alone does not become a poster. */
 const LARGEST = { width: 0.034, height: 0.075 };
-/** Text that must not break inside a word to fit. */
-const WHOLE_WORDS = '.prompt, .answer, .name, .instruction, .tally';
+/**
+ * Text that must not break inside a word to fit, and with `whole` anything else that must not be
+ * wider than its place.
+ */
+const WHOLE_WORDS = '.prompt, .answer, .name, .instruction, .tally, .whole';
 
 export function Fit({ children }: { children: ComponentChildren }) {
   const room = useRef<HTMLDivElement>(null);

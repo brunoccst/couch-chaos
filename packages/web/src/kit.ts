@@ -21,3 +21,5 @@ export {
   playerNames,
 } from './shared/guessing.tsx';
 export { guessingSound, type GuessingCues } from './shared/guessing-sound.ts';
+export { Pad, type PadLabels } from './shared/pad.tsx';
+export { Picture } from './shared/canvas.tsx';

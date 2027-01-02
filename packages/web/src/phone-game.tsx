@@ -66,7 +66,13 @@ export function Seated(props: Props) {
           }
         />
       )}
-      {view.phase === 'final' && <h2>{fill(text.yourPlace, { rank: String(view.rank) })}</h2>}
+      {view.phase === 'final' && (
+        <h2>
+          {game.together
+            ? game.finalTitle?.(language)
+            : fill(text.yourPlace, { rank: String(view.rank) })}
+        </h2>
+      )}
       {view.phase !== 'intro' && (
         <p data-testid="score">{fill(text.yourScore, { score: String(view.score) })}</p>
       )}

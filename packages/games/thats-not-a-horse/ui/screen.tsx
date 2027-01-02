@@ -6,6 +6,7 @@ import {
   DoneCount,
   DoneList,
   LANGUAGE_NAMES,
+  Picture,
   Play,
   playerNames,
   Standings,
@@ -13,7 +14,6 @@ import {
 } from '@couch-chaos/web/kit';
 import type { ScreenGame } from '../src/index.ts';
 import { TEXTS } from '../src/texts.ts';
-import { Picture } from './canvas.tsx';
 
 export function Stage({ view }: ScreenProps) {
   const game = view.game as ScreenGame;

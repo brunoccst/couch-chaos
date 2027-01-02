@@ -7,12 +7,12 @@ import {
   HowToList,
   LANGUAGE_NAMES,
   newCommandId,
+  Pad,
   type PhoneProps,
 } from '@couch-chaos/web/kit';
 import { MAX_TITLE_LENGTH, type Command, type PlayerGame } from '../src/index.ts';
 import { TEXTS } from '../src/texts.ts';
 import { howToPlay } from './how-to.ts';
-import { Pad } from './pad.tsx';
 
 /** A command without the turn number, which is added when it is sent. */
 type Action = Command extends infer Each
@@ -90,7 +90,9 @@ export function Turn({ view, language, online, send }: PhoneProps) {
           {/* A new round gets a new, empty pad. */}
           <Pad
             key={game.sheet}
-            game={game}
+            sheet={game.sheet}
+            drawing={game.drawing}
+            heard={game}
             text={text}
             online={online}
             paused={paused}

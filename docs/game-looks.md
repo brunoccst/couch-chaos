@@ -17,6 +17,7 @@ Fields of `GameUi` (`packages/web/src/game-ui.ts`):
 | `colours`              | Replaces the shared colours. Export them from `ui/colours.ts` so they are tested for contrast. Names: `GAME_COLOURS` in `shared/theme.ts`. |
 | `scene(view)`          | A string that changes when the scene change should play.                                                                                   |
 | `finalTitle(language)` | The heading over the final ranking.                                                                                                        |
+| `together`             | True if everyone wins or loses as one: the end shows no places.                                                                            |
 
 Import a stylesheet in `ui/index.tsx` for lettering and shapes. It ships as the game's
 `ui.css`. **Start every rule with `[data-game='<id>']`**: the lobby loads all games'
@@ -46,6 +47,9 @@ read out as one phrase. Put it in a card's `.result` row, or give it the class `
 Long names and both German and Portuguese words must fit, and the sticker must not make the
 answers any smaller.
 
+A game where players draw uses `Pad` and `Picture` from `web/kit`, and the drawing format in
+`packages/core/src/drawing.ts`.
+
 ## Sound
 
 A game's score is a file in `tools/render-audio/src/games/`, listed in `games/index.ts`. Run
@@ -72,6 +76,9 @@ Every game offers them (the rule is in `CLAUDE.md`).
 3. On the phone, put `IdeaPicker` from `web/kit` under the field.
 4. Add the checks to `tools/content.test.ts`. An idea must never match the truth or one of the
    game's own false answers.
+
+Where players draw, offer plain shapes to draw over, and give `IdeaPicker` a `show` that
+pictures them.
 
 Where players speak instead of typing, write 40 lines in every language in
 `content/<game>/lines.json`, deal them with `dealIdeas` and show them with `SayLines` from

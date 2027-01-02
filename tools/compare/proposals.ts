@@ -12,18 +12,6 @@ export interface Proposal extends About {
 
 export const PROPOSALS: Proposal[] = [
   {
-    name: 'Have You Seen This Monster?',
-    state: 'approved',
-    intent: 'Succeed together in spite of the drawings',
-    goal: 'Get the monster recognised',
-    rules: 'Each draws one part from memory, one player finds it in a line-up',
-    mechanic: 'Shared drawing from memory',
-    points: 'The same for everyone',
-    sides: 'All together',
-    minutes: 8,
-    filters: ['drawing', 'memory', 'no-typing', 'teamwork'],
-  },
-  {
     name: 'The Dragon Is Only Napping',
     state: 'approved',
     intent: 'Hold your nerve',
