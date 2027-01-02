@@ -17,6 +17,7 @@ const HEADINGS: Record<Filter, string> = {
   friends: 'Knowing friends',
   'no-typing': 'No typing',
   teamwork: 'Teamwork',
+  'quick-fingers': 'Quick fingers',
 };
 
 type Row = About & { name: string };

@@ -18,6 +18,7 @@ const LABELS = {
   friends: 'filterFriends',
   'no-typing': 'filterNoTyping',
   teamwork: 'filterTeamwork',
+  'quick-fingers': 'filterQuickFingers',
 } as const satisfies Record<Filter, keyof Messages>;
 
 export function useFilter(catalogue: Catalogue | null, listed: readonly { id: string }[]) {

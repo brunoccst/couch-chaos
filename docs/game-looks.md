@@ -50,6 +50,10 @@ answers any smaller.
 A game where players draw uses `Pad` and `Picture` from `web/kit`, and the drawing format in
 `packages/core/src/drawing.ts`.
 
+A game that needs to know how far into a stage it is reads `context.elapsedMs`, which leaves
+pauses out. Bots that act later in a stage without anyone else doing anything need
+`botsWaiting`.
+
 ## Sound
 
 A game's score is a file in `tools/render-audio/src/games/`, listed in `games/index.ts`. Run

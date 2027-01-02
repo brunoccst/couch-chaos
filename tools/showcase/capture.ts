@@ -562,3 +562,47 @@ test.describe('the lost property office', () => {
     await reel.save(`${videos}/${id}`, 2500);
   });
 });
+
+/** Puts a finger on the big button and leaves it there. */
+async function grab(phone: Page): Promise<void> {
+  const box = (await phone.locator('.grab').boundingBox())!;
+  await phone.mouse.move(box.x + box.width / 2, box.y + box.height / 2);
+  await phone.mouse.down();
+}
+
+test.describe('the dragon’s cave', () => {
+  test.use({ laterGame: 'the-dragon-is-only-napping' });
+  test('film', async ({ screen, openPhone }) => {
+    const id = 'the-dragon-is-only-napping';
+    const phones = await begin(screen, openPhone, 'The Dragon Is Only Napping');
+    let dragon: Page | undefined;
+    const thieves: Page[] = [];
+    for (const phone of phones) {
+      await expect(phone.getByTestId('task')).toBeVisible();
+      if ((await phone.getByTestId('task').innerText()).startsWith('You are the dragon')) {
+        dragon = phone;
+      } else thieves.push(phone);
+    }
+    const [careful, cautious, greedy] = thieves as [Page, Page, Page];
+    // A thief who holds on too long, beside the screen and the dragon.
+    const reel = new Tape(screen, greedy, dragon!);
+    await reel.roll(1500);
+    await expect(greedy.locator('.grab')).toBeVisible({ timeout: 10_000 });
+    await reel.roll(async () => {
+      await wait(800);
+      for (const phone of thieves) await grab(phone);
+      await wait(2200);
+      await pocket(greedy, id);
+      await cautious.mouse.up();
+      await wait(1500);
+      await press(dragon!, 'Fake snort · 2 left');
+      await wait(1800);
+      await careful.mouse.up();
+      await wait(1500);
+      await press(dragon!, 'Open your eye!');
+      await expect(screen.getByTestId('prompt')).toContainText('The dragon snatched');
+      await wait(3500);
+    });
+    await reel.save(`${videos}/${id}`, 2500);
+  });
+});

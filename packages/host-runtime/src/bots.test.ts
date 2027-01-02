@@ -239,7 +239,14 @@ describe('fairness', () => {
   /** How often a bot chooses the true answer, over many tries. */
   const share = (module: HostedGame['module'], state: unknown, truth: string) => {
     const random = seeded(() => 0.42);
-    const context = { players: [], rounds: 1, language: 'en' as const, paused: false, random };
+    const context = {
+      players: [],
+      rounds: 1,
+      language: 'en' as const,
+      paused: false,
+      elapsedMs: 0,
+      random,
+    };
     let right = 0;
     for (let i = 0; i < 4000; i += 1) {
       const [command] = module.botMove!(state, 'bot', context) as Record<string, string>[];

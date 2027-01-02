@@ -374,6 +374,7 @@ export class Session<State, Command, ScreenGame, PlayerGame> {
       rounds: this.rounds,
       language: this.language,
       paused: this.pause !== null,
+      elapsedMs: this.timer ? this.timer.durationMs - this.clock()!.remainingMs : 0,
       random: () => this.ports.random(),
     };
   }
@@ -493,6 +494,7 @@ export class Session<State, Command, ScreenGame, PlayerGame> {
       }
       return changed;
     }
+    if (this.module.botsWaiting?.(this.game)) this.botAt = this.soon(BOT_NEXT_MS);
     return false;
   }
 

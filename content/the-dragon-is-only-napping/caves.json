@@ -1,0 +1,64 @@
+{
+  "caves": [
+    {
+      "en": "The Cave of Cold Feet",
+      "de": "Die Höhle der kalten Füße",
+      "pt-BR": "A Caverna dos Pés Frios"
+    },
+    {
+      "en": "The Snoring Grotto",
+      "de": "Die Schnarchgrotte",
+      "pt-BR": "A Gruta do Ronco"
+    },
+    {
+      "en": "The Hall of One Sock",
+      "de": "Die Halle der einzelnen Socke",
+      "pt-BR": "O Salão da Meia Sozinha"
+    },
+    {
+      "en": "The Draughty Den",
+      "de": "Der zugige Unterschlupf",
+      "pt-BR": "A Toca da Corrente de Ar"
+    },
+    {
+      "en": "The Crumb Mountain",
+      "de": "Der Krümelberg",
+      "pt-BR": "A Montanha de Migalhas"
+    },
+    {
+      "en": "The Vault of Lost Spoons",
+      "de": "Das Gewölbe der verlorenen Löffel",
+      "pt-BR": "O Cofre das Colheres Sumidas"
+    },
+    {
+      "en": "The Echoing Pantry",
+      "de": "Die hallende Vorratskammer",
+      "pt-BR": "A Despensa com Eco"
+    },
+    {
+      "en": "The Lair of Warm Stones",
+      "de": "Das Lager der warmen Steine",
+      "pt-BR": "O Covil das Pedras Quentes"
+    },
+    {
+      "en": "The Mossy Treasury",
+      "de": "Die bemooste Schatzkammer",
+      "pt-BR": "O Tesouro Cheio de Musgo"
+    },
+    {
+      "en": "The Crooked Chimney",
+      "de": "Der schiefe Kamin",
+      "pt-BR": "A Chaminé Torta"
+    },
+    {
+      "en": "The Pillow Hoard",
+      "de": "Der Kissenhort",
+      "pt-BR": "O Tesouro de Almofadas"
+    },
+    {
+      "en": "The Hollow of Hiccups",
+      "de": "Die Schluckauf-Mulde",
+      "pt-BR": "O Buraco dos Soluços"
+    }
+  ]
+}

@@ -10,6 +10,8 @@ export interface GameContext {
   readonly language: Language;
   /** While true, a game must not move to another stage or accept final answers. */
   readonly paused: boolean;
+  /** How far into the running stage's timer the game is, in milliseconds. Pauses do not count. */
+  readonly elapsedMs: number;
   /** A number from 0 up to but not including 1. */
   random(): number;
 }
@@ -60,6 +62,11 @@ export interface GameModule<State, Command, ScreenGame, PlayerGame> {
    * may only use what its own phone would show. Left out, the game cannot have bots.
    */
   botMove?(state: State, botId: PlayerId, context: GameContext): Command[];
+  /**
+   * True while a bot that has nothing to do now will have later in this stage without
+   * anyone else doing anything, so that the bots are asked again.
+   */
+  botsWaiting?(state: State): boolean;
   /** Must not contain anything that players may not see yet. */
   screenView(state: State, context: GameContext): ScreenGame;
   playerView(state: State, playerId: PlayerId, context: GameContext): PlayerGame;
