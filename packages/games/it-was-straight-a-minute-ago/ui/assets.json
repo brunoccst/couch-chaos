@@ -1,0 +1,28 @@
+[
+  {
+    "source": "Composed and synthesised for Couch Chaos by tools/render-audio",
+    "licence": "Original work, part of this project",
+    "files": [
+      "audio/ballot-drop.mp3",
+      "audio/card-deal.mp3",
+      "audio/card-slap.mp3",
+      "audio/countdown.mp3",
+      "audio/creak.mp3",
+      "audio/drum-roll.mp3",
+      "audio/fanfare.mp3",
+      "audio/page-flip.mp3",
+      "audio/player-done.mp3",
+      "audio/sad-sting.mp3",
+      "audio/site-final.mp3",
+      "audio/site-guess.mp3",
+      "audio/site-intro.mp3",
+      "audio/site-write.mp3",
+      "audio/win-sting.mp3"
+    ]
+  },
+  {
+    "source": "Passion One by Fontstage, latin subset from the @fontsource/passion-one 6.0.0 package",
+    "licence": "SIL Open Font License 1.1, see fonts/LICENSE-passion-one.md",
+    "files": ["fonts/passion-one-latin-700-normal.woff2"]
+  }
+]

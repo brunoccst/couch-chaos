@@ -4,18 +4,19 @@ All the games in Couch Chaos, filmed with simulated players: the shared screen b
 
 **About sound:** GitHub cannot play audio inside a page. A ▶ link opens the MP3 itself, which your browser plays or downloads.
 
-|                                                                         | Game                                                       | Where                    | In one line                                                               |
-| :---------------------------------------------------------------------: | ---------------------------------------------------------- | ------------------------ | ------------------------------------------------------------------------- |
-|        <img src="media/bad-answers-icon.svg" width="40" alt="">         | [Bad Answers Only](#bad-answers-only)                      | The comedy theatre       | Get a prompt, write the funniest wrong answer, and vote for the best.     |
-|     <img src="media/suspiciously-true-icon.svg" width="40" alt="">      | [Suspiciously True](#suspiciously-true)                    | The detective’s office   | Hide your lie next to a strange true fact, and see who falls for it.      |
-|     <img src="media/thats-not-a-horse-icon.svg" width="40" alt="">      | [That’s Not a Horse](#thats-not-a-horse)                   | The painter’s studio     | Draw with your finger, then invent titles for each other’s drawings.      |
-|     <img src="media/hands-off-the-cake-icon.svg" width="40" alt="">     | [Hands Off the Cake](#hands-off-the-cake)                  | The pastry shop          | Bargain over the treats on the table, then grab one in secret.            |
-|       <img src="media/that-wasnt-me-icon.svg" width="40" alt="">        | [That Wasn’t Me](#that-wasnt-me)                           | The masked ball          | Answer honestly, but write like a friend so they get the blame.           |
-|  <img src="media/nobody-leaves-the-attic-icon.svg" width="40" alt="">   | [Nobody Leaves the Attic](#nobody-leaves-the-attic)        | The haunted attic        | Write a horror story together, one line at a time, and try to stay alive. |
-|        <img src="media/couch-court-icon.svg" width="40" alt="">         | [Couch Court](#couch-court)                                | The courtroom            | Two players argue a silly case out loud, and everyone else is the jury.   |
-|      <img src="media/i-saw-everything-icon.svg" width="40" alt="">      | [I Saw Everything](#i-saw-everything)                      | The witness parade       | Watch a parade go by once, then decide whether to believe the witness.    |
-| <img src="media/have-you-seen-this-monster-icon.svg" width="40" alt=""> | [Have You Seen This Monster?](#have-you-seen-this-monster) | The lost-property office | Draw a missing monster from memory, so one of you can pick it out.        |
-| <img src="media/the-dragon-is-only-napping-icon.svg" width="40" alt=""> | [The Dragon Is Only Napping](#the-dragon-is-only-napping)  | The dragon’s cave        | Hold to grab gold, and let go before the dragon opens its eye.            |
+|                                                                           | Game                                                          | Where                    | In one line                                                               |
+| :-----------------------------------------------------------------------: | ------------------------------------------------------------- | ------------------------ | ------------------------------------------------------------------------- |
+|         <img src="media/bad-answers-icon.svg" width="40" alt="">          | [Bad Answers Only](#bad-answers-only)                         | The comedy theatre       | Get a prompt, write the funniest wrong answer, and vote for the best.     |
+|      <img src="media/suspiciously-true-icon.svg" width="40" alt="">       | [Suspiciously True](#suspiciously-true)                       | The detective’s office   | Hide your lie next to a strange true fact, and see who falls for it.      |
+|      <img src="media/thats-not-a-horse-icon.svg" width="40" alt="">       | [That’s Not a Horse](#thats-not-a-horse)                      | The painter’s studio     | Draw with your finger, then invent titles for each other’s drawings.      |
+|      <img src="media/hands-off-the-cake-icon.svg" width="40" alt="">      | [Hands Off the Cake](#hands-off-the-cake)                     | The pastry shop          | Bargain over the treats on the table, then grab one in secret.            |
+|        <img src="media/that-wasnt-me-icon.svg" width="40" alt="">         | [That Wasn’t Me](#that-wasnt-me)                              | The masked ball          | Answer honestly, but write like a friend so they get the blame.           |
+|   <img src="media/nobody-leaves-the-attic-icon.svg" width="40" alt="">    | [Nobody Leaves the Attic](#nobody-leaves-the-attic)           | The haunted attic        | Write a horror story together, one line at a time, and try to stay alive. |
+|         <img src="media/couch-court-icon.svg" width="40" alt="">          | [Couch Court](#couch-court)                                   | The courtroom            | Two players argue a silly case out loud, and everyone else is the jury.   |
+|       <img src="media/i-saw-everything-icon.svg" width="40" alt="">       | [I Saw Everything](#i-saw-everything)                         | The witness parade       | Watch a parade go by once, then decide whether to believe the witness.    |
+|  <img src="media/have-you-seen-this-monster-icon.svg" width="40" alt="">  | [Have You Seen This Monster?](#have-you-seen-this-monster)    | The lost-property office | Draw a missing monster from memory, so one of you can pick it out.        |
+|  <img src="media/the-dragon-is-only-napping-icon.svg" width="40" alt="">  | [The Dragon Is Only Napping](#the-dragon-is-only-napping)     | The dragon’s cave        | Hold to grab gold, and let go before the dragon opens its eye.            |
+| <img src="media/it-was-straight-a-minute-ago-icon.svg" width="40" alt=""> | [It Was Straight a Minute Ago](#it-was-straight-a-minute-ago) | The building site        | Build one tower together, each with a secret wish, and do not topple it.  |
 
 ## All games compared
 
@@ -23,41 +24,41 @@ Every game is listed here, the proposed ones too, so that it is easy to see how 
 
 <!-- compare:start (made by `npm run compare`, do not edit by hand) -->
 
-| Game                                         | Intent                                            | Goal                                            | Rules in short                                                           | Main mechanic                          | Points                                                               | Sides                                             |
-| -------------------------------------------- | ------------------------------------------------- | ----------------------------------------------- | ------------------------------------------------------------------------ | -------------------------------------- | -------------------------------------------------------------------- | ------------------------------------------------- |
-| Bad Answers Only                             | Make the room laugh                               | Write the favourite answer                      | Answer a prompt badly, then vote without seeing names                    | Write, then vote                       | 100 per vote                                                         | Everyone for themselves                           |
-| Suspiciously True                            | Fool people with odd facts                        | Spot the truth, sell your lie                   | Fill the gap in a true fact with a lie, then find the true one           | Hide a fake among the truth            | For finding the truth and for each player fooled                     | Everyone for themselves                           |
-| That’s Not a Horse                           | Laugh at bad drawings                             | Spot the real title, sell your own              | Draw an odd thing, give others’ drawings false titles, find the real one | Draw, then hide a fake among the truth | For finding it, having it found, and fooling others                  | Everyone for themselves                           |
-| Nobody Leaves the Attic                      | Tell a spooky story together                      | Write the winning line, stay alive              | Write the next line and vote; the winner picks who becomes a ghost       | Write, then vote, with ghosts          | 100 per vote, 200 for surviving                                      | Everyone for themselves, ghosts choose together   |
-| Couch Court                                  | Argue nonsense with a straight face               | Win over the jury                               | Two lawyers argue aloud and must use the jury’s objects                  | Speech, then vote                      | 300 shared by votes, 100 for the best object                         | One against one, with a jury                      |
-| I Saw Everything                             | Trust your memory or a liar                       | Remember right, or mislead as witness           | Watch a parade once, hear the witness, pick an answer                    | Memory with one possible liar          | 100 per right answer, up to 200 for the witness                      | One against the rest, in turns                    |
-| Hands Off the Cake                           | Bargain and betray                                | Be alone on a good treat                        | Announce a treat, talk, then grab one in secret                          | Secret choice at the same time         | The treat’s worth, double for your craving, 50 for keeping your word | Everyone for themselves                           |
-| Have You Seen This Monster?                  | Succeed together in spite of the drawings         | Get the monster recognised                      | Each draws one part from memory, one player finds it in a line-up        | Shared drawing from memory             | 100 for everyone for each monster found                              | All together                                      |
-| The Dragon Is Only Napping                   | Hold your nerve                                   | Carry off the most gold                         | Hold to grab, let go before the dragon looks                             | Timing and greed                       | The gold you keep; the dragon gets what is dropped                   | One against the rest, in turns                    |
-| That Wasn’t Me                               | Find out how well you know each other             | Match answers to people, get a friend blamed    | Answer truthfully but in a friend’s style, then match all answers        | Guess the author                       | 100 per right match, 100 per player misled                           | Everyone for themselves                           |
-| It Was Straight a Minute Ago (not built yet) | Work together while everyone wants something else | Get your secret wish without toppling the tower | Add furniture in secret, talk, then guess a wish                         | Secret wishes on a shared tower        | 200 for your wish, 100 for guessing one, nothing if it falls         | Everyone for themselves, but all lose if it falls |
-| Roughly a Hippo (idea)                       | Trust your team’s bad guesses                     | Be the closer team                              | All guess a number; the team’s answer is its average                     | Estimating as a team                   | For the closer team, extra for the best single guess                 | Two teams                                         |
-| Who Did the Sound? (idea)                    | Make silly noises without embarrassment           | Make the favourite soundtrack                   | Put sounds on a silent cartoon, then vote                                | Build with sounds, then vote           | 100 per vote                                                         | Everyone for themselves                           |
-| Marble Doesn’t Giggle (idea)                 | Get off the sofa                                  | Be recognisable while standing still            | Two or three pose as a scene, the rest pick its title                    | Posing and guessing                    | For right guesses, for guessers and statues alike                    | Changing groups                                   |
+| Game                         | Intent                                            | Goal                                            | Rules in short                                                           | Main mechanic                          | Points                                                               | Sides                                             |
+| ---------------------------- | ------------------------------------------------- | ----------------------------------------------- | ------------------------------------------------------------------------ | -------------------------------------- | -------------------------------------------------------------------- | ------------------------------------------------- |
+| Bad Answers Only             | Make the room laugh                               | Write the favourite answer                      | Answer a prompt badly, then vote without seeing names                    | Write, then vote                       | 100 per vote                                                         | Everyone for themselves                           |
+| Suspiciously True            | Fool people with odd facts                        | Spot the truth, sell your lie                   | Fill the gap in a true fact with a lie, then find the true one           | Hide a fake among the truth            | For finding the truth and for each player fooled                     | Everyone for themselves                           |
+| That’s Not a Horse           | Laugh at bad drawings                             | Spot the real title, sell your own              | Draw an odd thing, give others’ drawings false titles, find the real one | Draw, then hide a fake among the truth | For finding it, having it found, and fooling others                  | Everyone for themselves                           |
+| Nobody Leaves the Attic      | Tell a spooky story together                      | Write the winning line, stay alive              | Write the next line and vote; the winner picks who becomes a ghost       | Write, then vote, with ghosts          | 100 per vote, 200 for surviving                                      | Everyone for themselves, ghosts choose together   |
+| Couch Court                  | Argue nonsense with a straight face               | Win over the jury                               | Two lawyers argue aloud and must use the jury’s objects                  | Speech, then vote                      | 300 shared by votes, 100 for the best object                         | One against one, with a jury                      |
+| I Saw Everything             | Trust your memory or a liar                       | Remember right, or mislead as witness           | Watch a parade once, hear the witness, pick an answer                    | Memory with one possible liar          | 100 per right answer, up to 200 for the witness                      | One against the rest, in turns                    |
+| Hands Off the Cake           | Bargain and betray                                | Be alone on a good treat                        | Announce a treat, talk, then grab one in secret                          | Secret choice at the same time         | The treat’s worth, double for your craving, 50 for keeping your word | Everyone for themselves                           |
+| Have You Seen This Monster?  | Succeed together in spite of the drawings         | Get the monster recognised                      | Each draws one part from memory, one player finds it in a line-up        | Shared drawing from memory             | 100 for everyone for each monster found                              | All together                                      |
+| The Dragon Is Only Napping   | Hold your nerve                                   | Carry off the most gold                         | Hold to grab, let go before the dragon looks                             | Timing and greed                       | The gold you keep; the dragon gets what is dropped                   | One against the rest, in turns                    |
+| It Was Straight a Minute Ago | Work together while everyone wants something else | Get your secret wish without toppling the tower | Add furniture in secret, talk, then guess a wish                         | Secret wishes on a shared tower        | 200 for your wish, 100 for guessing one, nothing if it falls         | Everyone for themselves, but all lose if it falls |
+| That Wasn’t Me               | Find out how well you know each other             | Match answers to people, get a friend blamed    | Answer truthfully but in a friend’s style, then match all answers        | Guess the author                       | 100 per right match, 100 per player misled                           | Everyone for themselves                           |
+| Roughly a Hippo (idea)       | Trust your team’s bad guesses                     | Be the closer team                              | All guess a number; the team’s answer is its average                     | Estimating as a team                   | For the closer team, extra for the best single guess                 | Two teams                                         |
+| Who Did the Sound? (idea)    | Make silly noises without embarrassment           | Make the favourite soundtrack                   | Put sounds on a silent cartoon, then vote                                | Build with sounds, then vote           | 100 per vote                                                         | Everyone for themselves                           |
+| Marble Doesn’t Giggle (idea) | Get off the sofa                                  | Be recognisable while standing still            | Two or three pose as a scene, the rest pick its title                    | Posing and guessing                    | For right guesses, for guessers and statues alike                    | Changing groups                                   |
 
 What players do in each. The ticks are the words of the filter in **Choose a game**.
 
-| Game                                         | Drawing | Writing | Talking | Bluffing | Memory | Knowing friends | No typing | Teamwork | Quick fingers | Longest, in minutes |
-| -------------------------------------------- | ------- | ------- | ------- | -------- | ------ | --------------- | --------- | -------- | ------------- | ------------------- |
-| Bad Answers Only                             |         | ✓       |         |          |        |                 |           |          |               | 11                  |
-| Suspiciously True                            |         | ✓       |         | ✓        |        |                 |           |          |               | 17                  |
-| That’s Not a Horse                           | ✓       | ✓       |         | ✓        |        |                 |           |          |               | 21                  |
-| Nobody Leaves the Attic                      |         | ✓       |         |          |        |                 |           |          |               | 16                  |
-| Couch Court                                  |         | ✓       | ✓       |          |        |                 |           |          |               | 12                  |
-| I Saw Everything                             |         |         | ✓       | ✓        | ✓      |                 | ✓         |          |               | 7                   |
-| Hands Off the Cake                           |         |         | ✓       | ✓        |        |                 | ✓         |          |               | 7                   |
-| Have You Seen This Monster?                  | ✓       |         |         |          | ✓      |                 | ✓         | ✓        |               | 8                   |
-| The Dragon Is Only Napping                   |         |         |         |          |        |                 | ✓         |          | ✓             | 7                   |
-| That Wasn’t Me                               |         | ✓       |         | ✓        |        | ✓               |           |          |               | 13                  |
-| It Was Straight a Minute Ago (not built yet) |         |         | ✓       | ✓        |        |                 | ✓         | ✓        |               | 8                   |
-| Roughly a Hippo (idea)                       |         |         | ✓       |          |        |                 | ✓         | ✓        |               | 8                   |
-| Who Did the Sound? (idea)                    |         |         |         |          |        |                 | ✓         |          |               | 10                  |
-| Marble Doesn’t Giggle (idea)                 |         |         |         |          |        |                 | ✓         |          |               | 8                   |
+| Game                         | Drawing | Writing | Talking | Bluffing | Memory | Knowing friends | No typing | Teamwork | Quick fingers | Longest, in minutes |
+| ---------------------------- | ------- | ------- | ------- | -------- | ------ | --------------- | --------- | -------- | ------------- | ------------------- |
+| Bad Answers Only             |         | ✓       |         |          |        |                 |           |          |               | 11                  |
+| Suspiciously True            |         | ✓       |         | ✓        |        |                 |           |          |               | 17                  |
+| That’s Not a Horse           | ✓       | ✓       |         | ✓        |        |                 |           |          |               | 21                  |
+| Nobody Leaves the Attic      |         | ✓       |         |          |        |                 |           |          |               | 16                  |
+| Couch Court                  |         | ✓       | ✓       |          |        |                 |           |          |               | 12                  |
+| I Saw Everything             |         |         | ✓       | ✓        | ✓      |                 | ✓         |          |               | 7                   |
+| Hands Off the Cake           |         |         | ✓       | ✓        |        |                 | ✓         |          |               | 7                   |
+| Have You Seen This Monster?  | ✓       |         |         |          | ✓      |                 | ✓         | ✓        |               | 8                   |
+| The Dragon Is Only Napping   |         |         |         |          |        |                 | ✓         |          | ✓             | 7                   |
+| It Was Straight a Minute Ago |         |         | ✓       | ✓        |        |                 | ✓         | ✓        |               | 7                   |
+| That Wasn’t Me               |         | ✓       |         | ✓        |        | ✓               |           |          |               | 13                  |
+| Roughly a Hippo (idea)       |         |         | ✓       |          |        |                 | ✓         | ✓        |               | 8                   |
+| Who Did the Sound? (idea)    |         |         |         |          |        |                 | ✓         |          |               | 10                  |
+| Marble Doesn’t Giggle (idea) |         |         |         |          |        |                 | ✓         |          |               | 8                   |
 
 Minutes are for five players at the standard length, without the introduction, if every timer runs out. For games that are not built they are estimates.
 
@@ -65,17 +66,17 @@ Minutes are for five players at the standard length, without the introduction, i
 
 ### Which games are most alike
 
-| Pair                                                             | What is the same                                    | What differs                                           | How alike |
-| ---------------------------------------------------------------- | --------------------------------------------------- | ------------------------------------------------------ | --------- |
-| Suspiciously True, That’s Not a Horse                            | Invent a fake, find the real one, score for fooling | A fact or a drawing                                    | High      |
-| Bad Answers Only, Nobody Leaves the Attic                        | Write a line, vote without names                    | A joke, or a story with ghosts                         | Medium    |
-| Bad Answers Only, Who Did the Sound? (idea)                      | Make something, vote for the best                   | Words or sounds                                        | Medium    |
-| That’s Not a Horse, Marble Doesn’t Giggle (idea)                 | Find the real title among wrong ones                | Nobody invents titles, and bodies replace drawings     | Medium    |
-| Hands Off the Cake, It Was Straight a Minute Ago (not built yet) | Talk, then choose in secret                         | Secret wishes, and a tower nobody may topple           | Medium    |
-| I Saw Everything, The Dragon Is Only Napping                     | One player against the rest, in turns               | Nerve and timing, with nothing to remember or say      | Low       |
-| That’s Not a Horse, Have You Seen This Monster?                  | Drawing with a finger                               | Everybody draws one picture and wins or loses together | Low       |
-| I Saw Everything, Have You Seen This Monster?                    | Look once, then answer from memory                  | Drawing as a team, and nobody may lie                  | Low       |
-| Suspiciously True, Roughly a Hippo (idea)                        | Odd facts                                           | Numbers and teams, no lying                            | Low       |
+| Pair                                             | What is the same                                    | What differs                                           | How alike |
+| ------------------------------------------------ | --------------------------------------------------- | ------------------------------------------------------ | --------- |
+| Suspiciously True, That’s Not a Horse            | Invent a fake, find the real one, score for fooling | A fact or a drawing                                    | High      |
+| Bad Answers Only, Nobody Leaves the Attic        | Write a line, vote without names                    | A joke, or a story with ghosts                         | Medium    |
+| Bad Answers Only, Who Did the Sound? (idea)      | Make something, vote for the best                   | Words or sounds                                        | Medium    |
+| That’s Not a Horse, Marble Doesn’t Giggle (idea) | Find the real title among wrong ones                | Nobody invents titles, and bodies replace drawings     | Medium    |
+| Hands Off the Cake, It Was Straight a Minute Ago | Talk, then choose in secret                         | Secret wishes, and a tower nobody may topple           | Medium    |
+| I Saw Everything, The Dragon Is Only Napping     | One player against the rest, in turns               | Nerve and timing, with nothing to remember or say      | Low       |
+| That’s Not a Horse, Have You Seen This Monster?  | Drawing with a finger                               | Everybody draws one picture and wins or loses together | Low       |
+| I Saw Everything, Have You Seen This Monster?    | Look once, then answer from memory                  | Drawing as a team, and nobody may lie                  | Low       |
+| Suspiciously True, Roughly a Hippo (idea)        | Odd facts                                           | Numbers and teams, no lying                            | Low       |
 
 ## The lobby
 
@@ -419,6 +420,37 @@ One player is a dragon over its gold. The others hold a finger on their phones t
 - ▶ [Final scoreboard](../../packages/games/the-dragon-is-only-napping/ui/audio/cave-final.mp3?raw=true)
 
 **Effects:** [the dragon settles](../../packages/games/the-dragon-is-only-napping/ui/audio/card-slap.mp3?raw=true) · [coins](../../packages/games/the-dragon-is-only-napping/ui/audio/card-deal.mp3?raw=true) · [fake snort](../../packages/games/the-dragon-is-only-napping/ui/audio/drum-roll.mp3?raw=true) · [the eye opens](../../packages/games/the-dragon-is-only-napping/ui/audio/fanfare.mp3?raw=true) · [player done](../../packages/games/the-dragon-is-only-napping/ui/audio/player-done.mp3?raw=true) · [nothing dropped](../../packages/games/the-dragon-is-only-napping/ui/audio/win-sting.mp3?raw=true) · [gold dropped](../../packages/games/the-dragon-is-only-napping/ui/audio/sad-sting.mp3?raw=true) · [countdown](../../packages/games/the-dragon-is-only-napping/ui/audio/countdown.mp3?raw=true) · [page flip](../../packages/games/the-dragon-is-only-napping/ui/audio/page-flip.mp3?raw=true) · [ballot drop](../../packages/games/the-dragon-is-only-napping/ui/audio/ballot-drop.mp3?raw=true)
+
+## It Was Straight a Minute Ago
+
+Everyone builds one tower of furniture together, and everyone secretly wants something else of it.
+
+<a href="https://brunoccst.github.io/couch-chaos/#it-was-straight-a-minute-ago"><img src="../demos/it-was-straight-a-minute-ago.webp" width="640" alt="It Was Straight a Minute Ago: one tower, the shared screen beside a builder’s phone"></a>
+
+▶ **[Watch it with sound](https://brunoccst.github.io/couch-chaos/#it-was-straight-a-minute-ago)** (40 seconds, 1.1 MB)
+
+And when it goes wrong:
+
+<a href="https://brunoccst.github.io/couch-chaos/#it-was-straight-a-minute-ago"><img src="../demos/it-was-straight-a-minute-ago-falls.webp" width="640" alt="The tower keels over and the furniture slides off"></a>
+
+|                                                                                                                    |                                                                                                                                                                                                                                                                                                                                                                                                           |
+| ------------------------------------------------------------------------------------------------------------------ | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| <img src="media/it-was-straight-a-minute-ago-phone.png" width="200" alt="It Was Straight a Minute Ago on a phone"> | 1. Build one tower together. On each floor, secretly pick one of three things and a side.<br><br>2. They all drop at once, and the tower leans. If one side gets too heavy, it falls and nobody scores.<br><br>3. Your phone shows a secret wish for the tower. Make it come true without toppling it.<br><br>4. Before the top floor, talk it over and guess one player’s wish. Right guesses score too. |
+
+**Good to know:** pianos and bathtubs weigh 3, sofas and fridges 2, lamps 1. The tower has five floors. A wish that comes true is worth 200 points, a right guess 100, and neither counts if the tower falls.
+
+**Scenery: the building site**
+
+<img src="media/it-was-straight-a-minute-ago-scenery.svg" width="480" alt="The building site">
+
+**Music**
+
+- ▶ [Introduction](../../packages/games/it-was-straight-a-minute-ago/ui/audio/site-intro.mp3?raw=true)
+- ▶ [Building](../../packages/games/it-was-straight-a-minute-ago/ui/audio/site-write.mp3?raw=true)
+- ▶ [Talking it over](../../packages/games/it-was-straight-a-minute-ago/ui/audio/site-guess.mp3?raw=true)
+- ▶ [Final scoreboard](../../packages/games/it-was-straight-a-minute-ago/ui/audio/site-final.mp3?raw=true)
+
+**Effects:** [a new tower](../../packages/games/it-was-straight-a-minute-ago/ui/audio/card-slap.mp3?raw=true) · [a new floor](../../packages/games/it-was-straight-a-minute-ago/ui/audio/card-deal.mp3?raw=true) · [player done](../../packages/games/it-was-straight-a-minute-ago/ui/audio/player-done.mp3?raw=true) · [everything lands](../../packages/games/it-was-straight-a-minute-ago/ui/audio/drum-roll.mp3?raw=true) · [the tower creaks](../../packages/games/it-was-straight-a-minute-ago/ui/audio/creak.mp3?raw=true) · [it falls](../../packages/games/it-was-straight-a-minute-ago/ui/audio/fanfare.mp3?raw=true) · [still standing](../../packages/games/it-was-straight-a-minute-ago/ui/audio/win-sting.mp3?raw=true) · [nobody scores](../../packages/games/it-was-straight-a-minute-ago/ui/audio/sad-sting.mp3?raw=true) · [countdown](../../packages/games/it-was-straight-a-minute-ago/ui/audio/countdown.mp3?raw=true) · [page flip](../../packages/games/it-was-straight-a-minute-ago/ui/audio/page-flip.mp3?raw=true) · [guess noted](../../packages/games/it-was-straight-a-minute-ago/ui/audio/ballot-drop.mp3?raw=true)
 
 ## Updating this page
 

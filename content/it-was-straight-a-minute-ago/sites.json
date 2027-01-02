@@ -1,0 +1,64 @@
+{
+  "sites": [
+    {
+      "en": "Nine Lives Yard",
+      "de": "Baustelle Neun Leben",
+      "pt-BR": "Obra das Sete Vidas"
+    },
+    {
+      "en": "Wobbly Street 4",
+      "de": "Wackelgasse 4",
+      "pt-BR": "Rua Bamba, 4"
+    },
+    {
+      "en": "The Spirit Level Estate",
+      "de": "Siedlung Wasserwaage",
+      "pt-BR": "Residencial Nível de Bolha"
+    },
+    {
+      "en": "Almost Straight Avenue",
+      "de": "Allee der Fast Geraden",
+      "pt-BR": "Avenida Quase Reta"
+    },
+    {
+      "en": "The Lunch Break Block",
+      "de": "Block Mittagspause",
+      "pt-BR": "Bloco Hora do Almoço"
+    },
+    {
+      "en": "Sticky Tape Towers",
+      "de": "Klebeband-Türme",
+      "pt-BR": "Torres Fita Crepe"
+    },
+    {
+      "en": "Second Floor First",
+      "de": "Erst der zweite Stock",
+      "pt-BR": "Segundo Andar Primeiro"
+    },
+    {
+      "en": "The Loose Screw Corner",
+      "de": "Ecke Lockere Schraube",
+      "pt-BR": "Esquina Parafuso Solto"
+    },
+    {
+      "en": "Crane Nap Square",
+      "de": "Platz zum schlafenden Kran",
+      "pt-BR": "Praça do Guindaste Dorminhoco"
+    },
+    {
+      "en": "Leaning Gnome Garden",
+      "de": "Garten zum schiefen Zwerg",
+      "pt-BR": "Jardim do Anão Torto"
+    },
+    {
+      "en": "No Refunds Heights",
+      "de": "Höhe Ohne Rückgabe",
+      "pt-BR": "Morro Sem Reembolso"
+    },
+    {
+      "en": "The Draughty Scaffold",
+      "de": "Das zugige Gerüst",
+      "pt-BR": "O Andaime Ventoso"
+    }
+  ]
+}

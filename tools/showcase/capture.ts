@@ -606,3 +606,69 @@ test.describe('the dragon’s cave', () => {
     await reel.save(`${videos}/${id}`, 2500);
   });
 });
+
+/** Each phone adds the first thing it is offered, to the side it is given. */
+async function add(phones: Page[], sides: ('left' | 'right')[], gapMs = 350): Promise<void> {
+  for (const [i, phone] of phones.entries()) {
+    await phone.locator(`.offers button.${sides[i]}`).first().click();
+    await wait(gapMs);
+  }
+}
+
+const OVER_AND_BACK = ['left', 'right', 'left', 'right'] as const;
+
+test.describe('the building site', () => {
+  test.use({ laterGame: 'it-was-straight-a-minute-ago' });
+  test('film', async ({ screen, openPhone }) => {
+    const id = 'it-was-straight-a-minute-ago';
+    const phones = await begin(screen, openPhone, 'It Was Straight a Minute Ago');
+    const ana = phones[0]!;
+    const reel = new Tape(screen, ana);
+    await reel.roll(async () => {
+      await expect(ana.getByTestId('wish')).toBeVisible();
+      await wait(3500);
+      for (let floor = 1; floor <= 5; floor += 1) {
+        await expect(ana.locator('.offers li')).toHaveCount(3, { timeout: 15_000 });
+        if (floor === 1) {
+          await wait(1500);
+          await pocket(ana, id);
+        }
+        await add(phones, [...OVER_AND_BACK]);
+        await wait(floor === 1 || floor === 5 ? 2500 : 1600);
+        if (floor === 5) break;
+        await press(screen, 'Skip');
+        if (floor === 4) {
+          await expect(ana.locator('.say li')).toHaveCount(3);
+          await wait(3500);
+          await press(screen, 'Skip');
+          await expect(ana.locator('.choices button')).toHaveCount(3);
+          await wait(1500);
+          for (const phone of phones) await phone.locator('.choices button').first().click();
+        }
+      }
+      await press(screen, 'Skip');
+      await expect(screen.getByTestId('wishes')).toBeVisible();
+      await wait(5000);
+    });
+    await reel.save(`${videos}/${id}`, 2000);
+  });
+
+  test('film the fall', async ({ screen, openPhone }) => {
+    const id = 'it-was-straight-a-minute-ago';
+    const phones = await begin(screen, openPhone, 'It Was Straight a Minute Ago');
+    const reel = new Tape(screen, phones[0]!);
+    await reel.roll(async () => {
+      for (let floor = 1; floor <= 5; floor += 1) {
+        await expect(phones[0]!.locator('.offers li')).toHaveCount(3, { timeout: 15_000 });
+        // Everyone builds on the same side.
+        await add(phones, ['right', 'right', 'right', 'right'], 200);
+        await expect(screen.getByTestId('tower').locator('.piece')).toHaveCount(4 * floor);
+        if ((await screen.getByTestId('tower').getAttribute('data-fallen')) !== 'no') break;
+        await wait(900);
+        await press(screen, 'Skip');
+      }
+      await wait(3500);
+    });
+    await reel.save(`${videos}/${id}-falls`, 1500);
+  });
+});

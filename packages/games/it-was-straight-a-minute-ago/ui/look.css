@@ -1,0 +1,353 @@
+@font-face {
+  font-family: 'Site Passion';
+  font-weight: 700;
+  src: url('./fonts/passion-one-latin-700-normal.woff2') format('woff2');
+}
+
+[data-game='it-was-straight-a-minute-ago'] :is(h2, .prompt) {
+  font-family: 'Site Passion', system-ui, sans-serif;
+}
+
+[data-game='it-was-straight-a-minute-ago'] .scene-change {
+  display: block;
+}
+
+/* Two hoardings of a building site slide away, with warning stripes on their edges. */
+[data-game='it-was-straight-a-minute-ago'] .scene-change i {
+  position: fixed;
+  top: 0;
+  bottom: 0;
+  left: 0;
+  width: 50%;
+  background: #ff8c1a;
+  border-right: 2em solid transparent;
+  border-image: repeating-linear-gradient(45deg, #21162b 0 1em, #ffd23f 1em 2em) 40;
+  animation: site-left 0.9s ease-in forwards;
+}
+
+[data-game='it-was-straight-a-minute-ago'] .scene-change i:last-child {
+  left: 50%;
+  border-right: 0;
+  border-left: 2em solid transparent;
+  animation-name: site-right;
+}
+
+@keyframes site-left {
+  to {
+    transform: translateX(-104%);
+  }
+}
+
+@keyframes site-right {
+  to {
+    transform: translateX(104%);
+  }
+}
+
+[data-game='it-was-straight-a-minute-ago'] .site {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 0.4em 2em 0;
+}
+
+/* Built from the ground up, and it leans about the middle of its foot. */
+[data-game='it-was-straight-a-minute-ago'] .tower {
+  display: flex;
+  flex-direction: column-reverse;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  /* Room for the low end when it leans. */
+  margin-bottom: 0.9em;
+  transform-origin: 50% 100%;
+  transform: rotate(var(--tilt));
+  transition: transform 0.9s cubic-bezier(0.3, 1.6, 0.5, 1);
+}
+
+[data-game='it-was-straight-a-minute-ago'] .tower li {
+  display: flex;
+  height: 1.9em;
+  border-bottom: 0.25em solid #ff8c1a;
+}
+
+[data-game='it-was-straight-a-minute-ago'] .tower li[data-built='no'] {
+  border-bottom: 0.15em dashed #0f4c75;
+  opacity: 0.35;
+}
+
+[data-game='it-was-straight-a-minute-ago'] .half {
+  display: flex;
+  align-items: flex-end;
+}
+
+[data-game='it-was-straight-a-minute-ago'] .half.left {
+  flex-direction: row-reverse;
+  border-right: 0.2em solid #21162b;
+}
+
+[data-game='it-was-straight-a-minute-ago'] .piece {
+  display: block;
+  width: 1.6em;
+  height: 1.28em;
+  flex: none;
+}
+
+[data-game='it-was-straight-a-minute-ago'] .piece svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+[data-game='it-was-straight-a-minute-ago'] .tower .piece {
+  animation: site-land 0.5s cubic-bezier(0.5, 0, 0.6, 1.5) backwards;
+}
+
+[data-game='it-was-straight-a-minute-ago'] .tower .piece:nth-child(2n) {
+  animation-delay: 0.15s;
+}
+
+[data-game='it-was-straight-a-minute-ago'] .tower .piece:nth-child(3n) {
+  animation-delay: 0.3s;
+}
+
+@keyframes site-land {
+  from {
+    transform: translateY(-5em);
+    opacity: 0;
+  }
+}
+
+/* Down it comes: the whole tower keels over, and everything on it slides off its own way. */
+[data-game='it-was-straight-a-minute-ago'] .site[data-fallen='left'] .tower {
+  animation: site-keel-left 1.1s ease-in 0.7s forwards;
+}
+
+[data-game='it-was-straight-a-minute-ago'] .site[data-fallen='right'] .tower {
+  animation: site-keel-right 1.1s ease-in 0.7s forwards;
+}
+
+@keyframes site-keel-left {
+  to {
+    transform: rotate(-17deg);
+  }
+}
+
+@keyframes site-keel-right {
+  to {
+    transform: rotate(17deg);
+  }
+}
+
+[data-game='it-was-straight-a-minute-ago'] .site:not([data-fallen='no']) .tower .piece {
+  animation: site-tumble 1.3s ease-in 1.1s forwards;
+}
+
+[data-game='it-was-straight-a-minute-ago']
+  .site:not([data-fallen='no'])
+  .tower
+  li:nth-child(n + 3)
+  .piece {
+  animation-name: site-tumble-far;
+}
+
+[data-game='it-was-straight-a-minute-ago']
+  .site:not([data-fallen='no'])
+  .tower
+  .piece:nth-child(2n) {
+  animation-delay: 1.3s;
+}
+
+[data-game='it-was-straight-a-minute-ago'] .site[data-fallen='left'] .tower {
+  --way: -1;
+}
+
+[data-game='it-was-straight-a-minute-ago'] .site[data-fallen='right'] .tower {
+  --way: 1;
+}
+
+@keyframes site-tumble {
+  to {
+    transform: translate(calc(var(--way) * 2.5em), 1.4em) rotate(140deg);
+  }
+}
+
+@keyframes site-tumble-far {
+  to {
+    transform: translate(calc(var(--way) * 5em), 5em) rotate(-200deg);
+  }
+}
+
+[data-game='it-was-straight-a-minute-ago'] .ground {
+  width: 100%;
+  height: 0.5em;
+  background: #8c5a36;
+  border: 0.15em solid #21162b;
+  border-radius: 0.3em;
+}
+
+[data-game='it-was-straight-a-minute-ago'] .gauge {
+  max-width: 100%;
+  padding: 0.2em 0.8em;
+  box-sizing: border-box;
+  text-align: center;
+  background: #e8f6ff;
+  color: #21162b;
+  border: 0.15em solid #21162b;
+  border-radius: 0.6em;
+}
+
+[data-game='it-was-straight-a-minute-ago'] .scales {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 1.2em;
+  font-weight: 700;
+}
+
+[data-game='it-was-straight-a-minute-ago'] .scales > span {
+  white-space: nowrap;
+}
+
+[data-game='it-was-straight-a-minute-ago'] .scales > span strong {
+  font-size: 1.6em;
+}
+
+[data-game='it-was-straight-a-minute-ago'] .rule {
+  margin: 0;
+  font-size: 0.8em;
+}
+
+[data-game='it-was-straight-a-minute-ago'] .weights {
+  display: flex;
+  gap: 0.6em;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  font-size: 0.8em;
+}
+
+[data-game='it-was-straight-a-minute-ago'] .weights li {
+  display: flex;
+  align-items: center;
+  gap: 0.1em;
+}
+
+[data-game='it-was-straight-a-minute-ago'] .over {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.8em;
+  max-width: 100%;
+}
+
+[data-game='it-was-straight-a-minute-ago'] .over .site {
+  font-size: 0.75em;
+}
+
+[data-game='it-was-straight-a-minute-ago'] .wishes {
+  display: grid;
+  grid-template-columns: 19em;
+  gap: 0.25em 0.4em;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  text-align: left;
+}
+
+[data-game='it-was-straight-a-minute-ago'] .wishes.two {
+  grid-template-columns: repeat(2, 15em);
+}
+
+[data-game='it-was-straight-a-minute-ago'] .wishes li {
+  display: flex;
+  align-items: center;
+  gap: 0.4em;
+  padding: 0.15em 0.5em;
+  background: #e8f6ff;
+  color: #21162b;
+  border: 0.15em solid #21162b;
+  border-radius: 0.5em;
+}
+
+[data-game='it-was-straight-a-minute-ago'] .wishes li[data-met='yes'] {
+  background: #c9f0b8;
+}
+
+[data-game='it-was-straight-a-minute-ago'] .wishes .wish {
+  flex: 1;
+}
+
+[data-game='it-was-straight-a-minute-ago'] .wishes .gain {
+  font-size: 1.4em;
+}
+
+[data-game='it-was-straight-a-minute-ago'] .sr {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+}
+
+.phone[data-game='it-was-straight-a-minute-ago'] .secret {
+  padding: 0.4em 0.8em;
+  background: #ffd23f;
+  color: #21162b;
+  border: 0.2em dashed #21162b;
+  border-radius: 0.8em;
+}
+
+.phone[data-game='it-was-straight-a-minute-ago'] .secret h2 {
+  margin: 0;
+  font-size: 1em;
+}
+
+.phone[data-game='it-was-straight-a-minute-ago'] .secret p {
+  margin: 0.2em 0 0;
+  font-size: 1.3em;
+  font-weight: 700;
+}
+
+.phone[data-game='it-was-straight-a-minute-ago'] .offers {
+  display: flex;
+  flex-direction: column;
+  gap: 0.6em;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  width: 100%;
+}
+
+.phone[data-game='it-was-straight-a-minute-ago'] .offers li {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0.4em;
+}
+
+.phone[data-game='it-was-straight-a-minute-ago'] .offers .thing {
+  grid-column: 1 / -1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5em;
+}
+
+.phone[data-game='it-was-straight-a-minute-ago'] .offers .piece {
+  width: 3em;
+  height: 2.4em;
+}
+
+.phone[data-game='it-was-straight-a-minute-ago'] .offers button {
+  min-height: 3em;
+}
+
+.phone[data-game='it-was-straight-a-minute-ago'] .balance small {
+  display: block;
+}
+
+/* The three things and their six buttons have to fit without scrolling far. */
+.phone[data-game='it-was-straight-a-minute-ago']:has(.offers, .say, .choices) .cushion.mine {
+  width: 5rem;
+  height: 5rem;
+}
